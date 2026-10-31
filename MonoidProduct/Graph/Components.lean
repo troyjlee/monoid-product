@@ -23,7 +23,9 @@ most `v - 1` edges, and so do connectivity and `s`–`t` connectivity.
   (`graphicMatroid_indep_pairs_iff`).  So a spanning forest is a strong certificate of at most
   `v - 1` edges (`hasStrongCertificateBound_connectedComponents`).
 * `connectedComponents_strongCertificateSize_le`: `b_π ≤ v - 1`.  Postprocessing then gives
-  `connectivity_strongCertificateSize_le` and `stConnectivity_strongCertificateSize_le`.
+  `connectivity_strongCertificateSize_le` and `stConnectivity_strongCertificateSize_le`, with
+  the certificates `hasStrongCertificateBound_isConnected` and
+  `hasStrongCertificateBound_isSTConnected`.
 
 Subtraction is natural: with no vertices there are no edges and every bound is `0`.
 -/
@@ -209,5 +211,17 @@ theorem stConnectivity_strongCertificateSize_le (s t : V) :
   rw [h]
   exact (strongCertificateSize_postcomp_le connectedComponents
     (fun R => decide ((s, t) ∈ R))).trans connectedComponents_strongCertificateSize_le
+
+/-- **Certificates for connectivity**: every graph has a strong certificate of at most
+`v - 1` edges. -/
+theorem hasStrongCertificateBound_isConnected :
+    HasStrongCertificateBound (isConnected (V := V)) (Fintype.card V - 1) :=
+  hasStrongCertificateBound_iff_size_le.mpr connectivity_strongCertificateSize_le
+
+/-- **Certificates for `s`–`t` connectivity**: every graph has a strong certificate of at most
+`v - 1` edges. -/
+theorem hasStrongCertificateBound_isSTConnected (s t : V) :
+    HasStrongCertificateBound (isSTConnected s t) (Fintype.card V - 1) :=
+  hasStrongCertificateBound_iff_size_le.mpr (stConnectivity_strongCertificateSize_le s t)
 
 end MonoidProduct.Graph

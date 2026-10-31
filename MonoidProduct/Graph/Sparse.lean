@@ -12,10 +12,12 @@ paragraph "Cycle detection".  Write `v = #V` and `N = C(v, 2)`.
   property of simple graphs on `V` whose yes-instances have at most `L` edges.  Then its
   strong-certificate size is at most `min(N, L + 1)`, with no closure or monotonicity
   assumption on `P`.  The paper assumes `0 ≤ L < N` and concludes `b_P ≤ L + 1`.  The
-  hypothesis is not needed, and `min(N, L + 1) ≤ L + 1`.
-* `cycle_strongCertificateSize_le`: cycle detection has strong certificates of at most `v`
-  edges.  Acyclic graphs are forests, with at most `v - 1` edges (`card_le_of_isAcyclic`), so
-  the sparse bound applies to acyclicity with `L = v - 1`.  Cycle detection is its negation.
+  hypothesis is not needed, and `min(N, L + 1) ≤ L + 1`.  The certificates themselves:
+  `hasStrongCertificateBound_of_sparseYes`.
+* `cycle_strongCertificateSize_le` (certificates: `hasStrongCertificateBound_hasCycle`):
+  cycle detection has strong certificates of at most `v` edges.  Acyclic graphs are forests,
+  with at most `v - 1` edges (`card_le_of_isAcyclic`), so the sparse bound applies to
+  acyclicity with `L = v - 1`.  Cycle detection is its negation.
   * A graph with at most `v - 1` edges certifies itself.
   * Any `v` edges of a larger graph certify it: every extension of them still has a cycle.
   * The paper instead retains a simple cycle; both certificates have at most `v` edges.
@@ -39,6 +41,15 @@ theorem sparseYes_strongCertificateSize_le (P : SimpleGraph V → Prop) [Decidab
       rw [← ncard_edgeSet_toGraph]
       exact hP _ (of_decide_eq_true hS)
   rwa [card_edge] at h
+
+/-- **Certificates for `prop:sparse-certificates`**: if every graph on `V` satisfying `P` has
+at most `L` edges, every graph has a strong certificate for `P` of at most `min(C(v, 2), L + 1)`
+edges. -/
+theorem hasStrongCertificateBound_of_sparseYes (P : SimpleGraph V → Prop) [DecidablePred P]
+    {L : ℕ} (hP : ∀ G : SimpleGraph V, P G → G.edgeSet.ncard ≤ L) :
+    HasStrongCertificateBound (fun S : Finset (Edge V) => decide (P (toGraph S)))
+      (min ((Fintype.card V).choose 2) (L + 1)) :=
+  hasStrongCertificateBound_iff_size_le.mpr (sparseYes_strongCertificateSize_le P hP)
 
 omit [Fintype V] [DecidableEq V] in
 /-- **Acyclicity**: whether `toGraph S` is a forest. -/
@@ -87,5 +98,17 @@ theorem cycle_strongCertificateSize_le :
   rw [show hasCycle (V := V) = fun S => !isAcyclic S from funext hasCycle_eq_not_isAcyclic]
   exact (strongCertificateSize_postcomp_le isAcyclic (fun b : Bool => !b)).trans
     isAcyclic_strongCertificateSize_le
+
+/-- **Certificates for acyclicity**: every graph has a strong certificate of at most `v`
+edges. -/
+theorem hasStrongCertificateBound_isAcyclic :
+    HasStrongCertificateBound (isAcyclic (V := V)) (Fintype.card V) :=
+  hasStrongCertificateBound_iff_size_le.mpr isAcyclic_strongCertificateSize_le
+
+/-- **Certificates for cycle detection**: every graph has a strong certificate of at most `v`
+edges. -/
+theorem hasStrongCertificateBound_hasCycle :
+    HasStrongCertificateBound (hasCycle (V := V)) (Fintype.card V) :=
+  hasStrongCertificateBound_iff_size_le.mpr cycle_strongCertificateSize_le
 
 end MonoidProduct.Graph

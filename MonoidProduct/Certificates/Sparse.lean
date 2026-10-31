@@ -14,7 +14,8 @@ assumption is needed.
   * A larger set is certified by any `L + 1` of its elements.  Every extension of either set
     then has more than `L` elements, so `P` is `false` on both.
 * `sparseYes_strongCertificateSize_le`: `b_P ≤ min(#U, L + 1)`, combining this bound with
-  self-certification.  No assumption `L < #U` is needed.
+  self-certification.  No assumption `L < #U` is needed.  The certificates themselves:
+  `hasStrongCertificateBound_min_of_sparseYes`.
 
 The graph form of `prop:sparse-certificates` is `Graph.sparseYes_strongCertificateSize_le`.
 -/
@@ -53,5 +54,12 @@ theorem sparseYes_strongCertificateSize_le [Fintype U] (hP : ∀ S, P S = true �
     strongCertificateSize P ≤ min (Fintype.card U) (L + 1) :=
   le_min (strongCertificateSize_le_card P)
     (strongCertificateSize_le (hasStrongCertificateBound_of_sparseYes hP))
+
+/-- **Certificates for `prop:sparse-certificates`, with the finite-universe cap**: every set
+has a strong certificate of at most `min(#U, L + 1)` elements. -/
+theorem hasStrongCertificateBound_min_of_sparseYes [Fintype U]
+    (hP : ∀ S, P S = true → S.card ≤ L) :
+    HasStrongCertificateBound P (min (Fintype.card U) (L + 1)) :=
+  hasStrongCertificateBound_iff_size_le.mpr (sparseYes_strongCertificateSize_le hP)
 
 end MonoidProduct.Certificates

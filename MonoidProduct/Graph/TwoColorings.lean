@@ -23,7 +23,9 @@ So do bipartiteness and a canonical proper two-colouring.
   two-colouring at all.  This certificate has at most `(v - 1) + 1 = v` edges.  It replaces the
   paper's odd cycle and needs no odd-cycle characterization.
 * `twoColorings_strongCertificateSize_le`: `b_𝒞 ≤ v`.  Postprocessing then gives
-  `bipartite_strongCertificateSize_le` and `properTwoColoring_strongCertificateSize_le`.
+  `bipartite_strongCertificateSize_le` and `properTwoColoring_strongCertificateSize_le`, with
+  the certificates `hasStrongCertificateBound_isBipartite` and
+  `hasStrongCertificateBound_properTwoColoring`.
 -/
 
 namespace MonoidProduct.Graph
@@ -237,5 +239,17 @@ theorem properTwoColoring_strongCertificateSize_le :
     strongCertificateSize (properTwoColoring (V := V)) ≤ Fintype.card V :=
   (strongCertificateSize_postcomp_le twoColorings chooseColoring).trans
     twoColorings_strongCertificateSize_le
+
+/-- **Certificates for bipartiteness**: every graph has a strong certificate of at most `v`
+edges. -/
+theorem hasStrongCertificateBound_isBipartite :
+    HasStrongCertificateBound (isBipartite (V := V)) (Fintype.card V) :=
+  hasStrongCertificateBound_iff_size_le.mpr bipartite_strongCertificateSize_le
+
+/-- **Certificates for a canonical proper two-colouring**: every graph has a strong certificate
+of at most `v` edges. -/
+theorem hasStrongCertificateBound_properTwoColoring :
+    HasStrongCertificateBound (properTwoColoring (V := V)) (Fintype.card V) :=
+  hasStrongCertificateBound_iff_size_le.mpr properTwoColoring_strongCertificateSize_le
 
 end MonoidProduct.Graph

@@ -273,6 +273,14 @@ info: 'MonoidProduct.Matroid.matroidBasisRecords_qQuery_eq_zero_of_certificates'
 /-! ## Graph properties with small certificates (Section 6, `sec:graph-certificates`) -/
 
 /--
+info: 'MonoidProduct.Certificates.hasStrongCertificateBound_of_sparseYes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Certificates.hasStrongCertificateBound_of_sparseYes
+
+/--
 info: 'MonoidProduct.Certificates.sparseYes_strongCertificateSize_le' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -280,9 +288,25 @@ info: 'MonoidProduct.Certificates.sparseYes_strongCertificateSize_le' depends on
 #guard_msgs in
 #print axioms MonoidProduct.Certificates.sparseYes_strongCertificateSize_le
 
+/--
+info: 'MonoidProduct.Certificates.hasStrongCertificateBound_min_of_sparseYes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Certificates.hasStrongCertificateBound_min_of_sparseYes
+
 /-- info: 'MonoidProduct.Graph.card_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Graph.card_edge
+
+/-- info: 'MonoidProduct.Graph.toGraph_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.toGraph_adj
+
+/-- info: 'MonoidProduct.Graph.mem_connectedComponents' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_connectedComponents
 
 /--
 info: 'MonoidProduct.Graph.hasStrongCertificateBound_connectedComponents' depends on axioms: [propext,
@@ -304,9 +328,21 @@ info: 'MonoidProduct.Graph.connectedComponents_strongCertificateSize_le' depends
 #guard_msgs in
 #print axioms MonoidProduct.Graph.connectivity_strongCertificateSize_le
 
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_isConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_isConnected
+
 /-- info: 'MonoidProduct.Graph.stConnectivity_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Graph.stConnectivity_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_isSTConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_isSTConnected
+
+/-- info: 'MonoidProduct.Graph.mem_twoColorings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_twoColorings
 
 /-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_twoColorings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -320,6 +356,10 @@ info: 'MonoidProduct.Graph.connectedComponents_strongCertificateSize_le' depends
 #guard_msgs in
 #print axioms MonoidProduct.Graph.bipartite_strongCertificateSize_le
 
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_isBipartite
+
 /--
 info: 'MonoidProduct.Graph.properTwoColoring_strongCertificateSize_le' depends on axioms: [propext,
  Classical.choice,
@@ -328,13 +368,37 @@ info: 'MonoidProduct.Graph.properTwoColoring_strongCertificateSize_le' depends o
 #guard_msgs in
 #print axioms MonoidProduct.Graph.properTwoColoring_strongCertificateSize_le
 
+/--
+info: 'MonoidProduct.Graph.hasStrongCertificateBound_properTwoColoring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_properTwoColoring
+
+/-- info: 'MonoidProduct.Graph.isAcyclic_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isAcyclic_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_isAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_isAcyclic
+
 /-- info: 'MonoidProduct.Graph.cycle_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Graph.cycle_strongCertificateSize_le
 
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_hasCycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_hasCycle
+
 /-- info: 'MonoidProduct.Graph.sparseYes_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Graph.sparseYes_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_of_sparseYes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_of_sparseYes
 
 /-! ## Ordered monoid products (Section 7, `sec:beta`) -/
 

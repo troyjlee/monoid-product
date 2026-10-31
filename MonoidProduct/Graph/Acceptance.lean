@@ -14,8 +14,9 @@ library's statement.
   edge sets is union of graphs.
 * The outputs: the component partition as a reachability relation, the set of all proper
   two-colourings, and the Boolean readouts as `decide` of Mathlib's predicates.
-* The certificate bounds.  "Strong certificate" is unfolded for the component partition and the
-  two-colourings: one subgraph preserves the output under **every** extension.
+* The certificate bounds, and the certificates within them for every application.  "Strong
+  certificate" is unfolded for the component partition, the two-colourings and
+  `prop:sparse-certificates`: one subgraph preserves the output under **every** extension.
 * `prop:sparse-certificates` in the paper's form, with `0 ≤ L < C(v, 2)` and `b_P` the maximum
   of the minimum certificate sizes.
 
@@ -91,7 +92,8 @@ example (S : Finset (Edge V)) :
 
 /-- **The certificate sizes**:
 * `v - 1` for components, connectivity and `s`–`t` connectivity;
-* `v` for two-colourings, bipartiteness, a canonical colouring and cycle detection. -/
+* `v` for two-colourings, bipartiteness, a canonical colouring, acyclicity and cycle
+  detection. -/
 example (s t : V) :
     strongCertificateSize (connectedComponents (V := V)) ≤ Fintype.card V - 1 ∧
       strongCertificateSize (isConnected (V := V)) ≤ Fintype.card V - 1 ∧
@@ -99,11 +101,28 @@ example (s t : V) :
       strongCertificateSize (twoColorings (V := V)) ≤ Fintype.card V ∧
       strongCertificateSize (isBipartite (V := V)) ≤ Fintype.card V ∧
       strongCertificateSize (properTwoColoring (V := V)) ≤ Fintype.card V ∧
+      strongCertificateSize (isAcyclic (V := V)) ≤ Fintype.card V ∧
       strongCertificateSize (hasCycle (V := V)) ≤ Fintype.card V :=
   ⟨connectedComponents_strongCertificateSize_le, connectivity_strongCertificateSize_le,
     stConnectivity_strongCertificateSize_le s t, twoColorings_strongCertificateSize_le,
     bipartite_strongCertificateSize_le, properTwoColoring_strongCertificateSize_le,
-    cycle_strongCertificateSize_le⟩
+    isAcyclic_strongCertificateSize_le, cycle_strongCertificateSize_le⟩
+
+/-- **The certificates themselves**: every graph has a strong certificate within each of these
+bounds. -/
+example (s t : V) :
+    HasStrongCertificateBound (connectedComponents (V := V)) (Fintype.card V - 1) ∧
+      HasStrongCertificateBound (isConnected (V := V)) (Fintype.card V - 1) ∧
+      HasStrongCertificateBound (isSTConnected s t) (Fintype.card V - 1) ∧
+      HasStrongCertificateBound (twoColorings (V := V)) (Fintype.card V) ∧
+      HasStrongCertificateBound (isBipartite (V := V)) (Fintype.card V) ∧
+      HasStrongCertificateBound (properTwoColoring (V := V)) (Fintype.card V) ∧
+      HasStrongCertificateBound (isAcyclic (V := V)) (Fintype.card V) ∧
+      HasStrongCertificateBound (hasCycle (V := V)) (Fintype.card V) :=
+  ⟨hasStrongCertificateBound_connectedComponents, hasStrongCertificateBound_isConnected,
+    hasStrongCertificateBound_isSTConnected s t, hasStrongCertificateBound_twoColorings,
+    hasStrongCertificateBound_isBipartite, hasStrongCertificateBound_properTwoColoring,
+    hasStrongCertificateBound_isAcyclic, hasStrongCertificateBound_hasCycle⟩
 
 /-- **`prop:sparse-certificates` as stated.**
 * `L` is an integer with `0 ≤ L < C(v, 2)`, and every graph satisfying `P` has at most `L`
@@ -119,11 +138,26 @@ example (P : SimpleGraph V → Prop) [DecidablePred P] (L : ℕ)
   rw [← strongCertificateSize_eq_sup]
   exact (sparseYes_strongCertificateSize_le P hP).trans (min_le_right _ _)
 
-/-- `prop:sparse-certificates` for any finite universe. -/
+/-- **`prop:sparse-certificates`, the certificates**, with "strong certificate" unfolded: every
+graph has a subgraph of at most `min(C(v, 2), L + 1)` edges on which `P` agrees with the graph
+after **every** extension. -/
+example (P : SimpleGraph V → Prop) [DecidablePred P] (L : ℕ)
+    (hP : ∀ G : SimpleGraph V, P G → G.edgeSet.ncard ≤ L) (S : Finset (Edge V)) :
+    ∃ C ⊆ S, C.card ≤ min ((Fintype.card V).choose 2) (L + 1) ∧
+      ∀ K : Finset (Edge V), P (toGraph (C ∪ K)) ↔ P (toGraph (S ∪ K)) := by
+  obtain ⟨C, ⟨hCS, hext⟩, hcard⟩ := hasStrongCertificateBound_of_sparseYes P hP S
+  exact ⟨C, hCS, hcard, fun K => by simpa using hext K⟩
+
+/-- `prop:sparse-certificates` for any finite universe: the bound, and certificates within it
+and within `L + 1`. -/
 example {U : Type*} [Fintype U] [DecidableEq U] (P : Finset U → Bool) (L : ℕ)
     (hP : ∀ S, P S = true → S.card ≤ L) :
-    strongCertificateSize P ≤ min (Fintype.card U) (L + 1) :=
-  Certificates.sparseYes_strongCertificateSize_le hP
+    strongCertificateSize P ≤ min (Fintype.card U) (L + 1) ∧
+      HasStrongCertificateBound P (min (Fintype.card U) (L + 1)) ∧
+      HasStrongCertificateBound P (L + 1) :=
+  ⟨Certificates.sparseYes_strongCertificateSize_le hP,
+    Certificates.hasStrongCertificateBound_min_of_sparseYes hP,
+    Certificates.hasStrongCertificateBound_of_sparseYes hP⟩
 
 end Statements
 
