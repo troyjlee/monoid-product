@@ -164,6 +164,10 @@ set_option linter.style.longLine false
 #guard_msgs in
 #print axioms MonoidProduct.Certificates.extensionMonoid_breadth_eq
 
+/-- info: 'MonoidProduct.Certificates.certificate_breadth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Certificates.certificate_breadth
+
 /--
 info: 'MonoidProduct.Certificates.card_extensionMonoid_le_sum_choose' depends on axioms: [propext,
  Classical.choice,
