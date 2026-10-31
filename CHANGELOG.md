@@ -13,9 +13,19 @@
   extension monoid of the greedy-basis map is the greedy-basis monoid, and
   the minimum-weight basis bound is rederived through the certificate
   theorem. The existing matroid endpoints are unchanged.
+- Graph certificates (`MonoidProduct.Graph`, the paper's Section 6.3):
+  - graphs on a fixed vertex set as subsets of the possible edges;
+  - strong certificates of at most `v - 1` edges for the component
+    partition, connectivity and `s`–`t` connectivity;
+  - strong certificates of at most `v` edges for the set of all proper
+    two-colourings, bipartiteness, a canonical colouring and cycle
+    detection;
+  - Proposition 34 (`sparseYes_strongCertificateSize_le`), for graphs and
+    for any finite universe.
 - The paper correspondence follows the paper's current numbering, which
-  shifted from Section 6 onward, and lists the results of Sections 6.3 and
-  6.4 as not yet formalized.
+  shifted from Section 6 onward. It lists as not yet formalized the query
+  models and graph query bounds of Section 6.3, planarity and the further
+  sparse classes, and Section 6.4.
 
 ## 0.1.0
 

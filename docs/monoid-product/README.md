@@ -73,7 +73,8 @@ directories under `MonoidProduct/` are:
 | `Width/` | Product breadth (`breadth`, `IsBreadthBound`), incremental summaries and the essential-width adversary theorem (total and promise forms), stable orders, and the commutative breadth bounds: idempotent, index two, and general index via the Rao–BCW sunflower bound. `Width/PaperForms.lean` and `Width/SmallClauses.lean` state several results in the paper's exact form. |
 | `Semilattice/`, `Promise/` | Commutative idempotent products and join closures; the instance-sensitive promise bound. |
 | `Capped/` | Capped counters `M_{k,r}`: breadth `kr`, the matching adversary lower bound, and the `R`-trivial depth. |
-| `Certificates/` | Equivalence under extensions, strong certificates and their size `b_f(U)`, the extension monoid and its cardinality bound, `β = b_f(U)`, and the query bound from strong certificates, also for position-dependent encodings. `Certificates/Acceptance.lean` pins the exact form of these statements. |
+| `Certificates/` | Equivalence under extensions, strong certificates and their size `b_f(U)`, the extension monoid and its cardinality bound, `β = b_f(U)`, the query bound from strong certificates, also for position-dependent encodings, and the certificate bound for sparse yes-instances. `Certificates/Acceptance.lean` pins the exact form of these statements. |
+| `Graph/` | Graphs on a fixed vertex set as subsets of the possible edges. Strong certificates of at most `v` edges for the component partition (with connectivity and `s`–`t` connectivity), the set of all proper two-colourings (with bipartiteness and a canonical colouring) and cycle detection, and the bound for properties with sparse yes-instances. `Graph/Acceptance.lean` pins the exact form of these statements. |
 | `Matroid/` | Greedy bases, the greedy-basis monoid, weighted records, and minimum-weight bases of general, uniform, partition, graphic and vector matroids. `Matroid/Certificates.lean` identifies greedy bases with strong certificates and rederives the basis query bound from them. |
 | `Ordered/` | Stably ordered monoids: records, seeded sampling and merging, median frontiers, tree sampling, and rank doubling. |
 | `Stock/`, `Tropical/` | Best time to buy and sell stock (integer and general prices) and unitriangular tropical matrices, including the path formula. |
@@ -92,8 +93,8 @@ The main results live in `Quantum/CommutativeLower.lean` and
 `Width/Breadth.lean` (commutative monoids),
 `Quantum/OrderedLogApplications.lean` and `Quantum/OrderedTruthful.lean`
 (stably ordered monoids), `Quantum/CubeRootApplications.lean` (aperiodic
-monoids and semigroups), `Certificates/Quantum.lean` (strong certificates)
-and `Matroid/Quantum.lean` (matroid bases).
+monoids and semigroups), `Certificates/Quantum.lean` (strong certificates),
+`Graph/` (graph certificates) and `Matroid/Quantum.lean` (matroid bases).
 
 ## Build
 

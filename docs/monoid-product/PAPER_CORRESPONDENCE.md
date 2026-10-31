@@ -42,6 +42,12 @@ and definitions with the paper also requires mathematical interpretation.
   extension monoid `M_f` is `MonoidProduct.Certificates.ExtensionMonoid f`.
   A record `x_i ∈ U ∪ {⊥}` is an `Option U`, with `none` the null record
   `⊥`.
+- **Graphs.** A graph on the known vertex set `V` is its edge set, a
+  `Finset (MonoidProduct.Graph.Edge V)`. `Edge V` is the set of unordered
+  pairs of distinct vertices (`Sym2 V` without its diagonal), and
+  `MonoidProduct.Graph.toGraph` turns an edge set into a Mathlib
+  `SimpleGraph V` on all of `V`, so isolated vertices are kept. The paper's
+  `b_f` for graphs is `strongCertificateSize f` over this universe.
 - **Adversary bound and duals.** `ADV±` is `QuantumQueryComplexity.advPM`
   (`advPMOn` on a promise). An all-pairs dual of cost `T`
   (Eq. (3)) is `HasDual f T` (`HasDualOn` on a promise).
@@ -129,9 +135,15 @@ and definitions with the paper also requires mathematical interpretation.
 
 ## 6. Applications: matroid bases and graph certificates
 
-Sections 6.1 and 6.2 are formalized. The graph applications of Section 6.3
-and the failure profiles of Section 6.4 are not yet formalized; they are
-listed under [Not formalized in this release](#not-formalized-in-this-release).
+Sections 6.1 and 6.2 are formalized. Section 6.3 is formalized in part:
+- **Done:** the representation of graphs, the strong-certificate sizes for
+  the component partition, two-colourings and cycle detection, and
+  Proposition 34.
+- **Not yet:** the query models and query bounds of Section 6.3, and planarity
+  and the further sparse classes.
+
+Section 6.4 is not yet formalized. The open parts are listed under
+[Not formalized in this release](#not-formalized-in-this-release).
 
 | Paper | Statement | Lean declaration(s) | File | Notes |
 | --- | --- | --- | --- | --- |
@@ -149,6 +161,11 @@ listed under [Not formalized in this release](#not-formalized-in-this-release).
 | (examples) | Uniform matroid: the `r` smallest weights; partition matroid: a lightest record of each type; truncated partition matroid: the `r` cheapest types | `MonoidProduct.Matroid.smallestWeights_select_and_qQuery`, `MonoidProduct.Matroid.lightestPerType_select_and_qQuery`, `MonoidProduct.Matroid.cheapestTypes_select_and_qQuery` | `MonoidProduct/Matroid/Selection.lean` | |
 | (examples) | Minimum spanning forests: `O(min{n,√(nv)})` record queries, `O(v^{3/2})` in the adjacency-matrix model, `O(√(vm))` in the adjacency-array model | `MonoidProduct.Matroid.minSpanningForest_minWeight_and_qQuery`, `MonoidProduct.Matroid.adjacencyMatrix_minSpanningForest`, `MonoidProduct.Matroid.adjacencyArray_minSpanningForest` | `MonoidProduct/Matroid/Graphic.lean` | Query counts, as in the paper. |
 | (examples) | Vector matroid on `𝔽_q^d`: `O(min{n,√(nd)})`, uniformly in `q`; spans | `MonoidProduct.Matroid.vectorBasis_minWeight_and_qQuery`, `MonoidProduct.Matroid.spanBasis_isBasis_and_qQuery` | `MonoidProduct/Matroid/Vector.lean` | |
+| (`sec:graph-certificates`, opening paragraph) | Graphs on a known labelled vertex set `V` are their edge sets `G ⊆ binom(V, 2)`; extensions add edges on the same vertex set, including isolated vertices | `MonoidProduct.Graph.Edge`, `MonoidProduct.Graph.card_edge`, `MonoidProduct.Graph.toGraph`, `MonoidProduct.Graph.toGraph_adj`, `MonoidProduct.Graph.ofGraph`, `MonoidProduct.Graph.graphOrderIso`, `MonoidProduct.Graph.toGraph_union`, `MonoidProduct.Graph.toGraph_sdiff`, `MonoidProduct.Graph.ncard_edgeSet_toGraph` | `MonoidProduct/Graph/Basic.lean` | `Edge V` is `Sym2 V` without its diagonal and has `C(v, 2)` elements. `toGraph S` is the Mathlib `SimpleGraph` on all of `V` with edge set `S`, and `ofGraph` inverts it as an order isomorphism. The paper's `v ≥ 1` is not needed: with no vertices every certificate size is `0`. |
+| (paragraph "Connected components") | Partitions combine by their join; a spanning forest `H ⊆ G` preserves `π` after every extension, so `b_π ≤ v - 1`; connectivity and `s`–`t` connectivity | `MonoidProduct.Graph.connectedComponents`, `MonoidProduct.Graph.mem_connectedComponents`, `MonoidProduct.Graph.extensionEquiv_connectedComponents_iff`, `MonoidProduct.Graph.isStrongCertificate_connectedComponents`, `MonoidProduct.Graph.hasStrongCertificateBound_connectedComponents`, `MonoidProduct.Graph.connectedComponents_strongCertificateSize_le`, `MonoidProduct.Graph.connectivity_strongCertificateSize_le`, `MonoidProduct.Graph.stConnectivity_strongCertificateSize_le` | `MonoidProduct/Graph/Components.lean` | `π(S)` is recorded by its labelled reachability relation, a `Finset (V × V)`. Spanning forests come from Mathlib (`exists_isAcyclic_reachable_eq_le`), and a forest has at most `v - 1` edges (`card_le_of_isAcyclic`). Connectivity is Mathlib's `Connected`, which is false on the empty vertex set. The query bounds of the paragraph are not yet formalized. |
+| (paragraph "Bipartiteness") | `𝒞(G ∪ H) = 𝒞(G) ∩ 𝒞(H)`; `b_𝒞 ≤ v`; the output decides bipartiteness and supplies a proper two-colouring | `MonoidProduct.Graph.twoColorings`, `MonoidProduct.Graph.mem_twoColorings`, `MonoidProduct.Graph.twoColorings_union`, `MonoidProduct.Graph.extensionEquiv_twoColorings_iff`, `MonoidProduct.Graph.hasStrongCertificateBound_twoColorings`, `MonoidProduct.Graph.twoColorings_strongCertificateSize_le`, `MonoidProduct.Graph.bipartite_strongCertificateSize_le`, `MonoidProduct.Graph.properTwoColoring_strongCertificateSize_le` | `MonoidProduct/Graph/TwoColorings.lean` | `twoColorings S` is the set of all proper maps `V → Fin 2`; bipartiteness is Mathlib's `IsBipartite`. For a nonbipartite graph, the certificate is a spanning forest plus one edge that violates a colouring of the forest, rather than an odd cycle, because Mathlib does not yet characterize bipartite graphs by odd cycles. Both certificates have at most `v` edges. `properTwoColoring` is a fixed choice from `𝒞(S)`, or `none`. The query bounds are not yet formalized. |
+| (paragraph "Cycle detection") | Strong certificates of at most `v` edges | `MonoidProduct.Graph.hasCycle`, `MonoidProduct.Graph.hasCycle_eq_true_iff`, `MonoidProduct.Graph.isAcyclic_strongCertificateSize_le`, `MonoidProduct.Graph.cycle_strongCertificateSize_le` | `MonoidProduct/Graph/Sparse.lean` | Proved by Proposition 34 for acyclicity with the forest bound `L = v - 1`, then negation. A graph of at most `v - 1` edges certifies itself, and any `v` edges of a larger graph certify it. The paper retains a simple cycle instead; both certificates have at most `v` edges. The query bound is not yet formalized. |
+| Proposition 34 (`prop:sparse-certificates`) | If every graph satisfying `P` has at most `L` edges, `0 ≤ L < C(v, 2)`, then `b_P ≤ L + 1`, with no closure or monotonicity assumption | `MonoidProduct.Graph.sparseYes_strongCertificateSize_le`, `MonoidProduct.Certificates.sparseYes_strongCertificateSize_le`, `MonoidProduct.Certificates.hasStrongCertificateBound_of_sparseYes` | `MonoidProduct/Graph/Sparse.lean`, `MonoidProduct/Certificates/Sparse.lean` | For a decidable property of `SimpleGraph V`, Lean proves `b_P ≤ min(C(v, 2), L + 1)` with no hypothesis on `L`; the paper's form follows. The generic form holds over any finite universe `U`: `b_P ≤ min(\|U\|, L + 1)`. |
 
 ## 7. Product breadth and ordered monoid products
 
@@ -231,17 +248,19 @@ all-pairs dual, or with the length- and alphabet-uniform contract
 
 ## Not formalized in this release
 
-Sections 6.3 and 6.4 are not yet formalized. Their results are:
+Parts of Section 6.3 and all of Section 6.4 are not yet formalized:
 
-- Section 6.3 (`sec:graph-certificates`): the model comparisons Eq. (35)
-  (`eq:graph-model-comparison`), Eq. (36) (`eq:graph-certificate-list`) and
-  Eq. (37) (`eq:graph-certificate-matrix`); the certificate sizes and query
-  bounds of Table 1 (`tab:graph-certificates`) and the surrounding
-  paragraphs, for the component partition, connectivity, `s`–`t`
-  connectivity, proper two-colourings and bipartiteness, cycle detection,
-  planarity, proper minor-closed classes, outerplanarity, embeddability in
-  a fixed surface and bounded treewidth; and Proposition 34
-  (`prop:sparse-certificates`).
+- Section 6.3 (`sec:graph-certificates`):
+  - the model comparisons Eq. (35) (`eq:graph-model-comparison`), Eq. (36)
+    (`eq:graph-certificate-list`) and Eq. (37) (`eq:graph-certificate-matrix`);
+  - the query bounds of Table 1 (`tab:graph-certificates`) and of the
+    surrounding paragraphs;
+  - the certificate sizes for planarity, proper minor-closed classes,
+    outerplanarity, embeddability in a fixed surface and bounded treewidth.
+
+  The certificate sizes for the component partition, connectivity, `s`–`t`
+  connectivity, two-colourings, bipartiteness and cycle detection, and
+  Proposition 34, are formalized (see Section 6 above).
 - Section 6.4 (`sec:failure-profiles`): the edge- and vertex-failure
   profiles, Eq. (38) (`eq:edge-failure-profile`) and Eq. (39)
   (`eq:vertex-failure-profile`), their query bounds Eq. (40)

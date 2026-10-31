@@ -75,6 +75,7 @@ import MonoidProduct.Certificates.Basic
 import MonoidProduct.Certificates.Breadth
 import MonoidProduct.Certificates.ExtensionMonoid
 import MonoidProduct.Certificates.Quantum
+import MonoidProduct.Certificates.Sparse
 import MonoidProduct.Dyck.Amplify
 import MonoidProduct.Dyck.AndStar
 import MonoidProduct.Dyck.Blocks
@@ -92,6 +93,12 @@ import MonoidProduct.Dyck.Monoid.NormalForm
 import MonoidProduct.Dyck.Monoid.Peel
 import MonoidProduct.Dyck.Monoid.Reduce
 import MonoidProduct.Dyck.Monoid.Sandwich
+import MonoidProduct.Graph
+import MonoidProduct.Graph.Acceptance
+import MonoidProduct.Graph.Basic
+import MonoidProduct.Graph.Components
+import MonoidProduct.Graph.Sparse
+import MonoidProduct.Graph.TwoColorings
 import MonoidProduct.Infix.Code
 import MonoidProduct.Infix.Defs
 import MonoidProduct.Infix.Dual
