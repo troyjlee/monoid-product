@@ -1,6 +1,7 @@
 # Section 6 formalization plan
 
-Status: implementation plan; no Lean declarations have been added.
+Status: Stages 0–2 are implemented (`MonoidProduct/Certificates/` and
+`MonoidProduct/Matroid/Certificates.lean`); Stages 3–10 remain.
 
 Prepared on 2026-11-01 against `MonoidProduct` commit `e1f7ef2` and Section 6,
 “Applications: matroid bases and graph certificates,” of
