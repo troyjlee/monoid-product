@@ -42,6 +42,8 @@ import MonoidProduct.Graph.PlanarMinorAcceptance
 import MonoidProduct.Graph.CycleArcs
 import MonoidProduct.Graph.WagnerConnectivity
 import MonoidProduct.Graph.WagnerConnectivityAcceptance
+import MonoidProduct.Graph.FaceWalk
+import MonoidProduct.Graph.FaceWalkAcceptance
 set_option linter.style.header false
 
 /-!
@@ -66,7 +68,7 @@ the query bounds; `K₄` is planar, and `K₅` and `K₃,₃` are not.  Euler's 
 behaviour under edge deletion; planarity is closed under subgraphs, induced subgraphs, edge
 contraction and minors, so planar graphs have no `K₅` and no `K₃,₃` minor (the easy direction of
 Wagner's theorem).  `k`-connectivity, proper separations and their marker-edge minors, and arcs of
-cyclic lists.
+cyclic lists; face walks of rotation systems, and rotation systems carried along isomorphisms.
 
 Minor-closed classes: graph minors, Mader's theorem, and the linear edge bound of every proper
 minor-closed class, so `b_P = O_P(v)`; outerplanarity (through the apex graph), bounded treewidth

@@ -2498,6 +2498,180 @@ info: 'MonoidProduct.Graph.isVertexConnected_eq_true_iff_isKConnected' depends o
 #guard_msgs in
 #print axioms MonoidProduct.Graph.isMinor_sup_edge_induce_right
 
+/-! ## Face walks of rotation systems -/
+
+/-- info: 'MonoidProduct.Graph.length_orbitList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.length_orbitList
+
+/-- info: 'MonoidProduct.Graph.getElem_orbitList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.getElem_orbitList
+
+/-- info: 'MonoidProduct.Graph.pow_minimalPeriod_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.pow_minimalPeriod_apply
+
+/-- info: 'MonoidProduct.Graph.pow_apply_eq_pow_mod_minimalPeriod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.pow_apply_eq_pow_mod_minimalPeriod
+
+/-- info: 'MonoidProduct.Graph.mem_periodicPts_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_periodicPts_perm
+
+/-- info: 'MonoidProduct.Graph.minimalPeriod_perm_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.minimalPeriod_perm_pos
+
+/-- info: 'MonoidProduct.Graph.orbitList_ne_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.orbitList_ne_nil
+
+/-- info: 'MonoidProduct.Graph.nodup_orbitList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.nodup_orbitList
+
+/-- info: 'MonoidProduct.Graph.mem_orbitList_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_orbitList_iff
+
+/-- info: 'MonoidProduct.Graph.mem_orbitList_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_orbitList_self
+
+/-- info: 'MonoidProduct.Graph.getElem_orbitList_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.getElem_orbitList_zero
+
+/-- info: 'MonoidProduct.Graph.getElem_orbitList_succ_mod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.getElem_orbitList_succ_mod
+
+/-- info: 'MonoidProduct.Graph.minimalPeriod_perm_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.minimalPeriod_perm_apply
+
+/-- info: 'MonoidProduct.Graph.orbitList_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.orbitList_apply
+
+/-- info: 'MonoidProduct.Graph.orbitList_pow_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.orbitList_pow_apply
+
+/-- info: 'MonoidProduct.Graph.isRotated_orbitList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isRotated_orbitList
+
+/-- info: 'MonoidProduct.Graph.orbitList_eq_of_getElem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.orbitList_eq_of_getElem
+
+/-- info: 'MonoidProduct.Graph.isRotated_orbitList_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isRotated_orbitList_of_mem
+
+/-- info: 'MonoidProduct.Graph.orbitList_permCongr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.orbitList_permCongr
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.length_faceDarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.length_faceDarts
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.length_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.length_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.getElem_faceDarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.getElem_faceDarts
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.getElem_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.getElem_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.getElem_faceWalk_eq_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.getElem_faceWalk_eq_fst
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.nodup_faceDarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.nodup_faceDarts
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.two_le_length_faceDarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.two_le_length_faceDarts
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.two_le_length_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.two_le_length_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.mem_faceDarts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.mem_faceDarts_iff
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.mem_faceWalk_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.mem_faceWalk_iff
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_mem_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_mem_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_mem_faceWalk_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_mem_faceWalk_self
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.getElem_faceDarts_succ_mod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.getElem_faceDarts_succ_mod
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.snd_getElem_faceDarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.snd_getElem_faceDarts
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.adj_getElem_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.adj_getElem_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.isCycleList_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.isCycleList_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.nodup_faceWalk_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.nodup_faceWalk_iff
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceDarts_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceDarts_face
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceWalk_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceWalk_face
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.isRotated_faceDarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.isRotated_faceDarts
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.isRotated_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.isRotated_faceWalk
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceDarts_mapIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceDarts_mapIso
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceWalk_mapIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceWalk_mapIso
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/
@@ -2751,6 +2925,22 @@ info: 'MonoidProduct.Graph.EmbeddingScheme.three_le_ncard_sameCycle_trace' depen
 /-- info: 'MonoidProduct.Graph.dartEquivOfIso_symm_symm' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Graph.dartEquivOfIso_symm_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.mapIso_rot_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.mapIso_rot_apply
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.mapIso_face_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.mapIso_face_apply
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.face_mapIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.face_mapIso
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.IsSpherical.mapIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.IsSpherical.mapIso
 
 /-- info: 'MonoidProduct.Graph.IsPlanar.of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

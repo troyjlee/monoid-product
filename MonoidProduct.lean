@@ -101,6 +101,8 @@ import MonoidProduct.Graph.Components
 import MonoidProduct.Graph.CycleArcs
 import MonoidProduct.Graph.EdgeFaults
 import MonoidProduct.Graph.Enumeration
+import MonoidProduct.Graph.FaceWalk
+import MonoidProduct.Graph.FaceWalkAcceptance
 import MonoidProduct.Graph.FailureAcceptance
 import MonoidProduct.Graph.FailureLower
 import MonoidProduct.Graph.FailureQueries

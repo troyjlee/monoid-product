@@ -88,6 +88,17 @@
   - arcs of cyclic lists: distances, membership, rotation invariance,
     concatenation, disjointness, consecutive marks, and connectedness along
     a cycle of the graph.
+- Face walks (`Graph/FaceWalk.lean`):
+  - orbits of permutations as lists (`orbitList`), with their members,
+    rotation along the cycle, and the identification of a list shifted
+    cyclically by a permutation as an orbit (`orbitList_eq_of_getElem`);
+  - the darts and the walk of the face through a dart (`faceDarts`,
+    `faceWalk`): adjacency of consecutive vertices, and a walk without
+    repeated vertices is a cycle of the graph (`isCycleList_faceWalk`);
+  - rotation systems carried along isomorphisms (`RotationSystem.mapIso`),
+    which stay spherical and carry face walks to face walks
+    (`IsSpherical.mapIso`, `faceWalk_mapIso`); `IsPlanar.of_iso` now
+    follows from them.
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
