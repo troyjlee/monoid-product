@@ -99,6 +99,13 @@
     which stay spherical and carry face walks to face walks
     (`IsSpherical.mapIso`, `faceWalk_mapIso`); `IsPlanar.of_iso` now
     follows from them.
+- Obstructions on a cycle (`Graph/WagnerObstructions.lean`): for an edge
+  `xy` and a cycle avoiding it, three common neighbours of `x` and `y` on
+  the cycle give a `K₅` minor and four alternating ones a `K₃,₃` minor, with
+  explicit branch sets of arcs (`isMinor_top_five_of_three_common`,
+  `isMinor_completeBipartite_of_alternating`); in a graph with neither minor,
+  the neighbours of `y` on the cycle lie on the closed arc between two
+  consecutive neighbours of `x` (`exists_isConsecutive_subset_closedArc`).
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);

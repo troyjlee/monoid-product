@@ -2672,6 +2672,44 @@ info: 'MonoidProduct.Graph.RotationSystem.getElem_faceDarts_succ_mod' depends on
 #guard_msgs in
 #print axioms MonoidProduct.Graph.RotationSystem.faceWalk_mapIso
 
+/-! ## Obstructions on a cycle: the `K₅` and `K₃,₃` models and the interval lemma -/
+
+/-- info: 'MonoidProduct.Graph.mem_arc_iff_of_cycDist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_arc_iff_of_cycDist_le
+
+/-- info: 'MonoidProduct.Graph.mem_arc_iff_cycDist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_arc_iff_cycDist_le
+
+/--
+info: 'MonoidProduct.Graph.exists_isConsecutive_subset_closedArc_of_cyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_isConsecutive_subset_closedArc_of_cyclic
+
+/-- info: 'MonoidProduct.Graph.isMinor_top_five_of_three_common' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_top_five_of_three_common
+
+/-- info: 'MonoidProduct.Graph.isMinor_top_five_of_three_common'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_top_five_of_three_common'
+
+/--
+info: 'MonoidProduct.Graph.isMinor_completeBipartite_of_alternating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_completeBipartite_of_alternating
+
+/-- info: 'MonoidProduct.Graph.exists_isConsecutive_subset_closedArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_isConsecutive_subset_closedArc
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/
