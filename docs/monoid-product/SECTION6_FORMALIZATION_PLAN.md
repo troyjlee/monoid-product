@@ -1,13 +1,15 @@
 # Section 6 formalization plan
 
-Status: Stages 0–5 and 7–9 are implemented (`MonoidProduct/Certificates/`,
+Status: Stages 0–9 are implemented (`MonoidProduct/Certificates/`,
 `MonoidProduct/Matroid/Certificates.lean`, `MonoidProduct/Graph/` and
 `MonoidProduct/Quantum/{Reindex,PositionAlphabet}.lean`). Stage 5 defines
-planarity by rotation systems of genus 0 (Euler's formula per component) and
-proves `3v - 6` by face counting; the equivalence with drawings in the plane is
-cited. Stage 8 proves the vertex certificate by a greedy construction with a
-Mader-type count (at most `2kv` edges), not by Nagamochi–Ibaraki's scan-first
-search. Stages 6 and 10 remain.
+planarity by rotation systems of genus 0 and proves `3v - 6` by face counting.
+Stage 6 proves Mader's theorem for graph minors (linear edge bounds for every
+proper minor-closed class), and direct edge bounds for outerplanarity (apex
+graph), surfaces (embedding schemes, Euler genus) and treewidth (tree
+decompositions); the topological equivalences are cited. Stage 8 proves the
+vertex certificate by a greedy construction with a Mader-type count (at most
+`2kv` edges), not by Nagamochi–Ibaraki's scan-first search. Stage 10 remains.
 
 Prepared on 2026-11-01 against `MonoidProduct` commit `e1f7ef2` and Section 6,
 “Applications: matroid bases and graph certificates,” of

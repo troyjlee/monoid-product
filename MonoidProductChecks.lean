@@ -824,6 +824,376 @@ info: 'MonoidProduct.Graph.not_isPlanar_completeBipartite_three_three' depends o
 #guard_msgs in
 #print axioms MonoidProduct.Graph.planarity_qAdjEdges_le
 
+/-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
+
+/-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.restrictTo_adj
+
+/-- info: 'MonoidProduct.Graph.restrictTo_mono' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.restrictTo_mono
+
+/-- info: 'MonoidProduct.Graph.isConnectedSet_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isConnectedSet_iff
+
+/-- info: 'MonoidProduct.Graph.isConnectedSet_singleton' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isConnectedSet_singleton
+
+/-- info: 'MonoidProduct.Graph.isConnectedSet_pair' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isConnectedSet_pair
+
+/-- info: 'MonoidProduct.Graph.IsConnectedSet.image' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsConnectedSet.image
+
+/-- info: 'MonoidProduct.Graph.reachable_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_biUnion
+
+/-- info: 'MonoidProduct.Graph.IsMinor.refl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsMinor.refl
+
+/-- info: 'MonoidProduct.Graph.IsMinor.trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsMinor.trans
+
+/-- info: 'MonoidProduct.Graph.isMinor_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_of_le
+
+/-- info: 'MonoidProduct.Graph.isMinor_induce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_induce
+
+/-- info: 'MonoidProduct.Graph.Iso.isMinor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.Iso.isMinor
+
+/-- info: 'MonoidProduct.Graph.isMinor_top_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_top_of_equiv
+
+/-- info: 'MonoidProduct.Graph.contractEdge_adj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractEdge_adj
+
+/-- info: 'MonoidProduct.Graph.isMinor_contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_contractEdge
+
+/-- info: 'MonoidProduct.Graph.two_mul_ncard_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.two_mul_ncard_edgeSet
+
+/-- info: 'MonoidProduct.Graph.ncard_neighborSet_induce_neighborSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_neighborSet_induce_neighborSet
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_le_contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_le_contractEdge
+
+/-- info: 'MonoidProduct.Graph.isMinor_top_succ_of_induce_neighborSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_top_succ_of_induce_neighborSet
+
+/-- info: 'MonoidProduct.Graph.isMinor_top_two_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_top_two_of_adj
+
+/-- info: 'MonoidProduct.Graph.isMinor_top_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_top_of_le
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_le_of_not_isMinor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_le_of_not_isMinor
+
+/-- info: 'MonoidProduct.Graph.IsMinorClosed.exists_ncard_edgeSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsMinorClosed.exists_ncard_edgeSet_le
+
+/-- info: 'MonoidProduct.Graph.apex_adj_none_some' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.apex_adj_none_some
+
+/-- info: 'MonoidProduct.Graph.apex_adj_some_some' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.apex_adj_some_some
+
+/-- info: 'MonoidProduct.Graph.apex_adj_some_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.apex_adj_some_none
+
+/-- info: 'MonoidProduct.Graph.apex_not_adj_none_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.apex_not_adj_none_none
+
+/-- info: 'MonoidProduct.Graph.edgeSet_apex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeSet_apex
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_apex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_apex
+
+/-- info: 'MonoidProduct.Graph.IsOuterplanar.ncard_edgeSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsOuterplanar.ncard_edgeSet_le
+
+/-- info: 'MonoidProduct.Graph.not_isOuterplanar_top_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.not_isOuterplanar_top_four
+
+/-- info: 'MonoidProduct.Graph.apex_top_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.apex_top_three
+
+/-- info: 'MonoidProduct.Graph.isOuterplanar_top_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isOuterplanar_top_three
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_top_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_top_three
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_le_of_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_le_of_decomposition
+
+/-- info: 'MonoidProduct.Graph.TreewidthLE.ncard_edgeSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.TreewidthLE.ncard_edgeSet_le
+
+/-- info: 'MonoidProduct.Graph.treewidthLE_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.treewidthLE_top
+
+/-- info: 'MonoidProduct.Graph.treewidthLE_one_path3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.treewidthLE_one_path3
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.fst_traceStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.fst_traceStep
+
+/--
+info: 'MonoidProduct.Graph.EmbeddingScheme.connectedComponentMk_fst_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.connectedComponentMk_fst_trace
+
+/-- info: 'MonoidProduct.Graph.GenusLE.eulerGenusLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.GenusLE.eulerGenusLE
+
+/-- info: 'MonoidProduct.Graph.ncard_supp_le_two_of_rot_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_supp_le_two_of_rot_eq
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.trace_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.trace_apply
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.trace_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.trace_ne
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.trace_trace_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.trace_trace_ne
+
+/--
+info: 'MonoidProduct.Graph.EmbeddingScheme.three_le_ncard_sameCycle_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.three_le_ncard_sameCycle_trace
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.ncard_statesIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.ncard_statesIn
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.mul_ncard_orbitsIn_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.mul_ncard_orbitsIn_le
+
+/-- info: 'MonoidProduct.Graph.mul_ncard_edgeSet_add_le_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mul_ncard_edgeSet_add_le_add
+
+/-- info: 'MonoidProduct.Graph.EmbeddingScheme.edges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EmbeddingScheme.edges_le
+
+/-- info: 'MonoidProduct.Graph.EulerGenusLE.ncard_edgeSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EulerGenusLE.ncard_edgeSet_le
+
+/-- info: 'MonoidProduct.Graph.sameCycle_iff_of_semiconj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sameCycle_iff_of_semiconj
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.trace_toScheme_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.trace_toScheme_false
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.trace_toScheme_true' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.trace_toScheme_true
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.snd_trace_toScheme' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.snd_trace_toScheme
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.two_mul_ncard_facesIn_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.two_mul_ncard_facesIn_le
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.genusLE_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.genusLE_zero
+
+/-- info: 'MonoidProduct.Graph.GenusLE.ncard_edgeSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.GenusLE.ncard_edgeSet_le
+
+/-- info: 'MonoidProduct.Graph.fst_dartEquivOfIso' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_dartEquivOfIso
+
+/-- info: 'MonoidProduct.Graph.fst_dartEquivOfIso_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_dartEquivOfIso_symm
+
+/-- info: 'MonoidProduct.Graph.dartEquivOfIso_symm_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.dartEquivOfIso_symm_symm
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.of_iso
+
+/-- info: 'MonoidProduct.Graph.isPlanar_iff_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_iff_of_iso
+
+/-- info: 'MonoidProduct.Graph.strongCertificateSize_le_mul_of_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.strongCertificateSize_le_mul_of_linear
+
+/-- info: 'MonoidProduct.Graph.classIndicator_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.classIndicator_eq_true_iff
+
+/--
+info: 'MonoidProduct.Graph.minorClosed_strongCertificateSize_le_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.minorClosed_strongCertificateSize_le_linear
+
+/-- info: 'MonoidProduct.Graph.isMinorClosed_not_isMinor_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinorClosed_not_isMinor_top
+
+/-- info: 'MonoidProduct.Graph.isProperClass_not_isMinor_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isProperClass_not_isMinor_top
+
+/-- info: 'MonoidProduct.Graph.isOuterplanar_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isOuterplanar_eq_true_iff
+
+/-- info: 'MonoidProduct.Graph.hasTreewidthLE_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasTreewidthLE_eq_true_iff
+
+/-- info: 'MonoidProduct.Graph.hasEulerGenusLE_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasEulerGenusLE_eq_true_iff
+
+/-- info: 'MonoidProduct.Graph.hasGenusLE_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasGenusLE_eq_true_iff
+
+/-- info: 'MonoidProduct.Graph.outerplanarity_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.outerplanarity_strongCertificateSize_le
+
+/--
+info: 'MonoidProduct.Graph.outerplanarity_strongCertificateSize_le_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.outerplanarity_strongCertificateSize_le_linear
+
+/-- info: 'MonoidProduct.Graph.treewidth_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.treewidth_strongCertificateSize_le
+
+/--
+info: 'MonoidProduct.Graph.treewidth_strongCertificateSize_le_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.treewidth_strongCertificateSize_le_linear
+
+/-- info: 'MonoidProduct.Graph.EulerGenusLE.ncard_edgeSet_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.EulerGenusLE.ncard_edgeSet_le_mul
+
+/--
+info: 'MonoidProduct.Graph.surfaceEmbedding_strongCertificateSize_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.surfaceEmbedding_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.genus_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.genus_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.genusLE_zero_top_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.genusLE_zero_top_four
+
+/-- info: 'MonoidProduct.Graph.not_eulerGenusLE_zero_top_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.not_eulerGenusLE_zero_top_five
+
+/-- info: 'MonoidProduct.Graph.eulerGenusLE_zero_bot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.eulerGenusLE_zero_bot
+
+/-- info: 'MonoidProduct.Graph.minorClosed_query_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.minorClosed_query_le
+
+/-- info: 'MonoidProduct.Graph.outerplanarity_query_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.outerplanarity_query_le
+
+/-- info: 'MonoidProduct.Graph.treewidth_query_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.treewidth_query_le
+
+/-- info: 'MonoidProduct.Graph.surfaceEmbedding_query_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.surfaceEmbedding_query_le
+
 /-! ## Edge-failure profiles (Section 6, `sec:failure-profiles`) -/
 
 /--

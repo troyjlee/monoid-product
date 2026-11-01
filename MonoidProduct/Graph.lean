@@ -21,6 +21,14 @@ import MonoidProduct.Graph.VertexCertificate
 import MonoidProduct.Graph.VertexReadouts
 import MonoidProduct.Graph.VertexQueries
 import MonoidProduct.Graph.VertexAcceptance
+import MonoidProduct.Graph.Surface
+import MonoidProduct.Graph.PlanarIso
+import MonoidProduct.Graph.Outerplanar
+import MonoidProduct.Graph.Treewidth
+import MonoidProduct.Graph.Minor
+import MonoidProduct.Graph.Mader
+import MonoidProduct.Graph.SparseClasses
+import MonoidProduct.Graph.SparseClassesAcceptance
 set_option linter.style.header false
 
 /-!
@@ -41,6 +49,11 @@ The query models: edge lists, adjacency matrices and adjacency arrays, compared 
 Planarity: planar graphs as graphs with a spherical rotation system (a combinatorial embedding
 of genus `0`), the edge bound `3v - 6`, certificates of at most `min{C(v, 2), 3v - 5}` edges, and
 the query bounds; `K₄` is planar, and `K₅` and `K₃,₃` are not.
+
+Minor-closed classes: graph minors, Mader's theorem, and the linear edge bound of every proper
+minor-closed class, so `b_P = O_P(v)`; outerplanarity (through the apex graph), bounded treewidth
+(through tree decompositions) and embeddings in surfaces (through embedding schemes and the Euler
+genus), each with explicit linear certificate and query bounds.
 
 Edge failures (`monoid.tex`, `sec:failure-profiles`): the edge-failure profile, certificates of
 at most `k(v - 1)` edges from successive spanning forests, the bridges, the partitions after their

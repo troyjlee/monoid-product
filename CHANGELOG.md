@@ -32,6 +32,20 @@
   - `K₄` is planar, and `K₅` and `K₃,₃` are not;
   - `b_planar ≤ min{C(v, 2), 3v - 5}` (`planarity_strongCertificateSize_le`)
     and the query bounds, with `2^19·v·√v` matrix queries.
+- Minor-closed and sparse classes (`Graph/Minor.lean`, `Graph/Mader.lean`,
+  `Graph/Outerplanar.lean`, `Graph/Treewidth.lean`, `Graph/Surface.lean`,
+  `Graph/PlanarIso.lean`, `Graph/SparseClasses.lean`):
+  - graph minors by minor models, with transitivity and edge contraction,
+    and Mader's theorem (`isMinor_top_of_le`);
+  - every proper minor-closed class has a linear edge bound
+    (`IsMinorClosed.exists_ncard_edgeSet_le`), hence `b_P = O_P(v)`
+    (`minorClosed_strongCertificateSize_le_linear`) and its query bounds;
+  - outerplanarity (planarity of the apex graph, `2v - 3` edges), tree
+    decompositions (`t·v` edges for treewidth at most `t`), and embedding
+    schemes with the Euler genus (`3v - 6 + 3k` edges), each with linear
+    certificate and query bounds;
+  - planarity is invariant under isomorphism, and planar graphs have
+    genus `0`.
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
@@ -85,9 +99,8 @@
     the articulation points, and the two-sided matrix bound for both
     profiles (`failureProfiles_qMatrix_theta`).
 - The paper correspondence follows the paper's current numbering, which
-  shifted from Section 6 onward. It lists as not yet formalized the further
-  sparse classes of Section 6.3 (proper minor-closed classes,
-  outerplanarity, fixed surfaces, bounded treewidth).
+  shifted from Section 6 onward. All numbered results of Section 6 are
+  formalized.
 
 ## 0.1.0
 
