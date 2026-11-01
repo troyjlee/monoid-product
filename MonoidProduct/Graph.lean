@@ -54,6 +54,9 @@ import MonoidProduct.Graph.RotationFacesAcceptance
 import MonoidProduct.Graph.RotationChord
 import MonoidProduct.Graph.RotationInsert
 import MonoidProduct.Graph.RotationInsertAcceptance
+import MonoidProduct.Graph.PlanarGlueVertex
+import MonoidProduct.Graph.PlanarGlue
+import MonoidProduct.Graph.PlanarGlueAcceptance
 set_option linter.style.header false
 
 /-!
@@ -86,7 +89,8 @@ neighbours of one end lie between two consecutive neighbours of the other end; e
 spherical rotation system of a `2`-connected graph every face is a cycle, and deleting a vertex
 leaves a spherical rotation system with a face through all its neighbours; a chord, a leaf, or a
 new vertex joined to vertices of one face can be inserted keeping the rotation system spherical,
-with the new faces explicit.
+with the new faces explicit; disjoint unions of planar graphs, and planar graphs glued at a vertex
+or along an edge, are planar.
 
 Minor-closed classes: graph minors, Mader's theorem, and the linear edge bound of every proper
 minor-closed class, so `b_P = O_P(v)`; outerplanarity (through the apex graph), bounded treewidth

@@ -3488,6 +3488,236 @@ info: 'MonoidProduct.Graph.isPlanar_attachVertex_of_subset_faceWalk' depends on 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.isPlanar_attachVertex_of_subset_faceWalk
 
+/-! ## Gluing planar graphs across separators of size zero, one and two -/
+
+/-- info: 'MonoidProduct.Graph.sumDart_bijective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sumDart_bijective
+
+/-- info: 'MonoidProduct.Graph.sumDartEquiv_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sumDartEquiv_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.sum_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sum_face
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.sameCycle_sum_face_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_sum_face_inl
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.sameCycle_sum_face_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_sum_face_inr
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.natCard_face_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_sum
+
+/-- info: 'MonoidProduct.Graph.natCard_connectedComponent_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_connectedComponent_sum
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_sum
+
+/-- info: 'MonoidProduct.Graph.isolatedVerts_sum' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isolatedVerts_sum
+
+/-- info: 'MonoidProduct.Graph.ncard_isolatedVerts_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_isolatedVerts_sum
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_sum
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.IsSpherical.sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.IsSpherical.sum
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.sum
+
+/-- info: 'MonoidProduct.Graph.identify_ne_of_not_reachable' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.identify_ne_of_not_reachable
+
+/--
+info: 'MonoidProduct.Graph.natCard_connectedComponent_contractEdge_add_one_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_connectedComponent_contractEdge_add_one_of_not_reachable
+
+/-- info: 'MonoidProduct.Graph.contractEdge_adj_contractVertex_of_not_reachable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractEdge_adj_contractVertex_of_not_reachable
+
+/-- info: 'MonoidProduct.Graph.identifyDart_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.identifyDart_injective
+
+/-- info: 'MonoidProduct.Graph.identifyDart_surjective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.identifyDart_surjective
+
+/-- info: 'MonoidProduct.Graph.fst_identifyDartEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_identifyDartEquiv
+
+/-- info: 'MonoidProduct.Graph.identifyDartEquiv_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.identifyDartEquiv_symm
+
+/-- info: 'MonoidProduct.Graph.identifyDartEquiv_symm_apply_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.identifyDartEquiv_symm_apply_symm
+
+/--
+info: 'MonoidProduct.Graph.ncard_edgeSet_contractEdge_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_contractEdge_of_not_reachable
+
+/--
+info: 'MonoidProduct.Graph.mem_isolatedVerts_contractEdge_iff_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_isolatedVerts_contractEdge_iff_of_not_reachable
+
+/--
+info: 'MonoidProduct.Graph.ncard_isolatedVerts_contractEdge_add_one_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_isolatedVerts_contractEdge_add_one_of_not_reachable
+
+/--
+info: 'MonoidProduct.Graph.ncard_isolatedVerts_contractEdge_of_not_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_isolatedVerts_contractEdge_of_not_reachable
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.identifyPlain_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.identifyPlain_face
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.identifySplice_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.identifySplice_face
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.natCard_face_identifySplice_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_identifySplice_add_one
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.sameCycle_identifySplice_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_identifySplice_face
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_identifyPlain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_identifyPlain
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_identifySplice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_identifySplice
+
+/-- info: 'MonoidProduct.Graph.fst_glueDartLeft' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_glueDartLeft
+
+/-- info: 'MonoidProduct.Graph.fst_glueDartRight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_glueDartRight
+
+/-- info: 'MonoidProduct.Graph.exists_isSpherical_glueVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_isSpherical_glueVertex
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.glueVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.glueVertex
+
+/-- info: 'MonoidProduct.Graph.glueSide_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueSide_of_mem
+
+/-- info: 'MonoidProduct.Graph.glueSide_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueSide_of_notMem
+
+/-- info: 'MonoidProduct.Graph.elim_glueSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.elim_glueSide
+
+/-- info: 'MonoidProduct.Graph.glueSide_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueSide_injective
+
+/-- info: 'MonoidProduct.Graph.sum_adj_glueSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sum_adj_glueSide
+
+/-- info: 'MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_empty
+
+/-- info: 'MonoidProduct.Graph.glueSide_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueSide_ne
+
+/-- info: 'MonoidProduct.Graph.glueVertexMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueVertexMap_injective
+
+/-- info: 'MonoidProduct.Graph.glueVertexMap_adj_of_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueVertexMap_adj_of_side
+
+/-- info: 'MonoidProduct.Graph.glueVertexMap_adj_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.glueVertexMap_adj_self
+
+/--
+info: 'MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_singleton
+
+/-- info: 'MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_pair
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/

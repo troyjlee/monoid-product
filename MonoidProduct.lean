@@ -116,6 +116,9 @@ import MonoidProduct.Graph.PlanarAcceptance
 import MonoidProduct.Graph.PlanarCertificate
 import MonoidProduct.Graph.PlanarContraction
 import MonoidProduct.Graph.PlanarExamples
+import MonoidProduct.Graph.PlanarGlue
+import MonoidProduct.Graph.PlanarGlueAcceptance
+import MonoidProduct.Graph.PlanarGlueVertex
 import MonoidProduct.Graph.PlanarIso
 import MonoidProduct.Graph.PlanarMinor
 import MonoidProduct.Graph.PlanarMinorAcceptance

@@ -133,6 +133,13 @@
   face through the new vertex and a whole closed interval of the old face
   (`exists_isSpherical_attachVertex_faceWalk`), and its planarity
   (`isPlanar_attachVertex_of_subset_faceWalk`).
+- Gluing planar graphs (`Graph/PlanarGlueVertex.lean`, `Graph/PlanarGlue.lean`):
+  disjoint unions of planar graphs are planar (`IsPlanar.sum`), and so are
+  two planar graphs glued at a vertex (`IsPlanar.glueVertex`, with a marked
+  version keeping two chosen faces in one, `exists_isSpherical_glueVertex`);
+  a graph whose two sides of a separation are planar is planar when the
+  separator is empty, one vertex, or the two ends of an edge
+  (`isPlanar_of_induce_of_inter_eq_empty`, `_singleton`, `_pair`).
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
