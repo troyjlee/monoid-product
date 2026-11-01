@@ -113,6 +113,16 @@
   edge of a `(k + 1)`-connected graph leaves a `k`-connected graph
   (`isKConnected_contractEdge`), and an edge fails exactly when it lies in a
   separating triple (`isKConnected_contractEdge_three_iff`).
+- Faces of `2`-connected embeddings (`Graph/RotationSplit.lean`,
+  `Graph/RotationFaces.lean`): in a spherical rotation system of a
+  `2`-connected graph distinct darts of a face have distinct tails, so every
+  face walk is a cycle (`RotationSystem.fst_injective_on_face`,
+  `RotationSystem.isCycleList_faceWalk_of_isKConnected`), by splitting a
+  vertex into two (`RotationSystem.splitRotation`, Euler defect `-2`);
+  deleting a vertex leaves a spherical rotation system
+  (`exists_rotationSystem_induce_ne`) with, for a `2`-connected graph, a face
+  through all the neighbours of the deleted vertex
+  (`exists_induce_ne_faceWalk`).
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);

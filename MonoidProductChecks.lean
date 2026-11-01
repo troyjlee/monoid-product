@@ -2740,6 +2740,216 @@ info: 'MonoidProduct.Graph.isMinor_completeBipartite_of_alternating' depends on 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.exists_contractEdge_isKConnected_three
 
+/-! ## Faces of `2`-connected spherical rotation systems, and vertex deletion -/
+
+/-- info: 'MonoidProduct.Graph.swap_mul_eq_permCongr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.swap_mul_eq_permCongr
+
+/-- info: 'MonoidProduct.Graph.sameCycle_swap_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sameCycle_swap_mul_iff
+
+/-- info: 'MonoidProduct.Graph.not_sameCycle_swap_mul_of_sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.not_sameCycle_swap_mul_of_sameCycle
+
+/-- info: 'MonoidProduct.Graph.cycleCount_swap_mul_of_sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycleCount_swap_mul_of_sameCycle
+
+/-- info: 'MonoidProduct.Graph.sameCycle_swap_mul_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sameCycle_swap_mul_or
+
+/-- info: 'MonoidProduct.Graph.dartGraph_adj' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.dartGraph_adj
+
+/-- info: 'MonoidProduct.Graph.fst_toDartGraph' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_toDartGraph
+
+/-- info: 'MonoidProduct.Graph.snd_toDartGraph' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.snd_toDartGraph
+
+/-- info: 'MonoidProduct.Graph.toDartGraph_symm' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.toDartGraph_symm
+
+/-- info: 'MonoidProduct.Graph.toDartGraph_surjective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.toDartGraph_surjective
+
+/-- info: 'MonoidProduct.Graph.toDartGraph_injective' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.toDartGraph_injective
+
+/-- info: 'MonoidProduct.Graph.dartGraphEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.dartGraphEquiv_apply
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_dartGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_dartGraph
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.ofDartGraph_rot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.ofDartGraph_rot
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.ofDartGraph_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.ofDartGraph_face
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.natCard_face_ofDartGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_ofDartGraph
+
+/-- info: 'MonoidProduct.Graph.natCard_connectedComponent_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_connectedComponent_eq_one
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_eq_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_eq_none
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_eq_some
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_of_fst_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_of_fst_ne
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_self
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_eq_of_splitTail_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_eq_of_splitTail_eq
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_ne_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_ne_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_inj
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_swap_mul_rot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_swap_mul_rot
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_swap_mul_rot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_swap_mul_rot
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.sameCycle_of_splitTail_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_of_splitTail_eq
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitTail_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitTail_left
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitGraph_adj_some_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitGraph_adj_some_some
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitGraph_adj_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitGraph_adj_none
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitGraph_adj_some_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitGraph_adj_some_fst
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.splitGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.splitGraph_connected
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.isolatedVerts_splitGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.isolatedVerts_splitGraph
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.ncard_edgeSet_splitGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.ncard_edgeSet_splitGraph
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.natCard_face_splitRotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_splitRotation
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_splitRotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_splitRotation
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_injective_on_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_injective_on_face
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.nodup_faceWalk_of_isKConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.nodup_faceWalk_of_isKConnected
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.isCycleList_faceWalk_of_isKConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.isCycleList_faceWalk_of_isKConnected
+
+/-- info: 'MonoidProduct.Graph.fst_ofInduceDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_ofInduceDart
+
+/-- info: 'MonoidProduct.Graph.snd_ofInduceDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.snd_ofInduceDart
+
+/-- info: 'MonoidProduct.Graph.ofInduceDart_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ofInduceDart_symm
+
+/-- info: 'MonoidProduct.Graph.ofInduceDart_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ofInduceDart_injective
+
+/-- info: 'MonoidProduct.Graph.exists_rotationSystem_induce_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_rotationSystem_induce_ne
+
+/-- info: 'MonoidProduct.Graph.exists_mem_faceWalk_induce_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_mem_faceWalk_induce_ne
+
+/-- info: 'MonoidProduct.Graph.exists_induce_ne_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_induce_ne_faceWalk
+
+/-- info: 'MonoidProduct.Graph.exists_induce_ne_isCycleList_faceWalk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_induce_ne_isCycleList_faceWalk
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/

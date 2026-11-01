@@ -48,6 +48,9 @@ import MonoidProduct.Graph.WagnerObstructions
 import MonoidProduct.Graph.WagnerObstructionsAcceptance
 import MonoidProduct.Graph.WagnerContractible
 import MonoidProduct.Graph.WagnerContractibleAcceptance
+import MonoidProduct.Graph.RotationSplit
+import MonoidProduct.Graph.RotationFaces
+import MonoidProduct.Graph.RotationFacesAcceptance
 set_option linter.style.header false
 
 /-!
@@ -76,7 +79,9 @@ cyclic lists; face walks of rotation systems, and rotation systems carried along
 the `K₅` and `K₃,₃` models of an edge attached to a cycle, and the interval lemma: in a graph with
 neither minor, if each end of an edge has at least two neighbours on a cycle avoiding it, the
 neighbours of one end lie between two consecutive neighbours of the other end; every
-`3`-connected graph on at least five vertices has an edge whose contraction is `3`-connected.
+`3`-connected graph on at least five vertices has an edge whose contraction is `3`-connected; in a
+spherical rotation system of a `2`-connected graph every face is a cycle, and deleting a vertex
+leaves a spherical rotation system with a face through all its neighbours.
 
 Minor-closed classes: graph minors, Mader's theorem, and the linear edge bound of every proper
 minor-closed class, so `b_P = O_P(v)`; outerplanarity (through the apex graph), bounded treewidth
