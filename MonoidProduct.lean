@@ -112,9 +112,13 @@ import MonoidProduct.Graph.PlanarAcceptance
 import MonoidProduct.Graph.PlanarCertificate
 import MonoidProduct.Graph.PlanarExamples
 import MonoidProduct.Graph.PlanarIso
+import MonoidProduct.Graph.PlanarSubgraph
+import MonoidProduct.Graph.PlanarSubgraphAcceptance
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.QueryModels
+import MonoidProduct.Graph.RotationDeletion
+import MonoidProduct.Graph.RotationPermutation
 import MonoidProduct.Graph.Sparse
 import MonoidProduct.Graph.SparseClasses
 import MonoidProduct.Graph.SparseClassesAcceptance

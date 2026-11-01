@@ -46,6 +46,21 @@
     certificate and query bounds;
   - planarity is invariant under isomorphism, and planar graphs have
     genus `0`.
+- Planar subgraphs (`Graph/RotationPermutation.lean`,
+  `Graph/RotationDeletion.lean`, `Graph/PlanarSubgraph.lean`):
+  - cycle counts of permutations, fixed points included, under a
+    transposition (which splits or merges cycles) and under erasing
+    elements (`cycleCount_mul_swap_of_sameCycle`, `cycleCount_eraseOne`);
+  - the Euler defect `2C − V + E − F̂` of a rotation system and its change
+    when an edge is deleted: none for a bridge or for an edge whose darts
+    lie on two faces, minus two otherwise (`eulerDefect_deleteEdge_le`);
+  - Euler's inequality `V − E + F ≤ 2` in every component, for every
+    rotation system (`eulerDefect_nonneg`,
+    `ncard_supp_add_ncard_facesIn_le`), and sphericity as defect zero
+    (`isSpherical_iff_eulerDefect_eq_zero`); every rotation system of a
+    forest is spherical;
+  - planarity is closed under subgraphs and induced subgraphs
+    (`IsPlanar.mono`, `IsPlanar.deleteEdges`, `IsPlanar.induce`).
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
