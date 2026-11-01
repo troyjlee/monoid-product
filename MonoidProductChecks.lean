@@ -658,6 +658,312 @@ info: 'MonoidProduct.Graph.hasStrongCertificateBound_properTwoColoring' depends 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.sparseYes_qAdjEdges_le
 
+/-! ## Edge-failure profiles (Section 6, `sec:failure-profiles`) -/
+
+/--
+info: 'MonoidProduct.Certificates.IsStrongCertificate.of_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Certificates.IsStrongCertificate.of_determined
+
+/--
+info: 'MonoidProduct.Certificates.HasStrongCertificateBound.of_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Certificates.HasStrongCertificateBound.of_determined
+
+/--
+info: 'MonoidProduct.Certificates.strongCertificateSize_le_of_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Certificates.strongCertificateSize_le_of_determined
+
+/-- info: 'MonoidProduct.Graph.mem_edgeFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_edgeFailureProfile
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_union_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_union_congr
+
+/-- info: 'MonoidProduct.Graph.extensionEquiv_edgeFailureProfile_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.extensionEquiv_edgeFailureProfile_iff
+
+/-- info: 'MonoidProduct.Graph.isStrongCertificate_edgeFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isStrongCertificate_edgeFailureProfile
+
+/-- info: 'MonoidProduct.Graph.forestStack_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.forestStack_subset
+
+/-- info: 'MonoidProduct.Graph.forestStack_eq_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.forestStack_eq_biUnion
+
+/-- info: 'MonoidProduct.Graph.isAcyclic_forestLayer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isAcyclic_forestLayer
+
+/-- info: 'MonoidProduct.Graph.reachable_forestLayer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_forestLayer
+
+/-- info: 'MonoidProduct.Graph.disjoint_forestLayer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.disjoint_forestLayer
+
+/-- info: 'MonoidProduct.Graph.card_forestStack_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.card_forestStack_le
+
+/-- info: 'MonoidProduct.Graph.exists_disjoint_forestLayer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_disjoint_forestLayer
+
+/-- info: 'MonoidProduct.Graph.connectedComponents_forestStack_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectedComponents_forestStack_sdiff
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_forestStack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_forestStack
+
+/-- info: 'MonoidProduct.Graph.isStrongCertificate_forestStack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isStrongCertificate_forestStack
+
+/--
+info: 'MonoidProduct.Graph.hasStrongCertificateBound_edgeFailureProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_edgeFailureProfile
+
+/--
+info: 'MonoidProduct.Graph.edgeFailureProfile_strongCertificateSize_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_strongCertificateSize_le
+
+/--
+info: 'MonoidProduct.Graph.hasStrongCertificateBound_min_edgeFailureProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_min_edgeFailureProfile
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_of_le
+
+/--
+info: 'MonoidProduct.Graph.edgeFailureProfile_strongCertificateSize_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_strongCertificateSize_mono
+
+/--
+info: 'MonoidProduct.Graph.edgeFailureProfile_zero_strongCertificateSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_zero_strongCertificateSize
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_one
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_one_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_one_eq_iff
+
+/--
+info: 'MonoidProduct.Graph.edgeFailureProfile_one_strongCertificateSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_one_strongCertificateSize
+
+/-- info: 'MonoidProduct.Graph.mem_bridges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_bridges
+
+/-- info: 'MonoidProduct.Graph.isBridge_iff_not_reachable_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isBridge_iff_not_reachable_sdiff
+
+/-- info: 'MonoidProduct.Graph.mem_bridges_iff_edgeFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_bridges_iff_edgeFailureProfile
+
+/-- info: 'MonoidProduct.Graph.mem_bridges_iff_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_bridges_iff_card_lt
+
+/-- info: 'MonoidProduct.Graph.bridges_eq_of_edgeFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridges_eq_of_edgeFailureProfile
+
+/-- info: 'MonoidProduct.Graph.bridges_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridges_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_bridges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_bridges
+
+/-- info: 'MonoidProduct.Graph.bridgePartitions_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_eq_some_iff
+
+/-- info: 'MonoidProduct.Graph.bridgePartitions_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_eq_none_iff
+
+/--
+info: 'MonoidProduct.Graph.bridgePartitions_eq_of_edgeFailureProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_eq_of_edgeFailureProfile
+
+/--
+info: 'MonoidProduct.Graph.bridgePartitions_strongCertificateSize_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_strongCertificateSize_le
+
+/--
+info: 'MonoidProduct.Graph.hasStrongCertificateBound_bridgePartitions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_bridgePartitions
+
+/-- info: 'MonoidProduct.Graph.isEdgeConnected_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isEdgeConnected_eq_true_iff
+
+/-- info: 'MonoidProduct.Graph.isEdgeConnected_iff_edgeFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isEdgeConnected_iff_edgeFailureProfile
+
+/--
+info: 'MonoidProduct.Graph.isEdgeConnected_eq_of_edgeFailureProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isEdgeConnected_eq_of_edgeFailureProfile
+
+/--
+info: 'MonoidProduct.Graph.edgeConnectivity_strongCertificateSize_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeConnectivity_strongCertificateSize_le
+
+/--
+info: 'MonoidProduct.Graph.hasStrongCertificateBound_isEdgeConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_isEdgeConnected
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_mul_min_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_mul_min_of_le
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_two_pow_mul_sqrt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_two_pow_mul_sqrt_of_le
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_qList_le
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_qMatrix_le_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_qMatrix_le_min
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.bridges_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridges_qList_le
+
+/-- info: 'MonoidProduct.Graph.bridges_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridges_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.bridges_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridges_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.bridges_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridges_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.bridgePartitions_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_qList_le
+
+/-- info: 'MonoidProduct.Graph.bridgePartitions_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.bridgePartitions_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.bridgePartitions_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bridgePartitions_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.edgeConnectivity_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeConnectivity_qList_le
+
+/-- info: 'MonoidProduct.Graph.edgeConnectivity_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeConnectivity_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.edgeConnectivity_qMatrix_le_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeConnectivity_qMatrix_le_min
+
+/-- info: 'MonoidProduct.Graph.edgeConnectivity_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeConnectivity_qAdjEdges_le
+
 /-! ## Ordered monoid products (Section 7, `sec:beta`) -/
 
 /-- info: 'MonoidProduct.ordered_qQuery_third_le_five_halves' depends on axioms: [propext, Classical.choice, Quot.sound] -/

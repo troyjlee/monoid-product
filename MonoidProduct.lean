@@ -75,6 +75,7 @@ import MonoidProduct.Certificates.Basic
 import MonoidProduct.Certificates.Breadth
 import MonoidProduct.Certificates.ExtensionMonoid
 import MonoidProduct.Certificates.Quantum
+import MonoidProduct.Certificates.Readout
 import MonoidProduct.Certificates.Sparse
 import MonoidProduct.Dyck.Amplify
 import MonoidProduct.Dyck.AndStar
@@ -97,6 +98,9 @@ import MonoidProduct.Graph
 import MonoidProduct.Graph.Acceptance
 import MonoidProduct.Graph.Basic
 import MonoidProduct.Graph.Components
+import MonoidProduct.Graph.EdgeFaults
+import MonoidProduct.Graph.FailureAcceptance
+import MonoidProduct.Graph.FailureQueries
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.QueryModels

@@ -32,9 +32,25 @@
     `min{C(v, 2), 2^18·√(C(v, 2)·b_f)} ≤ 2^18·v·√b_f` for matrices and
     `min{2m, 2^19·√(m·b_f)}` for adjacency arrays, and named list, matrix
     and adjacency-array bounds for every graph application above.
+- Edge-failure profiles (`Graph/EdgeFaults.lean`, `Graph/FailureQueries.lean`,
+  the paper's Section 6.4):
+  - the profile `edgeFailureProfile k` of partitions after fewer than `k`
+    edge deletions, its combination under union, truncation, and the cases
+    `k = 0, 1`;
+  - certificates of at most `k(v - 1)` edges from `k` successive spanning
+    forests (`edgeFailureProfile_strongCertificateSize_le`);
+  - the bridges (also characterized by the number of components), the
+    partitions after their deletion, and `k`-edge-connectivity, with
+    certificates of at most `2(v - 1)` and `k(v - 1)` edges;
+  - the query bounds `min{n, 2^18·√(n·k(v - 1))}` for edge lists and
+    `2^18·min{v², v·√(v·k)}` for matrices, and `2^19·v·√v` matrix queries
+    for the bridges;
+  - `strongCertificateSize_le_of_determined`: an output determined by another
+    has no larger certificate size.
 - The paper correspondence follows the paper's current numbering, which
   shifted from Section 6 onward. It lists as not yet formalized planarity
-  and the further sparse classes of Section 6.3, and Section 6.4.
+  and the further sparse classes of Section 6.3, and the vertex-failure
+  profile and the lower bounds of Section 6.4.
 
 ## 0.1.0
 

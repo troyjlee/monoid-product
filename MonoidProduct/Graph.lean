@@ -6,6 +6,9 @@ import MonoidProduct.Graph.Acceptance
 import MonoidProduct.Graph.QueryModels
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
+import MonoidProduct.Graph.EdgeFaults
+import MonoidProduct.Graph.FailureQueries
+import MonoidProduct.Graph.FailureAcceptance
 set_option linter.style.header false
 
 /-!
@@ -22,4 +25,8 @@ Also sparse yes-instances (`prop:sparse-certificates`).
 The query models: edge lists, adjacency matrices and adjacency arrays, compared with factor two
 (`eq:graph-model-comparison`), and the query bounds `eq:graph-certificate-list` and
 `eq:graph-certificate-matrix` for every one of these outputs.
+
+Edge failures (`monoid.tex`, `sec:failure-profiles`): the edge-failure profile, certificates of
+at most `k(v - 1)` edges from successive spanning forests, the bridges, the partitions after their
+deletion and `k`-edge-connectivity, with their query bounds.
 -/

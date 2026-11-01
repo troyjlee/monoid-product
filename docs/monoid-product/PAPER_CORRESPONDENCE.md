@@ -147,7 +147,14 @@ Sections 6.1 and 6.2 are formalized. Section 6.3 is formalized in part:
   Proposition 34 with its query bounds.
 - **Not yet:** planarity and the further sparse classes.
 
-Section 6.4 is not yet formalized. The open parts are listed under
+Section 6.4 is formalized in part:
+- **Done:** the edge-failure profile, its certificates and query bounds, the
+  upper bound of Proposition 35 for it, and the bridge and
+  `k`-edge-connectivity readouts.
+- **Not yet:** the vertex-failure profile and its readouts, and the lower
+  bounds of Proposition 35.
+
+The open parts are listed under
 [Not formalized in this release](#not-formalized-in-this-release).
 
 | Paper | Statement | Lean declaration(s) | File | Notes |
@@ -176,6 +183,11 @@ Section 6.4 is not yet formalized. The open parts are listed under
 | (paragraph "Bipartiteness") | `𝒞(G ∪ H) = 𝒞(G) ∩ 𝒞(H)`; `b_𝒞 ≤ v`; the output decides bipartiteness and supplies a proper two-colouring | `MonoidProduct.Graph.twoColorings`, `MonoidProduct.Graph.mem_twoColorings`, `MonoidProduct.Graph.twoColorings_union`, `MonoidProduct.Graph.extensionEquiv_twoColorings_iff`, `MonoidProduct.Graph.hasStrongCertificateBound_twoColorings`, `MonoidProduct.Graph.twoColorings_strongCertificateSize_le`, `MonoidProduct.Graph.bipartite_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_isBipartite`, `MonoidProduct.Graph.properTwoColoring_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_properTwoColoring` | `MonoidProduct/Graph/TwoColorings.lean` | `twoColorings S` is the set of all proper maps `V → Fin 2`; bipartiteness is Mathlib's `IsBipartite`. For a nonbipartite graph, the certificate is a spanning forest plus one edge that violates a colouring of the forest, rather than an odd cycle, because Mathlib does not yet characterize bipartite graphs by odd cycles. Both certificates have at most `v` edges. `properTwoColoring` is a fixed choice from `𝒞(S)`, or `none`. Query bounds with `v` in place of `v−1`: `twoColorings_qList_le`, `twoColorings_qMatrix_le`, `twoColorings_qAdjEdges_le`, and the same with `bipartite_` and `properTwoColoring_` (`MonoidProduct/Graph/Quantum.lean`). |
 | (paragraph "Cycle detection") | Strong certificates of at most `v` edges | `MonoidProduct.Graph.hasCycle`, `MonoidProduct.Graph.hasCycle_eq_true_iff`, `MonoidProduct.Graph.isAcyclic_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_isAcyclic`, `MonoidProduct.Graph.cycle_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_hasCycle` | `MonoidProduct/Graph/Sparse.lean` | Proved by Proposition 34 for acyclicity with the forest bound `L = v - 1`, then negation. A graph of at most `v - 1` edges certifies itself, and any `v` edges of a larger graph certify it. The paper retains a simple cycle instead; both certificates have at most `v` edges. Query bounds: `cycle_qList_le`, `cycle_qMatrix_le`, `cycle_qAdjEdges_le` (`MonoidProduct/Graph/Quantum.lean`). |
 | Proposition 34 (`prop:sparse-certificates`) | If every graph satisfying `P` has at most `L` edges, `0 ≤ L < C(v, 2)`, then `b_P ≤ L + 1`, with no closure or monotonicity assumption | `MonoidProduct.Graph.sparseYes_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_of_sparseYes`, `MonoidProduct.Certificates.sparseYes_strongCertificateSize_le`, `MonoidProduct.Certificates.hasStrongCertificateBound_min_of_sparseYes`, `MonoidProduct.Certificates.hasStrongCertificateBound_of_sparseYes` | `MonoidProduct/Graph/Sparse.lean`, `MonoidProduct/Certificates/Sparse.lean` | For a decidable property of `SimpleGraph V`, Lean proves `b_P ≤ min(C(v, 2), L + 1)` with no hypothesis on `L`; the paper's form follows. The generic form holds over any finite universe `U`: `b_P ≤ min(\|U\|, L + 1)`. Query bounds with `L + 1`: `sparseYes_qList_le`, `sparseYes_qMatrix_le`, `sparseYes_qMatrix_le_mul_sqrt`, `sparseYes_qAdjEdges_le` (`MonoidProduct/Graph/Quantum.lean`). |
+| Eq. (38) (`eq:edge-failure-profile`), with the text after Eq. (39) | `Σ^E_k(G) = (π(G \ F))_{F ⊆ binom(V,2), \|F\| < k}`, over all possible edges including absent ones; profiles combine under union coordinatewise, so a subgraph with the same profile is a strong certificate | `MonoidProduct.Graph.EdgeFailureSet`, `MonoidProduct.Graph.edgeFailureProfile`, `MonoidProduct.Graph.mem_edgeFailureProfile`, `MonoidProduct.Graph.edgeFailureProfile_union_congr`, `MonoidProduct.Graph.extensionEquiv_edgeFailureProfile_iff`, `MonoidProduct.Graph.isStrongCertificate_edgeFailureProfile`, `MonoidProduct.Graph.edgeFailureProfile_of_le`, `MonoidProduct.Graph.edgeFailureProfile_strongCertificateSize_mono`, `MonoidProduct.Graph.edgeFailureProfile_zero_strongCertificateSize`, `MonoidProduct.Graph.edgeFailureProfile_one`, `MonoidProduct.Graph.edgeFailureProfile_one_eq_iff`, `MonoidProduct.Graph.edgeFailureProfile_one_strongCertificateSize` | `MonoidProduct/Graph/EdgeFaults.lean` | The profile is one output of type `EdgeFailureSet V k → Finset (V × V)`; each coordinate is the full partition of `toGraph (S \ F)`. Any `k : ℕ` is allowed: `k = 0` gives the constant empty family, `k = 1` the component partition, and the profile for `k' ≤ k` is a restriction of the one for `k`. |
+| (paragraph "Edge failures") | `k` successive spanning forests `H = F_1 ∪ ⋯ ∪ F_k` give `π(H \ F) = π(G \ F)` for `\|F\| < k`, so `b_{Σ^E_k} ≤ k(v−1)` | `MonoidProduct.Graph.forestStack`, `MonoidProduct.Graph.forestLayer`, `MonoidProduct.Graph.forestStack_eq_biUnion`, `MonoidProduct.Graph.reachable_forestLayer`, `MonoidProduct.Graph.disjoint_forestLayer`, `MonoidProduct.Graph.exists_disjoint_forestLayer`, `MonoidProduct.Graph.card_forestStack_le`, `MonoidProduct.Graph.connectedComponents_forestStack_sdiff`, `MonoidProduct.Graph.isStrongCertificate_forestStack`, `MonoidProduct.Graph.hasStrongCertificateBound_edgeFailureProfile`, `MonoidProduct.Graph.edgeFailureProfile_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_min_edgeFailureProfile` | `MonoidProduct/Graph/EdgeFaults.lean` | `b_{Σ^E_k} ≤ min{C(v, 2), k(v−1)}`. The forests are pairwise disjoint, so a set of fewer than `k` edges misses one of them; the endpoints of an omitted edge are connected in every forest. This replaces the paper's `k` edge-disjoint paths by the forests that contain them. |
+| Eq. (40) (`eq:failure-profile-queries`), edge failures | `Q_list(Σ^E_k; n) = O(min{n, √(nkv)})` | `MonoidProduct.Graph.edgeFailureProfile_qList_le`, `MonoidProduct.Graph.edgeFailureProfile_qMatrix_le`, `MonoidProduct.Graph.edgeFailureProfile_qAdjEdges_le` | `MonoidProduct/Graph/FailureQueries.lean` | `Q_list(Σ^E_k; n) ≤ min{n, 2^18·√(n·k(v−1))}`, with matrix and adjacency-list forms. The vertex-failure half is not yet formalized. |
+| (text after Eq. (40)) | For `k = 2` the edge profile identifies all bridges and the partitions after their deletion, with `O(min{n, √(nv)})` list and `O(v^{3/2})` matrix queries; an edge is a bridge exactly when its deletion increases the number of components; the profiles decide `k`-edge-connectivity | `MonoidProduct.Graph.bridges`, `MonoidProduct.Graph.mem_bridges`, `MonoidProduct.Graph.mem_bridges_iff_card_lt`, `MonoidProduct.Graph.mem_bridges_iff_edgeFailureProfile`, `MonoidProduct.Graph.bridges_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_bridges`, `MonoidProduct.Graph.bridgePartitions`, `MonoidProduct.Graph.bridgePartitions_eq_some_iff`, `MonoidProduct.Graph.bridgePartitions_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_bridgePartitions`, `MonoidProduct.Graph.isEdgeConnected`, `MonoidProduct.Graph.isEdgeConnected_iff_edgeFailureProfile`, `MonoidProduct.Graph.edgeConnectivity_strongCertificateSize_le`, `MonoidProduct.Graph.hasStrongCertificateBound_isEdgeConnected`, `MonoidProduct.Graph.bridges_qList_le`, `MonoidProduct.Graph.bridges_qMatrix_le_mul_sqrt`, `MonoidProduct.Graph.bridges_qAdjEdges_le`, `MonoidProduct.Graph.bridgePartitions_qList_le`, `MonoidProduct.Graph.bridgePartitions_qMatrix_le_mul_sqrt`, `MonoidProduct.Graph.bridgePartitions_qAdjEdges_le`, `MonoidProduct.Graph.edgeConnectivity_qList_le`, `MonoidProduct.Graph.edgeConnectivity_qMatrix_le_min`, `MonoidProduct.Graph.edgeConnectivity_qAdjEdges_le` | `MonoidProduct/Graph/EdgeFaults.lean`, `MonoidProduct/Graph/FailureQueries.lean` | Bridges are the edges of `S` that are bridges in Mathlib's sense (`IsBridge`: deleting the edge disconnects its endpoints), and `mem_bridges_iff_card_lt` proves the paper's characterization by the number of components. `bridgePartitions S e` is `some π(S \ {e})` for a bridge and `none` otherwise. Certificate sizes `≤ min{C(v, 2), 2(v−1)}` through the profile for `k = 2` (`strongCertificateSize_le_of_determined`); `Q_list ≤ min{n, 2^18·√(n·2(v−1))}` and `Q_matrix ≤ 2^19·v·√v`. `k`-edge-connectivity is Mathlib's `IsEdgeConnected`, with the bounds of the profile. Articulation points and `k`-vertex-connectivity are not yet formalized. |
+| Proposition 35 (`prop:failure-profile-complexity`), upper bound for edge failures | `Q_matrix(Σ^E_k) = O(min{v², v^{3/2}√k})` | `MonoidProduct.Graph.edgeFailureProfile_qMatrix_le_min` | `MonoidProduct/Graph/FailureQueries.lean` | `Q_matrix(Σ^E_k) ≤ 2^18·min{v², v·√(v·k)}` for every `v` and `k`; it applies the direct matrix bound of Eq. (37) rather than Eq. (35) with `n = C(v, 2)`, which costs a further factor two. The lower bounds, and both bounds for `Σ^V_k`, are not yet formalized. |
 
 ## 7. Product breadth and ordered monoid products
 
@@ -258,7 +270,7 @@ all-pairs dual, or with the length- and alphabet-uniform contract
 
 ## Not formalized in this release
 
-Parts of Section 6.3 and all of Section 6.4 are not yet formalized:
+Parts of Sections 6.3 and 6.4 are not yet formalized:
 
 - Section 6.3 (`sec:graph-certificates`): the certificate sizes and query
   bounds for planarity, proper minor-closed classes, outerplanarity,
@@ -269,13 +281,16 @@ Parts of Section 6.3 and all of Section 6.4 are not yet formalized:
   certificate sizes and query bounds for the component partition,
   connectivity, `s`–`t` connectivity, two-colourings, bipartiteness and
   cycle detection, and Proposition 34, are formalized (see Section 6 above).
-- Section 6.4 (`sec:failure-profiles`): the edge- and vertex-failure
-  profiles, Eq. (38) (`eq:edge-failure-profile`) and Eq. (39)
-  (`eq:vertex-failure-profile`), their query bounds Eq. (40)
-  (`eq:failure-profile-queries`) with the bridge, articulation-point and
-  `k`-connectivity readouts, Proposition 35
-  (`prop:failure-profile-complexity`), and Eq. (41)
-  (`eq:profile-enumeration-lower`).
+- Section 6.4 (`sec:failure-profiles`): the vertex-failure profile Eq. (39)
+  (`eq:vertex-failure-profile`), its certificate and the vertex-failure
+  half of Eq. (40) (`eq:failure-profile-queries`), the articulation-point
+  and `k`-vertex-connectivity readouts, the lower bounds of Proposition 35
+  (`prop:failure-profile-complexity`) and its bounds for `Σ^V_k`, and
+  Eq. (41) (`eq:profile-enumeration-lower`).
+
+  The edge-failure profile Eq. (38), its certificates and query bounds, the
+  upper bound of Proposition 35 for it, and the bridge and
+  `k`-edge-connectivity readouts are formalized (see Section 6 above).
 
 Every other numbered theorem, lemma, proposition and corollary of the paper
 has a Lean counterpart above. The following parts of examples are cited
