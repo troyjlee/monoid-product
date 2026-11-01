@@ -1,3 +1,4 @@
+import MonoidProduct.Graph.PlanarSubgraphAcceptance
 import MonoidProduct.Graph.Wagner
 set_option linter.style.header false
 
@@ -20,6 +21,9 @@ library's statement.
   `3`-connected, it is a cycle with three vertices.
 * A leaf and then a chord, on `K₂`: the face after the leaf repeats a vertex, and the chord splits
   it into two triangles.
+* A fan across the end of a face: on the face `[0, 1, 2]` of `K₄`, a new vertex joined to `1` and
+  `2` keeps a face through the whole closed interval `[2, 0, 1]`, which runs across the end of the
+  list and contains the unattached vertex `0`.
 * Gluing: `K₄` glued at a vertex to an isolated vertex; two copies of `K₂` glued along their edge;
   the diamond, two triangles glued along an edge, whose marker edge is already present.
 * `K₅` minus an edge: planar by the converse, since five disjoint branch sets would be its five
@@ -250,6 +254,45 @@ example : ∃ τ : RotationSystem (attachVertex (⊤ : SimpleGraph (Fin 2)) {0})
     (b := attachDart {0} k2d₀₁.symm) hc hn hD'
   exact ⟨ρ.insertLeaf hS, hρ.insertLeaf hS, leafDart hS, hW, by rw [hW]; decide,
     (ρ.insertLeaf hS).insertChord hc hn, (hρ.insertLeaf hS).insertChord hc hn hab, _, _, h₁, h₂⟩
+
+/-! ## A fan across the end of a face -/
+
+/-- The dart from `0` to `1` in `K₄`. -/
+private abbrev k4d₀₁ : (⊤ : SimpleGraph (Fin 4)).Dart := ⟨(0, 1), by decide⟩
+
+/-- The dart from `1` to `2` in `K₄`. -/
+private abbrev k4d₁₂ : (⊤ : SimpleGraph (Fin 4)).Dart := ⟨(1, 2), by decide⟩
+
+/-- The dart from `2` to `0` in `K₄`. -/
+private abbrev k4d₂₀ : (⊤ : SimpleGraph (Fin 4)).Dart := ⟨(2, 0), by decide⟩
+
+/-- The face of `K₄`'s spherical rotation system through the dart from `0` to `1` is the triangle
+`[0, 1, 2]`. -/
+private theorem faceWalk_k4Rotation_k4d₀₁ : k4Rotation.faceWalk k4d₀₁ = [0, 1, 2] := by
+  have hD : k4Rotation.faceDarts k4d₀₁ = [k4d₀₁, k4d₁₂, k4d₂₀] :=
+    orbitList_eq_of_getElem (L := [k4d₀₁, k4d₁₂, k4d₂₀]) (by decide) (by decide) fun i hi => by
+      simp only [List.length_cons, List.length_nil] at hi
+      interval_cases i <;> rfl
+  simp [RotationSystem.faceWalk, hD]
+
+/-- **A fan whose retained interval crosses the end of the face list**: on the face `[0, 1, 2]` of
+`K₄`, the attachments `1` and `2` are consecutive from `2` to `1`, and the closed interval between
+them is `[2, 0, 1]`, across the end of the list.  A new vertex joined to `1` and `2` keeps a
+spherical rotation system with a face through itself and that whole interval, including the
+unattached vertex `0`. -/
+example : closedArc [0, 1, 2] (2 : Fin 4) 1 = [2, 0, 1] ∧
+    ∃ τ : RotationSystem (attachVertex (⊤ : SimpleGraph (Fin 4)) ↑({1, 2} : Finset (Fin 4))),
+      τ.IsSpherical ∧ ∃ d, τ.faceWalk d ~r [none, some 2, some 0, some 1] := by
+  have harc : closedArc [0, 1, 2] (2 : Fin 4) 1 = [2, 0, 1] := by decide
+  have hpq : IsConsecutive (k4Rotation.faceWalk k4d₀₁) {1, 2} 2 1 := by
+    rw [faceWalk_k4Rotation_k4d₀₁]
+    unfold IsConsecutive
+    decide
+  obtain ⟨τ, hτ, d, hd⟩ := exists_isSpherical_attachVertex_faceWalk isSpherical_k4Rotation
+    (by rw [faceWalk_k4Rotation_k4d₀₁]; decide) (by rw [faceWalk_k4Rotation_k4d₀₁]; decide)
+    (by decide) hpq
+  rw [faceWalk_k4Rotation_k4d₀₁, harc] at hd
+  exact ⟨harc, τ, hτ, d, by simpa using hd⟩
 
 /-! ## Gluing -/
 
