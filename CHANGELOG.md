@@ -144,7 +144,8 @@
   finite graph with neither a `K₅` minor nor a `K₃,₃` minor is planar
   (`wagner_hard`), first for `3`-connected graphs (`wagner_threeConnected`);
   with the easy direction, a graph on a finite vertex type is planar exactly
-  when it has neither minor (`wagner_iff`).
+  when it has neither minor (`wagner_iff`); acceptance examples in
+  `Graph/WagnerAcceptance.lean`.
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);

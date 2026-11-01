@@ -59,6 +59,7 @@ import MonoidProduct.Graph.PlanarGlue
 import MonoidProduct.Graph.PlanarGlueAcceptance
 import MonoidProduct.Graph.WagnerConverse
 import MonoidProduct.Graph.WagnerConverseAcceptance
+import MonoidProduct.Graph.WagnerAcceptance
 set_option linter.style.header false
 
 /-!

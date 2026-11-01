@@ -148,6 +148,7 @@ import MonoidProduct.Graph.VertexFaults
 import MonoidProduct.Graph.VertexQueries
 import MonoidProduct.Graph.VertexReadouts
 import MonoidProduct.Graph.Wagner
+import MonoidProduct.Graph.WagnerAcceptance
 import MonoidProduct.Graph.WagnerConnectivity
 import MonoidProduct.Graph.WagnerConnectivityAcceptance
 import MonoidProduct.Graph.WagnerContractible
