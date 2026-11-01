@@ -152,6 +152,8 @@ import MonoidProduct.Graph.WagnerConnectivity
 import MonoidProduct.Graph.WagnerConnectivityAcceptance
 import MonoidProduct.Graph.WagnerContractible
 import MonoidProduct.Graph.WagnerContractibleAcceptance
+import MonoidProduct.Graph.WagnerConverse
+import MonoidProduct.Graph.WagnerConverseAcceptance
 import MonoidProduct.Graph.WagnerObstructions
 import MonoidProduct.Graph.WagnerObstructionsAcceptance
 import MonoidProduct.Infix.Code

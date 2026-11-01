@@ -3718,6 +3718,52 @@ info: 'MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_singleton' depends on 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.isPlanar_of_induce_of_inter_eq_pair
 
+/-! ## The converse of Wagner's theorem, and the equivalence -/
+
+/-- info: 'MonoidProduct.Graph.idxOf_map_of_injective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.idxOf_map_of_injective
+
+/-- info: 'MonoidProduct.Graph.startAt_map_of_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.startAt_map_of_injective
+
+/-- info: 'MonoidProduct.Graph.cycDist_map_of_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_map_of_injective
+
+/-- info: 'MonoidProduct.Graph.arc_map_of_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_map_of_injective
+
+/-- info: 'MonoidProduct.Graph.closedArc_map_of_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.closedArc_map_of_injective
+
+/-- info: 'MonoidProduct.Graph.isConsecutive_map_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isConsecutive_map_iff
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.map_of_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.map_of_injective
+
+/-- info: 'MonoidProduct.Graph.isPlanar_of_natCard_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_of_natCard_le_four
+
+/-- info: 'MonoidProduct.Graph.wagner_threeConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.wagner_threeConnected
+
+/-- info: 'MonoidProduct.Graph.wagner_hard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.wagner_hard
+
+/-- info: 'MonoidProduct.Graph.wagner_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.wagner_iff
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/
