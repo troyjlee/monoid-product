@@ -109,7 +109,11 @@ import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.QueryModels
 import MonoidProduct.Graph.Sparse
 import MonoidProduct.Graph.TwoColorings
+import MonoidProduct.Graph.VertexAcceptance
+import MonoidProduct.Graph.VertexCertificate
 import MonoidProduct.Graph.VertexFaults
+import MonoidProduct.Graph.VertexQueries
+import MonoidProduct.Graph.VertexReadouts
 import MonoidProduct.Infix.Code
 import MonoidProduct.Infix.Defs
 import MonoidProduct.Infix.Dual

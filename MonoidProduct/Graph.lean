@@ -13,6 +13,10 @@ import MonoidProduct.Graph.VertexFaults
 import MonoidProduct.Graph.Enumeration
 import MonoidProduct.Graph.FailureLower
 import MonoidProduct.Graph.LowerAcceptance
+import MonoidProduct.Graph.VertexCertificate
+import MonoidProduct.Graph.VertexReadouts
+import MonoidProduct.Graph.VertexQueries
+import MonoidProduct.Graph.VertexAcceptance
 set_option linter.style.header false
 
 /-!
@@ -34,5 +38,8 @@ Edge failures (`monoid.tex`, `sec:failure-profiles`): the edge-failure profile, 
 at most `k(v - 1)` edges from successive spanning forests, the bridges, the partitions after their
 deletion and `k`-edge-connectivity, with their query bounds.  The vertex-failure profile, and
 the lower bounds `Ω(min{v², v^{3/2}√k})` for both profiles in the matrix model, through the
-enumeration adversary of the Johnson exchange graphs.
+enumeration adversary of the Johnson exchange graphs.  Vertex failures: certificates of at most
+`2kv` edges from a greedy construction, the articulation points, the partitions after their
+deletion and `k`-vertex-connectivity, with their query bounds, so that both profiles cost
+`Θ(min{v², v^{3/2}√k})` matrix queries.
 -/

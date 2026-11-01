@@ -57,10 +57,26 @@
   - `(1/10000)·min{v², v√(vk)} ≤ Q_matrix` for both profiles, every `v ≥ 2`
     and every `k`, and the two-sided bound for edge failures
     (`edgeFailureProfile_qMatrix_theta`).
+- Vertex-failure certificates (`Graph/VertexCertificate.lean`,
+  `Graph/VertexReadouts.lean`, `Graph/VertexQueries.lean`):
+  - the sparse vertex-connectivity certificate: every graph has a subgraph
+    with at most `2kv` edges and the same partition after every deletion of
+    fewer than `k` vertices (`exists_vertexFailureCertificate`), from a
+    greedy construction and a Mader-type count (`card_le_of_blocking`);
+  - the vertex profile's combination under union, and
+    `b_{Σ^V_k} ≤ min{C(v, 2), 2kv}`
+    (`vertexFailureProfile_strongCertificateSize_le`);
+  - the articulation points (by the number of components and by
+    separation), the partitions after their deletion, and
+    `k`-vertex-connectivity, with certificates of at most `4v` and `2kv`
+    edges;
+  - the query bounds `min{n, 2^18·√(n·2kv)}` for edge lists and
+    `2^18·min{v², v·√(v·k)}` for matrices, `2^19·v·√v` matrix queries for
+    the articulation points, and the two-sided matrix bound for both
+    profiles (`failureProfiles_qMatrix_theta`).
 - The paper correspondence follows the paper's current numbering, which
   shifted from Section 6 onward. It lists as not yet formalized planarity
-  and the further sparse classes of Section 6.3, and the vertex-failure
-  certificate and its consequences in Section 6.4.
+  and the further sparse classes of Section 6.3.
 
 ## 0.1.0
 
