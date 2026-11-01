@@ -140,7 +140,9 @@ and definitions with the paper also requires mathematical interpretation.
 
 ## 6. Applications: matroid bases and graph certificates
 
-Sections 6.1, 6.2 and 6.3 are formalized: the representation of graphs,
+Section 6 (`sec:commutative-applications`) is formalized. Sections 6.1
+(`sec:strong-certificates`), 6.2 (`sec:matroid-bases`) and 6.3
+(`sec:graph-certificates`) are formalized: the representation of graphs,
 the three query models and their comparison, the strong-certificate sizes
 and query bounds for the component partition, two-colourings and cycle
 detection, Proposition 34, planarity, every fixed proper minor-closed class
@@ -160,7 +162,14 @@ the topological notions cited, not formalized:
 Graph minors (by minor models) and tree decompositions are the usual
 combinatorial definitions.
 
-Section 6.4 is formalized: both failure profiles, their certificates and
+Some statements are generic infrastructure whose hypotheses assume a
+certificate or edge bound: the `_of_le` and `_of_bound` query forms,
+`sparseYes_strongCertificateSize_le` and
+`strongCertificateSize_le_mul_of_linear`. Every application also has an
+unconditional endpoint about its actual property or output, listed in its
+own row.
+
+Section 6.4 (`sec:failure-profiles`) is formalized: both failure profiles, their certificates and
 query bounds, the bridge, articulation-point and connectivity readouts, the
 enumeration lower bound Eq. (41), and Proposition 35 with both halves for
 both profiles. The paper cites the sparse vertex-connectivity certificate
@@ -314,7 +323,12 @@ are cited from the literature and are not formalized:
   `k`-edge-connectivity with `Õ(v^{3/2})` matrix queries;
 - the remarks of Section 6.3 citing Childs and Kothari: their `O(v^{3/2})`
   matrix bound for sparse graph properties, and minor-closed properties
-  with `o(v^{3/2})` matrix queries.
+  with `o(v^{3/2})` matrix queries;
+- the paragraph "Relation to earlier methods" of Section 6.2, comparing
+  with Karger's sampling bound and the decision-tree theorem of Beigi and
+  Taghavi, and the comparisons with Dürr et al. and DeLorenzo–Kimmel–Witter
+  in Section 6.3; these are comparisons with prior work, and the Lean
+  bounds are stated on their own.
 
 Some statements are formalized in a slightly different form:
 

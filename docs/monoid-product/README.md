@@ -37,6 +37,14 @@ product. The paper's main results are:
   aperiodic monoids requiring `√n · 2^Ω(N^(1/3))` queries in the relevant
   parameter range.
 
+The applications of the commutative bound are formalized as well: a function
+of a set of records whose strong certificates have at most `b` elements costs
+`O(min{n, √(nb)})` queries, which gives minimum-weight matroid bases and, for
+graphs on a known vertex set, the component partition, two-colourings, cycle
+detection, planarity, every fixed proper minor-closed class (through Mader's
+theorem), and the edge- and vertex-failure profiles, whose adjacency-matrix
+cost is `Θ(min{v², v^{3/2}√k})`.
+
 The headline Lean statements are listed below; every name is in the
 `MonoidProduct` namespace, and the source paths are relative to the
 repository root. Constants are explicit throughout.
@@ -51,6 +59,14 @@ repository root. Constants are explicit throughout.
 | `Certificates.certificate_breadth` | For `f : Finset U → O`: `β_{A_f}(M_f) = β(M_f) = b_f(U)`, the largest minimum strong-certificate size | `MonoidProduct/Certificates/Breadth.lean` |
 | `Certificates.strongCertificate_qQuery_le_min_sqrt` | `f` of the nonnull records among `n`: `Q_{1/3} ≤ min{n, 2^18·√(n·b_f(U))}` | `MonoidProduct/Certificates/Quantum.lean` |
 | `Matroid.matroidBasis_minWeight_and_qQuery` | Minimum-weight basis of a rank-`r` matroid from `n` weighted records, `Q_{1/3} ≤ min{n, 2^18·√(nr)}` | `MonoidProduct/Matroid/Quantum.lean` |
+| `Graph.connectedComponents_strongCertificateSize_le` | The component partition of a graph on `v` vertices has strong certificates of at most `v − 1` edges | `MonoidProduct/Graph/Components.lean` |
+| `Graph.twoColorings_strongCertificateSize_le` | The set of all proper two-colourings: certificates of at most `v` edges | `MonoidProduct/Graph/TwoColorings.lean` |
+| `Graph.sparseYes_strongCertificateSize_le` | A property whose yes-instances have at most `L` edges: `b ≤ min{C(v, 2), L + 1}` | `MonoidProduct/Graph/Sparse.lean` |
+| `Graph.qMatrix_le_two_mul_qList` | The adjacency-matrix model costs at most twice the edge-list model with `C(v, 2)` entries | `MonoidProduct/Graph/QueryModels.lean` |
+| `Graph.planarity_strongCertificateSize_le` | Planarity (rotation systems of genus `0`): `b ≤ min{C(v, 2), 3v − 5}` | `MonoidProduct/Graph/PlanarCertificate.lean` |
+| `Graph.minorClosed_strongCertificateSize_le_linear` | Every fixed proper minor-closed class: `b ≤ C·v` with `C` depending only on the class | `MonoidProduct/Graph/SparseClasses.lean` |
+| `Graph.exists_vertexFailureCertificate` | A subgraph with at most `2kv` edges and the same partition after every deletion of fewer than `k` vertices | `MonoidProduct/Graph/VertexCertificate.lean` |
+| `Graph.edgeFailureProfile_qMatrix_theta`, `Graph.vertexFailureProfile_qMatrix_theta` | Edge- and vertex-failure profiles, `v ≥ 2`: `(1/10000)·min{v², v√(vk)} ≤ Q_matrix ≤ 2^18·min{v², v√(vk)}` | `MonoidProduct/Graph/FailureLower.lean`, `MonoidProduct/Graph/VertexQueries.lean` |
 | `ordered_qQuery_third_le_quasipoly` | Stably ordered `M`, breadth bound `b`: `Q_{1/3} ≤ min{n, √(n+1)·(C(b+2)·log(n+2))^{C·log(b+2)}}`, `C = 2^17` | `MonoidProduct/Quantum/OrderedLogApplications.lean` |
 | `ordered_truthful_core_alg_quasipoly` | The same bound (with `C = 2^18`) for an algorithm that returns a product-preserving record of at most `b` positions with probability `9/10`, truthful on every branch | `MonoidProduct/Quantum/OrderedTruthful.lean` |
 | `GenStock.gstockProfit_qQuery_third_le` | Best time to buy and sell stock over any ordered price group: `Q_{1/3} ≤ min{n, 2^116·√n·L_n^{10}}` | `MonoidProduct/Stock/GeneralPrices.lean` |

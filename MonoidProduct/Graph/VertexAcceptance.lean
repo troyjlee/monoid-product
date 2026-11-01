@@ -20,7 +20,8 @@ Lean checks every `example` here against the library's statement.
 * Articulation points (by the number of components, and by separation), the partitions after
   their deletion, and `k`-vertex-connectivity, read off the profile.
 * The list, matrix and adjacency-list bounds, `eq:failure-profile-queries` for both profiles, and
-  `prop:failure-profile-complexity` over its whole range.
+  `prop:failure-profile-complexity` over its whole range, with its upper end `k = v`, where both
+  profiles cost `Θ(v²)`.
 
 The sanity checks cover:
 * the path `0 - 1 - 2`: its middle vertex is an articulation point and an end is not; it is
@@ -232,6 +233,20 @@ example (hv : 2 ≤ Fintype.card V) (k : ℕ) (_hk1 : 1 ≤ k) (_hkv : k ≤ Fin
       2 ^ 18 * min ((Fintype.card V : ℝ) ^ 2)
         (Fintype.card V * Real.sqrt (Fintype.card V * k)) :=
   vertexFailureProfile_qMatrix_theta hv k
+
+/-- **The upper end of the range**, `k = v`: the scale `min{v², v·√(v·k)}` is `v²`, so both
+profiles cost `Θ(v²)` matrix queries, the cost of reading all `C(v, 2)` pairs up to constants. -/
+example (hv : 2 ≤ Fintype.card V) :
+    ((1 / 10000 : ℝ) * (Fintype.card V : ℝ) ^ 2 ≤
+        qMatrix (edgeFailureProfile (V := V) (Fintype.card V)) ∧
+      (qMatrix (edgeFailureProfile (V := V) (Fintype.card V)) : ℝ) ≤
+        2 ^ 18 * (Fintype.card V : ℝ) ^ 2) ∧
+    ((1 / 10000 : ℝ) * (Fintype.card V : ℝ) ^ 2 ≤
+        qMatrix (vertexFailureProfile (V := V) (Fintype.card V)) ∧
+      (qMatrix (vertexFailureProfile (V := V) (Fintype.card V)) : ℝ) ≤
+        2 ^ 18 * (Fintype.card V : ℝ) ^ 2) := by
+  have h := failureProfiles_qMatrix_theta hv (Fintype.card V)
+  rwa [Real.sqrt_mul_self (Nat.cast_nonneg _), ← sq, min_self] at h
 
 /-- **The articulation points, and the partitions after their deletion**:
 `O(min{n, √(nv)})` edge-list queries and `O(v^{3/2})` matrix queries, as

@@ -100,7 +100,10 @@
     profiles (`failureProfiles_qMatrix_theta`).
 - The paper correspondence follows the paper's current numbering, which
   shifted from Section 6 onward. All numbered results of Section 6 are
-  formalized.
+  formalized, and the README and library guide list the graph applications
+  among the headline statements.
+- `MonoidProductChecks.lean` guards the axioms of every public theorem of
+  the Section 6 modules.
 
 ## 0.1.0
 
