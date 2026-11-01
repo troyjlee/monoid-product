@@ -2710,6 +2710,36 @@ info: 'MonoidProduct.Graph.isMinor_completeBipartite_of_alternating' depends on 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.exists_isConsecutive_subset_closedArc
 
+/-! ## A contractible edge in a `3`-connected graph -/
+
+/-- info: 'MonoidProduct.Graph.connected_induce_contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connected_induce_contractEdge
+
+/-- info: 'MonoidProduct.Graph.isKConnected_contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isKConnected_contractEdge
+
+/-- info: 'MonoidProduct.Graph.isKConnected_contractEdge_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isKConnected_contractEdge_three_iff
+
+/-- info: 'MonoidProduct.Graph.exists_separating_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_separating_triple
+
+/-- info: 'MonoidProduct.Graph.setOf_reachable_subset' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.setOf_reachable_subset
+
+/-- info: 'MonoidProduct.Graph.exists_ncard_setOf_reachable_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_ncard_setOf_reachable_lt
+
+/-- info: 'MonoidProduct.Graph.exists_contractEdge_isKConnected_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_contractEdge_isKConnected_three
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/

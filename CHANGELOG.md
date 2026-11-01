@@ -104,8 +104,15 @@
   the cycle give a `K₅` minor and four alternating ones a `K₃,₃` minor, with
   explicit branch sets of arcs (`isMinor_top_five_of_three_common`,
   `isMinor_completeBipartite_of_alternating`); in a graph with neither minor,
-  the neighbours of `y` on the cycle lie on the closed arc between two
-  consecutive neighbours of `x` (`exists_isConsecutive_subset_closedArc`).
+  if `x` and `y` each have at least two neighbours on the cycle, the
+  neighbours of `y` lie on the closed arc between two consecutive neighbours
+  of `x` (`exists_isConsecutive_subset_closedArc`).
+- A contractible edge (`Graph/WagnerContractible.lean`): every `3`-connected
+  graph on at least five vertices has an edge whose contraction is
+  `3`-connected (`exists_contractEdge_isKConnected_three`); contracting an
+  edge of a `(k + 1)`-connected graph leaves a `k`-connected graph
+  (`isKConnected_contractEdge`), and an edge fails exactly when it lies in a
+  separating triple (`isKConnected_contractEdge_three_iff`).
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);

@@ -141,6 +141,8 @@ import MonoidProduct.Graph.VertexReadouts
 import MonoidProduct.Graph.Wagner
 import MonoidProduct.Graph.WagnerConnectivity
 import MonoidProduct.Graph.WagnerConnectivityAcceptance
+import MonoidProduct.Graph.WagnerContractible
+import MonoidProduct.Graph.WagnerContractibleAcceptance
 import MonoidProduct.Graph.WagnerObstructions
 import MonoidProduct.Graph.WagnerObstructionsAcceptance
 import MonoidProduct.Infix.Code

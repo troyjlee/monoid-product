@@ -46,6 +46,8 @@ import MonoidProduct.Graph.FaceWalk
 import MonoidProduct.Graph.FaceWalkAcceptance
 import MonoidProduct.Graph.WagnerObstructions
 import MonoidProduct.Graph.WagnerObstructionsAcceptance
+import MonoidProduct.Graph.WagnerContractible
+import MonoidProduct.Graph.WagnerContractibleAcceptance
 set_option linter.style.header false
 
 /-!
@@ -72,8 +74,9 @@ contraction and minors, so planar graphs have no `K₅` and no `K₃,₃` minor 
 Wagner's theorem).  `k`-connectivity, proper separations and their marker-edge minors, and arcs of
 cyclic lists; face walks of rotation systems, and rotation systems carried along isomorphisms;
 the `K₅` and `K₃,₃` models of an edge attached to a cycle, and the interval lemma: in a graph with
-neither minor, the neighbours on a cycle of one end of an edge lie between two consecutive
-neighbours of the other end.
+neither minor, if each end of an edge has at least two neighbours on a cycle avoiding it, the
+neighbours of one end lie between two consecutive neighbours of the other end; every
+`3`-connected graph on at least five vertices has an edge whose contraction is `3`-connected.
 
 Minor-closed classes: graph minors, Mader's theorem, and the linear edge bound of every proper
 minor-closed class, so `b_P = O_P(v)`; outerplanarity (through the apex graph), bounded treewidth
