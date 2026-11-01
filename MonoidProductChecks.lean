@@ -2204,6 +2204,300 @@ info: 'MonoidProduct.Graph.IsPlanar.not_isMinor_completeBipartite_three_three' d
 #guard_msgs in
 #print axioms MonoidProduct.Graph.isProperClass_isPlanar
 
+/-! ## Connectivity, separations and cyclic arcs -/
+
+/-- info: 'MonoidProduct.Graph.IsConnectedSet.insert_of_adj' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsConnectedSet.insert_of_adj
+
+/-- info: 'MonoidProduct.Graph.isConnectedSet_of_isChain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isConnectedSet_of_isChain
+
+/-- info: 'MonoidProduct.Graph.rotate_eq_rotate_of_getElem?_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.rotate_eq_rotate_of_getElem?_zero
+
+/-- info: 'MonoidProduct.Graph.take_rotate_of_add_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.take_rotate_of_add_le
+
+/-- info: 'MonoidProduct.Graph.mem_take_iff_idxOf_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_take_iff_idxOf_lt
+
+/-- info: 'MonoidProduct.Graph.length_startAt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.length_startAt
+
+/-- info: 'MonoidProduct.Graph.mem_startAt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_startAt
+
+/-- info: 'MonoidProduct.Graph.nodup_startAt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.nodup_startAt
+
+/-- info: 'MonoidProduct.Graph.getElem?_startAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.getElem?_startAt_zero
+
+/-- info: 'MonoidProduct.Graph.startAt_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.startAt_rotate
+
+/-- info: 'MonoidProduct.Graph.cycDist_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_rotate
+
+/-- info: 'MonoidProduct.Graph.arc_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_rotate
+
+/-- info: 'MonoidProduct.Graph.closedArc_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.closedArc_rotate
+
+/-- info: 'MonoidProduct.Graph.cycDist_lt_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_lt_length
+
+/-- info: 'MonoidProduct.Graph.getElem?_startAt_cycDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.getElem?_startAt_cycDist
+
+/-- info: 'MonoidProduct.Graph.getElem_startAt_cycDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.getElem_startAt_cycDist
+
+/-- info: 'MonoidProduct.Graph.cycDist_eq_of_getElem?' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_eq_of_getElem?
+
+/-- info: 'MonoidProduct.Graph.cycDist_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_self
+
+/-- info: 'MonoidProduct.Graph.cycDist_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_eq_zero_iff
+
+/-- info: 'MonoidProduct.Graph.cycDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_pos
+
+/-- info: 'MonoidProduct.Graph.eq_of_cycDist_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.eq_of_cycDist_eq
+
+/-- info: 'MonoidProduct.Graph.startAt_eq_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.startAt_eq_rotate
+
+/-- info: 'MonoidProduct.Graph.cycDist_add_cycDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_add_cycDist
+
+/-- info: 'MonoidProduct.Graph.cycDist_add_cycDist_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_add_cycDist_of_lt
+
+/-- info: 'MonoidProduct.Graph.cycDist_add_cycDist_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycDist_add_cycDist_comm
+
+/-- info: 'MonoidProduct.Graph.mem_arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_arc_iff
+
+/-- info: 'MonoidProduct.Graph.mem_closedArc_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_closedArc_iff
+
+/-- info: 'MonoidProduct.Graph.nodup_arc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.nodup_arc
+
+/-- info: 'MonoidProduct.Graph.nodup_closedArc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.nodup_closedArc
+
+/-- info: 'MonoidProduct.Graph.mem_of_mem_arc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_of_mem_arc
+
+/-- info: 'MonoidProduct.Graph.mem_of_mem_closedArc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_of_mem_closedArc
+
+/-- info: 'MonoidProduct.Graph.left_mem_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.left_mem_arc
+
+/-- info: 'MonoidProduct.Graph.right_not_mem_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.right_not_mem_arc
+
+/-- info: 'MonoidProduct.Graph.arc_ne_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_ne_nil
+
+/-- info: 'MonoidProduct.Graph.left_mem_closedArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.left_mem_closedArc
+
+/-- info: 'MonoidProduct.Graph.right_mem_closedArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.right_mem_closedArc
+
+/-- info: 'MonoidProduct.Graph.closedArc_eq_arc_append' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.closedArc_eq_arc_append
+
+/-- info: 'MonoidProduct.Graph.arc_append_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_append_arc
+
+/-- info: 'MonoidProduct.Graph.arc_append_arc_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_append_arc_self
+
+/-- info: 'MonoidProduct.Graph.disjoint_arc_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.disjoint_arc_arc
+
+/-- info: 'MonoidProduct.Graph.disjoint_arc_arc_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.disjoint_arc_arc_self
+
+/-- info: 'MonoidProduct.Graph.mem_arc_or_mem_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_arc_or_mem_arc
+
+/-- info: 'MonoidProduct.Graph.arc_append_arc_append_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_append_arc_append_arc
+
+/-- info: 'MonoidProduct.Graph.arc_append_arc_append_arc_append_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.arc_append_arc_append_arc_append_arc
+
+/-- info: 'MonoidProduct.Graph.exists_isConsecutive_mem_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_isConsecutive_mem_arc
+
+/-- info: 'MonoidProduct.Graph.IsConsecutive.right_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsConsecutive.right_eq
+
+/-- info: 'MonoidProduct.Graph.IsConsecutive.eq_of_mem_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsConsecutive.eq_of_mem_arc
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.rotate
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.isChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.isChain
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.isChain_startAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.isChain_startAt
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.isConnectedSet_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.isConnectedSet_arc
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.isConnectedSet_closedArc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.isConnectedSet_closedArc
+
+/-- info: 'MonoidProduct.Graph.IsCycleList.exists_mem_arc_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsCycleList.exists_mem_arc_adj
+
+/-- info: 'MonoidProduct.Graph.NoKuratowskiMinor.of_isMinor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.NoKuratowskiMinor.of_isMinor
+
+/-- info: 'MonoidProduct.Graph.reachable_induce_iff_restrictTo' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_induce_iff_restrictTo
+
+/-- info: 'MonoidProduct.Graph.mem_of_reachable_of_forall_adj' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_of_reachable_of_forall_adj
+
+/-- info: 'MonoidProduct.Graph.isConnectedSet_setOf_reachable' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isConnectedSet_setOf_reachable
+
+/--
+info: 'MonoidProduct.Graph.isVertexConnected_eq_true_iff_isKConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isVertexConnected_eq_true_iff_isKConnected
+
+/-- info: 'MonoidProduct.Graph.IsKConnected.mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsKConnected.mono
+
+/-- info: 'MonoidProduct.Graph.IsKConnected.connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsKConnected.connected
+
+/-- info: 'MonoidProduct.Graph.IsKConnected.le_ncard_neighborSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsKConnected.le_ncard_neighborSet
+
+/-- info: 'MonoidProduct.Graph.IsKConnected.induce_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsKConnected.induce_ne
+
+/-- info: 'MonoidProduct.Graph.exists_minimum_separator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_minimum_separator
+
+/-- info: 'MonoidProduct.Graph.IsProperSeparation.symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsProperSeparation.symm
+
+/-- info: 'MonoidProduct.Graph.IsProperSeparation.natCard_lt_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsProperSeparation.natCard_lt_left
+
+/-- info: 'MonoidProduct.Graph.IsProperSeparation.natCard_lt_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsProperSeparation.natCard_lt_right
+
+/-- info: 'MonoidProduct.Graph.IsProperSeparation.mem_of_reachable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsProperSeparation.mem_of_reachable
+
+/-- info: 'MonoidProduct.Graph.IsProperSeparation.not_reachable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsProperSeparation.not_reachable
+
+/-- info: 'MonoidProduct.Graph.exists_isProperSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_isProperSeparation
+
+/-- info: 'MonoidProduct.Graph.exists_adj_reachable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_adj_reachable
+
+/-- info: 'MonoidProduct.Graph.isMinor_sup_edge_induce_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_sup_edge_induce_left
+
+/-- info: 'MonoidProduct.Graph.isMinor_sup_edge_induce_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinor_sup_edge_induce_right
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/

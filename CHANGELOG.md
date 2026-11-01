@@ -75,6 +75,19 @@
     minor-closed class (`isMinorClosed_isPlanar`, `isProperClass_isPlanar`);
   - the Petersen graph is not planar, by its `K₅` minor, although it is
     within the edge bound `3v − 6`.
+- Connectivity and cyclic arcs (`Graph/WagnerConnectivity.lean`,
+  `Graph/CycleArcs.lean`):
+  - `k`-connectivity (`IsKConnected`), which agrees with `isVertexConnected`;
+    monotonicity, the degree bound, vertex deletion and minimum separators;
+  - proper separations from separators, with smaller sides; every vertex of
+    a minimum separator has a neighbour in every component of the rest
+    (`exists_adj_reachable`);
+  - marker edges: for a separator `{x, y}` of a `2`-connected graph, each
+    side with the edge `xy` added is a minor of the graph
+    (`isMinor_sup_edge_induce_left`, `isMinor_sup_edge_induce_right`);
+  - arcs of cyclic lists: distances, membership, rotation invariance,
+    concatenation, disjointness, consecutive marks, and connectedness along
+    a cycle of the graph.
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);

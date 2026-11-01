@@ -98,6 +98,7 @@ import MonoidProduct.Graph
 import MonoidProduct.Graph.Acceptance
 import MonoidProduct.Graph.Basic
 import MonoidProduct.Graph.Components
+import MonoidProduct.Graph.CycleArcs
 import MonoidProduct.Graph.EdgeFaults
 import MonoidProduct.Graph.Enumeration
 import MonoidProduct.Graph.FailureAcceptance
@@ -136,6 +137,8 @@ import MonoidProduct.Graph.VertexFaults
 import MonoidProduct.Graph.VertexQueries
 import MonoidProduct.Graph.VertexReadouts
 import MonoidProduct.Graph.Wagner
+import MonoidProduct.Graph.WagnerConnectivity
+import MonoidProduct.Graph.WagnerConnectivityAcceptance
 import MonoidProduct.Infix.Code
 import MonoidProduct.Infix.Defs
 import MonoidProduct.Infix.Dual
