@@ -99,13 +99,17 @@ import MonoidProduct.Graph.Acceptance
 import MonoidProduct.Graph.Basic
 import MonoidProduct.Graph.Components
 import MonoidProduct.Graph.EdgeFaults
+import MonoidProduct.Graph.Enumeration
 import MonoidProduct.Graph.FailureAcceptance
+import MonoidProduct.Graph.FailureLower
 import MonoidProduct.Graph.FailureQueries
+import MonoidProduct.Graph.LowerAcceptance
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.QueryModels
 import MonoidProduct.Graph.Sparse
 import MonoidProduct.Graph.TwoColorings
+import MonoidProduct.Graph.VertexFaults
 import MonoidProduct.Infix.Code
 import MonoidProduct.Infix.Defs
 import MonoidProduct.Infix.Dual

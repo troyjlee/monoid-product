@@ -964,6 +964,204 @@ info: 'MonoidProduct.Graph.hasStrongCertificateBound_isEdgeConnected' depends on
 #guard_msgs in
 #print axioms MonoidProduct.Graph.edgeConnectivity_qAdjEdges_le
 
+/-! ## Failure-profile lower bounds (Section 6, `prop:failure-profile-complexity`) -/
+
+/-- info: 'MonoidProduct.Graph.reachable_induce_of_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_induce_of_walk
+
+/-- info: 'MonoidProduct.Graph.reachable_of_induce' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_of_induce
+
+/-- info: 'MonoidProduct.Graph.eq_of_reachable_of_forall_not_adj' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.eq_of_reachable_of_forall_not_adj
+
+/-- info: 'MonoidProduct.Graph.mem_vertexFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_vertexFailureProfile
+
+/-- info: 'MonoidProduct.Graph.fst_notMem_of_mem_vertexFailureProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_notMem_of_mem_vertexFailureProfile
+
+/-- info: 'MonoidProduct.Graph.vertexFailureProfile_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.vertexFailureProfile_of_le
+
+/-- info: 'MonoidProduct.Graph.mem_vertexFailureProfile_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_vertexFailureProfile_empty
+
+/-- info: 'MonoidProduct.Graph.vertexFailureProfile_one_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.vertexFailureProfile_one_eq_iff
+
+/-- info: 'MonoidProduct.Graph.vertexFailureProfile_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.vertexFailureProfile_zero
+
+/-- info: 'MonoidProduct.Graph.two_mul_abs_mul_le_weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.two_mul_abs_mul_le_weighted
+
+/-- info: 'MonoidProduct.Graph.l2_opNorm_le_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.l2_opNorm_le_of_weighted
+
+/-- info: 'MonoidProduct.Graph.nonempty_jTuple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.nonempty_jTuple
+
+/-- info: 'MonoidProduct.Graph.card_insert_erase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.card_insert_erase
+
+/-- info: 'MonoidProduct.Graph.exch_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exch_self
+
+/-- info: 'MonoidProduct.Graph.exch_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exch_ne
+
+/-- info: 'MonoidProduct.Graph.exch_exch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exch_exch
+
+/-- info: 'MonoidProduct.Graph.eq_exch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.eq_exch
+
+/-- info: 'MonoidProduct.Graph.Exch.symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.Exch.symm
+
+/-- info: 'MonoidProduct.Graph.Exch.ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.Exch.ne
+
+/-- info: 'MonoidProduct.Graph.card_exch_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.card_exch_ge
+
+/-- info: 'MonoidProduct.Graph.card_maskedExch_le_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.card_maskedExch_le_of_mem
+
+/-- info: 'MonoidProduct.Graph.card_maskedExch_le_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.card_maskedExch_le_of_notMem
+
+/-- info: 'MonoidProduct.Graph.johnsonΓ_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.johnsonΓ_symm
+
+/-- info: 'MonoidProduct.Graph.johnsonΓ_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.johnsonΓ_isHermitian
+
+/-- info: 'MonoidProduct.Graph.johnsonΓ_norm_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.johnsonΓ_norm_ge
+
+/-- info: 'MonoidProduct.Graph.johnsonΓ_hadamard_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.johnsonΓ_hadamard_le
+
+/-- info: 'MonoidProduct.Graph.enumeration_advPMOn_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.enumeration_advPMOn_ge
+
+/-- info: 'MonoidProduct.Graph.enumeration_qQuery_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.enumeration_qQuery_ge
+
+/-- info: 'MonoidProduct.Graph.one_le_advPMOn_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.one_le_advPMOn_of_ne
+
+/-- info: 'MonoidProduct.Graph.qMatrix_postcomp_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_postcomp_le
+
+/-- info: 'MonoidProduct.Graph.qMatrix_ge_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_ge_of_ne
+
+/-- info: 'MonoidProduct.Graph.qMatrix_ge_of_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_ge_of_enumeration
+
+/-- info: 'MonoidProduct.Graph.FailureLower.position_of_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.position_of_base
+
+/-- info: 'MonoidProduct.Graph.FailureLower.adj_aVert_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.adj_aVert_iff
+
+/-- info: 'MonoidProduct.Graph.FailureLower.isolated_sdiff_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.isolated_sdiff_iff
+
+/-- info: 'MonoidProduct.Graph.FailureLower.isolated_induce_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.isolated_induce_iff
+
+/--
+info: 'MonoidProduct.Graph.FailureLower.edgeFailureProfile_baseGraph_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.edgeFailureProfile_baseGraph_injective
+
+/--
+info: 'MonoidProduct.Graph.FailureLower.vertexFailureProfile_baseGraph_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.vertexFailureProfile_baseGraph_injective
+
+/--
+info: 'MonoidProduct.Graph.FailureLower.mem_connectedComponents_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.mem_connectedComponents_star
+
+/--
+info: 'MonoidProduct.Graph.FailureLower.connectedComponents_starGraph_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.FailureLower.connectedComponents_starGraph_injective
+
+/-- info: 'MonoidProduct.Graph.qMatrix_ge_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_ge_clique
+
+/-- info: 'MonoidProduct.Graph.qMatrix_ge_star' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_ge_star
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_qMatrix_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_qMatrix_ge
+
+/-- info: 'MonoidProduct.Graph.vertexFailureProfile_qMatrix_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.vertexFailureProfile_qMatrix_ge
+
+/-- info: 'MonoidProduct.Graph.edgeFailureProfile_qMatrix_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.edgeFailureProfile_qMatrix_theta
+
 /-! ## Ordered monoid products (Section 7, `sec:beta`) -/
 
 /-- info: 'MonoidProduct.ordered_qQuery_third_le_five_halves' depends on axioms: [propext, Classical.choice, Quot.sound] -/

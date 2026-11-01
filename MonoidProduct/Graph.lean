@@ -9,6 +9,10 @@ import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.EdgeFaults
 import MonoidProduct.Graph.FailureQueries
 import MonoidProduct.Graph.FailureAcceptance
+import MonoidProduct.Graph.VertexFaults
+import MonoidProduct.Graph.Enumeration
+import MonoidProduct.Graph.FailureLower
+import MonoidProduct.Graph.LowerAcceptance
 set_option linter.style.header false
 
 /-!
@@ -28,5 +32,7 @@ The query models: edge lists, adjacency matrices and adjacency arrays, compared 
 
 Edge failures (`monoid.tex`, `sec:failure-profiles`): the edge-failure profile, certificates of
 at most `k(v - 1)` edges from successive spanning forests, the bridges, the partitions after their
-deletion and `k`-edge-connectivity, with their query bounds.
+deletion and `k`-edge-connectivity, with their query bounds.  The vertex-failure profile, and
+the lower bounds `Ω(min{v², v^{3/2}√k})` for both profiles in the matrix model, through the
+enumeration adversary of the Johnson exchange graphs.
 -/

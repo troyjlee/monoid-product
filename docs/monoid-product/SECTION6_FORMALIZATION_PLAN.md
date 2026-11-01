@@ -1,9 +1,9 @@
 # Section 6 formalization plan
 
-Status: Stages 0–4 and 7 are implemented (`MonoidProduct/Certificates/`,
+Status: Stages 0–4, 7 and 9 are implemented (`MonoidProduct/Certificates/`,
 `MonoidProduct/Matroid/Certificates.lean`, `MonoidProduct/Graph/` and
-`MonoidProduct/Quantum/{Reindex,PositionAlphabet}.lean`); Stages 5, 6 and 8–10
-remain.
+`MonoidProduct/Quantum/{Reindex,PositionAlphabet}.lean`); the vertex upper half
+of Proposition 35 waits for Stage 8. Stages 5, 6, 8 and 10 remain.
 
 Prepared on 2026-11-01 against `MonoidProduct` commit `e1f7ef2` and Section 6,
 “Applications: matroid bases and graph certificates,” of

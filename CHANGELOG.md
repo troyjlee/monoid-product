@@ -47,10 +47,20 @@
     for the bridges;
   - `strongCertificateSize_le_of_determined`: an output determined by another
     has no larger certificate size.
+- Failure-profile lower bounds (`Graph/VertexFaults.lean`,
+  `Graph/Enumeration.lean`, `Graph/FailureLower.lean`):
+  - the vertex-failure profile `vertexFailureProfile k`, whose coordinates
+    are the partitions of the surviving vertices in the induced graphs;
+  - the enumeration adversary: identifying `r` independent `d`-subsets of a
+    `q`-set from their membership bits costs `Q_{1/3} ≥ (7/1376)·r√(d(q−d))`
+    (`enumeration_qQuery_ge`), with a weighted Schur test for the masks;
+  - `(1/10000)·min{v², v√(vk)} ≤ Q_matrix` for both profiles, every `v ≥ 2`
+    and every `k`, and the two-sided bound for edge failures
+    (`edgeFailureProfile_qMatrix_theta`).
 - The paper correspondence follows the paper's current numbering, which
   shifted from Section 6 onward. It lists as not yet formalized planarity
   and the further sparse classes of Section 6.3, and the vertex-failure
-  profile and the lower bounds of Section 6.4.
+  certificate and its consequences in Section 6.4.
 
 ## 0.1.0
 
