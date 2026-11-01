@@ -1982,6 +1982,228 @@ info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_eq_zero_of_isAcyclic' depe
 #guard_msgs in
 #print axioms MonoidProduct.Graph.isSpherical_k4Rotation
 
+/-! ## Planar minors: contraction and the easy direction of Wagner's theorem -/
+
+/-- info: 'MonoidProduct.Graph.contractVertex_of_ne' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractVertex_of_ne
+
+/-- info: 'MonoidProduct.Graph.contractVertex_self' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractVertex_self
+
+/-- info: 'MonoidProduct.Graph.contractVertex_val' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractVertex_val
+
+/-- info: 'MonoidProduct.Graph.val_contractVertex' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.val_contractVertex
+
+/-- info: 'MonoidProduct.Graph.contractVertex_eq_iff' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractVertex_eq_iff
+
+/-- info: 'MonoidProduct.Graph.contractEdge_adj_contractVertex' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractEdge_adj_contractVertex
+
+/-- info: 'MonoidProduct.Graph.contractVertex_eq_or_adj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractVertex_eq_or_adj
+
+/-- info: 'MonoidProduct.Graph.reachable_contractVertex' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_contractVertex
+
+/-- info: 'MonoidProduct.Graph.reachable_of_reachable_contractEdge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_of_reachable_contractEdge
+
+/-- info: 'MonoidProduct.Graph.reachable_val_contractVertex' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.reachable_val_contractVertex
+
+/-- info: 'MonoidProduct.Graph.natCard_connectedComponent_contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_connectedComponent_contractEdge
+
+/-- info: 'MonoidProduct.Graph.IsConnectedSet.image_of_eq_or_adj' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsConnectedSet.image_of_eq_or_adj
+
+/-- info: 'MonoidProduct.Graph.IsConnectedSet.exists_adj_of_ne' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsConnectedSet.exists_adj_of_ne
+
+/-- info: 'MonoidProduct.Graph.MinorModel.branch_contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.MinorModel.branch_contractEdge
+
+/-- info: 'MonoidProduct.Graph.natCard_subtype_ne_and_ne_add_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_subtype_ne_and_ne_add_two
+
+/-- info: 'MonoidProduct.Graph.natCard_subtype_ne_add_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_subtype_ne_add_one
+
+/-- info: 'MonoidProduct.Graph.two_mul_ncard_edgeSet_eq_natCard_dart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.two_mul_ncard_edgeSet_eq_natCard_dart
+
+/-- info: 'MonoidProduct.Graph.contractEdge_adj_of_dart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractEdge_adj_of_dart
+
+/-- info: 'MonoidProduct.Graph.contractDart_survivorSymm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractDart_survivorSymm
+
+/-- info: 'MonoidProduct.Graph.contractDart_surjective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractDart_surjective
+
+/-- info: 'MonoidProduct.Graph.contractDart_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractDart_injective
+
+/-- info: 'MonoidProduct.Graph.contractDartEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractDartEquiv_apply
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.contractVertex_fst_rot_mul_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.contractVertex_fst_rot_mul_swap
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.contract_rot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.contract_rot
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.bypass_bypass_rot_mul_swap_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.bypass_bypass_rot_mul_swap_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.contract_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.contract_face
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.natCard_face_contract_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_contract_add
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.rot_eq_self_and_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.rot_eq_self_and_iff
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.ncard_isolatedVerts_contractEdge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.ncard_isolatedVerts_contractEdge
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.natCard_contractEdge_vertices_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_contractEdge_vertices_add_one
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.ncard_edgeSet_contractEdge_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.ncard_edgeSet_contractEdge_add_one
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.completedFaceCount_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.completedFaceCount_contract
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_contract
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.IsSpherical.contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.IsSpherical.contract
+
+/-- info: 'MonoidProduct.Graph.deleteEdges_thinEdges_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.deleteEdges_thinEdges_adj_iff
+
+/-- info: 'MonoidProduct.Graph.deleteEdges_thinEdges_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.deleteEdges_thinEdges_adj
+
+/--
+info: 'MonoidProduct.Graph.disjoint_neighborSet_deleteEdges_thinEdges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.disjoint_neighborSet_deleteEdges_thinEdges
+
+/-- info: 'MonoidProduct.Graph.contractEdge_deleteEdges_thinEdges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.contractEdge_deleteEdges_thinEdges
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.contractEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.contractEdge
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.of_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.of_injective
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.of_minor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.of_minor
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.not_isMinor_top_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.not_isMinor_top_five
+
+/--
+info: 'MonoidProduct.Graph.IsPlanar.not_isMinor_completeBipartite_three_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.not_isMinor_completeBipartite_three_three
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.wagner_easy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.wagner_easy
+
+/-- info: 'MonoidProduct.Graph.isMinorClosed_isPlanar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isMinorClosed_isPlanar
+
+/-- info: 'MonoidProduct.Graph.isProperClass_isPlanar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isProperClass_isPlanar
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/

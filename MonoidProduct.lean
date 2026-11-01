@@ -106,12 +106,16 @@ import MonoidProduct.Graph.FailureQueries
 import MonoidProduct.Graph.LowerAcceptance
 import MonoidProduct.Graph.Mader
 import MonoidProduct.Graph.Minor
+import MonoidProduct.Graph.MinorContraction
 import MonoidProduct.Graph.Outerplanar
 import MonoidProduct.Graph.Planar
 import MonoidProduct.Graph.PlanarAcceptance
 import MonoidProduct.Graph.PlanarCertificate
+import MonoidProduct.Graph.PlanarContraction
 import MonoidProduct.Graph.PlanarExamples
 import MonoidProduct.Graph.PlanarIso
+import MonoidProduct.Graph.PlanarMinor
+import MonoidProduct.Graph.PlanarMinorAcceptance
 import MonoidProduct.Graph.PlanarSubgraph
 import MonoidProduct.Graph.PlanarSubgraphAcceptance
 import MonoidProduct.Graph.Quantum
@@ -131,6 +135,7 @@ import MonoidProduct.Graph.VertexCertificate
 import MonoidProduct.Graph.VertexFaults
 import MonoidProduct.Graph.VertexQueries
 import MonoidProduct.Graph.VertexReadouts
+import MonoidProduct.Graph.Wagner
 import MonoidProduct.Infix.Code
 import MonoidProduct.Infix.Defs
 import MonoidProduct.Infix.Dual

@@ -61,6 +61,20 @@
     forest is spherical;
   - planarity is closed under subgraphs and induced subgraphs
     (`IsPlanar.mono`, `IsPlanar.deleteEdges`, `IsPlanar.induce`).
+- Planar minors (`Graph/MinorContraction.lean`, `Graph/PlanarContraction.lean`,
+  `Graph/PlanarMinor.lean`, `Graph/Wagner.lean`):
+  - contracting an edge keeps the Euler defect when its ends have no common
+    neighbour (`eulerDefect_contract`), and common neighbours can be thinned
+    away first, so planarity is closed under edge contraction
+    (`IsPlanar.contractEdge`);
+  - minor models pass through contractions inside a branch set
+    (`MinorModel.contractEdge`), so planarity is closed under injective
+    homomorphisms and minors (`IsPlanar.of_injective`, `IsPlanar.of_minor`);
+  - the easy direction of Wagner's theorem: a planar graph has no `K₅` and
+    no `K₃,₃` minor (`IsPlanar.wagner_easy`); planarity is a proper
+    minor-closed class (`isMinorClosed_isPlanar`, `isProperClass_isPlanar`);
+  - the Petersen graph is not planar, by its `K₅` minor, although it is
+    within the edge bound `3v − 6`.
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
