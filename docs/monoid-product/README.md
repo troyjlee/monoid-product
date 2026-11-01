@@ -74,7 +74,7 @@ directories under `MonoidProduct/` are:
 | `Semilattice/`, `Promise/` | Commutative idempotent products and join closures; the instance-sensitive promise bound. |
 | `Capped/` | Capped counters `M_{k,r}`: breadth `kr`, the matching adversary lower bound, and the `R`-trivial depth. |
 | `Certificates/` | Equivalence under extensions, strong certificates and their size `b_f(U)`, the extension monoid and its cardinality bound, `β = b_f(U)`, the query bound from strong certificates, also for position-dependent encodings, and the certificate bound for sparse yes-instances. `Certificates/Acceptance.lean` pins the exact form of these statements. |
-| `Graph/` | Graphs on a fixed vertex set as subsets of the possible edges. Strong certificates of at most `v` edges for the component partition (with connectivity and `s`–`t` connectivity), the set of all proper two-colourings (with bipartiteness and a canonical colouring) and cycle detection, and the bound for properties with sparse yes-instances. `Graph/Acceptance.lean` pins the exact form of these statements. |
+| `Graph/` | Graphs on a fixed vertex set as subsets of the possible edges. Strong certificates of at most `v` edges for the component partition (with connectivity and `s`–`t` connectivity), the set of all proper two-colourings (with bipartiteness and a canonical colouring) and cycle detection, and the bound for properties with sparse yes-instances. The edge-list, adjacency-matrix and adjacency-array query models, their comparison with factor two, and the query bounds of all these applications in each model. `Graph/Acceptance.lean` and `Graph/QueryAcceptance.lean` pin the exact form of these statements. |
 | `Matroid/` | Greedy bases, the greedy-basis monoid, weighted records, and minimum-weight bases of general, uniform, partition, graphic and vector matroids. `Matroid/Certificates.lean` identifies greedy bases with strong certificates and rederives the basis query bound from them. |
 | `Ordered/` | Stably ordered monoids: records, seeded sampling and merging, median frontiers, tree sampling, and rank doubling. |
 | `Stock/`, `Tropical/` | Best time to buy and sell stock (integer and general prices) and unitriangular tropical matrices, including the path formula. |
@@ -84,7 +84,7 @@ directories under `MonoidProduct/` are:
 | `Dyck/` | Dyck-language adversary lower bounds and the Dyck transition monoid `M_k` (normal form, Green structure, breadth, contracted algebra). |
 | `Infix/` | The typed clean-infix adversary and uniform bounds for Rees matrix and Brandt monoids. |
 | `Trichotomy/`, `Layer/` | The fixed-monoid trichotomy, the two-layer lower bound, and the aperiodicity-index lower bound. |
-| `Quantum/` | Query-complexity consequences of the adversary results, in the native and one-hot oracle models: the main theorems, applications, division monotonicity, the envelope, and the Dyck lower bounds. The `Acceptance*.lean` files pin the exact form of the main statements. |
+| `Quantum/` | Query-complexity consequences of the adversary results, in the native and one-hot oracle models: the main theorems, applications, division monotonicity, the envelope, and the Dyck lower bounds. Oracle simulations: renaming the query positions is free, and a position-dependent map of the answers costs a factor two. The `Acceptance*.lean` files pin the exact form of the main statements. |
 
 `WidthCerts.lean` and `SemilatticeCerts.lean` repackage the essential-width
 and semilattice duals as `HasDual` certificates for the query extraction.
@@ -94,7 +94,8 @@ The main results live in `Quantum/CommutativeLower.lean` and
 `Quantum/OrderedLogApplications.lean` and `Quantum/OrderedTruthful.lean`
 (stably ordered monoids), `Quantum/CubeRootApplications.lean` (aperiodic
 monoids and semigroups), `Certificates/Quantum.lean` (strong certificates),
-`Graph/` (graph certificates) and `Matroid/Quantum.lean` (matroid bases).
+`Graph/` (graph certificates and their query bounds) and
+`Matroid/Quantum.lean` (matroid bases).
 
 ## Build
 

@@ -22,10 +22,19 @@
     detection;
   - Proposition 34 (`sparseYes_strongCertificateSize_le`), for graphs and
     for any finite universe.
+- Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
+  - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
+    adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
+  - their comparison `qMatrix f ≤ 2·qList f C(v, 2)` and
+    `qAdj f deg ≤ 2·qList f (∑ deg)`, through two new oracle simulations
+    (`qQueryOn_positionAlphabetMap_le`, `qQueryOn_reindex`);
+  - the query bounds `min{n, 2^18·√(n·b_f)}` for edge lists,
+    `min{C(v, 2), 2^18·√(C(v, 2)·b_f)} ≤ 2^18·v·√b_f` for matrices and
+    `min{2m, 2^19·√(m·b_f)}` for adjacency arrays, and named list, matrix
+    and adjacency-array bounds for every graph application above.
 - The paper correspondence follows the paper's current numbering, which
-  shifted from Section 6 onward. It lists as not yet formalized the query
-  models and graph query bounds of Section 6.3, planarity and the further
-  sparse classes, and Section 6.4.
+  shifted from Section 6 onward. It lists as not yet formalized planarity
+  and the further sparse classes of Section 6.3, and Section 6.4.
 
 ## 0.1.0
 

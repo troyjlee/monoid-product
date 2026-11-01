@@ -97,6 +97,9 @@ import MonoidProduct.Graph
 import MonoidProduct.Graph.Acceptance
 import MonoidProduct.Graph.Basic
 import MonoidProduct.Graph.Components
+import MonoidProduct.Graph.Quantum
+import MonoidProduct.Graph.QueryAcceptance
+import MonoidProduct.Graph.QueryModels
 import MonoidProduct.Graph.Sparse
 import MonoidProduct.Graph.TwoColorings
 import MonoidProduct.Infix.Code
@@ -176,8 +179,10 @@ import MonoidProduct.Quantum.OrderedLogApplications
 import MonoidProduct.Quantum.OrderedTruthful
 import MonoidProduct.Quantum.OrderedVerified
 import MonoidProduct.Quantum.PaperForms
+import MonoidProduct.Quantum.PositionAlphabet
 import MonoidProduct.Quantum.RTrivialApplications
 import MonoidProduct.Quantum.RTrivialPaper
+import MonoidProduct.Quantum.Reindex
 import MonoidProduct.Quantum.SemilatticeApplications
 import MonoidProduct.Quantum.StrictStockApplications
 import MonoidProduct.Quantum.WidthApplications

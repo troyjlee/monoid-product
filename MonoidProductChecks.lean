@@ -400,6 +400,264 @@ info: 'MonoidProduct.Graph.hasStrongCertificateBound_properTwoColoring' depends 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.hasStrongCertificateBound_of_sparseYes
 
+/-! ## Graph query models (Section 6, `sec:graph-certificates`, `eq:graph-model-comparison`) -/
+
+/-- info: 'MonoidProduct.qQueryOn_reindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.qQueryOn_reindex
+
+/-- info: 'MonoidProduct.qQuery_comp_reindex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.qQuery_comp_reindex
+
+/-- info: 'MonoidProduct.qQueryOn_comp_eq_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.qQueryOn_comp_eq_of_surjective
+
+/-- info: 'MonoidProduct.qQueryOn_positionAlphabetMap_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.qQueryOn_positionAlphabetMap_le
+
+/-- info: 'MonoidProduct.Graph.qQuery_recordSet_eq_qList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qQuery_recordSet_eq_qList
+
+/-- info: 'MonoidProduct.Graph.qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qList_le
+
+/-- info: 'MonoidProduct.Graph.mem_matrixGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mem_matrixGraph
+
+/-- info: 'MonoidProduct.Graph.matrixGraph_indicator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.matrixGraph_indicator
+
+/-- info: 'MonoidProduct.Graph.matrixGraph_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.matrixGraph_injective
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.matrixGraph_eq_recordSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.matrixGraph_eq_recordSet
+
+/-- info: 'MonoidProduct.Graph.adjGraph_adj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.adjGraph_adj
+
+/-- info: 'MonoidProduct.Graph.degree_toGraph_adjGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.degree_toGraph_adjGraph
+
+/-- info: 'MonoidProduct.Graph.sum_deg_eq_two_mul_card_adjGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sum_deg_eq_two_mul_card_adjGraph
+
+/-- info: 'MonoidProduct.Graph.exists_adjArray' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_adjArray
+
+/-- info: 'MonoidProduct.Graph.qAdj_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdj_le
+
+/-- info: 'MonoidProduct.Graph.qAdj_le_qAdjEdges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdj_le_qAdjEdges
+
+/-- info: 'MonoidProduct.Graph.qAdjEdges_le_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdjEdges_le_of_forall
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_two_mul_qList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_two_mul_qList
+
+/-- info: 'MonoidProduct.Graph.qAdj_le_two_mul_qList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdj_le_two_mul_qList
+
+/-- info: 'MonoidProduct.Graph.qAdjEdges_le_two_mul_qList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdjEdges_le_two_mul_qList
+
+/-- info: 'MonoidProduct.Graph.qList_le_min_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qList_le_min_sqrt
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_min_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_min_sqrt
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.qAdj_le_min_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdj_le_min_sqrt
+
+/-- info: 'MonoidProduct.Graph.qAdjEdges_le_min_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdjEdges_le_min_sqrt
+
+/-- info: 'MonoidProduct.Graph.qAdjEdges_le_mul_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdjEdges_le_mul_min
+
+/-- info: 'MonoidProduct.Graph.qList_le_min_sqrt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qList_le_min_sqrt_of_le
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_min_sqrt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_min_sqrt_of_le
+
+/-- info: 'MonoidProduct.Graph.qMatrix_le_mul_sqrt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qMatrix_le_mul_sqrt_of_le
+
+/-- info: 'MonoidProduct.Graph.qAdj_le_min_sqrt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdj_le_min_sqrt_of_le
+
+/-- info: 'MonoidProduct.Graph.qAdjEdges_le_min_sqrt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.qAdjEdges_le_min_sqrt_of_le
+
+/-- info: 'MonoidProduct.Graph.connectedComponents_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectedComponents_qList_le
+
+/-- info: 'MonoidProduct.Graph.connectedComponents_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectedComponents_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.connectedComponents_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectedComponents_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.connectedComponents_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectedComponents_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.connectivity_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectivity_qList_le
+
+/-- info: 'MonoidProduct.Graph.connectivity_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectivity_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.connectivity_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectivity_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.connectivity_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.connectivity_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.stConnectivity_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.stConnectivity_qList_le
+
+/-- info: 'MonoidProduct.Graph.stConnectivity_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.stConnectivity_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.stConnectivity_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.stConnectivity_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.stConnectivity_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.stConnectivity_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.twoColorings_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.twoColorings_qList_le
+
+/-- info: 'MonoidProduct.Graph.twoColorings_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.twoColorings_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.twoColorings_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.twoColorings_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.twoColorings_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.twoColorings_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.bipartite_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bipartite_qList_le
+
+/-- info: 'MonoidProduct.Graph.bipartite_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bipartite_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.bipartite_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bipartite_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.bipartite_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.bipartite_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.properTwoColoring_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.properTwoColoring_qList_le
+
+/-- info: 'MonoidProduct.Graph.properTwoColoring_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.properTwoColoring_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.properTwoColoring_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.properTwoColoring_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.properTwoColoring_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.properTwoColoring_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.cycle_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycle_qList_le
+
+/-- info: 'MonoidProduct.Graph.cycle_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycle_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.cycle_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycle_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.cycle_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.cycle_qAdjEdges_le
+
+/-- info: 'MonoidProduct.Graph.sparseYes_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sparseYes_qList_le
+
+/-- info: 'MonoidProduct.Graph.sparseYes_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sparseYes_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.sparseYes_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sparseYes_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.sparseYes_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.sparseYes_qAdjEdges_le
+
 /-! ## Ordered monoid products (Section 7, `sec:beta`) -/
 
 /-- info: 'MonoidProduct.ordered_qQuery_third_le_five_halves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
