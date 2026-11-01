@@ -6,6 +6,10 @@ import MonoidProduct.Graph.Acceptance
 import MonoidProduct.Graph.QueryModels
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
+import MonoidProduct.Graph.Planar
+import MonoidProduct.Graph.PlanarExamples
+import MonoidProduct.Graph.PlanarCertificate
+import MonoidProduct.Graph.PlanarAcceptance
 import MonoidProduct.Graph.EdgeFaults
 import MonoidProduct.Graph.FailureQueries
 import MonoidProduct.Graph.FailureAcceptance
@@ -33,6 +37,10 @@ Also sparse yes-instances (`prop:sparse-certificates`).
 The query models: edge lists, adjacency matrices and adjacency arrays, compared with factor two
 (`eq:graph-model-comparison`), and the query bounds `eq:graph-certificate-list` and
 `eq:graph-certificate-matrix` for every one of these outputs.
+
+Planarity: planar graphs as graphs with a spherical rotation system (a combinatorial embedding
+of genus `0`), the edge bound `3v - 6`, certificates of at most `min{C(v, 2), 3v - 5}` edges, and
+the query bounds; `K₄` is planar, and `K₅` and `K₃,₃` are not.
 
 Edge failures (`monoid.tex`, `sec:failure-profiles`): the edge-failure profile, certificates of
 at most `k(v - 1)` edges from successive spanning forests, the bridges, the partitions after their

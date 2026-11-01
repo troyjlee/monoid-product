@@ -658,6 +658,172 @@ info: 'MonoidProduct.Graph.hasStrongCertificateBound_properTwoColoring' depends 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.sparseYes_qAdjEdges_le
 
+/-! ## Planarity (Section 6, `sec:graph-certificates`) -/
+
+/-- info: 'MonoidProduct.Graph.dartReverse_apply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.dartReverse_apply
+
+/-- info: 'MonoidProduct.Graph.eq_of_sameCycle_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.eq_of_sameCycle_of_forall
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.face_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.face_apply
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_face
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.connectedComponentMk_fst_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.connectedComponentMk_fst_face
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.Face.component_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.Face.component_mk
+
+/-- info: 'MonoidProduct.Graph.ncard_dartsIn_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_dartsIn_eq
+
+/-- info: 'MonoidProduct.Graph.ncard_componentEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_componentEdges_le
+
+/-- info: 'MonoidProduct.Graph.componentEdges_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.componentEdges_nonempty
+
+/-- info: 'MonoidProduct.Graph.one_le_ncard_supp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.one_le_ncard_supp
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.face_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.face_ne
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.face_face_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.face_face_ne
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.three_le_ncard_sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.three_le_ncard_sameCycle
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.four_le_ncard_sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.four_le_ncard_sameCycle
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.mul_ncard_facesIn_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.mul_ncard_facesIn_le
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.IsSpherical.mul_le_of_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.IsSpherical.mul_le_of_faces
+
+/-- info: 'MonoidProduct.Graph.ncard_componentEdges_lt_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_componentEdges_lt_of_le_two
+
+/-- info: 'MonoidProduct.Graph.mul_ncard_edgeSet_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.mul_ncard_edgeSet_add_le
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.ncard_edgeSet_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.ncard_edgeSet_le
+
+/-- info: 'MonoidProduct.Graph.IsPlanar.ncard_edgeSet_le_of_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsPlanar.ncard_edgeSet_le_of_colorable
+
+/-- info: 'MonoidProduct.Graph.isPlanar_bot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_bot
+
+/-- info: 'MonoidProduct.Graph.k4_face_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.k4_face_three
+
+/-- info: 'MonoidProduct.Graph.k4_sameCycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.k4_sameCycle_iff
+
+/-- info: 'MonoidProduct.Graph.natCard_k4Face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_k4Face
+
+/-- info: 'MonoidProduct.Graph.isPlanar_top_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_top_four
+
+/-- info: 'MonoidProduct.Graph.ncard_edgeSet_top_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_top_four
+
+/-- info: 'MonoidProduct.Graph.not_isPlanar_top_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.not_isPlanar_top_five
+
+/--
+info: 'MonoidProduct.Graph.ncard_edgeSet_completeBipartite_three_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.ncard_edgeSet_completeBipartite_three_three
+
+/--
+info: 'MonoidProduct.Graph.not_isPlanar_completeBipartite_three_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.not_isPlanar_completeBipartite_three_three
+
+/-- info: 'MonoidProduct.Graph.isPlanar_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_eq_true_iff
+
+/-- info: 'MonoidProduct.Graph.card_le_of_isPlanar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.card_le_of_isPlanar
+
+/-- info: 'MonoidProduct.Graph.planarity_strongCertificateSize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.planarity_strongCertificateSize_le
+
+/-- info: 'MonoidProduct.Graph.hasStrongCertificateBound_isPlanar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.hasStrongCertificateBound_isPlanar
+
+/-- info: 'MonoidProduct.Graph.planarity_qList_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.planarity_qList_le
+
+/-- info: 'MonoidProduct.Graph.planarity_qMatrix_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.planarity_qMatrix_le
+
+/-- info: 'MonoidProduct.Graph.planarity_qMatrix_le_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.planarity_qMatrix_le_mul_sqrt
+
+/-- info: 'MonoidProduct.Graph.planarity_qAdjEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.planarity_qAdjEdges_le
+
 /-! ## Edge-failure profiles (Section 6, `sec:failure-profiles`) -/
 
 /--

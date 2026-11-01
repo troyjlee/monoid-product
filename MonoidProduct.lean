@@ -104,6 +104,10 @@ import MonoidProduct.Graph.FailureAcceptance
 import MonoidProduct.Graph.FailureLower
 import MonoidProduct.Graph.FailureQueries
 import MonoidProduct.Graph.LowerAcceptance
+import MonoidProduct.Graph.Planar
+import MonoidProduct.Graph.PlanarAcceptance
+import MonoidProduct.Graph.PlanarCertificate
+import MonoidProduct.Graph.PlanarExamples
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.QueryModels
