@@ -8,7 +8,8 @@ set_option linter.style.header false
 A transposition of two darts `a` and `b` at a vertex, applied on the left of the rotation, splits
 the rotation cycle at that vertex in two.  The result is a rotation system of the graph in which
 the vertex is split into two vertices, each keeping the neighbours along one of the two cycles.
-When `a` and `b` lie on one face, that face splits too, and the Euler defect drops by two.
+When `a` and `b` lie on one face, that face splits too; if the graph is `2`-connected, the split
+graph stays connected and the Euler defect drops by two.
 
 * **Left multiplication by a transposition**: `swap a b * p` is `p * swap a b` conjugated by
   `swap a b` (`swap_mul_eq_permCongr`).  So it splits the cycle through `a ≠ b` when they lie in

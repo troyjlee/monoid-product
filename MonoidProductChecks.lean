@@ -2950,6 +2950,544 @@ info: 'MonoidProduct.Graph.RotationSystem.isCycleList_faceWalk_of_isKConnected' 
 #guard_msgs in
 #print axioms MonoidProduct.Graph.exists_induce_ne_isCycleList_faceWalk
 
+/-! ## Inserting chords, leaves and vertices into faces -/
+
+/-- info: 'MonoidProduct.Graph.chord_extendDomain_apply_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_extendDomain_apply_left
+
+/-- info: 'MonoidProduct.Graph.chord_extendDomain_apply_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_extendDomain_apply_right
+
+/-- info: 'MonoidProduct.Graph.chord_not_sameCycle_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_not_sameCycle_of_apply_eq
+
+/-- info: 'MonoidProduct.Graph.chord_sameCycle_mul_swap_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_sameCycle_mul_swap_of_apply_eq
+
+/--
+info: 'MonoidProduct.Graph.chord_sameCycle_mul_swap_self_of_apply_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_sameCycle_mul_swap_self_of_apply_eq
+
+/-- info: 'MonoidProduct.Graph.chord_cycleCount_extendDomain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_cycleCount_extendDomain
+
+/-- info: 'MonoidProduct.Graph.chord_not_sameCycle_extendDomain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_not_sameCycle_extendDomain
+
+/--
+info: 'MonoidProduct.Graph.chord_not_sameCycle_extendDomain_mul_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_not_sameCycle_extendDomain_mul_swap
+
+/--
+info: 'MonoidProduct.Graph.chord_cycleCount_extendDomain_mul_swap_mul_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_cycleCount_extendDomain_mul_swap_mul_swap
+
+/--
+info: 'MonoidProduct.Graph.chord_cycleCount_extendDomain_mul_swap_mul_swap_mul_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_cycleCount_extendDomain_mul_swap_mul_swap_mul_swap
+
+/-- info: 'MonoidProduct.Graph.chord_eq_extendDomain_mul_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_eq_extendDomain_mul_swap
+
+/--
+info: 'MonoidProduct.Graph.chord_extendDomain_mul_swap_mul_swap_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_extendDomain_mul_swap_mul_swap_mul
+
+/-- info: 'MonoidProduct.Graph.chord_extendDomain_mul_swap_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_extendDomain_mul_swap_mul
+
+/-- info: 'MonoidProduct.Graph.chord_orbitList_eq_cons' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_orbitList_eq_cons
+
+/--
+info: 'MonoidProduct.Graph.chord_getElem_left_of_orbitList_eq_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_getElem_left_of_orbitList_eq_append
+
+/--
+info: 'MonoidProduct.Graph.chord_getElem_right_of_orbitList_eq_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_getElem_right_of_orbitList_eq_append
+
+/--
+info: 'MonoidProduct.Graph.chord_apply_getElem_of_orbitList_eq_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_apply_getElem_of_orbitList_eq_append
+
+/--
+info: 'MonoidProduct.Graph.chord_apply_getLast_of_orbitList_eq_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_apply_getLast_of_orbitList_eq_append
+
+/--
+info: 'MonoidProduct.Graph.chord_apply_getLast_right_of_orbitList_eq_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_apply_getLast_right_of_orbitList_eq_append
+
+/--
+info: 'MonoidProduct.Graph.chord_orbitList_head_of_orbitList_eq_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_orbitList_head_of_orbitList_eq_append
+
+/-- info: 'MonoidProduct.Graph.chord_orbitList_splice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_orbitList_splice
+
+/-- info: 'MonoidProduct.Graph.chord_reachable_map_of_adj' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.chord_reachable_map_of_adj
+
+/-- info: 'MonoidProduct.Graph.isAddEdge_sup_edge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isAddEdge_sup_edge
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.le' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.le
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.adj' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.adj
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.ne' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.ne
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.fst_dart' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.fst_dart
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.snd_dart' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.snd_dart
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.fst_incl' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.fst_incl
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.snd_incl' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.snd_incl
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.incl_symm' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.incl_symm
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.incl_injective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.incl_injective
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.dart_symm_ne' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.dart_symm_ne
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.eq_sup_edge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.eq_sup_edge
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.incl_ne_dart' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.incl_ne_dart
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.incl_ne_dart_symm' does not depend on any axioms -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.incl_ne_dart_symm
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.coe_dartEquiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.coe_dartEquiv
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.eq_dart_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.eq_dart_or
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.ncard_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.ncard_edgeSet
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.natCard_connectedComponent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.natCard_connectedComponent
+
+/-- info: 'MonoidProduct.Graph.IsAddEdge.isolatedVerts_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.IsAddEdge.isolatedVerts_eq
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chord_fst_rot_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chord_fst_rot_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chord_face_symm_rot_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chord_face_symm_rot_symm
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.chord_sameCycle_face_symm_rot_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chord_sameCycle_face_symm_rot_symm
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.chord_fst_extendDomain_rot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chord_fst_extendDomain_rot
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_chordRot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_chordRot
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.sameCycle_chordRot_incl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_chordRot_incl
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.sameCycle_chordRot_dart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_chordRot_dart
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.sameCycle_chordRot_dart_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_chordRot_dart_symm
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.exists_sameCycle_chordRot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.exists_sameCycle_chordRot
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chordRot_apply_incl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chordRot_apply_incl
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chordRot_apply_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chordRot_apply_left
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chordRot_apply_dart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chordRot_apply_dart
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chordRot_apply_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chordRot_apply_right
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.chordRot_apply_dart_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.chordRot_apply_dart_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertChord_face_incl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertChord_face_incl
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertChord_face_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertChord_face_left
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertChord_face_dart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertChord_face_dart
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertChord_face_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertChord_face_right
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.insertChord_face_dart_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertChord_face_dart_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertChord_face_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertChord_face_eq
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.natCard_face_insertChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_insertChord
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_insertChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_insertChord
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.IsSpherical.insertChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.IsSpherical.insertChord
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceDarts_insertChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceDarts_insertChord
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.faceDarts_insertChord_of_not_sameCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceDarts_insertChord_of_not_sameCycle
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceWalk_insertChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceWalk_insertChord
+
+/-- info: 'MonoidProduct.Graph.isPlanar_sup_edge_of_sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_sup_edge_of_sameCycle
+
+/-- info: 'MonoidProduct.Graph.attachVertex_adj_none_some' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachVertex_adj_none_some
+
+/-- info: 'MonoidProduct.Graph.attachVertex_adj_some_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachVertex_adj_some_none
+
+/-- info: 'MonoidProduct.Graph.attachVertex_adj_some_some' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachVertex_adj_some_some
+
+/-- info: 'MonoidProduct.Graph.attachVertex_adj_none_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachVertex_adj_none_none
+
+/-- info: 'MonoidProduct.Graph.fst_attachDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_attachDart
+
+/-- info: 'MonoidProduct.Graph.snd_attachDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.snd_attachDart
+
+/-- info: 'MonoidProduct.Graph.attachDart_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachDart_injective
+
+/-- info: 'MonoidProduct.Graph.attachDart_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachDart_symm
+
+/-- info: 'MonoidProduct.Graph.isAddEdge_attachVertex' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isAddEdge_attachVertex
+
+/-- info: 'MonoidProduct.Graph.attachVertex_insert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachVertex_insert
+
+/-- info: 'MonoidProduct.Graph.fst_leafDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.fst_leafDart
+
+/-- info: 'MonoidProduct.Graph.snd_leafDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.snd_leafDart
+
+/-- info: 'MonoidProduct.Graph.leafDart_symm_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.leafDart_symm_ne
+
+/-- info: 'MonoidProduct.Graph.attachDart_ne_leafDart' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachDart_ne_leafDart
+
+/-- info: 'MonoidProduct.Graph.attachDart_ne_leafDart_symm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.attachDart_ne_leafDart_symm
+
+/-- info: 'MonoidProduct.Graph.eq_leafDart_or' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.eq_leafDart_or
+
+/-- info: 'MonoidProduct.Graph.coe_leafDartEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.coe_leafDartEquiv
+
+/--
+info: 'MonoidProduct.Graph.natCard_connectedComponent_attachVertex_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_connectedComponent_attachVertex_leaf
+
+/-- info: 'MonoidProduct.Graph.isolatedVerts_attachVertex_leaf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isolatedVerts_attachVertex_leaf
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_extendDomain_leaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_extendDomain_leaf
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.fst_leafRot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fst_leafRot
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.sameCycle_leafRot_attachDart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_leafRot_attachDart
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.sameCycle_leafRot_leafDart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.sameCycle_leafRot_leafDart
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.leafRot_apply_attachDart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.leafRot_apply_attachDart
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.leafRot_apply_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.leafRot_apply_left
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.leafRot_apply_leafDart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.leafRot_apply_leafDart
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.leafRot_apply_leafDart_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.leafRot_apply_leafDart_symm
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.insertLeaf_face_attachDart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertLeaf_face_attachDart
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertLeaf_face_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertLeaf_face_left
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertLeaf_face_leafDart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertLeaf_face_leafDart
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.insertLeaf_face_leafDart_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertLeaf_face_leafDart_symm
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.insertLeaf_face_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.insertLeaf_face_eq
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.natCard_face_insertLeaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.natCard_face_insertLeaf
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.eulerDefect_insertLeaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.eulerDefect_insertLeaf
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.IsSpherical.insertLeaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.IsSpherical.insertLeaf
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.faceDarts_insertLeaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.faceDarts_insertLeaf
+
+/-- info: 'MonoidProduct.Graph.RotationSystem.exists_fan_aux' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.exists_fan_aux
+
+/--
+info: 'MonoidProduct.Graph.RotationSystem.fan_exists_faceWalk_eq_startAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.RotationSystem.fan_exists_faceWalk_eq_startAt
+
+/--
+info: 'MonoidProduct.Graph.exists_isSpherical_attachVertex_faceWalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.exists_isSpherical_attachVertex_faceWalk
+
+/--
+info: 'MonoidProduct.Graph.isPlanar_attachVertex_of_subset_faceWalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.isPlanar_attachVertex_of_subset_faceWalk
+
 /-! ## Minor-closed and sparse graph classes (Section 6, `sec:graph-certificates`) -/
 
 /-- info: 'MonoidProduct.Graph.restrictTo_adj' does not depend on any axioms -/

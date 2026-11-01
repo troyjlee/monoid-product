@@ -51,6 +51,9 @@ import MonoidProduct.Graph.WagnerContractibleAcceptance
 import MonoidProduct.Graph.RotationSplit
 import MonoidProduct.Graph.RotationFaces
 import MonoidProduct.Graph.RotationFacesAcceptance
+import MonoidProduct.Graph.RotationChord
+import MonoidProduct.Graph.RotationInsert
+import MonoidProduct.Graph.RotationInsertAcceptance
 set_option linter.style.header false
 
 /-!
@@ -81,7 +84,9 @@ neither minor, if each end of an edge has at least two neighbours on a cycle avo
 neighbours of one end lie between two consecutive neighbours of the other end; every
 `3`-connected graph on at least five vertices has an edge whose contraction is `3`-connected; in a
 spherical rotation system of a `2`-connected graph every face is a cycle, and deleting a vertex
-leaves a spherical rotation system with a face through all its neighbours.
+leaves a spherical rotation system with a face through all its neighbours; a chord, a leaf, or a
+new vertex joined to vertices of one face can be inserted keeping the rotation system spherical,
+with the new faces explicit.
 
 Minor-closed classes: graph minors, Mader's theorem, and the linear edge bound of every proper
 minor-closed class, so `b_P = O_P(v)`; outerplanarity (through the apex graph), bounded treewidth

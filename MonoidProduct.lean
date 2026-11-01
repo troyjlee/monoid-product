@@ -124,9 +124,12 @@ import MonoidProduct.Graph.PlanarSubgraphAcceptance
 import MonoidProduct.Graph.Quantum
 import MonoidProduct.Graph.QueryAcceptance
 import MonoidProduct.Graph.QueryModels
+import MonoidProduct.Graph.RotationChord
 import MonoidProduct.Graph.RotationDeletion
 import MonoidProduct.Graph.RotationFaces
 import MonoidProduct.Graph.RotationFacesAcceptance
+import MonoidProduct.Graph.RotationInsert
+import MonoidProduct.Graph.RotationInsertAcceptance
 import MonoidProduct.Graph.RotationPermutation
 import MonoidProduct.Graph.RotationSplit
 import MonoidProduct.Graph.Sparse

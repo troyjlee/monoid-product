@@ -123,6 +123,16 @@
   (`exists_rotationSystem_induce_ne`) with, for a `2`-connected graph, a face
   through all the neighbours of the deleted vertex
   (`exists_induce_ne_faceWalk`).
+- Insertions into faces (`Graph/RotationChord.lean`,
+  `Graph/RotationInsert.lean`): a chord between two corners of one face, with
+  the two new faces read off as lists of darts (`RotationSystem.insertChord`,
+  `faceDarts_insertChord`), keeps a rotation system spherical, so joining two
+  vertices of one face keeps planarity (`isPlanar_sup_edge_of_sameCycle`); a
+  leaf at a corner (`RotationSystem.insertLeaf`); a new vertex joined to
+  vertices of a face without repeated vertices (`attachVertex`), keeping a
+  face through the new vertex and a whole closed interval of the old face
+  (`exists_isSpherical_attachVertex_faceWalk`), and its planarity
+  (`isPlanar_attachVertex_of_subset_faceWalk`).
 - Graph query models (`Graph/QueryModels.lean`, `Graph/Quantum.lean`):
   - edge lists (`qList`), adjacency matrices (`qMatrix`) and valid
     adjacency arrays with public degrees (`qAdj`, `qAdjEdges`);
