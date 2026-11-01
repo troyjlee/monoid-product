@@ -23,7 +23,7 @@ vertex.
   least two marks, every vertex of the cycle lies on the arc between some pair of consecutive marks
   (`exists_isConsecutive_mem_arc`), and on only one such arc (`IsConsecutive.eq_of_mem_arc`).
 * In a cycle of `G`, arcs induce connected subgraphs (`IsCycleList.isConnectedSet_arc`,
-  `IsCycleList.isConnectedSet_closedArc`), and the last vertex of `arc C a b` is adjacent to `b`
+  `IsCycleList.isConnectedSet_closedArc`), and some vertex of `arc C a b` is adjacent to `b`
   (`IsCycleList.exists_mem_arc_adj`).
 -/
 
@@ -448,7 +448,9 @@ theorem IsCycleList.isConnectedSet_closedArc (h : IsCycleList G C) (ha : a ∈ C
   isConnectedSet_of_isChain ((h.isChain_startAt a).take _)
     (List.ne_nil_of_mem (left_mem_closedArc h.1 ha))
 
-/-- **The last vertex of an arc is adjacent to the end of the arc.** -/
+/-- **An arc has a vertex adjacent to its end**: some vertex of `arc C a b` is adjacent to `b`.
+The proof uses the vertex just before `b` along the cycle; the statement does not say which vertex
+it is, since a chord can join `b` to an earlier one. -/
 theorem IsCycleList.exists_mem_arc_adj (h : IsCycleList G C) (ha : a ∈ C) (hb : b ∈ C)
     (hab : a ≠ b) : ∃ x ∈ arc C a b, G.Adj x b := by
   have hpos := cycDist_pos h.1 ha hb hab
