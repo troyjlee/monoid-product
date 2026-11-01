@@ -1,4 +1,5 @@
 import MonoidProduct.Graph.SparseClasses
+import MonoidProduct.Graph.SurfaceExamples
 set_option linter.style.header false
 
 /-!
@@ -21,6 +22,7 @@ The sanity checks cover:
 * the triangle, outerplanar with `3 = 2·3 − 3` edges, and `K₄`, which is not outerplanar;
 * `K_(t+1)` of treewidth at most `t`, and the path `0 − 1 − 2` of treewidth at most `1`;
 * planar graphs of genus `0`, `K₄` among them, and `K₅`, not of Euler genus `0`;
+* `K₇` on the torus: orientable genus at most `1`, but not Euler genus at most `1`;
 * the classes excluding a complete minor, which are proper and minor-closed.
 -/
 
@@ -116,7 +118,7 @@ example [Fintype V] (σ : EmbeddingScheme G) (d : G.Dart) (ε : Bool) (k g : ℕ
       (2 * (componentEdges G c).ncard + 4) - (2 * c.supp.ncard + (σ.orbitsIn c).ncard) ∧
     (EulerGenusLE G k ↔ ∃ σ : EmbeddingScheme G, ∑ᶠ c, σ.twiceEulerGenus c ≤ 2 * k) ∧
     (GenusLE G g ↔ ∃ σ : EmbeddingScheme G, (∀ d, σ.twist d = false) ∧
-      ∑ᶠ c, σ.twiceEulerGenus c ≤ 2 * g) ∧
+      ∑ᶠ c, σ.twiceEulerGenus c ≤ 4 * g) ∧
     (3 ≤ Fintype.card V → EulerGenusLE G k →
       G.edgeSet.ncard ≤ 3 * Fintype.card V - 6 + 3 * k) ∧
     (3 ≤ Fintype.card V → GenusLE G g → G.edgeSet.ncard ≤ 3 * Fintype.card V - 6 + 6 * g) ∧
@@ -213,6 +215,13 @@ have Euler genus `0`. -/
 example : GenusLE (⊤ : SimpleGraph (Fin 4)) 0 ∧ ¬EulerGenusLE (⊤ : SimpleGraph (Fin 5)) 0 ∧
     EulerGenusLE (⊥ : SimpleGraph (Fin 5)) 0 :=
   ⟨genusLE_zero_top_four, not_eulerGenusLE_zero_top_five, eulerGenusLE_zero_bot⟩
+
+/-- **`K₇` on the torus**: an explicit rotation with `14` triangular faces gives orientable
+genus at most `1`, so Euler genus at most `2`; `K₇` does not have Euler genus at most `1`. -/
+example : GenusLE (⊤ : SimpleGraph (Fin 7)) 1 ∧ EulerGenusLE (⊤ : SimpleGraph (Fin 7)) 2 ∧
+    ¬EulerGenusLE (⊤ : SimpleGraph (Fin 7)) 1 ∧ Nat.card k7Rotation.Face = 14 :=
+  ⟨genusLE_one_top_seven, genusLE_one_top_seven.eulerGenusLE, not_eulerGenusLE_one_top_seven,
+    natCard_k7Face⟩
 
 /-- **Excluding `K_t` as a minor** is a proper minor-closed class, so the general theorem
 applies to it. -/

@@ -1194,6 +1194,30 @@ info: 'MonoidProduct.Graph.surfaceEmbedding_strongCertificateSize_le' depends on
 #guard_msgs in
 #print axioms MonoidProduct.Graph.surfaceEmbedding_query_le
 
+/-- info: 'MonoidProduct.Graph.k7_face_face_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.k7_face_face_face
+
+/-- info: 'MonoidProduct.Graph.k7_sameCycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.k7_sameCycle_iff
+
+/-- info: 'MonoidProduct.Graph.natCard_k7Face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.natCard_k7Face
+
+/-- info: 'MonoidProduct.Graph.twiceEulerGenus_k7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.twiceEulerGenus_k7
+
+/-- info: 'MonoidProduct.Graph.genusLE_one_top_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.genusLE_one_top_seven
+
+/-- info: 'MonoidProduct.Graph.not_eulerGenusLE_one_top_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Graph.not_eulerGenusLE_one_top_seven
+
 /-! ## Edge-failure profiles (Section 6, `sec:failure-profiles`) -/
 
 /--

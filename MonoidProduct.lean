@@ -119,6 +119,7 @@ import MonoidProduct.Graph.Sparse
 import MonoidProduct.Graph.SparseClasses
 import MonoidProduct.Graph.SparseClassesAcceptance
 import MonoidProduct.Graph.Surface
+import MonoidProduct.Graph.SurfaceExamples
 import MonoidProduct.Graph.Treewidth
 import MonoidProduct.Graph.TwoColorings
 import MonoidProduct.Graph.VertexAcceptance

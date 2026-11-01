@@ -121,11 +121,13 @@ def EulerGenusLE (k : ℕ) : Prop :=
 
 variable (G) in
 /-- **Orientable genus at most `g`**: an embedding scheme without twisted edges, whose components
-have genera summing to at most `g`; equivalently, an embedding in the orientable surface of
-genus `g`. -/
+have genera summing to at most `g`, that is Euler genera (twice the genera) summing to at most
+`2g`; equivalently, an embedding in the orientable surface of genus `g`.  The sum is of twice
+the Euler genera, hence the bound `4g`. -/
 def GenusLE (g : ℕ) : Prop :=
-  ∃ σ : EmbeddingScheme G, (∀ d, σ.twist d = false) ∧ ∑ᶠ c, σ.twiceEulerGenus c ≤ 2 * g
+  ∃ σ : EmbeddingScheme G, (∀ d, σ.twist d = false) ∧ ∑ᶠ c, σ.twiceEulerGenus c ≤ 4 * g
 
+/-- Orientable genus at most `g` is Euler genus at most `2g`. -/
 theorem GenusLE.eulerGenusLE {g : ℕ} (h : GenusLE G g) : EulerGenusLE G (2 * g) := by
   obtain ⟨σ, -, hσ⟩ := h
   exact ⟨σ, hσ.trans (by omega)⟩

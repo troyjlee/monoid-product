@@ -22,6 +22,7 @@ import MonoidProduct.Graph.VertexReadouts
 import MonoidProduct.Graph.VertexQueries
 import MonoidProduct.Graph.VertexAcceptance
 import MonoidProduct.Graph.Surface
+import MonoidProduct.Graph.SurfaceExamples
 import MonoidProduct.Graph.PlanarIso
 import MonoidProduct.Graph.Outerplanar
 import MonoidProduct.Graph.Treewidth
