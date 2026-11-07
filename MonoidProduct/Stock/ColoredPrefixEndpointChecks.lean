@@ -1,0 +1,6 @@
+import MonoidProduct.Stock.ColoredPrefixEndpoint
+#print axioms MonoidProduct.ColoredInversion.prefixEndpoint_support
+#print axioms MonoidProduct.ColoredInversion.prefixEndpoint_correct
+#print axioms MonoidProduct.ColoredInversion.prefixEndpoint_cost
+#print axioms MonoidProduct.ColoredInversion.prefixEndpoint_rootMoment
+#print axioms MonoidProduct.ColoredInversion.prefixEndpoint_uniform_cost

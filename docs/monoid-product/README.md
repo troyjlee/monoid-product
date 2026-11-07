@@ -156,3 +156,13 @@ and Sunflower.
 
 Copyright © 2026 Troy Lee. Released under the
 [Apache License 2.0](../../LICENSE).
+
+## Uniform height bound for partial translations
+
+`MonoidProduct.FixedHeight.exists_nativeProduct_exp_cubic_positive` proves
+an unconditional `2^{O(k³)} sqrt(n)` bound for full product over arbitrary
+Mₖ letters, using actual finite native quantum circuits. The universal
+constant is independent of k and n. The shifted endpoint covers k=0;
+both cover n=0. All physical induction and quantitative obligations are
+proved. See [the general-height report](../mk-root/FORMALIZATION_STATUS.md)
+and `Dyck/FixedHeight/RootQuery.lean`.

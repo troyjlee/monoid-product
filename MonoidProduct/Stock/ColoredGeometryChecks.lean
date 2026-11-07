@@ -1,0 +1,68 @@
+import MonoidProduct.Stock.ColoredContinuationFamily
+import MonoidProduct.Stock.ColoredPrimaryAverage
+import MonoidProduct.Stock.ColoredContinuationSaving
+import MonoidProduct.Stock.ColoredGeometryAverage
+import MonoidProduct.Stock.ColoredGeometryLoss
+import MonoidProduct.Stock.ColoredFinishBandCorrectness
+import MonoidProduct.Stock.ColoredCachedPrefixCost
+import MonoidProduct.Stock.ColoredCachedPrefixCorrectness
+import MonoidProduct.Stock.ColoredGrowthMoment
+import MonoidProduct.Stock.ColoredLeftWord
+
+/-! Trusted-axiom audits for the colored-inversion geometry and primary subroutines. -/
+#print axioms MonoidProduct.ColoredInversion.subword_potential
+#print axioms MonoidProduct.ColoredInversion.child_potential_le
+#print axioms MonoidProduct.ColoredInversion.average_band_size
+#print axioms MonoidProduct.ColoredInversion.guarded_erasure_cip
+#print axioms MonoidProduct.ColoredInversion.guarded_child_potential_loss
+#print axioms MonoidProduct.ColoredInversion.leftWord_radius_canonical
+#print axioms MonoidProduct.ColoredInversion.leftWord_radius_overshoot
+#print axioms MonoidProduct.ColoredInversion.leftWord_radius_le_bandSize
+#print axioms MonoidProduct.ColoredInversion.psSummaryOnSet_honest
+#print axioms MonoidProduct.ColoredInversion.psSummaryOnSet_success
+#print axioms MonoidProduct.ColoredInversion.psSummaryOnSet_cost
+#print axioms MonoidProduct.ColoredInversion.cachedPrefix_no_undershoot
+#print axioms MonoidProduct.ColoredInversion.cachedPrefix_correct_constant
+#print axioms MonoidProduct.ColoredInversion.cachedPrefix_cost
+#print axioms MonoidProduct.ColoredInversion.rightGrowth_sound
+#print axioms MonoidProduct.ColoredInversion.rightGrowth_failure
+#print axioms MonoidProduct.ColoredInversion.rightGrowth_cost
+#print axioms MonoidProduct.ColoredInversion.rightGrowth_moment
+#print axioms MonoidProduct.ColoredInversion.finishBand_correct
+#print axioms MonoidProduct.ColoredInversion.finishBand_cost
+#print axioms MonoidProduct.ColoredInversion.finishBand_scale_moment
+#print axioms MonoidProduct.ColoredInversion.finishBand_erase_support
+#print axioms MonoidProduct.ColoredInversion.canonicalPrimaryLabel_valid
+#print axioms MonoidProduct.ColoredInversion.primaryAtPivot_correct
+#print axioms MonoidProduct.ColoredInversion.primaryPreparation_valid_mass
+#print axioms MonoidProduct.ColoredInversion.primaryPreparation_cost
+#print axioms MonoidProduct.ColoredInversion.primaryPreparation_scale_moment
+#print axioms MonoidProduct.ColoredInversion.primaryPreparation_cost_cap
+#print axioms MonoidProduct.ColoredInversion.primaryPreparation_erase_support
+#print axioms MonoidProduct.ColoredInversion.profile_base_case
+#print axioms MonoidProduct.ColoredInversion.central_erasure_child_upper
+#print axioms MonoidProduct.ColoredInversion.central_erasure_child_lower
+#print axioms MonoidProduct.ColoredInversion.valid_erasure_potential_loss
+#print axioms MonoidProduct.ColoredInversion.erasurePotentials_sum_le
+#print axioms MonoidProduct.ColoredInversion.weighted_potential_lower
+#print axioms MonoidProduct.ColoredInversion.physicalChildProfile_eq_normalized
+#print axioms MonoidProduct.ColoredInversion.physical_root_mix_eq
+#print axioms MonoidProduct.ColoredInversion.physical_negative_continuation_saving
+#print axioms MonoidProduct.ColoredInversion.physical_positive_continuation_saving
+#print axioms MonoidProduct.ColoredInversion.physical_negative_continuation_crude
+#print axioms MonoidProduct.ColoredInversion.physical_positive_continuation_crude
+#print axioms MonoidProduct.ColoredInversion.ContinuationBudget.small_erasure_saving_physical
+#print axioms MonoidProduct.ColoredInversion.ContinuationBudget.large_erasure_saving_physical
+#print axioms MonoidProduct.ColoredInversion.ContinuationBudget.terminal_saving_physical
+#print axioms MonoidProduct.ColoredInversion.valid_small_erasure_saving
+#print axioms MonoidProduct.ColoredInversion.valid_small_negative_continuation
+#print axioms MonoidProduct.ColoredInversion.valid_small_positive_continuation
+#print axioms MonoidProduct.ColoredInversion.valid_large_erasure_saving
+#print axioms MonoidProduct.ColoredInversion.valid_large_negative_continuation
+#print axioms MonoidProduct.ColoredInversion.valid_large_positive_continuation
+#print axioms MonoidProduct.ColoredInversion.valid_large_single_child_continuation
+#print axioms MonoidProduct.ColoredInversion.terminal_profile_saving
+#print axioms MonoidProduct.ColoredInversion.erasureWeights_pos
+#print axioms MonoidProduct.ColoredInversion.weightedErasureFamily_constraint
+#print axioms MonoidProduct.ColoredInversion.weightedErasureFamily_large_saving
+#print axioms MonoidProduct.ColoredInversion.weightedErasureFamily_expected_load

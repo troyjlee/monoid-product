@@ -5439,3 +5439,1485 @@ info: 'MonoidProduct.Graph.vertexFailureProfile_one_strongCertificateSize' depen
 /-- info: 'MonoidProduct.ags_qQuery_le_paper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.ags_qQuery_le_paper
+
+/-! ## Adaptive separators: unconditional square-root upper bounds -/
+
+-- Generic intermediate interfaces retain their explicit hypotheses.
+-- SquareRootUpperBound discharges them with the concrete separator construction.
+
+/-- info: 'MonoidProduct.Infix.Purification.geometricKernel_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.Purification.geometricKernel_posSemidef
+
+/-- info: 'MonoidProduct.Infix.Purification.purify_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.Purification.purify_labels
+
+/-- info: 'MonoidProduct.Infix.Purification.exists_purified_label_vectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.Purification.exists_purified_label_vectors
+
+/-- info: 'MonoidProduct.Infix.Purification.exists_kernel_vectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.Purification.exists_kernel_vectors
+
+/-- info: 'MonoidProduct.Infix.QueryGram.filteredSum_eq_one_sub_final_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.QueryGram.filteredSum_eq_one_sub_final_gram
+
+/-- info: 'MonoidProduct.Infix.QueryGram.loads_eq_twice_activeMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.QueryGram.loads_eq_twice_activeMass
+
+/-- info: 'MonoidProduct.Infix.hasDual_of_separator_grams' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.hasDual_of_separator_grams
+
+/-- info: 'MonoidProduct.Infix.inf_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.inf_split
+
+/-- info: 'MonoidProduct.Infix.SeparatorLabel.common_valid_of_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.SeparatorLabel.common_valid_of_opposite
+
+/-- info: 'MonoidProduct.Infix.dominated_sqrt_distance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.dominated_sqrt_distance_le
+
+/-- info: 'MonoidProduct.Infix.valid_progress_mass_le_conditioned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.valid_progress_mass_le_conditioned
+
+/-- info: 'MonoidProduct.Infix.separatorScale_negative_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.separatorScale_negative_pair_bound
+
+/-- info: 'MonoidProduct.Infix.separatorProfile_bound_of_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.separatorProfile_bound_of_recurrence
+
+/-- info: 'MonoidProduct.Infix.A2_qQuery_sqrt_sandwich_of_infix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.A2_qQuery_sqrt_sandwich_of_infix
+
+/-- info: 'MonoidProduct.Infix.B2_qQuery_sqrt_sandwich_of_infix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.B2_qQuery_sqrt_sandwich_of_infix
+
+/-! ### Native primitives, recursive construction, and unconditional endpoints -/
+
+/-- info: 'MonoidProduct.Infix.CappedQuery.preparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.CappedQuery.preparation
+
+/-- info: 'MonoidProduct.Infix.CappedQueryStopped.Preparation.firstOf_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.CappedQueryStopped.Preparation.firstOf_cost
+
+/-- info: 'MonoidProduct.Infix.CappedQueryStopped.Preparation.bind_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.CappedQueryStopped.Preparation.bind_cost
+
+/-- info: 'MonoidProduct.Infix.CappedQueryStopped.Preparation.gram_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.CappedQueryStopped.Preparation.gram_data
+
+/-- info: 'MonoidProduct.Infix.VerifiedSearch.verified_search_guarantees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.VerifiedSearch.verified_search_guarantees
+
+/-- info: 'MonoidProduct.Infix.VerifiedSearch.Indexed.indexedSearch_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.VerifiedSearch.Indexed.indexedSearch_cap
+
+/-- info: 'MonoidProduct.Infix.SuccessorSearch.minimum_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.SuccessorSearch.minimum_guarantees
+
+/-- info: 'MonoidProduct.Infix.SuccessorWindows.successor_cost_of_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.SuccessorWindows.successor_cost_of_exists
+
+/-- info: 'MonoidProduct.Infix.SuccessorWindows.successor_reward_of_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.SuccessorWindows.successor_reward_of_exists
+
+/-- info: 'MonoidProduct.Infix.lowInv_scan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.lowInv_scan
+
+/-- info: 'MonoidProduct.Infix.hasDual_labelValid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.hasDual_labelValid
+
+/-- info: 'MonoidProduct.Infix.SeparatorRanks.central_successor_progress' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.SeparatorRanks.central_successor_progress
+
+/-- info: 'MonoidProduct.Infix.MarkedEnumeration.collect_empty_failure_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.MarkedEnumeration.collect_empty_failure_le
+
+/-- info: 'MonoidProduct.Infix.splitFamily_constraint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.splitFamily_constraint
+
+/-- info: 'MonoidProduct.Infix.splitFamily_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.splitFamily_profile
+
+/-- info: 'MonoidProduct.Infix.hasDual_inf_sqrt_of_separatorData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.hasDual_inf_sqrt_of_separatorData
+
+/-- info: 'MonoidProduct.Infix.separatorData_of_preparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.separatorData_of_preparation
+
+/-- info: 'MonoidProduct.Infix.ConcreteSeparator.procedure_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.ConcreteSeparator.procedure_budget
+
+/-- info: 'MonoidProduct.Infix.ConcreteSeparatorProgress.procedure_progress' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.ConcreteSeparatorProgress.procedure_progress
+
+/-- info: 'MonoidProduct.Infix.ConcreteSeparatorProgress.procedure_success' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.ConcreteSeparatorProgress.procedure_success
+
+/-- info: 'MonoidProduct.Infix.concrete_separator_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.concrete_separator_bounds
+
+/-- info: 'MonoidProduct.Infix.hasDual_inf_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.hasDual_inf_sqrt
+
+/-- info: 'MonoidProduct.Infix.A2_qQuery_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.A2_qQuery_sqrt
+
+/-- info: 'MonoidProduct.Infix.B2_qQuery_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.B2_qQuery_sqrt
+
+/-- info: 'MonoidProduct.Infix.A2_qQuery_sqrt_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.A2_qQuery_sqrt_sandwich
+
+/-- info: 'MonoidProduct.Infix.B2_qQuery_sqrt_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.B2_qQuery_sqrt_sandwich
+
+/-- info: 'MonoidProduct.Infix.A2_qQuery_isBigO_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.A2_qQuery_isBigO_sqrt
+
+/-- info: 'MonoidProduct.Infix.B2_qQuery_isBigO_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Infix.B2_qQuery_isBigO_sqrt
+
+
+/-! ## Colored-inversion stock proof: checked components -/
+
+/-- info: 'MonoidProduct.ColoredInversion.guarded_erasure_cip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.guarded_erasure_cip
+
+/-- info: 'MonoidProduct.ColoredInversion.subword_potential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.subword_potential
+
+/-- info: 'MonoidProduct.ColoredInversion.child_potential_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.child_potential_le
+
+/-- info: 'MonoidProduct.ColoredInversion.guarded_child_potential_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.guarded_child_potential_loss
+
+/-- info: 'MonoidProduct.ColoredInversion.canonical_outcome' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.canonical_outcome
+
+/-- info: 'MonoidProduct.ColoredInversion.average_band_size' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.average_band_size
+
+/-- info: 'MonoidProduct.ColoredInversion.StochasticWeights.reciprocal_weight_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.StochasticWeights.reciprocal_weight_bound
+
+/-- info: 'MonoidProduct.ColoredInversion.StochasticWeights.deterministic_weight_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.StochasticWeights.deterministic_weight_bound
+
+/-- info: 'MonoidProduct.ColoredInversion.ContinuationBudget.small_erasure_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.ContinuationBudget.small_erasure_saving
+
+/-- info: 'MonoidProduct.ColoredInversion.ContinuationBudget.large_erasure_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.ContinuationBudget.large_erasure_saving
+
+/-- info: 'MonoidProduct.ColoredInversion.RadiusSchedule.sum_sqrt_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.RadiusSchedule.sum_sqrt_point
+
+/-- info: 'MonoidProduct.Stock.PreparationOutput.hasDual_of_valid_preparation_arbitrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.PreparationOutput.hasDual_of_valid_preparation_arbitrary
+
+/-- info: 'MonoidProduct.Stock.ThresholdReduction.threshold_hasDual_of_finite_cip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.ThresholdReduction.threshold_hasDual_of_finite_cip
+
+/-- info: 'MonoidProduct.Stock.Optimization.maximumWithIndex_queryCounts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.maximumWithIndex_queryCounts
+
+/-- info: 'MonoidProduct.Stock.Chan.expected_recordCalls_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Chan.expected_recordCalls_le
+
+/-- info: 'MonoidProduct.Stock.Chan.branchingHarmonic_256_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Chan.branchingHarmonic_256_lt
+
+/-- info: 'MonoidProduct.Stock.Chan.Machine.run_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Chan.Machine.run_cost_le
+
+/-- info: 'MonoidProduct.Stock.Chan.Reference.honest_capped_success' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Chan.Reference.honest_capped_success
+
+/-- info: 'MonoidProduct.ColoredInversion.hasDual_CIP_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.hasDual_CIP_sqrt
+
+/-- info: 'MonoidProduct.ColoredInversion.coloredFamily_profile_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.coloredFamily_profile_exists
+
+/-- info: 'MonoidProduct.ColoredInversion.coloredSeparatorData_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.coloredSeparatorData_exists
+
+/-- info: 'MonoidProduct.ColoredInversion.augmentedPreparation_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.augmentedPreparation_cost
+
+/-- info: 'MonoidProduct.ColoredInversion.hasDual_primaryValid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.hasDual_primaryValid
+
+/-- info: 'MonoidProduct.ColoredInversion.erasureSamples_mean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.erasureSamples_mean
+
+/-- info: 'MonoidProduct.ColoredInversion.erasureSamples_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.erasureSamples_second_moment
+
+/-- info: 'MonoidProduct.ColoredInversion.weightedErasureFamily_expected_load' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.weightedErasureFamily_expected_load
+
+/-- info: 'MonoidProduct.ColoredInversion.CIP_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.CIP_queryCounts
+
+/-- info: 'MonoidProduct.ColoredInversion.CIP_qQuery_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.CIP_qQuery_sqrt
+
+/-- info: 'MonoidProduct.ColoredInversion.CIP_qQuery_isBigO_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.CIP_qQuery_isBigO_sqrt
+
+/-- info: 'MonoidProduct.Stock.Optimization.exactStock_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.exactStock_queryCounts
+
+/-- info: 'MonoidProduct.Stock.Optimization.exactStock_qQuery_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.exactStock_qQuery_le
+
+/-- info: 'MonoidProduct.Stock.Optimization.exactStockOutput_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.exactStockOutput_attained
+
+/-- info: 'MonoidProduct.Stock.Optimization.gain_le_exactStockOutput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.gain_le_exactStockOutput
+
+/-- info: 'MonoidProduct.Stock.Optimization.finiteCIPBound_coloredSqrtConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.finiteCIPBound_coloredSqrtConstant
+
+/-- info: 'MonoidProduct.Stock.Optimization.canonicalStock_hasDual_of_cip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.canonicalStock_hasDual_of_cip
+
+/-- info: 'MonoidProduct.Stock.Optimization.optionalStock_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.optionalStock_queryCounts
+
+/-- info: 'MonoidProduct.Stock.Optimization.optionalStock_qQuery_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.optionalStock_qQuery_le
+
+/-- info: 'MonoidProduct.Stock.Optimization.optionalStockOutput_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.optionalStockOutput_gain
+
+/-- info: 'MonoidProduct.Stock.Optimization.optionalStockOutput_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.optionalStockOutput_optimal
+
+/-- info: 'MonoidProduct.Stock.Optimization.optionalStockOutput_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.optionalStockOutput_some
+
+/-- info: 'MonoidProduct.Stock.Optimization.exactStock_qQuery_isBigO_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.exactStock_qQuery_isBigO_sqrt
+
+/-- info: 'MonoidProduct.Stock.Optimization.optionalStock_qQuery_isBigO_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Stock.Optimization.optionalStock_qQuery_isBigO_sqrt
+
+/-- info: 'MonoidProduct.ColoredInversion.extremumRecord_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.extremumRecord_hasDual
+
+/-- info: 'MonoidProduct.ColoredInversion.witness_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witness_split
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessOutput_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessOutput_valid
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessOutput_some_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessOutput_some_sound
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessOutput_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessOutput_none_iff
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessDescriptor_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessDescriptor_hasDual
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessTranscript_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessTranscript_hasDual
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessCanonical_some_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessCanonical_some_sound
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessCanonical_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessCanonical_none_iff
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessCanonical_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessCanonical_hasDual
+
+/-- info: 'MonoidProduct.ColoredInversion.exists_verifiedWitnessAlgorithm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.exists_verifiedWitnessAlgorithm
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessPreparation_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_cost
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessPreparation_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_correct
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessPreparation_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_verified
+
+/-- info: 'MonoidProduct.ColoredInversion.witnessPreparation_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_negative
+
+/-- info: 'MonoidProduct.ColoredInversion.witness_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witness_queryCounts
+
+/-- info: 'MonoidProduct.ColoredInversion.witness_qQuery_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.witness_qQuery_le
+
+/-- info: 'MonoidProduct.ColoredInversion.exists_oneSidedWitnessAlgorithm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.ColoredInversion.exists_oneSidedWitnessAlgorithm
+
+
+/-! ## Unconditional M₂ square-root product bound -/
+
+/-- info: 'MonoidProduct.M2.exists_inputwiseBooleanGram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_inputwiseBooleanGram
+
+/-- info: 'MonoidProduct.M2.boundaryPredicate_physical_reset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.boundaryPredicate_physical_reset
+
+/-- info: 'MonoidProduct.M2.boundarySplitFamily_constraint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.boundarySplitFamily_constraint
+
+/-- info: 'MonoidProduct.M2.exists_volumeSensitiveFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_volumeSensitiveFamily
+
+/-- info: 'MonoidProduct.M2.exists_stratifiedDetectorFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_stratifiedDetectorFamily
+
+/-- info: 'MonoidProduct.M2.eligibleFinder_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.eligibleFinder_correct
+
+/-- info: 'MonoidProduct.M2.eligibleFinderSpec_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.eligibleFinderSpec_valid
+
+/-- info: 'MonoidProduct.M2.eligibleFinder_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.eligibleFinder_work_bound
+
+/-- info: 'MonoidProduct.M2.stratifiedEligibleFinder_work_sqrt_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.stratifiedEligibleFinder_work_sqrt_div
+
+/-- info: 'MonoidProduct.M2.stratifiedScalePreparation_cost_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.stratifiedScalePreparation_cost_envelope
+
+/-- info: 'MonoidProduct.M2.stratifiedScalePreparation_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.stratifiedScalePreparation_good
+
+/-- info: 'MonoidProduct.M2.stratifiedIsolationFinder_central_constant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.stratifiedIsolationFinder_central_constant
+
+/-- info: 'MonoidProduct.M2.rootResetPreparation_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.rootResetPreparation_good
+
+/-- info: 'MonoidProduct.M2.rootResetPreparation_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.rootResetPreparation_valid
+
+/-- info: 'MonoidProduct.M2.exists_resetOutputValidityGram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_resetOutputValidityGram
+
+/-- info: 'MonoidProduct.M2.rootResetPreparation_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.rootResetPreparation_budget
+
+/-- info: 'MonoidProduct.M2.exists_rootResetPreparation_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_rootResetPreparation_budget
+
+/-- info: 'MonoidProduct.M2.exists_rootSeparatorGramData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_rootSeparatorGramData
+
+/-- info: 'MonoidProduct.M2.exists_hasDual_boundary_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_hasDual_boundary_sqrt
+
+/-- info: 'MonoidProduct.M2.exists_hasDual_lazyZero_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.exists_hasDual_lazyZero_sqrt
+
+/-- info: 'MonoidProduct.M2.hasDual_lazyZero_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.hasDual_lazyZero_sqrt
+
+/-- info: 'MonoidProduct.M2.product_hasDual_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.product_hasDual_sqrt
+
+/-- info: 'MonoidProduct.M2.product_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.product_queryCounts
+
+/-- info: 'MonoidProduct.M2.product_qQuery_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.product_qQuery_sqrt
+
+/-- info: 'MonoidProduct.M2.product_qQuery_isBigO_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M2.product_qQuery_isBigO_sqrt
+
+/-- info: 'MonoidProduct.FixedHeight.code_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.code_product
+
+/-- info: 'MonoidProduct.FixedHeight.zeroProfile_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.zeroProfile_injective
+
+/-- info: 'MonoidProduct.FixedHeight.event_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.event_order
+
+/-- info: 'MonoidProduct.FixedHeight.isEvent_restrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.isEvent_restrict_iff
+
+/-- info: 'MonoidProduct.FixedHeight.crossingStarts_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.crossingStarts_card_le
+
+/-- info: 'MonoidProduct.FixedHeight.eventVolume_le_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventVolume_le_length
+
+/-- info: 'MonoidProduct.FixedHeight.lowerEventVolume_children_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.lowerEventVolume_children_le
+
+/-- info: 'MonoidProduct.FixedHeight.opposite_event_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.opposite_event_split
+
+/-- info: 'MonoidProduct.FixedHeight.last_event_end' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.last_event_end
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.exists_closedVolumeSensitivePhysicalFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.exists_closedVolumeSensitivePhysicalFamily
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.exists_concreteEligiblePromiseCircuits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.exists_concreteEligiblePromiseCircuits
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.exists_concreteEligibleDyadicSystems' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.exists_concreteEligibleDyadicSystems
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.exists_eventOnePromiseCircuits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.exists_eventOnePromiseCircuits
+
+/-- info: 'MonoidProduct.FixedHeight.physicalProduct_two_zero_iff_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.physicalProduct_two_zero_iff_event
+
+/-- info: 'MonoidProduct.FixedHeight.isEvent_two_iff_minimalZeroHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.isEvent_two_iff_minimalZeroHull
+
+/-- info: 'MonoidProduct.FixedHeight.event_two_product_singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.event_two_product_singleton
+
+/-- info: 'MonoidProduct.FixedHeight.physicalProduct_three_of_no_event_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.physicalProduct_three_of_no_event_two
+
+/-- info: 'MonoidProduct.FixedHeight.purify_labels_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.purify_labels_pointwise
+
+/-- info: 'MonoidProduct.FixedHeight.purified_good_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.purified_good_mass
+
+/-- info: 'MonoidProduct.FixedHeight.countProfile_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.countProfile_close
+
+/-- info: 'MonoidProduct.FixedHeight.multiplicityContinuation_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.multiplicityContinuation_good
+
+/-- info: 'MonoidProduct.FixedHeight.volumeMixture_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.volumeMixture_cost
+
+/-- info: 'MonoidProduct.FixedHeight.budget_average_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.budget_average_cost
+
+/-- info: 'MonoidProduct.M3.hasDual_lazyZero_sqrt_of_separatorData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M3.hasDual_lazyZero_sqrt_of_separatorData
+
+/-- info: 'MonoidProduct.M3.product_qQuery_isBigO_sqrt_of_lazyZero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M3.product_qQuery_isBigO_sqrt_of_lazyZero
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierThinning.density_thin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierThinning.density_thin
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierThinning.eventCount_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierThinning.eventCount_average
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierThinning.lowerEventVolume_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierThinning.lowerEventVolume_average
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierThinning.event_central_low_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierThinning.event_central_low_volume
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_cost_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_cost_log
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_good_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_good_nonzero
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_first_no_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_first_no_log
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierDetectorStage.boundedScalePreparation_empty
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinder_valid_pair_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinder_valid_pair_mass
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinder_negative_none' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinder_negative_none
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinder_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinder_cost
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinder_output' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinder_output
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinder_pair_hasDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinder_pair_hasDual
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinder_work' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinder_work
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.cappedFinderSpec_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.cappedFinderSpec_first
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSearch_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSearch_correct
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSearch_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSearch_cost
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSearchSpec_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSearchSpec_pair
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSearchSpec_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSearchSpec_zero
+
+/-- info: 'MonoidProduct.FixedHeight.consecutive_event_in_cappedWindow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.consecutive_event_in_cappedWindow
+
+/-- info: 'MonoidProduct.FixedHeight.last_event_cappedWindow_full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.last_event_cappedWindow_full
+
+/-- info: 'MonoidProduct.FixedHeight.eventTwoPairValid_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventTwoPairValid_queryCounts
+
+/-- info: 'MonoidProduct.FixedHeight.eventTwoEndValid_queryCounts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventTwoEndValid_queryCounts
+
+/-- info: 'MonoidProduct.FixedHeight.eventHullLabel_outputValid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventHullLabel_outputValid
+
+/-- info: 'MonoidProduct.FixedHeight.lift_split_geometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.lift_split_geometry
+
+/-- info: 'MonoidProduct.FixedHeight.lift_end_geometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.lift_end_geometry
+
+/-- info: 'MonoidProduct.FixedHeight.exists_eligibleLiftProfileFamily_of_rawData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_eligibleLiftProfileFamily_of_rawData
+
+/-- info: 'MonoidProduct.FixedHeight.exists_eligibleLiftVolumeMultiplicityFamily_of_prepData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_eligibleLiftVolumeMultiplicityFamily_of_prepData
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleLiftParameters.ofBudget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleLiftParameters.ofBudget
+
+/-- info: 'MonoidProduct.FixedHeight.exists_liftTargetCircuit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_liftTargetCircuit
+
+/-- info: 'MonoidProduct.FixedHeight.preparationCharge_bind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.preparationCharge_bind
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleLiftRawData.ofPreparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleLiftRawData.ofPreparation
+
+/-- info: 'MonoidProduct.FixedHeight.volume_good_funds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.volume_good_funds
+
+/-- info: 'MonoidProduct.FixedHeight.dense_good_funds_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.dense_good_funds_root
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSuccessor_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSuccessor_correct
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSuccessorSpec_valid_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSuccessorSpec_valid_original
+
+/-- info: 'MonoidProduct.FixedHeight.eventOneSuccessor_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eventOneSuccessor_charge
+
+/-- info: 'MonoidProduct.FixedHeight.exists_liftOneNonemptyValidityGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_liftOneNonemptyValidityGram
+
+/-- info: 'MonoidProduct.FixedHeight.exists_emptyOneValidityGram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_emptyOneValidityGram
+
+/-- info: 'MonoidProduct.FixedHeight.exists_emptyOneVerifier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_emptyOneVerifier
+
+/-- info: 'MonoidProduct.FixedHeight.boundedScalePreparation_falseEmpty_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.boundedScalePreparation_falseEmpty_charge
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.preparation_central_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.preparation_central_constant
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.pivotSampler_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.pivotSampler_good
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.pivotSampler_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.pivotSampler_cost
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_progress_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_progress_probability
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.exists_finalValidityGrams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.exists_finalValidityGrams
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_charge_positive_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_charge_positive_log
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_empty_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_empty_probability
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.prepEventMass_good_source_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.prepEventMass_good_source_zero
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_charge_with_original_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_charge_with_original_empty
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_progress_probability_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.sampler_progress_probability_zero
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneDenseFallback.eventCount_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneDenseFallback.eventCount_mask
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneDenseFallback.lowerEventVolume_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneDenseFallback.lowerEventVolume_mask
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneDenseFallback.progress_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneDenseFallback.progress_original
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneDenseFallback.sampler_progress_probability_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneDenseFallback.sampler_progress_probability_all
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneDenseFallback.sampler_weighted_charge_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneDenseFallback.sampler_weighted_charge_positive
+
+/-- info: 'MonoidProduct.FixedHeight.volumeBudgetDepth_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.volumeBudgetDepth_covers
+
+/-- info: 'MonoidProduct.FixedHeight.volumeBudgetDepth_log' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.volumeBudgetDepth_log
+
+/-- info: 'MonoidProduct.FixedHeight.adequate_volume_budget_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.adequate_volume_budget_weight
+
+/-- info: 'MonoidProduct.FixedHeight.volumeScale_dyadic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.volumeScale_dyadic_le
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.volumeSampler_progress_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.volumeSampler_progress_probability
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.volumeSampler_charge_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.volumeSampler_charge_positive
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_progress_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_progress_bounds
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_charge_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_charge_positive
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_funded_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_funded_positive
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleLiftRawData.emptyCarrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleLiftRawData.emptyCarrier
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_funded_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleOneIsolation.augmentedSampler_funded_zero
+
+/-- info: 'MonoidProduct.FixedHeight.exists_eligibleTwoRawData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_eligibleTwoRawData
+
+/-- info: 'MonoidProduct.FixedHeight.exists_eligibleTwoFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_eligibleTwoFamily
+
+/-- info: 'MonoidProduct.FixedHeight.exists_eligibleTwoNativeFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_eligibleTwoNativeFamily
+
+/-- info: 'MonoidProduct.FixedHeight.eligibleTwoNativeFamily_exponent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.eligibleTwoNativeFamily_exponent
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.rightmostFinder_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.rightmostFinder_correct
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.rightmostFinder_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.rightmostFinder_cost
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.rightmostFinderSpec_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.rightmostFinderSpec_zero_iff
+
+/-- info: 'MonoidProduct.FixedHeight.CarrierBase.rightmostFinderSpec_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.CarrierBase.rightmostFinderSpec_last
+
+/-- info: 'MonoidProduct.FixedHeight.exists_concreteEligibleTwoDyadicSystems' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_concreteEligibleTwoDyadicSystems
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.preparation_cost_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.preparation_cost_uniform
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.preparation_no_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.preparation_no_envelope
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.first_stage_no' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.first_stage_no
+
+/-- info: 'MonoidProduct.FixedHeight.twoScale_log_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.twoScale_log_sum_le
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.boundedScalePreparation_cost_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.boundedScalePreparation_cost_envelope
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.boundedScalePreparation_good_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.boundedScalePreparation_good_nonzero
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.boundedScalePreparation_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.boundedScalePreparation_empty
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.denseScalePreparation_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.denseScalePreparation_cost
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.denseScalePreparation_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.denseScalePreparation_good
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinder_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinder_correct
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinder_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinder_cost
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinderSpec_none_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinderSpec_none_iff
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinderSpec_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinderSpec_first
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinder_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoFinder.physicalFinder_span
+
+/-- info: 'MonoidProduct.FixedHeight.exists_m3SeparatorGramData_of_preparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_m3SeparatorGramData_of_preparation
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalHulls_dense_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalHulls_dense_charge
+
+/-- info: 'MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.scale_stop_log_weight_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.EligibleTwoPhysicalStage.scale_stop_log_weight_sum
+
+/-- info: 'MonoidProduct.M3.exists_nativeProduct_sqrt_of_separatorData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M3.exists_nativeProduct_sqrt_of_separatorData
+
+/-- info: 'MonoidProduct.FixedHeight.m3RootPreparation_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3RootPreparation_charge
+
+/-- info: 'MonoidProduct.FixedHeight.m3RootPreparation_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3RootPreparation_good
+
+/-- info: 'MonoidProduct.FixedHeight.m3RootPreparation_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3RootPreparation_valid
+
+/-- info: 'MonoidProduct.M3.product_hasDual_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M3.product_hasDual_sqrt
+
+/-- info: 'MonoidProduct.M3.product_qQuery_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.M3.product_qQuery_sqrt
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalValidity_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalValidity_hasDual
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalValidity_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalValidity_sound
+
+/-- info: 'MonoidProduct.FixedHeight.exists_m3FinalValidityGrams' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_m3FinalValidityGrams
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSamplerHistory_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSamplerHistory_prob
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampler_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampler_prob
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampler_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampler_cost
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampler_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampler_charge
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampler_terminal_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampler_terminal_prob
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalTerminal_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalTerminal_correct
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalTerminal_good_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalTerminal_good_mass
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampler_good_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampler_good_mass
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampledHullHistory_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampledHullHistory_event
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampledHulls_isolation_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampledHulls_isolation_probability
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampledHulls_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampledHulls_span
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampledHulls_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampledHulls_cost
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampledHulls_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampledHulls_charge
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalHull_child_rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalHull_child_rank_bounds
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalHull_central_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalHull_central_good
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalSampledHulls_central_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalSampledHulls_central_constant
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalHullParameters_density' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalHullParameters_density
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalFinish_good_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalFinish_good_scale
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalConcreteSampler_good_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalConcreteSampler_good_positive
+
+/-- info: 'MonoidProduct.FixedHeight.m3FinalConcreteSampler_good_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.m3FinalConcreteSampler_good_zero
+
+/-! ## Uniform cubic-exponential height bound for full partial translations -/
+
+
+/-- info: 'MonoidProduct.FixedHeight.exists_heightData_exp_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_heightData_exp_cubic
+
+/-- info: 'MonoidProduct.FixedHeight.exists_nativeProduct_exp_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_nativeProduct_exp_cubic
+
+/-- info: 'MonoidProduct.FixedHeight.exists_nativeProduct_exp_cubic_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_nativeProduct_exp_cubic_positive
+
+/-- info: 'MonoidProduct.FixedHeight.product_qQuery_exp_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.product_qQuery_exp_cubic
+
+/-- info: 'MonoidProduct.FixedHeight.product_qQuery_isBigO_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.product_qQuery_isBigO_sqrt
+
+/-- info: 'MonoidProduct.FixedHeight.exists_heightData_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_heightData_all
+
+/-- info: 'MonoidProduct.FixedHeight.HeightData.nextEligible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.HeightData.nextEligible
+
+/-- info: 'MonoidProduct.FixedHeight.HeightData.step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.HeightData.step
+
+/-- info: 'MonoidProduct.FixedHeight.exists_heightStepCoefficient_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_heightStepCoefficient_bound
+
+/-- info: 'MonoidProduct.FixedHeight.heightStepCoefficient_actual_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.heightStepCoefficient_actual_dyadic
+
+/-- info: 'MonoidProduct.FixedHeight.heightRawCoefficient_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.heightRawCoefficient_dyadic
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.exists_rawData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.exists_rawData
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.funding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.funding
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.nonempty_work' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.nonempty_work
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.empty_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.empty_positive
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.empty_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralAugmented.RawInputs.empty_zero
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralTerminal.product_hasDual_from_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralTerminal.product_hasDual_from_lower
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralTerminal.exists_nativeProduct_from_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralTerminal.exists_nativeProduct_from_lower
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralTerminal.exists_productResources_from_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralTerminal.exists_productResources_from_lower
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralTerminal.LowerProductDual.exists_nativeProduct_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralTerminal.LowerProductDual.exists_nativeProduct_cubic
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinish.sampler_charge_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinish.sampler_charge_profile
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinish.sampler_charge_dense_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinish.sampler_charge_dense_profile
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinish.sampler_progress_all_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinish.sampler_progress_all_counts
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralIsolation.pivotSampler_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralIsolation.pivotSampler_good
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralIsolation.pivotSampler_cost_from_duals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralIsolation.pivotSampler_cost_from_duals
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinder.extremal_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinder.extremal_correct
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinder.extremal_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinder.extremal_cost
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinder.extremalSpec_none_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinder.extremalSpec_none_iff
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralFinder.extremalSpec_some_extremal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralFinder.extremalSpec_some_extremal
+
+/-- info: 'MonoidProduct.FixedHeight.physicalProduct_q_zero_iff_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.physicalProduct_q_zero_iff_event
+
+/-- info: 'MonoidProduct.FixedHeight.isEvent_q_iff_minimalZeroHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.isEvent_q_iff_minimalZeroHull
+
+/-- info: 'MonoidProduct.FixedHeight.event_q_product_singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.event_q_product_singleton
+
+/-- info: 'MonoidProduct.FixedHeight.exists_generalBaseDetector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.exists_generalBaseDetector
+
+/-- info: 'MonoidProduct.FixedHeight.GeneralCarrier.thin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.GeneralCarrier.thin
+
+/-- info: 'MonoidProduct.FixedHeight.heightIterateCoefficient_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.FixedHeight.heightIterateCoefficient_cubic

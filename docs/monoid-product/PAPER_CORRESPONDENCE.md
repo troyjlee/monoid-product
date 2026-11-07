@@ -345,3 +345,251 @@ Some statements are formalized in a slightly different form:
 - Several intermediate lemmas of Section 4 and Section 10 are stated for
   adversary duals (`HasDual`); the query forms follow from the library's
   conversions.
+
+
+## Adaptive separators in `constant.tex` Section 3.5
+
+The new square-root clean-infix proof (`thm:infix-sqrt`, `lem:infix-purify`,
+`lem:infix-separator`, `cor:AB`) is fully formalized. The main entry point is
+`Infix/SquareRootUpperBound.lean`: `hasDual_inf_sqrt`,
+`A2_qQuery_sqrt`, `B2_qQuery_sqrt`, the corresponding unconditional
+`_sqrt_sandwich` theorems, and both `_isBigO_sqrt` statements.
+
+The proof supplies native verified marked/minimum search, finite
+retained-history preparation factors with stopped expected costs, exact
+probability-weighted validity purification, explicitly constructed child
+factors, and strong induction with the input-sensitive potential. Final
+native quantum algorithms follow from the existing uniform dual extraction.
+
+Two equivalent simplifications are proved rather than assumed: one uniform
+marked pivot suffices instead of a fixed-size median sample, and a scan with
+at most `2M` state changes implements the low-count terminal solver. Physical
+positions are zero-based. The full constants, theorem map, and semantic
+correspondence are in [Adaptive-separator formalization](ADAPTIVE_SEPARATOR_STATUS.md).
+
+
+## Colored-inversion and stock square-root manuscript
+
+The separate source is stored at
+`docs/stock-root/colored_inversion_stock_root_proof.tex`.
+The unconditional colored-inversion decision theorem is fully formalized:
+`ColoredRecursion.hasDual_CIP_sqrt`, followed by native
+`ColoredQuantumUpperBound.CIP_queryCounts`, `CIP_qQuery_sqrt`, and
+`CIP_qQuery_isBigO_sqrt` (all in namespace `MonoidProduct.ColoredInversion`).
+
+- Sections 2 and 5: `ColoredValidity*`, `ColoredAugmentedPreparation`, and
+  `ColoredPurification` construct exact label-validity duals, the actual
+  finite preparation, and inputwise PSD purification. Conditional auxiliary
+  laws are proved unchanged; the primary distribution need not be preserved.
+- Section 3: `ColoredGeometry*` proves canonical bands, guarded erasure,
+  physical child restrictions, and exact `2d sqrt(L)` potential loss.
+  The average-band bound uses the harmless constant 2 instead of 3/2.
+- Sections 4–5: `ColoredExtrema*`, `ColoredSummary*`, `ColoredPartialSummary*`,
+  `ColoredCachedPrefix*`, `ColoredPrefixGrowth*`, `ColoredLeft*`, and
+  `ColoredPrimary*` build authentic quantum summaries and actual two-sided
+  band search, with success, all-error support, and expected-load budgets.
+- Sections 4 and 6: `Radius*`, `StochasticWeights`, `StochasticContinuation`,
+  and `ColoredAuxiliary*` prove the actual radius-sampling moments and
+  reciprocal OR-weight estimate, without a concentration assumption.
+- Section 7: `ColoredChildren`, `ColoredContinuation*`, and `ColoredRecursion`
+  construct the finite physically embedded child vectors, prove exact
+  shared-label cancellation and profile saving, and close strong induction
+  with all preparation obligations discharged. No recursive family premise
+  remains in the exported decision theorem.
+- Section 8: `ThresholdReduction` proves constant physical-query transfer
+  even for arbitrary-precision ordered numerical prices. `Chan*` and
+  `Optimization*` implement the concrete capped optimizer, native threshold
+  and crossover primitives, strict-record expectation, ideal first-error
+  coupling, padding, nonpositive preprocessing, and exact pair tie-breaking.
+  `OptimizationRoot.exactStock_queryCounts` proves the unconditional native
+  exact-value-plus-attaining-pair endpoint; `exactStock_qQuery_le` is its
+  one-third-error corollary. `exactStockOutput_attained` and
+  `gain_le_exactStockOutput` certify its semantics. No CIP or optimizer
+  hypothesis remains. Optional-no-trade native algorithms and explicit
+  exact/optional Big-O wrappers are also exported in `OptimizationRoot`.
+- The witness part of Section 7 is formalized in `ColoredWitness*` through
+  a retained canonical recursive transcript and native two-query physical
+  verification. `witness_queryCounts` and `witness_qQuery_le` prove its
+  square-root bound; `exists_oneSidedWitnessAlgorithm` certifies no false
+  pair, exact rejection of negative inputs, and at least 15/16 witness
+  success on positive inputs.
+
+The current theorem map and verification status are in
+[`FORMALIZATION_STATUS.md`](../stock-root/FORMALIZATION_STATUS.md).
+
+
+## Stratified M₂ square-root proof
+
+The separate candidate, refinement, and transfer target are preserved in
+`docs/m2-root/`. The unconditional result is formalized in
+`Dyck/M2/RootUpperBound.lean`, namespace `MonoidProduct.M2`:
+`product_hasDual_sqrt`, `product_queryCounts`, `product_qQuery_sqrt`, and
+`product_qQuery_isBigO_sqrt`. The theorem concerns the full product of
+arbitrary elements of `DyckNF 2`, not merely zero testing or atomic words.
+
+- Candidate Sections 2–3: `InputwiseExactification`, `Eligible*Preparation*`,
+  `EligibleRecursion*`, and `EligibleFamilyConcrete` prove the exact
+  volume-sensitive dual, including total ZERO validity and public child scales.
+- Sections 4–6: `StratifiedMask*`, `StratifiedPhysical*`, `EligibleThreshold*`,
+  `FirstNo*`, and `StratifiedScale*` construct actual native promise detectors
+  and the finite scale-estimation procedure, with all-input cost accounting.
+- Sections 7–8: `EligibleFinder*`, `StratifiedIsolation*`, `PhysicalPadding`,
+  and `ResetPadding` prove the shrinking physical finder, explicit crossing
+  check, unconditional fresh-mask work average, isolation, signed labels,
+  and constant-probability central reset progress.
+- Section 9 and the refinement: `RootResetPreparation`, `ResetOutputValidity`,
+  `RootResetBudget`, and `RootResetGram` discharge every local preparation and
+  probability-weighted exact-validity obligation, including erroneous outputs.
+- The transfer target: `ProfileEnvelope`, `BoundaryFamilyChildren`, and
+  `BoundaryRecursion` construct physical child factors and close strong
+  induction with a bounded potential. The refinement's signed-label correction
+  is built into the exact boundary identity.
+- Full product recovery: `Algebra` and `LazyReduction` prove the four-letter
+  local encoding, nine singleton-context tests, and constant simulation cost.
+  Native query extraction in `RootUpperBound` gives an attained 1/16-error
+  algorithm with a literal worst-case square-root cap, including length zero.
+
+The proof uses a proved eighth-power envelope, a Chebyshev tail, and a direct
+fourth-root average estimate in place of the source's stronger intermediate
+bounds. None changes the final O(√n) conclusion. The complete theorem map,
+model scope, source hashes, and verification policy are in
+[`M₂ formalization status`](../m2-root/FORMALIZATION_STATUS.md).
+
+
+## M₃ fixed-height square-root theorem
+
+The separate conditional fixed-height proof is preserved in `docs/m3-root/`.
+Its height-three full-product consequence is now unconditional in
+`Dyck/M3/RootQuery.lean`, namespace `MonoidProduct.M3`:
+`exists_nativeProduct_sqrt`, `product_hasDual_sqrt`, and
+`product_qQuery_sqrt`. The arbitrary-eligibility E₁ base that was provisional
+in the source is proved, and all E₁→E₂ and final-sampler obligations are
+discharged.
+
+The native endpoint supplies finite circuits over arbitrary `DyckNF 3`
+letters with success probability at least 2/3 and a fixed deterministic
+C√n query count on every input, including length zero. It does not assert
+gate-efficient construction, a bound on workspace or total computation,
+or an all-height formalization. The final headlines have no extra
+semantic, probability, oracle, preparation, or dual hypotheses and use
+only the standard classical Lean axioms.
+
+### Physical base, event semantics, and recursive factors
+
+`FixedHeight/EligibleBase*` discharges the provisional eligible-first-event
+base for arbitrary E⊆P, retaining noneligible blockers. `EligibleBaseDetector*`
+constructs actual native promise circuits and stopped schedules. `Events`,
+`EventGeometry`, `EventCrossing`, `EventVolume`, `EventSplit`, and `EventEnd`
+formalize physical event and volume invariants. `EventSemantics*` identifies
+level-two events with endpoint-minimal M₂-zero hulls and proves their signed
+M₃ singleton maps, 0→3 or 3→0.
+
+`PointwisePurification` proves the exact shared inputwise probability
+denominator. `PowerProfiles` and `MultiplicityProfiles` prove continuation
+savings for general positive exponents. `Algebra`, `AtomicEncoding`, and
+`ProductRecovery` prove the rank-one boundary identity, fixed-width physical
+encoding, and sixteen singleton-context full-product tests.
+`M3/BoundaryFamily*` and `M3/BoundaryRecursion` implement the finite physical
+child factors and strong induction from local separator data, now supplied
+unconditionally by `FixedHeight.exists_m3SeparatorGramData`.
+
+### Unconditional eligible-level-two closure
+
+`EligibleOneSampler*` formalizes actual fresh isolation, source-successor
+calls, total final validity factors, and their all-input charge.
+`EligibleOneVolumeMixture*`, `EligibleOneDenseFallback*`, and
+`EligibleOneAugmented*` build one actual sparse/dense preparation with
+unchanged eligibility and the original EMPTY verifier. Both positive-source
+and source-zero funding are proved; the true EMPTY mass is normalized once.
+
+`EligibleLiftChildren*` and `EligibleLiftRecursion*` implement the one-family
+child construction and well-founded physical-length/eligibility induction.
+`EligibleLiftMeasured` constructs the Gram matrices from measured histories.
+`EligibleTwoRawConstruction`, `EligibleTwoFamily`, and `EligibleTwoNative`
+discharge all local preparation and cost premises. The same physical dual
+has density exponent 1/4 and multiplicity exponent 1/8, with public factor
+(log₂ b + 1)². Its positive promise imposes no volume restriction, and its
+native circuit caps hold on every input.
+
+### Operational final M₃ sampler and bounded-count terminal
+
+`EligibleTwoFinderPhysical*` constructs the actual shrinking capped physical
+finder, with measured correctness, exact semantics, and an unconditional
+fourth-root work cap. `EligibleTwoFinderSupport` bounds every supported
+reported hull's span. `EligibleTwoPhysicalStage*`, `EligibleTwoScale*`, and
+`EligibleTwoStopWeights` construct the finite first-NO estimator and bound
+its full stopping law, including erroneous early stops. Its dense-host
+cost has a reciprocal-1/32-power event-count envelope.
+
+`EventTwoSearch*` implements canonical first level-two event search through
+cached first-zero-prefix and last-zero-suffix searches using the completed
+M₂ product algorithm. `M3BoundedTerminal*` enumerates at most a fixed number
+of events, continues after START to retain overlaps, and lifts event-free
+M₂ products to M₃. The actual terminal and its total validity verifier have
+root-length cost for each fixed count cutoff. No M₃ oracle is used.
+
+`M3FinalSampler*` constructs the actual retained-history final preparation.
+Fresh masks use factor 1024·2^i and volume multiplier 2^30; only the first NO
+invokes the bounded-count terminal. `M3FinalValidity` gives exact total
+signed-hull and terminal validity factors, including erroneous outputs.
+`M3FinalSamplerProgress` proves the central-hull three-quarters child-count
+bound. `M3FinalSamplerProbability.m3FinalConcreteSampler_good` proves actual
+mass at least 1/5,000,000 for simultaneous exact validity and recursive
+progress; zero-event mass is at least 9/10.
+
+### Unconditional root assembly
+
+`M3FinalHullCost`, `M3FinalHullScale`, and `M3RawCost` prove the full actual
+preparation charge, retaining the probability weights of all error paths.
+`M3MeasuredSeparator` constructs exact physical-query factors and purifies
+valid labels. `M3RootPreparation` discharges every premise with cutoff 512,
+count exponent 1/32, and useful mass 1/5,000,000.
+`M3/RootQuery` closes the boundary recursion and transfers the result through
+ten-letter local encoding and sixteen singleton-context tests to arbitrary
+M₃ products, followed by finite native circuit extraction.
+
+The proof uses deliberately loose constants, an eighth-power E₂
+multiplicity profile, and a 1/32 final count envelope; these retain the
+unconditional O(√n) conclusion. The full project build passed all 9817 jobs,
+including `MonoidProductChecks`. The final headline standard-axiom audits
+and export check also passed. Verification details are recorded in
+[`M₃ formalization status`](../m3-root/FORMALIZATION_STATUS.md), together with
+the source checksum and complete model scope.
+
+## General-height cubic-exponential full-product bound
+
+The quantitative fixed-height construction is now formalized unconditionally
+in `Dyck/FixedHeight/RootQuery.lean`, not only as a scalar recurrence or a
+conditional interface. In namespace `MonoidProduct.FixedHeight`:
+
+- `exists_nativeProduct_exp_cubic_positive` gives actual finite native
+  Mₖ-product circuits, for every k≥1 and n, with success at least 2/3 and a
+  deterministic `2^(C*k³) sqrt(n)` cap for one universal C.
+- `exists_nativeProduct_exp_cubic` includes k=0 with `(k+1)³`.
+- `product_qQuery_exp_cubic` and `product_qQuery_isBigO_sqrt` give the native
+  query-complexity and fixed-height asymptotic corollaries.
+
+The complete actual induction is `GeneralHeightInduction.exists_heightData_all`.
+`GeneralAugmented.RawInputs.exists_rawData` discharges the eligible step's
+physical sampler, cost, useful mass, and total-validity obligations.
+`GeneralProductTransferRoot` discharges the next full-product step. Both
+use only retained lower-level data; no higher product or hidden event oracle
+is assumed. The arbitrary-eligibility base is constructed separately from
+the full M₂ theorem.
+
+`GeneralHeightCoefficientFinal.heightStepCoefficient_actual_dyadic` bounds
+the actual implementation multiplier by `2^(18496*(h+(t+1)²))`.
+`GeneralHeightIterateBound` pays the horizon-dependent base once and sums
+these losses to a cubic exponent. The final universal C includes the
+absolute base, so 18496 should not be read as the final prefactor.
+
+Differences from the quantitative prose: Lean uses the existing width
+`3*k+1` atomic encoding and proved second-moment stopping tails rather than
+assuming the prose's Chernoff estimates. Both suffice for the stated rate.
+The actual native algorithms have fixed worst-case query counts, even though
+intermediate measured preparations are charged by expected active queries.
+No gate-efficiency, practical constant, or optimal dependence on k is asserted.
+
+The whole 9973-job build, 35 new permanent headline axiom guards and
+887-module export check pass. See [the general-height verification report](../mk-root/FORMALIZATION_STATUS.md) for the complete construction map and
+source checksum. Earlier M₂ and M₃ specializations remain unchanged.

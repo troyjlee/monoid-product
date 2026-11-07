@@ -16,6 +16,13 @@ hypotheses, constants, or scope.
 
 ## Main results
 
+The library also proves the unconditional full-product bound
+`2^{O(k³)} sqrt(n)` for the partial-translation monoids Mₖ. The final theorem
+constructs finite native quantum circuits with success at least 2/3 and a
+fixed worst-case query cap for arbitrary monoid letters. See
+[`Dyck/FixedHeight/RootQuery.lean`](MonoidProduct/Dyck/FixedHeight/RootQuery.lean)
+and the [general-height verification report](docs/mk-root/FORMALIZATION_STATUS.md).
+
 The *product breadth* `β` of a semigroup is the smallest bound such that
 every input word has a subsequence of at most `β` letters with the same
 product.
@@ -61,6 +68,44 @@ product.
 
 All names are in the `MonoidProduct` namespace, and every `O(·)` is an
 explicit constant in Lean.
+
+## Adaptive-separator square-root bounds
+
+The new proof in `constant.tex` Section 3.5 is fully formalized in
+[`Infix/SquareRootUpperBound.lean`](MonoidProduct/Infix/SquareRootUpperBound.lean).
+It exports unconditional `hasDual_inf_sqrt`, `A2_qQuery_sqrt`, and
+`B2_qQuery_sqrt`, explicit Big-O statements, and matching square-root
+sandwiches. All separator and recursion prerequisites are discharged,
+including length zero; there are no new axioms or `sorry` proofs.
+See the [proof map and constants](docs/monoid-product/ADAPTIVE_SEPARATOR_STATUS.md).
+
+## Colored inversion and exact stock optimization
+
+[`Stock/ColoredQuantumUpperBound.lean`](MonoidProduct/Stock/ColoredQuantumUpperBound.lean)
+proves the unconditional alphabet-uniform O(√n) full-value quantum decision
+bound for colored inversions, with an actual attained native query count.
+[`Stock/ColoredWitness.lean`](MonoidProduct/Stock/ColoredWitness.lean) returns
+a genuine inversion witness with the same asymptotic cap and no false pairs.
+[`Stock/OptimizationRoot.lean`](MonoidProduct/Stock/OptimizationRoot.lean)
+proves the exact maximum later-minus-earlier gain and an attaining strict pair
+in O(√n) native queries for every length at least two. The constants are
+absolute and independent of price magnitude and precision. Concrete band
+search, stochastic weights, exact purification, recursive child factors,
+Chan optimization, error coupling, padding and negative-profit preprocessing
+are all supplied rather than assumed. See the
+[formalization status and proof map](docs/stock-root/FORMALIZATION_STATUS.md).
+
+## M₂ square-root product bound
+
+[`Dyck/M2/RootUpperBound.lean`](MonoidProduct/Dyck/M2/RootUpperBound.lean)
+proves the unconditional O(√n) quantum query upper bound for full product over
+arbitrary letters of the fifteen-element monoid M₂. The endpoints
+`M2.product_queryCounts`, `M2.product_qQuery_sqrt`, and
+`M2.product_qQuery_isBigO_sqrt` include length zero. The attained algorithm has
+error at most 1/16 and a literal worst-case square-root query cap.
+Stratified detectors, scale estimation, the physical reset finder, all-error
+validity costs, purification, and exact boundary recursion are fully proved.
+See the [formalization status and proof map](docs/m2-root/FORMALIZATION_STATUS.md).
 
 ## Dependencies
 

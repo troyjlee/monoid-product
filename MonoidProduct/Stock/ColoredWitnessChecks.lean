@@ -1,0 +1,21 @@
+import MonoidProduct.Stock.ColoredWitness
+
+/-! Trusted-axiom audits for unconditional canonical and one-sided witness search. -/
+#print axioms MonoidProduct.ColoredInversion.extremumRecord_hasDual
+#print axioms MonoidProduct.ColoredInversion.witness_split
+#print axioms MonoidProduct.ColoredInversion.witnessOutput_valid
+#print axioms MonoidProduct.ColoredInversion.witnessOutput_some_sound
+#print axioms MonoidProduct.ColoredInversion.witnessOutput_none_iff
+#print axioms MonoidProduct.ColoredInversion.witnessDescriptor_hasDual
+#print axioms MonoidProduct.ColoredInversion.witnessTranscript_hasDual
+#print axioms MonoidProduct.ColoredInversion.witnessCanonical_some_sound
+#print axioms MonoidProduct.ColoredInversion.witnessCanonical_none_iff
+#print axioms MonoidProduct.ColoredInversion.witnessCanonical_hasDual
+#print axioms MonoidProduct.ColoredInversion.exists_verifiedWitnessAlgorithm
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_cost
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_correct
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_verified
+#print axioms MonoidProduct.ColoredInversion.witnessPreparation_negative
+#print axioms MonoidProduct.ColoredInversion.witness_queryCounts
+#print axioms MonoidProduct.ColoredInversion.witness_qQuery_le
+#print axioms MonoidProduct.ColoredInversion.exists_oneSidedWitnessAlgorithm

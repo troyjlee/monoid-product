@@ -1,5 +1,86 @@
 # Changelog
 
+## Unreleased
+
+- Completed the unconditional general-height `2^{O(k³)} sqrt(n)` full-product
+  quantum query bound in `Dyck/FixedHeight/RootQuery`. The theorem supplies
+  actual finite native circuits over arbitrary Mₖ letters, with success at
+  least 2/3 and a fixed worst-case query count. It includes all positive
+  heights, and a shifted bound includes height zero and empty inputs.
+  The physical eligible/product induction, all sampler/validity obligations,
+  and growth of the actual implementation coefficients are proved. The
+  full 9973-job build, 35 permanent headline axiom guards and 887-module
+  export check pass. No new axioms or sorry proofs. See
+  `docs/mk-root/FORMALIZATION_STATUS.md` for the model and coefficient scope.
+
+- Completed the unconditional O(√n) full-product quantum query upper bound
+  for arbitrary M₃ letters in `Dyck/M3/RootQuery`. The final theorem supplies
+  finite native circuits with success probability at least 2/3 and a fixed
+  worst-case C√n query count, including length zero. All eligible-dual,
+  event-semantic, actual sampler, total-validity, and recursion obligations
+  are discharged. Headline axiom audits use only the standard classical
+  Lean axioms. The full 9817-job build, permanent axiom guards, and module
+  export check pass. This is a query-complexity theorem, not a gate-efficient
+  implementation or an all-height formalization. See
+  `docs/m3-root/FORMALIZATION_STATUS.md`.
+  The operational proof includes the capped level-two physical finder,
+  finite E₂ scale estimator, cached M₂-based event search,
+  overlap-preserving bounded-count terminal, total physical validity
+  factors, all-history charges, and constant measured recursive progress.
+
+- Completed unconditional arbitrary-eligibility E₂ asymmetric physical duals
+  and native promise circuits, including source-zero normalization and empty
+  carriers. The construction includes the actual fresh-isolation/successor
+  sampler, shared original EMPTY verifier, public-volume mixture,
+  same-eligibility dense fallback, and all-input raw-charge/progress funding.
+  No local preparation or dual premise remains in the E₂ endpoint.
+
+- Added verified M₃ prerequisites: the strengthened arbitrary-carrier E₁
+  dual and native promise detectors; carrier-preserving eligible recursion;
+  recursive physical-event geometry and start-based successor cap geometry;
+  level-two event/M₂-product semantics and signed M₃ rank-one hulls;
+  pointwise purification with a shared cost/progress denominator;
+  arbitrary-exponent continuation profiles; and fixed-width full-product
+  recovery through sixteen singleton-context tests. The actual final
+  sampler now discharges the boundary recursion's local separator-data
+  premise, including all erroneous measured histories.
+
+- Completed the unconditional O(√n) native quantum query upper bound for
+  full product over arbitrary M₂ letters in `Dyck/M2/RootUpperBound`.
+  Includes actual stratified detectors and scale estimation, a physical
+  shrinking reset finder, all-input query and erroneous-output validity
+  budgets, signed reset purification, concrete boundary recursion, and
+  constant-overhead arbitrary-letter reduction. Attained algorithms have
+  error at most 1/16 and a literal worst-case square-root cap; one-third-error
+  and Big-O endpoints are also proved. No preparation or dual premise
+  remains. See `docs/m2-root/FORMALIZATION_STATUS.md`.
+
+- Completed the unconditional colored-inversion O(√n) full-value quantum
+  decision bound. Includes genuine capped band/radius preparations, exact
+  validity duals, inputwise purification with preserved conditional sample
+  laws, stochastic reciprocal weights, physical child families, and strong
+  length induction. Native attained query-count and Big-O statements are
+  exported in `Stock/ColoredQuantumUpperBound`. All prerequisites are
+  discharged, with only standard classical Lean axioms. Also completed the
+  unconditional exact-stock value-plus-attaining-pair theorem in
+  `Stock/OptimizationRoot`, including native capped Chan calls, error coupling,
+  padding, negative-profit handling, and canonical witness extraction.
+  Optional-no-trade and explicit stock Big-O corollaries are proved with the
+  same native query cap. `Stock/ColoredWitness` completes native witness
+  extraction, with two physical verification queries and no false pairs
+  on any error branch.
+  See `docs/stock-root/FORMALIZATION_STATUS.md`.
+
+- Completed the unconditional adaptive-separator O(√n) quantum query upper
+  bounds for clean infix, A₂¹, and B₂¹ from `constant.tex` Section 3.5.
+  Includes native verified search, finite retained-history expected-cost
+  factors, probability-weighted validity purification, concrete recursive
+  child factors, and the input-sensitive potential. Explicit Big-O and
+  square-root sandwich theorems are exported in `Infix/SquareRootUpperBound`.
+  All prerequisites are discharged; no axioms or `sorry` proofs were added.
+  Constants are explicit and deliberately loose. See
+  `docs/monoid-product/ADAPTIVE_SEPARATOR_STATUS.md` for the full proof map.
+
 ## 0.2.0
 
 - Strong certificates (`MonoidProduct.Certificates`, the paper's Section
