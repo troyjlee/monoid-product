@@ -1,0 +1,69 @@
+import MonoidProduct.Tropical.PaidNonBaseContinuation
+
+set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
+
+/-! Actual non-base local data for the pure-width-four promised recursion. -/
+namespace MonoidProduct.DyadicNode.PaidNonBaseRecursion
+open QuantumQueryComplexity Tropical Tropical.NeighborLocalAlgorithm
+open Tropical.NeighborORContinuation Tropical.ExactHistory PaidNonBaseData
+variable {S X : Type} [Fintype S] [DecidableEq S] [Fintype X] [DecidableEq X] {L : ℕ}
+    {letter : S → TMat 4} (hL : ∀ a, IsPure (letter a))
+    (read : X → Fin (2 ^ L) → S) (τ : ℝ)
+    (h : ∀ x, 0 < hullCount (Saturated letter (read x) τ))
+    (u : State) (hu : 16 < rank u)
+
+open Classical in
+/-- The actual paid programs instantiate every promised-recursion obligation.
+Primary labels alone select smaller original children; auxiliary labels only
+set positive reciprocal weights. The continuation estimate holds for every
+bounded smaller-child vector family, without assuming its feasibility. -/
+noncomputable def localData (q : DyadicNode L)
+    (hq : ∀ x, WindowHullSearch.Last (Saturated letter (read x) τ) 0 (2 ^ L) q) :
+    NeighborORPromised.LocalData
+      (R := PublicCellSeeds.Seed (rank u) × PublicCellSeeds.Seed (rank u))
+      (P := Primary hL read τ h u hu q) (A := Auxiliary hL read τ h u hu q)
+      read (PaidShortBase.valid hL read τ h) (PaidShortBase.target hL read τ h q)
+      rank (PaidShortBase.profile hL read τ h) u := by
+  refine NeighborPromisedSeeds.localData read (PaidShortBase.valid hL read τ h)
+    (PaidShortBase.target hL read τ h q) rank (PaidShortBase.profile hL read τ h) u
+    (PublicCellSeeds.weight _) (PublicCellSeeds.weight _)
+    (PublicCellSeeds.weight_nonneg _) (PublicCellSeeds.weight_nonneg _)
+    (PublicCellSeeds.weight_sum _) (PublicCellSeeds.weight_sum _)
+    (FiniteRange.primaryLabel (primary hL read τ h u hu q))
+    (FiniteRange.auxiliaryLabel (auxiliary hL read τ h u hu q))
+    (fun _ => branch hL read τ h u hu q)
+    (fun _ => smaller hL read τ h u hu q)
+    (branch_valid hL read τ h u hu q)
+    (terminal hL read τ h u hu q hq)
+    (decomposition hL read τ h u hu q hq)
+    (fun _ _ a b => PaidSharedWeights.weights u.1 (rank u) a.val.1.1.1 b.val)
+    (fun _ _ a b => PaidSharedWeights.weights_pos u.1 (rank u) a.val.1.1.1 b.val)
+    (PaidFullPreparation.primaryCost (host hL read τ h u hu) hu le_rfl)
+    (PaidCentralDiscovery.auxiliaryCost (host hL read τ h u hu) hu le_rfl)
+    (history hL read τ h u hu q hq)
+    (fun _ x => PaidRecursionBudget.coefficient *
+      PaidShortBase.potential hL read τ h u x.val / (rank u : ℝ) / 10)
+    (preparation hL read τ h u hu) ?_
+  intro child hchild r x
+  exact PaidNonBaseContinuation.continuation hL read τ h u hu q hq child hchild r x
+
+include hu in
+open Classical in
+/-- Finite seed and label types may vary with the parent state, as required
+by promised rank induction. No local factor or continuation obligation remains. -/
+theorem exists_localData (q : DyadicNode L)
+    (hq : ∀ x, WindowHullSearch.Last (Saturated letter (read x) τ) 0 (2 ^ L) q) :
+    ∃ (R P A : Type) (_ : Fintype R) (_ : Fintype P) (_ : DecidableEq P)
+      (_ : Fintype A) (_ : DecidableEq A),
+      Nonempty (NeighborORPromised.LocalData (R := R) (P := P) (A := A)
+        read (PaidShortBase.valid hL read τ h) (PaidShortBase.target hL read τ h q)
+        rank (PaidShortBase.profile hL read τ h) u) :=
+  ⟨PublicCellSeeds.Seed (rank u) × PublicCellSeeds.Seed (rank u),
+    Primary hL read τ h u hu q, Auxiliary hL read τ h u hu q,
+    inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    ⟨localData hL read τ h u hu q hq⟩⟩
+
+end MonoidProduct.DyadicNode.PaidNonBaseRecursion

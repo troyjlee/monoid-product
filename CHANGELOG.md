@@ -2,6 +2,245 @@
 
 ## Unreleased
 
+- Completed the unconditional qualitative `O(C^k sqrt(n))` query upper bound
+  for full arbitrary unitriangular tropical matrix products, at every dimension
+  and length, on every finite alphabet and finite original-input promise.
+- Constructed the arbitrary-width paid threshold recursion, complete canonical
+  output/readout induction and explicit universal exponential cost recurrence.
+- Proved the exact `2^k` state-chain reduction, additive dependent-family clean
+  factors and final native query extraction, including small/empty dimensions
+  and empty words. The sharper batched coefficient remains separate.
+- Added complete exact axiom guards, regressions, source audit and verification
+  evidence in `audit-evidence/2026-11-11-general-exponential-width-query/`.
+
+Earlier entries below describe intermediate milestones before this closure.
+
+- Proved the arbitrary-width pure-product transition formula and generic
+  lexicographic perturbation/paid original-record recovery.
+- Generalized the actual capped scalar optimizer and cleanup to explicit
+  proper-product/strict-threshold inputs, preserving the unresolved threshold
+  construction rather than assuming a higher-width recurrence.
+- Added width-parametric retained tile/gap/hull payloads, total block validation
+  with predecessor-inclusive own-mass bounds, and stored path-table lifting
+  from genuine previous-width record decoders.
+
+- Constructed the actual 256-way native scalar optimizer for pure four-state
+  products, including fresh random orders, bottom-aware strict tests,
+  amplification, record accounting and an honest worst-case query cap.
+- Purified scalar outputs with exact threshold-only validity factors and removed
+  identity padding, proving unconditional square-root bounds for exact scalar
+  values and full pure four-state matrix values at every length.
+- Constructed complete canonical pure four-state output by public finite tie
+  perturbation, with earliest original positions, three paid raw-record reads,
+  exact witness semantics, and an explicitly charged final output mask.
+- Generalized proper-entry determination and retained smaller-width factors;
+  instantiated concrete pure-five saturation, original-node access and midpoint
+  profiles from the newly proved four-state full-product solver; retained
+  canonical proper pairs use the actual full canonical solver too.
+
+- Completed actual pure-width-four neighbor recursion at every physical rank,
+  including terminal, empty and single-child continuation cases, finite paid
+  histories, original-cut promises and shared reciprocal weights.
+- Composed that recursion on actual paid root fibers and proved unconditional
+  strict top-entry threshold factors at every word length. Identity padding
+  preserves the product and removes dummy query positions without charging them.
+- Proved a homogeneous bounded-error original-oracle threshold query bound
+  `16384 * (2 * 81894400328 * C3) * sqrt(n)`, with exactly zero queries for
+  the empty word and no alphabet-size factor. This is a pure width-four
+  Boolean threshold result; exact full-product values are supplied by the
+  subsequent optimizer above. The higher-width recurrence was still open at that milestone.
+
+- Composed all three actual validated neighbor payloads with gated auxiliary
+  discovery on exact rich-history fibers; proved full expected preparation
+  `409472 C3 P/M`, including repeated calls and each neighbor's own mass.
+- Connected actual paid terminal records to positive termination and exact
+  original child-OR semantics; added complete short-host cell enumeration,
+  coverage, true adjacency and the retained terminal bit.
+- Completed paid root zero/single/multiple classification and whole-word solved
+  tables at `164 C3 sqrt(N)`, retaining a genuine last hull on recursive fibers.
+- Constructed actual promised short-state Boolean factors within the reciprocal
+  budget, including zero rank, an explicit output mask, and interval-independent
+  state potential.
+- Proved original source-block stitching and inherited saturation at general
+  pure width, and identified the width-four whole-word threshold with the
+  actual paid physical-path vertex/neighbor predicate.
+- Added concrete original-cut state promises, finite rich-label ranges, promised
+  rank induction, primary-independent nested seeds, total shared reciprocal
+  weights and an explicit coefficient paying the full local preparation.
+  The complete local dispatch, root threshold query factor and width recurrence
+  remain separate obligations.
+
+- Completed final-block own-mass tables and total rich validation at
+  `72 C3 sqrt(D)` and `336 C3 sqrt(D)`, with predecessor-inclusive support.
+- Added all-block paid descriptor/validation composition at `14672 C3 sqrt(D)`,
+  including final/single sentinel branches; root discovery remains separate.
+- Composed literal full primary discovery with actual gated auxiliary calls,
+  proved the executable gate equals true small erasure, and derived the two-seed
+  expected discovery cost `28 * 14336 * C3 * P/M`. Full payload/termination and
+  recursive semantic assembly, and the general-width recurrence, remain open.
+- Added reciprocal continuation saving with zero-query large-erasure samples;
+  recursive child factors still have explicit inductive profile hypotheses.
+
+- Completed paid unsaturated tile tables and actual original ordered-gap folding,
+  including stored cross-tile positive paths at unchanged `16 C3 sqrt(length)`.
+- Completed represented-block tables and rich canonical shorter-record validation:
+  payload table `40 C3 sqrt(D)`, predecessor-inclusive rich table `272 C3 sqrt(D)`;
+  separate external rich-claim comparison includes one additional output mask.
+- Added complete last-hull/tail context tables, fixed-prefix final tables, and
+  actual-discovery single-block whole-word validity. Final logical-mass bounds
+  remain separate from the proved root-cost constructions.
+- Added actual optional two-child auxiliary histories and derived their child
+  hosts from paid descriptor fibers. Full primary/auxiliary recursive composition
+  and the general-width recurrence remain open.
+
+- Decoded all five proper four-state path records, including original and
+  tile-local boundary vectors, at unchanged paid transcript cost. Added
+  word-independent retained-table concatenation; full gap folding was pending then.
+- Constructed total predecessor/current-hull and gap matrix validation with
+  query-free geometry/support-budget rejection and genuine unknown-block
+  `272 C3 sqrt(D)` profiles, paying the predecessor explicitly.
+- Composed actual pivot/neighbor boundary histories and derived original child
+  hosts from literal paid labels. Full rich payload, auxiliary/recursion assembly
+  and the higher-width query recurrence remain open.
+
+- Extracted genuine positive original four-state hull paths solely from paid
+  shorter records at unchanged cost. Added arbitrary supplied-record chunk
+  concatenation; full gap/block witness propagation remains separate.
+- Constructed represented unknown-block canonical payloads with exact interval
+  matrices and supported `40 C3 sqrt(D)` profiles from intrinsic geometry.
+- Added actual within-host neighbor and public-seed auxiliary boundary calls,
+  including literal paid fibers, true mass readout and expected auxiliary cost.
+- Proved actual vector-load savings for all two-child erasure sizes, single-child
+  and terminal/empty cases. Full correctness-bearing recursion assembly remains.
+
+- Composed paid last-hull discovery, adaptive block lookup and exact capped
+  right context without free globally fixed boundary advice.
+- Added unconditional pure-four canonical shorter tile/hull/gap records, with
+  exact original addresses and capped matrices. Positive-witness extraction
+  remains separate from the proved semantic path-record existence/composition.
+- Constructed input-independent bounded-host cell/central sampling and derived
+  actual auxiliary moments, locator averages and small-erasure saving.
+- Added paid descriptor histories, original physical child semantics, and nested
+  primary/auxiliary LocalData assembly with averaged primary preparation. Full
+  local profile instantiation, all recursion cases and width recurrence remain.
+
+- Proved sentinel-complete physical block correctness and actual adaptive
+  doubling: full trace `1792 sqrt(D)`, supported pure-four boundary profile
+  `14336 C3 sqrt(D)` for the true block mass, with retained last context explicit.
+- Constructed paid pure-four last-hull and exact capped right-context matrices
+  at `288 C3 sqrt(N)`, with original-interval, saturation and positivity proofs.
+- Connected fixed-original-host geometry to genuine integer cell fibers and
+  moments, and added support-preserving public-seed history composition.
+- Added conditional natural-rank neighbor-OR induction constructing recursive
+  child factors, with explicit local-history and scalar-ledger obligations.
+  Canonical records, full local instantiation and the width recurrence remain open.
+
+- Proved total validated gap matrices with exact original-order public-cover
+  multiplication and preserved cross-tile positive paths. Cost `64 C sqrt(W)`
+  uses previous-width products; pure-four cost `64 C3 sqrt(W)` is unconditional.
+- Added actual two-sided locator rounds and interior physical-neighbor
+  correctness, with supported pure-four cost `896 C3 sqrt(W)`. Adaptive
+  composition now preserves actual selected-trace support. Sentinel/doubling and capped right-context access are now supplied by the
+  subsequent modules above; complete witness interfaces remain open.
+- Constructed genuine finite cell laws, reciprocal-weight budgets and explicit
+  neighbor child/preparation vectors. Preparation Gram identities follow from
+  exact-history factors, including normalized public seeds and terminal fibers.
+  Actual block geometry and conditional recursive OR induction are now proved;
+  the complete local-history instantiation and width induction remain open.
+
+- Completed the unconditional full canonical pure three-state clean base:
+  actual matrix, earliest one- and two-transition witness records, both raw
+  weights and genuine optimal top-path semantics, at an explicit universal
+  `C3 sqrt(n)` cost. A proved tagged-stock encoding handles independent
+  streams, missing edges and ties, with duplicate physical queries charged.
+- Proved actual principal restriction/product identities and supported
+  saturation composition from two smaller full products. The exact original
+  node-address bridge and three-state base now give unconditional four-state
+  node saturation at `4C3 sqrt(m)`.
+- Connected explicit exact-node programs to padded-history clean profiles,
+  with actual trace-load identities and one final mask. Constructed capped
+  first/last midpoint discovery, known-last clipping, and conditional paid
+  access; for pure four-state letters the midpoint profile is unconditional
+  at `448C3 sqrt(W)`. Complete block interfaces, hidden-neighbor OR and the
+  higher-width recurrence remain open.
+
+
+- Constructed the complete ordered physical hull family from intrinsic
+  original-tree minimal hulls, including exact enumeration, separation,
+  hull-free gaps/tail, original source ownership and automatic unit lengths.
+  Connected it to executable finite nearest-boundary and doubling scans;
+  hidden-boundary test implementation remains explicit.
+- Added canonical exact crossing and first/last window searches. Public
+  maximal-cover computation uses no saturation answers. Explicit oracle
+  programs and interpreters prove output/trace correspondence and geometric
+  multiplicity-aware bounds: `10 sqrt(R)` for cuts and `16 sqrt(|W|)` for
+  windows. These do not supply quantum saturation factors.
+- Constructed supported clean factors for canonical width-two full outputs
+  at `16 sqrt(m)` and width-three proper outputs at `32 sqrt(m)`, including
+  exact earliest one-edge witness records. Added separate native error-1/3
+  query bounds via the existing uniform compiler. The top optimizer was completed in the subsequent three-state milestone
+  above; the full exponential-width theorem was still open at that milestone.
+
+
+- Formalized fixed original dyadic hulls, their actual saturation heredity,
+  child characterization and minimal-hull payload identity. Constructed
+  maximal public gap covers with disjointness, coverage and an explicit
+  `8 sqrt(length)` geometric sum. Added crossing-cut chain/locality and
+  first-true child-test correctness with the first-true premise explicit.
+- Proved physical source-block ownership, total logical mass, whole-hull
+  containment and support-length bounds, including the last known context.
+  Capped nearest brackets identify consecutive boundaries; unit hulls give
+  a doubling radius at most four times the containing block mass. The
+  ordered family is supplied, and paid locator/validation factors remain open.
+- Constructed exact-history two-family composition with inputwise selected
+  load profiles and one factor-two output mask, plus normalized finite
+  public-seed averaging. These compose supplied exact local factors; they
+  do not construct the tropical calls or prove the final exponential query
+  theorem. Added boundary, adaptive-branch and seed regressions.
+
+
+- Completed the actual neighboring-block threshold identity in
+  `Tropical/NeighborBlocks.lean`, using `BlockCross` for simultaneous
+  word-level deletion and the all-pairs identity, and `TropicalAdjacent`
+  for finite-threshold tropical cancellation. Strictly saturated actual
+  pure blocks may have different lengths; internal positive flags remain
+  explicit, and adjacency is in the original block order. Added regressions
+  including a positive cross with all individual block tops missing.
+- Formalized full-top capping and its associative multiplication in
+  `Tropical/CappedProduct.lean`, with exact finite-word proper entries,
+  threshold preservation and retained top values. `CappedProductPaths`
+  supplies original-word attaining paths and strict-transition certificates.
+  Regressions cover equality thresholds, negative values, cross-factor
+  paths, and failure when capping an internal rather than extreme entry.
+  Physical hull/locator access and the quantum query theorem remain open.
+
+- Completed the actual-product widest-switching dependency in
+  `Tropical/PureSwitching.lean`: finite/missing-value arithmetic, proper
+  subentry finiteness, top-entry upper bounds, the widest-switch minimum,
+  monotonicity under contiguous pure-word extension, singleton unsaturation,
+  and self-cross/threshold inequalities. `Tropical/PureDeletion.lean`
+  derives the deletion hypotheses from actual widest saturation and applies
+  contextual deletion while retaining its explicit small-top hypothesis.
+  These are algebraic prerequisites; the hidden-access constructions and
+  the `O(C^k sqrt(n))` quantum query theorem remain unfinished.
+
+- Formalized simultaneous contextual deletion `lem:ut-delete` in
+  `Tropical/ContextualDeletion.lean`: deleting the top and all strict
+  interior entries preserves a finite strict-threshold predicate in any
+  pair of unitriangular contexts under the paper's explicit inequalities.
+  Missing entries, negative thresholds and non-extreme endpoints are
+  included. Added regression counterexamples for the necessity of the
+  top-entry and interior-domination premises, plus twelve axiom guards.
+
+- Completed the pure weighted anti-Monge dependency `lem:ut-antimonge`
+  in `Tropical/PureAntiMonge.lean`. Tail swapping at a shared state-time
+  vertex preserves the total weight for arbitrary tropical matrices. The
+  product inequality follows for pure letters, including missing entries,
+  empty words, and weak endpoint order; finite crossed entries force finite
+  uncrossed entries. Added boundary and nonpure-counterexample regressions
+  and five permanent axiom guards. The exponential-width quantum theorem
+  was still open at that milestone; the constructions are completed above.
+
 - Formalized the finite local stream reduction `alg:stream-reduction` of the
   block triangular manuscript as an exact identity on a visible word of
   macroletters (`Tropical/Block/StreamReduction.lean` and its supporting

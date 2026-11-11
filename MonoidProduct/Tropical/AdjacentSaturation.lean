@@ -9,8 +9,9 @@ This is the finite-valued algebra in `constant.tex`, equations `eq:ut-self-cross
 and `eq:ut-neighbor-identity`. It proves that self-saturation reduces every
 ordered positive cross to an adjacent positive cross, with no dependence on the
 number of coordinates. The self-cross inequality is derived from two explicit
-switching/subpath inequalities; this file does not yet prove those inequalities
-for pure tropical matrix products, or the preceding deletion-of-entries lemma.
+switching/subpath inequalities. The actual-product switching inequalities
+and simultaneous contextual deletion are proved separately in `PureSwitching`
+and `ContextualDeletion`. This file supplies the scalar adjacent reduction.
 -/
 
 namespace MonoidProduct.Tropical.AdjacentSaturation
