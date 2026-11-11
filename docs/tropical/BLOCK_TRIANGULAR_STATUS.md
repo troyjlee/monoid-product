@@ -6,8 +6,8 @@ Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PL
 This is a partial formalization. The square-root query theorem
 `main:statement` / `main:block-product` is **not** proved in Lean; the
 algebraic layer, the finite local stream reduction, the factor and source
-contracts, their closure under fixed neighbourhoods (mass inflation) and the
-hidden neighbour OR are. Its
+contracts, their closure under fixed neighbourhoods (mass inflation), the
+hidden neighbour OR and fixed-arity optimization on hidden atoms are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -205,11 +205,38 @@ monoid and specialised to `D = ∏ r, D_r`.
   `exact_reciprocal_bounds`). Subhosts of mass at most `16` are solved by
   locating every tick (`base_family`).
 
+## Proved: optimization on hidden atoms
+
+`MonoidProduct/Tropical/HiddenAtoms/Chan/` (`Optimizer`, `Cuts`, `Hidden`,
+`HiddenMax`) and `NeighborOr/Subhost.lean` (namespace `MonoidProduct.HiddenAtoms`).
+
+- **`opt:chan`** (`Chan.hasProfile_hiddenOpt`, `Chan.qQueryOn_hiddenOpt_le`). An
+  objective `F` on whole-atom subhosts with threshold tests `τ < F` (every `τ`,
+  including `-∞`) of clean cost `K c √|u|`, and a crossing value of cost
+  `K_b c √|u|` with `F u = max (V_cross, F over the cut children)`, has clean cost
+  `200 (K + 2 (K_b + 256)) c √L` and a bounded-error algorithm with the literal
+  query cap `8192 (1 + …)`. The cut children are the whole-atom gaps left by
+  removing the atoms that meet `256` public cut ticks (`cutChildren`, located at
+  cost `256 c √|u|`; atom partition `subStarts_eq_cut_union`).
+- **Route.** The general optimizer `Chan.hasProfile_optimize` works on exact
+  factors: for each public seed (a fresh uniform order of the children at every
+  node) the whole recursive procedure (incumbent the crossing value, a
+  threshold test per child, recursion only on strict improvement) is one exact
+  history, masked once; averaging over seeds bounds the profile by the expected
+  selected cost, and the strict-record expectation (`H₂₅₆/√128 < 1`) bounds that.
+  The manuscript instead runs a native algorithm with bounded-error calls, a
+  first-error coupling and a Markov cap; the native query cap here comes from
+  the uniform extraction theorem applied to the clean bound.
+- **Hidden maximum** (`Chan.hasProfile_hiddenMax`): assuming only the locator,
+  the maximum of any public score over the atoms of the host has clean cost
+  `200 (10^7 + 1536) c √L`, with threshold tests from the hidden neighbour OR on
+  subhosts (`NeighborOr.hasProfile_target_valid`).
+
 ## Remaining obligations
 
-1. Colored inversion and fixed-arity optimization on weighted hidden atoms
-   (`hid:cip`, `opt:chan`, `hid:twostream`), building on the hidden neighbour OR
-   and the erasure recursion; the hidden unitriangular theorem
+1. Colored inversion on weighted hidden atoms and the two-stream encoding
+   (`hid:cip`, `hid:twostream`), building on the hidden neighbour OR, the
+   erasure recursion and hidden-atom optimization; the hidden unitriangular theorem
    `hid:unitriangular`, against the interface above.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface

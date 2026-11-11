@@ -1261,3 +1261,19 @@ Source: `square-root-products-and-optimization.tex`, `hid:neighbor-or` with
 
 Regressions: `Tropical/HiddenAtoms/NeighborOr/Checks.lean` (neighbour OR on
 unit atoms, an edge not counted across a subhost end, the empty subhost).
+
+## Block upper triangular max-plus products: optimization on hidden atoms
+
+Source: `square-root-products-and-optimization.tex`, `opt:chan`. Names in
+`MonoidProduct.HiddenAtoms.Chan` unless stated otherwise.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `opt:chan` | `hasProfile_hiddenOpt`, `qQueryOn_hiddenOpt_le` | Threshold tests `τ < F` (all `τ`, including `-∞`) of cost `K c √|u|` and a crossing value of cost `K_b c √|u|` with `F u = max (V_cross, F over cutChildren)` give clean cost `200 (K + 2(K_b+256)) c √L` and the literal query cap `8192 (1 + …)` at error `1/3`; constants independent of the numerical alphabet. |
+| Cuts and whole-atom children | `cutTick`, `cutTicks`, `cutAtoms`, `cutChildren`, `cutChildren_rank`, `cutChildren_valid`, `cutChildren_length`, `cutChildren_eq_nil`, `subStarts_eq_cut_union`, `disjoint_cutStarts`, `hasProfile_cutChildren` | `256` public cut ticks; removing the atoms that meet them leaves at most `256` whole-atom children of mass `< L/256` (none when `L ≤ 256`); the subhost's atoms are the cut atoms and the children's atoms, disjointly; cost `256 c √L`. |
+| The optimizer (exact-factor route) | `Seed`, `Rec`, `Problem.run`, `Problem.cost`, `run_spec`, `expected_cost_le`, `hasProfile_optimize`, `qQueryOn_optimize_le` | For each public seed (an order of the children at every node, product law), the incumbent procedure is one exact history with profile its selected cost; one output mask per seed; `HasProfile.average`; strict-record expectation `H₂₅₆ < 6.13` with `√(rank w) ≤ √L/11`. Replaces the manuscript's native coupling, first-error and Markov-cap argument; the native cap comes from uniform extraction. |
+| Hidden maximum (instance) | `maxG`, `maxCross`, `test_eq`, `maxG_dec`, `hasProfile_hiddenMax`; `NeighborOr.hasProfile_target_valid` | The maximum of any public score over the host's atoms, assuming only the locator: `200 (10^7 + 1536) c √L`. |
+
+Regressions: `Tropical/HiddenAtoms/Chan/Checks.lean` (the maximum over the
+letters of a word through unit atoms, no cut children for small subhosts, the
+native cap of the hidden maximum).

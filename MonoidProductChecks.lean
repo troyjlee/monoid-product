@@ -20,6 +20,7 @@ import MonoidProduct.Tropical.Block.StreamChecks
 import MonoidProduct.Tropical.HiddenAtoms.InterfaceChecks
 import MonoidProduct.Tropical.HiddenAtoms.InflationChecks
 import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Checks
+import MonoidProduct.Tropical.HiddenAtoms.Chan.Checks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -10856,6 +10857,305 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.target_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.target_empty
+
+
+/-! ## Block upper triangular max-plus products: optimization on hidden atoms -/
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.subStarts_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.subStarts_restrict
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.target_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.target_restrict
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_target_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_target_valid
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.weight_nonneg
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.sum_prod_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.sum_prod_weight
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.sum_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.sum_weight
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.sum_weight_mul_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.sum_weight_mul_apply
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.foldl_max_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.foldl_max_le_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.foldr_max_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.foldr_max_le_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.foldl_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.foldl_val_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.step_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.step_det
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.scan_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.scan_det
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.scan_hasProfile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.scan_hasProfile
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.run_spec
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.scanCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.scanCost_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.sum_mul_scanRec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.sum_mul_scanRec
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.scanRec_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.scanRec_mono
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.scanRec_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.scanRec_const
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Problem.expected_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Problem.expected_cost_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.hasProfile_optimize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.hasProfile_optimize
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.qQueryOn_optimize_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.qQueryOn_optimize_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutTick_zero' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutTick_zero
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.le_cutTick' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.le_cutTick
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutTick_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutTick_mono
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutTick_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutTick_lt
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutTick_succ_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutTick_succ_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.le_cutTick_last' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.le_cutTick_last
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.exists_cutTick_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.exists_cutTick_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.mem_cutTicks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.mem_cutTicks
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.length_cutTicks_le' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.length_cutTicks_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutTicks_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutTicks_mem
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.length_gapsOf_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.length_gapsOf_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.gapsOf_map_range'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.gapsOf_map_range'
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.mem_cutAtoms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.mem_cutAtoms
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.mem_cutChildren' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.mem_cutChildren
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_length
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.lo_le_cutTick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.lo_le_cutTick
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutTick_lt_hi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutTick_lt_hi
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutStart_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutStart_mono
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutStart_lt_cutStop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutStart_lt_cutStop
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.gapAt_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.gapAt_bounds
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.gapAt_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.gapAt_rank
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_valid
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_bounds
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_rank_lt
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_rank
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_eq_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_eq_nil
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_pairwise
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_pairwise_disjoint
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_pairwiseDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_pairwiseDisjoint
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutChildren_nodup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutChildren_nodup
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutStart_not_mem_child' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutStart_not_mem_child
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.mem_subStarts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.mem_subStarts_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.mem_cutStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.mem_cutStarts
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.cutStarts_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.cutStarts_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.subStarts_eq_cut_union' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.subStarts_eq_cut_union
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.disjoint_cutStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.disjoint_cutStarts
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.hasProfile_mapLocate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.hasProfile_mapLocate
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.hasProfile_cutAtoms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.hasProfile_cutAtoms
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.hasProfile_cutChildren' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.hasProfile_cutChildren
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.valid_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.valid_root
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.hasProfile_hiddenOpt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.hasProfile_hiddenOpt
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.qQueryOn_hiddenOpt_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.qQueryOn_hiddenOpt_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.foldr_max_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.foldr_max_eq_sup
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.foldr_map_max_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.foldr_map_max_eq_sup
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.sup_toFinset_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.sup_toFinset_map
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.test_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.test_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.maxG_dec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.maxG_dec
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.hasProfile_hiddenMax' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.hasProfile_hiddenMax
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Checks.unit_hiddenMax' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Checks.unit_hiddenMax
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Checks.cutChildren_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Checks.cutChildren_small
+
+/-- info: 'MonoidProduct.HiddenAtoms.Chan.Checks.qQueryOn_hiddenMax_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Chan.Checks.qQueryOn_hiddenMax_le
 
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/

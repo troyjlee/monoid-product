@@ -241,6 +241,14 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized fixed-arity record optimization `opt:chan` on hidden atoms
+  (`Tropical/HiddenAtoms/Chan/`): threshold tests and a crossing value over the
+  whole-atom gaps between `256` located cut atoms give clean cost `O(c √L)`
+  and a literal native query cap, via an exact-factor optimizer (one exact
+  history per public seed of child orders, a single output mask, averaging
+  over seeds, strict-record expectation). The hidden maximum of any public
+  score is a complete instance assuming only the locator.
+
 - Formalized the hidden neighbour OR `hid:neighbor-or` of the block triangular
   manuscript (`Tropical/HiddenAtoms/NeighborOr/`). On a partition with a
   containing-atom locator of coefficient `c`, the OR of public vertex and

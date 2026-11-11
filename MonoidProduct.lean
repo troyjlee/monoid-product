@@ -548,6 +548,11 @@ import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.History
 import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Ledger
 import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Preparation
 import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Recursion
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Subhost
+import MonoidProduct.Tropical.HiddenAtoms.Chan.Optimizer
+import MonoidProduct.Tropical.HiddenAtoms.Chan.Cuts
+import MonoidProduct.Tropical.HiddenAtoms.Chan.Hidden
+import MonoidProduct.Tropical.HiddenAtoms.Chan.HiddenMax
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator
