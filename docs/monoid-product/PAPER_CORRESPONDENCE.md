@@ -1192,3 +1192,33 @@ identity letters) and `Tropical/Block/GreenChecks.lean` (the Brandt monoid
 `B₂¹`: a regular class that is not closed under multiplication, the endpoint
 table without survival, empty, one-letter and longer gaps, and a faithful
 Boolean representation).
+
+## Block upper triangular max-plus products: exact composition and source contracts
+
+Source: `square-root-products-and-optimization.tex` (cited by LaTeX label).
+These are the factor and source contracts that the block theorem is to be
+assembled from; the query theorem itself is not formalized. Composition
+results are in namespace `MonoidProduct.Tropical.ExactHistory`, the diagonal
+family in `MonoidProduct.BlockTriangular`, and the hidden-atom interface in
+`MonoidProduct.HiddenAtoms` (declarations of `Partition` listed by their short
+names).
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `adv:clean`, `adv:history` with pointwise profiles | `HasProfile`, `HasProfile.comap`, `HasProfile.descriptorCompose`, `profile_transcript`, `profile_output`, `HasProfile.output`, `HasProfile.average`, `profile_publicSeed_output` | Already in `Tropical/ExactHistory.lean` and `ExactHistoryRandom.lean` (exponential-width section above); listed because the block development builds on them. One factorization bounds both loads at every input; histories are retained until one final output mask. |
+| Joint outputs (after `adv:history`) | `HasProfile.pair`, `HasProfile.nonneg` | The loads of the two calls add, at every input; the output types need not be finite. |
+| Shared-query substitution (after `adv:history`) | `substDual`, `substDual_sum_u_sq`, `substDual_sum_v_sq`, `HasProfile.substitute_weighted`, `HasProfile.substitute` | An outer factorization on a promise of derived words and, for each derived record, a factorization on the original positions (supports may overlap). The load at `x` is `∑_p ‖U_{w(x),p}‖² c_p(x)`, hence at most `T(w(x)) · c(x)` for an outer profile `T` and a common inner profile `c`. |
+| Diagonal products with coefficient `A_D` (`alg:section`; supplied in the manuscript by `jt:aperiodic`) | `DiagonalRootFamily`, `DiagonalRootFamily.nonneg`, `DiagonalRootFamily.window`, `DiagonalRootFamily.promise`, `DiagonalRootFamily.diagonal_window`, `DiagonalRootFamily.diagonal_full` | A hypothesis, not a theorem: one `A` such that for every finite record alphabet, letter map into `M` and length `n` the ordered product has a total clean factorization of cost `A √n`. The window (inside the word), promise and block-diagonal forms use only restriction and coordinate pullback of the family, so no new product oracle appears. No instance for a nontrivial monoid is provided. |
+| Containing-atom interface (stated before `hid:neighbor-or`) | `Partition`, `start`, `stop`, `mass`, `locate`, `atomAt`, `starts`, `HasLocator`, `HasLocator.atomAt` | Integer ticks; half-open atoms `[s, t)` of a public host `[lo, hi)`, determined by the input's boundary set; payload of the atom starting at `s`. Profile `c √d` at an input whose atom at the queried tick has mass `d`. Positive masses (`mass_pos`), exact total mass (`sum_mass`), endpoint ownership (`start_of_mem`), and the known sentinel `none` outside the host. No atom count or ordinal is an output. |
+| `hid:strong-interface` | `center`, `Eligible`, `candidates`, `firstIn`, `lastIn`, `firstIn_eq_of`, `lastIn_eq_of`, `firstIn_eq_none_iff`, `HasScanner`, `HasStrongInterface` | First and last atom with center in a real window `[a, b)` of length at most `R` and mass at most `2R`, with endpoints and payload, at cost `κ √R` for every real scale `R > 0`. The scanner is a separate hypothesis from the locator. |
+| Stability of the interface | `comap`, `restrict`, `restrict_locate`, `restrict_firstIn`, `restrict_lastIn`, `firstIn_clip`, `lastIn_clip`, `padRight`, `padRight_firstIn`, `padRight_lastIn`, `refine`, `refine_firstIn`, `refine_lastIn`, and `HasLocator`/`HasScanner`/`HasStrongInterface` `.comap`, `.restrict`, `.padRight`, `.refine` | Promise restriction keeps the original source map `read ∘ e`. A whole-atom subhost `[a, b)` requires `a`, `b` to be boundaries of every promise input; its scans are the parent's scans on the clipped window. Clipping keeps the scale and the cap. Padding appends one known atom on the right. Refinement by a positive integer `k` divides the scale and the window by `k`; profiles do not increase. |
+| Coordinate conventions | `floor_mem_atom`, `floor_spec`, `rightClosed_mem_atom`, `rightClosed_spec` | A real point `q` of the host lies in the atom of the tick `⌊q⌋₊`; the manuscript's right-closed atom `(x_{i-1}, x_i]` containing `q` is the half-open atom of the tick `⌈q⌉₊ - 1`. |
+| Ordinary unit atoms | `unitPartition`, `unit_locate`, `unit_mass`, `unit_hasLocator`, `unit_hasScanner`, `unit_hasStrongInterface`, `readFactor`, `hasProfile_read`, `hasProfile_of_read` | Every position is an atom of mass one with payload `φ(x_i)`. Locator coefficient `2`, scanner coefficient `3`: the strong interface with `c = 2`, `K = 3/2`, on the original oracle. |
+
+Regressions: `Tropical/HiddenAtoms/InterfaceChecks.lean` (a host with a large
+middle atom: an exact cut coordinate, the masses summing to the host, a scan
+whose window contains the large atom's center but whose cap excludes it, a
+clipped window, scale zero, the right-closed conversion, padding and a doubled
+lattice; payloads reading two neighbouring records, so that supports overlap;
+joint outputs and substitution on two physical reads; the trivial monoid's
+diagonal family with coefficient `0`, and an empty window).

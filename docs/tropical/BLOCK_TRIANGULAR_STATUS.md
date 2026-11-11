@@ -5,10 +5,12 @@ Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PL
 
 This is a partial formalization. The square-root query theorem
 `main:statement` / `main:block-product` is **not** proved in Lean; the
-algebraic layer and the finite local stream reduction are. Its
+algebraic layer, the finite local stream reduction and the factor and source
+contracts are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
-below are in namespace `MonoidProduct.BlockTriangular`.
+below are in namespace `MonoidProduct.BlockTriangular` unless stated
+otherwise.
 
 ## Proved: block algebra and block paths
 
@@ -99,19 +101,60 @@ monoid and specialised to `D = ∏ r, D_r`.
   `wordMat_entry_cases` covers the remaining entries: `-∞` below the block
   diagonal, and the product's diagonal tuple on the diagonal blocks.
 
+## Proved: exact composition and the source contracts
+
+`MonoidProduct/Tropical/ProfileCompose.lean`, `Block/DiagonalRoot.lean`,
+`HiddenAtoms/Interface.lean`, `HiddenAtoms/UnitAtoms.lean`.
+
+- **Composition with inputwise profiles.** The library's exact-history layer
+  (`Tropical/ExactHistory.lean`, `ExactHistoryRandom.lean`, namespace
+  `MonoidProduct.Tropical.ExactHistory`) already gives `adv:history` with
+  pointwise profiles: one factorization bounding both loads, retained
+  histories with a single final output mask, promise restriction, and finite
+  public seeds. Added here: joint outputs (`HasProfile.pair`) and shared-query
+  substitution (`HasProfile.substitute_weighted`, `HasProfile.substitute`),
+  with an outer factorization on a promise of derived words and inner
+  factorizations on the original, possibly overlapping, positions.
+- **The diagonal prerequisite as a hypothesis.** `DiagonalRootFamily M A`:
+  one coefficient `A` such that, for every finite record alphabet, letter map
+  into `M` and length `n`, the ordered product has a total clean factorization
+  of cost `A √n`. Window, promise and block-diagonal forms
+  (`DiagonalRootFamily.window`, `promise`, `diagonal_window`, `diagonal_full`)
+  restrict the family and pull it back along coordinate embeddings, so they
+  introduce no new product oracle. Nothing proves an instance for a nontrivial
+  monoid.
+- **Hidden atoms** (namespace `MonoidProduct.HiddenAtoms`). A `Partition`
+  fixes a public host `[lo, hi)` of integer ticks; each input determines its
+  boundaries, hence consecutive half-open atoms, and their payloads.
+  `HasLocator` is the containing-atom contract with profile `c √(mass)`;
+  `HasScanner` is the size-capped first/last center scan of
+  `hid:strong-interface` (real scale `R`, real window of length at most `R`,
+  cap `2R`, cost `κ √R`); `HasStrongInterface` combines them, keeping the
+  scanner as a separate hypothesis. Proved properties: positive masses, exact
+  total mass, endpoint ownership, sentinels outside the host, promise
+  restriction, whole-atom restriction with shared boundaries (a subhost's
+  scans are the parent's on the clipped window), window clipping with
+  unchanged scale and cap, right identity padding, lattice refinement, and the
+  conversions of real points and of the manuscript's right-closed atoms to
+  ticks. Every contract is stated on the original physical oracle; supports
+  may overlap.
+- **Unit atoms.** `unit_hasStrongInterface`: ordinary positions with payload
+  `φ(x_i)` satisfy the strong interface with `c = 2`, `K = 3/2`.
+
 ## Remaining obligations
 
-1. Exact-history composition with pointwise profiles, and the hidden-atom
-   source interface.
-2. Hidden OR, colored inversion and optimization on weighted hidden atoms;
-   the hidden unitriangular theorem `hid:unitriangular`.
-3. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
-   `alg:atom-access`, `alg:nonregular`), and mass inflation (`mass:inflation`).
-4. Combining the stream reduction with mass inflation and the hidden
+1. Hidden OR, colored inversion and optimization on weighted hidden atoms;
+   the hidden unitriangular theorem `hid:unitriangular`, against the
+   interface above.
+2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
+   `alg:atom-access`, `alg:nonregular`), and mass inflation (`mass:inflation`),
+   producing instances of the interface above.
+3. Combining the stream reduction with mass inflation and the hidden
    unitriangular theorem, which gives a paid implementation on hidden
    macroletters; then the block theorem conditional on a diagonal square-root
    family, and its native extraction.
-5. The diagonal prerequisite itself, a square-root full-product theorem for
-   the fixed finite aperiodic diagonal monoid. The manuscript obtains it
+4. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
+   a square-root full-product theorem for the fixed finite aperiodic diagonal
+   monoid. The manuscript obtains it
    through the Jones development and Auinger's theorem; neither is complete in
    Lean.

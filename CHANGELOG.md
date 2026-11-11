@@ -241,6 +241,23 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Added the source contracts of the block triangular manuscript.
+  `Tropical/ProfileCompose.lean` proves joint outputs and shared-query
+  substitution (`adv:history`, its two consequences) with inputwise profiles,
+  on the original positions, extending the exact-history profile layer.
+  `Tropical/Block/DiagonalRoot.lean` states the diagonal square-root
+  prerequisite `DiagonalRootFamily` as an explicit hypothesis (one coefficient
+  for every finite record alphabet) and derives window, promise and
+  block-diagonal forms by restriction and coordinate pullback only.
+  `Tropical/HiddenAtoms/Interface.lean` defines hidden partitions of a public
+  host and the containing-atom and size-capped center-scan contracts
+  (`hid:strong-interface`), with sentinels, exact total mass, endpoint
+  ownership, whole-atom restriction, window clipping, identity padding,
+  lattice refinement and the right-closed conversion.
+  `Tropical/HiddenAtoms/UnitAtoms.lean` proves that ordinary unit atoms
+  satisfy the strong interface. No instance of the diagonal family for a
+  nontrivial monoid is provided.
+
 - Formalized the finite local stream reduction `alg:stream-reduction` of the
   block triangular manuscript as an exact identity on a visible word of
   macroletters (`Tropical/Block/StreamReduction.lean` and its supporting

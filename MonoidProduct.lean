@@ -482,6 +482,7 @@ import MonoidProduct.Tropical.AdjacentSaturation
 import MonoidProduct.Tropical.BatchedCoefficient
 import MonoidProduct.Tropical.Block.Clusters
 import MonoidProduct.Tropical.Block.Defs
+import MonoidProduct.Tropical.Block.DiagonalRoot
 import MonoidProduct.Tropical.Block.Green
 import MonoidProduct.Tropical.Block.Paths
 import MonoidProduct.Tropical.Block.Special
@@ -531,6 +532,9 @@ import MonoidProduct.Tropical.DyadicGapsBounds
 import MonoidProduct.Tropical.DyadicHulls
 import MonoidProduct.Tropical.ExactHistory
 import MonoidProduct.Tropical.ExactHistoryRandom
+import MonoidProduct.Tropical.HiddenAtoms.Interface
+import MonoidProduct.Tropical.HiddenAtoms.UnitAtoms
+import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator
 import MonoidProduct.Tropical.ExponentialCoefficient
