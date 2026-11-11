@@ -10,6 +10,8 @@ The two consequences of `adv:history` stated after its proof in
 `HasProfile`.  Both keep the original physical query positions: every inner
 function reads the same `read : X → I → S`, and supports may overlap.
 
+* `HasProfile.seq`: one exact-history step, a second call chosen on each fiber
+  of the first answer; the loads add at every input.
 * `HasProfile.pair`: joint outputs.  The loads of the two calls add, at every
   input.  It is one exact-history step with a constant second call.
 * `substDual`, `HasProfile.substitute_weighted`, `HasProfile.substitute`:
@@ -52,6 +54,22 @@ theorem pair {f : X → A} {g : X → B} {c d : X → ℝ}
   let f₀ : X → Set.range f := fun x => ⟨f x, x, rfl⟩
   have hf₀ : HasProfile read f₀ c := hf.ofKer fun x y => by simp [f₀, Subtype.ext_iff]
   have h := hf₀.descriptorCompose (g := g) (d := d) fun a => hg.comap fun z : Fiber f₀ a => z.val
+  exact h.ofKer fun x y => by simp [f₀, Subtype.ext_iff]
+
+/-- **One exact-history step**: a call `g` that has the profile `d` on every fiber of
+an earlier output `f` can be appended to `f`, and the profiles add at every input.
+No finiteness of the output type of `f` is needed. -/
+theorem seq {f : X → A} {g : X → O} {c d : X → ℝ}
+    (hf : HasProfile read f c)
+    (hg : ∀ a, HasProfile (fun z : {x // f x = a} => read z.1) (fun z => g z.1)
+      (fun z => d z.1)) :
+    HasProfile read (fun x => (f x, g x)) (fun x => c x + d x) := by
+  classical
+  let : Fintype (Set.range f) := Fintype.ofFinite _
+  let f₀ : X → Set.range f := fun x => ⟨f x, x, rfl⟩
+  have hf₀ : HasProfile read f₀ c := hf.ofKer fun x y => by simp [f₀, Subtype.ext_iff]
+  have h := hf₀.descriptorCompose (g := g) (d := d) fun a =>
+    (hg a.1).comap fun z : Fiber f₀ a => (⟨z.1, congrArg Subtype.val z.2⟩ : {x // f x = a.1})
   exact h.ofKer fun x y => by simp [f₀, Subtype.ext_iff]
 
 end HasProfile

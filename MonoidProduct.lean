@@ -534,6 +534,14 @@ import MonoidProduct.Tropical.ExactHistory
 import MonoidProduct.Tropical.ExactHistoryRandom
 import MonoidProduct.Tropical.HiddenAtoms.Interface
 import MonoidProduct.Tropical.HiddenAtoms.UnitAtoms
+import MonoidProduct.Tropical.HiddenAtoms.Neighbors
+import MonoidProduct.Tropical.HiddenAtoms.Walk
+import MonoidProduct.Tropical.HiddenAtoms.Decode
+import MonoidProduct.Tropical.HiddenAtoms.Coverage
+import MonoidProduct.Tropical.HiddenAtoms.Anchors
+import MonoidProduct.Tropical.HiddenAtoms.ScannerLocator
+import MonoidProduct.Tropical.HiddenAtoms.RootPrep
+import MonoidProduct.Tropical.HiddenAtoms.Inflation
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

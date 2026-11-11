@@ -5,8 +5,8 @@ Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PL
 
 This is a partial formalization. The square-root query theorem
 `main:statement` / `main:block-product` is **not** proved in Lean; the
-algebraic layer, the finite local stream reduction and the factor and source
-contracts are. Its
+algebraic layer, the finite local stream reduction, the factor and source
+contracts and their closure under fixed neighbourhoods (mass inflation) are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -141,14 +141,51 @@ monoid and specialised to `D = ∏ r, D_r`.
 - **Unit atoms.** `unit_hasStrongInterface`: ordinary positions with payload
   `φ(x_i)` satisfy the strong interface with `c = 2`, `K = 3/2`.
 
+## Proved: fixed-neighbourhood closure by mass inflation
+
+`MonoidProduct/Tropical/HiddenAtoms/Neighbors.lean`, `Walk.lean`, `Decode.lean`,
+`Coverage.lean`, `Anchors.lean`, `ScannerLocator.lean`, `RootPrep.lean`,
+`Inflation.lean` (namespace `MonoidProduct.HiddenAtoms`).
+
+- **Statement** (`mass:inflation`, `massInflation`). From a base partition with
+  locator coefficient `c` and scanner coefficient `κ`, a radius `h` and derived
+  records `G` of the base atoms at offsets `-h, …, h` (sentinel `none` beyond
+  the host): the root context (the two inflated host ends) has profile
+  `4 h c √L`; the inflated host has mass between `L` and `(2h+1) L`; on every
+  root fiber the inflated partition `inflate` has the strong interface, with
+  scanner coefficient `(24h + 20) κ` and locator coefficient `16 (24h + 20) κ`,
+  on the original source map.
+- **Coordinates.** Neighbours are reached by the boundary maps `nextB`, `prevB`
+  and their iterates, which stay at the host ends (global padding); atom
+  ordinals are never used. `inflY = ∑_{s=-h}^h x_{i+s}`; the inflated mass of an
+  atom is exactly the span of its neighbourhood (`inflMass_eq`).
+- **Capped neighbour primitive** (`stepR_eq`, `stepL_eq`): a scan returns the
+  next (previous) atom exactly when it is below the cap, so an oversized
+  neighbour's payload is never returned. Walks of `2h + 1` steps have constant
+  profile (`hasProfile_walkR`, `hasProfile_walkL`).
+- **Scanner.** Two base anchors at `p = a/(2h+1)` (resp. `b/(2h+1)`), walks from
+  them, and public decoding of the explored runs (`Decode.lean`).
+  `inflate_firstIn_eq_out` and `inflate_lastIn_eq_out` prove that the decoded
+  answer is the inflated scan on every input: reported atoms are genuine
+  (`mem_pool`) and the target is always covered (`firstTarget_loc`,
+  `lastTarget_loc`, `covered_first`, `covered_last`, `known_of_anchor_left`,
+  `known_of_anchor_right`), including the host ends and the case where `p`
+  lies in the atom just outside the target neighbourhood.
+- **Locator.** Derived from the inflated scanner by the general lemma
+  `HasScanner.hasLocator` (scans of doubling scale around the tick, stopping at
+  the first answer containing it; coefficient `16 κ`). The manuscript instead
+  starts from a base lookup at `q/(2h+1)` and explores at doubling scales; the
+  bound has the same form.
+- **Not included:** the remark on arbitrary fixed mass caps `aR`.
+
 ## Remaining obligations
 
 1. Hidden OR, colored inversion and optimization on weighted hidden atoms;
    the hidden unitriangular theorem `hid:unitriangular`, against the
    interface above.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
-   `alg:atom-access`, `alg:nonregular`), and mass inflation (`mass:inflation`),
-   producing instances of the interface above.
+   `alg:atom-access`, `alg:nonregular`), producing instances of the interface
+   above, to which mass inflation then applies.
 3. Combining the stream reduction with mass inflation and the hidden
    unitriangular theorem, which gives a paid implementation on hidden
    macroletters; then the block theorem conditional on a diagonal square-root

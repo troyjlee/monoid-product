@@ -1222,3 +1222,25 @@ clipped window, scale zero, the right-closed conversion, padding and a doubled
 lattice; payloads reading two neighbouring records, so that supports overlap;
 joint outputs and substitution on two physical reads; the trivial monoid's
 diagonal family with coefficient `0`, and an empty window).
+
+## Block upper triangular max-plus products: fixed-neighbourhood closure
+
+Source: `square-root-products-and-optimization.tex`, `mass:inflation`. All names
+are in namespace `MonoidProduct.HiddenAtoms.Partition` unless stated otherwise.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `mass:inflation` | `massInflation`, `inflate_hasStrongInterface` | From base locator coefficient `c` and scanner coefficient `κ`: root context with profile `4hc√L`, inflated host mass in `[L, (2h+1)L]`, and on every root fiber the strong interface with scanner coefficient `(24h+20)κ` and locator coefficient `16(24h+20)κ`, on the original source map. Derived records are a function `G` of the `2h+1` neighbouring base atoms (endpoints and payloads), with sentinel `none` beyond the host. |
+| Inflated coordinates (`mass:coordinates`) | `nextB`, `prevB`, `inflY`, `inflY_lt`, `inflY_bounds`, `inflMass_eq`, `inflY_host_bounds`, `nbrAtom`, `rootCtx`, `RootFiber`, `inflate`, `inflate_locate`, `inflate_mass` | Neighbours by boundary maps and their iterates, padded at the host ends; no atom ordinal. The inflated mass of an atom is the span `nextB^[h+1] s - prevB^[h] s` of its neighbourhood. The inflated host ends depend on the input, so the inflated partition lives on the fibers of the root context. |
+| Paid root endpoint preparation | `HasLocator.hasProfile_rootCtx`, `locWalkR`, `locWalkL` | `h` locator calls from each host end, each of profile at most `c√L`, then one output mask. |
+| Capped neighbour primitive | `stepR`, `stepL`, `stepR_eq`, `stepL_eq`, `walkR`, `walkL`, `walkR_get`, `walkR_stop`, `walkL_get`, `walkL_stop`, `walkR_covers`, `walkL_covers`, `hasProfile_walkR`, `hasProfile_walkL`, `segment`, `segment_cert` | A scan of `[v, v+θ)` (resp. `[v-θ, v)`) at scale `θ` returns the neighbour exactly when its mass is `< 2θ` (resp. `≤ 2θ`); a larger neighbour is never returned. Walks of `n` steps have profile `n κ √θ`. |
+| Scanner anchors and completeness | `anchorF`, `anchorL`, `anchor_of_between`, `anchorF_of_before`, `anchorL_of_after`, `firstTarget_loc`, `lastTarget_loc`, `covered_first`, `covered_last`, `known_of_anchor_left`, `known_of_anchor_right`, `offset_of_within` | Anchors at `p = a/(2h+1)` (first scan) and `p = b/(2h+1)` (last scan), after clipping the window to the inflated host. The first (last) eligible inflated atom is located relative to `p`; an anchor lies within `h+1` atoms of it and walks of `2h+1` steps at scale `2R` cover its neighbourhood, including at the host ends. |
+| Inflated scanner | `explore`, `hasProfile_explore`, `Known`, `decYs_eq`, `decYt_eq`, `decW_eq`, `candData`, `pool`, `outFirst`, `outLast`, `mem_pool`, `mem_pool_of_covered`, `inflate_firstIn_eq_out`, `inflate_lastIn_eq_out`, `inflate_hasScanner` | The inflated scans equal a public decoding of the exploration on every input of the root fiber. Constant profile `2κ√(4R) + 4(2h+1)κ√(2R)` for the exploration, doubled by the output mask. |
+| Inflated containing locator | `HasScanner.hasLocator`, `inflate_hasLocator` | Proved from the inflated scanner by a general lemma (two scans at doubling scales around the tick, stopping at the first answer containing it; locator coefficient `16κ` from scanner coefficient `κ`). The manuscript uses a base lookup at `q/(2h+1)` and doubling exploration instead; the bound has the same form. |
+| One exact-history step | `MonoidProduct.Tropical.ExactHistory.HasProfile.seq` | A second call chosen on each fiber of the first answer; loads add; no finiteness of the answer type. |
+
+Not formalized: the remark extending the scanner to arbitrary fixed mass caps
+`aR`. Regressions: `Tropical/HiddenAtoms/InflationChecks.lean` (boundary maps at
+the host ends, inflated coordinates and masses beside a huge atom, radius zero,
+capped steps refusing the huge neighbour, a walk stopping at it, a sentinel
+window entry, and mass inflation applied to unit atoms).

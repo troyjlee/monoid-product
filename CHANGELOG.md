@@ -241,6 +241,16 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized the fixed-neighbourhood closure `mass:inflation` of the block
+  triangular manuscript (`Tropical/HiddenAtoms/Inflation.lean` and its
+  supporting modules). Derived records of the `2h + 1` base atoms around each
+  atom form an inflated hidden partition with the strong interface on every
+  root fiber; the root context costs `4hc√L`. The capped neighbour steps never
+  return an oversized neighbour, walks move only across known boundaries, and
+  the inflated scans are proved equal to a public decoding of two anchored
+  explorations. A general lemma derives a containing locator from any
+  scanner (`HasScanner.hasLocator`).
+
 - Added the source contracts of the block triangular manuscript.
   `Tropical/ProfileCompose.lean` proves joint outputs and shared-query
   substitution (`adv:history`, its two consequences) with inputwise profiles,
