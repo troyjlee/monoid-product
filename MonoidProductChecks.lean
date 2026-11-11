@@ -16,6 +16,7 @@ import MonoidProduct.Jones.StackPlanarityChecks
 import MonoidProduct.Jones.StackAssociativityChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
+import MonoidProduct.Tropical.Block.StreamChecks
 
 /-!
 # MonoidProduct axiom checks
@@ -8217,3 +8218,449 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.BlockTriangular.GreenChecks.toBMat_injective' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.GreenChecks.toBMat_injective
+
+/-! ## Block upper triangular max-plus products: the finite local stream reduction -/
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.eq_range_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.eq_range_card
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.sum_range_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.sum_range_sum
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.IsSel.add_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.IsSel.add_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.IsSel.lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.IsSel.lt
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.IsSel.le_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.IsSel.le_self
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.IsSel.eq_shift_add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.IsSel.eq_shift_add
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.IsSel.shift_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.IsSel.shift_mono
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cval_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cval_mem
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cval_lt_cval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cval_lt_cval
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.exists_cval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.exists_cval
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.shift_mem_vals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.shift_mem_vals
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.exists_mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.exists_mem_fiber
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.ncl_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.ncl_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.ncl_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.ncl_pos
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cstart_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cstart_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.below_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.below_eq_range
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.upto_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.upto_eq_range
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.mem_fiber_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.mem_fiber_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cstart_add_clen_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cstart_add_clen_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.eq_cval_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.eq_cval_add
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cstart_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cstart_succ
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cstart_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cstart_last
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.clen_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.clen_pos
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.cstart_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.cstart_eq_sum
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.sum_clen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.sum_clen
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.mem_fiber_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.mem_fiber_last
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.mem_fiber_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.mem_fiber_first
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.add_two_le_cstart_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.add_two_le_cstart_succ
+
+/-- info: 'MonoidProduct.BlockTriangular.Clusters.succ_eq_of_mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Clusters.succ_eq_of_mem_fiber
+
+/-- info: 'MonoidProduct.BlockTriangular.le_orderedObjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.le_orderedObjective
+
+/-- info: 'MonoidProduct.BlockTriangular.orderedObjective_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.orderedObjective_le
+
+/-- info: 'MonoidProduct.BlockTriangular.readWindow_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.readWindow_window
+
+/-- info: 'MonoidProduct.BlockTriangular.optEntry_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.optEntry_none
+
+/-- info: 'MonoidProduct.BlockTriangular.optEntry_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.optEntry_some
+
+/-- info: 'MonoidProduct.BlockTriangular.diagMat_eq_bot_of_blk_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagMat_eq_bot_of_blk_ne
+
+/-- info: 'MonoidProduct.BlockTriangular.mat_eq_diagMat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.mat_eq_diagMat
+
+/-- info: 'MonoidProduct.BlockTriangular.Pattern.cstart_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Pattern.cstart_succ
+
+/-- info: 'MonoidProduct.BlockTriangular.Pattern.cstart_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Pattern.cstart_mono
+
+/-- info: 'MonoidProduct.BlockTriangular.stream_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.stream_window
+
+/-- info: 'MonoidProduct.BlockTriangular.patternObjective_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.patternObjective_eq
+
+/-- info: 'MonoidProduct.BlockTriangular.wordMat_eq_rangeProd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.wordMat_eq_rangeProd
+
+/-- info: 'MonoidProduct.BlockTriangular.rangeProd_mat_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.rangeProd_mat_add_le
+
+/-- info: 'MonoidProduct.BlockTriangular.letterAt_natCast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.letterAt_natCast
+
+/-- info: 'MonoidProduct.BlockTriangular.letterAt_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.letterAt_eq_some
+
+/-- info: 'MonoidProduct.BlockTriangular.letterAt_eq_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.letterAt_eq_none
+
+/-- info: 'MonoidProduct.BlockTriangular.diagHom_padAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagHom_padAt
+
+/-- info: 'MonoidProduct.BlockTriangular.diagHom_rangeProd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagHom_rangeProd
+
+/-- info: 'MonoidProduct.BlockTriangular.diagHom_blockProd_eq_rangeProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagHom_blockProd_eq_rangeProd
+
+/-- info: 'MonoidProduct.BlockTriangular.twoIdeal_rangeProd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.twoIdeal_rangeProd
+
+/-- info: 'MonoidProduct.BlockTriangular.endpoint_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.endpoint_interval
+
+/-- info: 'MonoidProduct.BlockTriangular.rangeProd_mat_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.rangeProd_mat_eq_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.sum_le_rangeProd_mat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.sum_le_rangeProd_mat
+
+/-- info: 'MonoidProduct.BlockTriangular.sum_eq_bot_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.sum_eq_bot_of_mem
+
+/-- info: 'MonoidProduct.BlockTriangular.clusterVal_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.clusterVal_spec
+
+/-- info: 'MonoidProduct.BlockTriangular.prefix_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.prefix_eq_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.suffix_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.suffix_eq_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.gap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.gap_eq_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.patternObjective_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.patternObjective_le
+
+/-- info: 'MonoidProduct.BlockTriangular.pathAt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathAt_of_le
+
+/-- info: 'MonoidProduct.BlockTriangular.pathAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathAt_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.pathAt_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathAt_last
+
+/-- info: 'MonoidProduct.BlockTriangular.pathAt_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathAt_castSucc
+
+/-- info: 'MonoidProduct.BlockTriangular.pathAt_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathAt_succ
+
+/-- info: 'MonoidProduct.BlockTriangular.chgPos_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.chgPos_of_lt
+
+/-- info: 'MonoidProduct.BlockTriangular.chgPos_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.chgPos_lt
+
+/-- info: 'MonoidProduct.BlockTriangular.isSel_chgPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.isSel_chgPos
+
+/-- info: 'MonoidProduct.BlockTriangular.chgPos_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.chgPos_mem
+
+/-- info: 'MonoidProduct.BlockTriangular.exists_chgPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.exists_chgPos
+
+/-- info: 'MonoidProduct.BlockTriangular.not_mem_bchanges_of_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.not_mem_bchanges_of_between
+
+/-- info: 'MonoidProduct.BlockTriangular.segment_of_no_change' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.segment_of_no_change
+
+/-- info: 'MonoidProduct.BlockTriangular.blk_eq_of_nchg_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.blk_eq_of_nchg_eq_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.clen_le_nchg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.clen_le_nchg
+
+/-- info: 'MonoidProduct.BlockTriangular.ncl_lt_k' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.ncl_lt_k
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_nc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_nc
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_clen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_clen
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_cstart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_cstart
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_nsel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_nsel
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_selSrc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_selSrc
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_selDst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_selDst
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_rlab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_rlab
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_llab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_llab
+
+/-- info: 'MonoidProduct.BlockTriangular.chgPos_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.chgPos_le
+
+/-- info: 'MonoidProduct.BlockTriangular.gap_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.gap_facts
+
+/-- info: 'MonoidProduct.BlockTriangular.prefix_no_change' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.prefix_no_change
+
+/-- info: 'MonoidProduct.BlockTriangular.suffix_no_change' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.suffix_no_change
+
+/-- info: 'MonoidProduct.BlockTriangular.pathPattern_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.pathPattern_valid
+
+/-- info: 'MonoidProduct.BlockTriangular.clusterVal_pathPattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.clusterVal_pathPattern
+
+/-- info: 'MonoidProduct.BlockTriangular.tpathWeight_le_patternObjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.tpathWeight_le_patternObjective
+
+/-- info: 'MonoidProduct.BlockTriangular.Pattern.strict_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Pattern.strict_shift
+
+/-- info: 'MonoidProduct.BlockTriangular.Pattern.Valid.nc_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Pattern.Valid.nc_lt
+
+/-- info: 'MonoidProduct.BlockTriangular.card_pattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.card_pattern
+
+/-- info: 'MonoidProduct.BlockTriangular.wordMat_eq_sup_patternObjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.wordMat_eq_sup_patternObjective
+
+/-- info: 'MonoidProduct.BlockTriangular.wordMat_entry_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.wordMat_entry_cases
+
+/-- info: 'MonoidProduct.BlockTriangular.exists_stream_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.exists_stream_reduction
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.orderedObjective_eq_bot_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.orderedObjective_eq_bot_of_lt
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.orderedObjective_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.orderedObjective_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.letterAt_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.letterAt_neg
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.letterAt_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.letterAt_length
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.window_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.window_zero_left
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.strict_shift_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.strict_shift_example
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.endpoint_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.endpoint_self
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.endpoint_one_letter_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.endpoint_one_letter_gap
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.isSel_sel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.isSel_sel
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.vals_sel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.vals_sel
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.ncl_sel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.ncl_sel
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.cval_sel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.cval_sel
+
+/-- info: 'MonoidProduct.BlockTriangular.StreamChecks.clusters_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.StreamChecks.clusters_example

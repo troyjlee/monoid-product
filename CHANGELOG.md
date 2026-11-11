@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Formalized the finite local stream reduction `alg:stream-reduction` of the
+  block triangular manuscript as an exact identity on a visible word of
+  macroletters (`Tropical/Block/StreamReduction.lean` and its supporting
+  `Clusters`, `StreamPatterns`, `StreamUpper` and `StreamLower`). When the
+  letters' diagonal tuples and their product's diagonal tuple lie in one
+  `J`-class, each entry above the block diagonal is the maximum, over a fixed
+  finite set of valid patterns, of ordered objectives whose streams read a
+  window of radius `k` and the prepared first and last diagonal labels. The
+  pattern count is explicit (`card_pattern`). Cluster shifts and the
+  strict-shift equivalence are proved, and both directions between paths
+  and patterns are constructed. The hidden-macroletter implementation and
+  the query bound remain open.
+
 - Began the block upper triangular max-plus product formalization
   (`square-root-products-and-optimization.tex`) with its algebraic layer in
   `Tropical/Block/`. `Defs` sets up Boolean matrices, block configurations

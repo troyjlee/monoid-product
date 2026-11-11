@@ -4,7 +4,8 @@ Source: `square-root-products-and-optimization.tex`, cited by LaTeX label.
 Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md).
 
 This is a partial formalization. The square-root query theorem
-`main:statement` / `main:block-product` is **not** proved in Lean. Its
+`main:statement` / `main:block-product` is **not** proved in Lean; the
+algebraic layer and the finite local stream reduction are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular`.
@@ -61,19 +62,56 @@ monoid and specialised to `D = ∏ r, D_r`.
 - Induction over `J`-classes from larger to smaller, measured by the number of
   classes strictly above (`jClass_induction`).
 
+## Proved: the finite local stream reduction
+
+`MonoidProduct/Tropical/Block/Clusters.lean`, `StreamPatterns.lean`,
+`StreamUpper.lean`, `StreamLower.lean`, `StreamReduction.lean`.
+
+- `alg:stream-reduction` as an exact identity on a visible word of
+  macroletters (`wordMat_eq_sup_patternObjective`). The letters' diagonal
+  tuples and their product's diagonal tuple lie in one `J`-class. Then every
+  entry `(s, t)` with `blk s < blk t` is the maximum, over the valid patterns,
+  of ordered objectives `max_{j₁ < ⋯ < j_t} ∑_r g_r(j_r)`
+  (`alg:ordered-objective`, `orderedObjective`).
+- A pattern (`Pattern`) records the number and lengths of the clusters of
+  selected letters, the states before and after each selected entry, a
+  representative of each internal gap's `R`- and `L`-label, and whether the
+  prefix and suffix gaps are empty. The pattern type is finite, and its
+  cardinality is explicit and depends only on the configuration
+  (`card_pattern`). Its validity conditions involve the pattern alone: identity
+  evolution between adjacent selections, and the fixed Boolean test of each
+  internal gap against the endpoint table.
+- Each stream is a function of the window of radius `k` around its index,
+  with sentinels, and of the prepared first and last diagonal labels
+  (`stream`, `stream_window`). It reads the letters just before and just
+  after its cluster: a one-letter gap is tested on that single letter from
+  both sides.
+- Cluster shifts `j_r = i_r − σ_r` and `alg:strict-shift`
+  (`Pattern.strict_shift`, in integer arithmetic). On the path side, the
+  clusters of selected positions are the level sets of `c_q − q`
+  (`Clusters.lean`).
+- Both directions are proved: objective ≤ entry by splitting the product at
+  cluster boundaries (`patternObjective_le`); entry ≤ objective by building the
+  pattern of an optimal block path (`pathPattern_valid`,
+  `tpathWeight_le_patternObjective`).
+- `exists_stream_reduction` displays the quantifier order: patterns, widths
+  (between `1` and `k − 1`) and streams first, then the length and the word.
+  `wordMat_entry_cases` covers the remaining entries: `-∞` below the block
+  diagonal, and the product's diagonal tuple on the diagonal blocks.
+
 ## Remaining obligations
 
-1. The finite local stream reduction `alg:stream-reduction` as an exact
-   identity on a visible list of macroletters.
-2. Exact-history composition with pointwise profiles, and the hidden-atom
+1. Exact-history composition with pointwise profiles, and the hidden-atom
    source interface.
-3. Hidden OR, colored inversion and optimization on weighted hidden atoms;
+2. Hidden OR, colored inversion and optimization on weighted hidden atoms;
    the hidden unitriangular theorem `hid:unitriangular`.
-4. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
+3. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), and mass inflation (`mass:inflation`).
-5. The block theorem conditional on a diagonal square-root family, then its
-   native extraction.
-6. The diagonal prerequisite itself, a square-root full-product theorem for
+4. Combining the stream reduction with mass inflation and the hidden
+   unitriangular theorem, which gives a paid implementation on hidden
+   macroletters; then the block theorem conditional on a diagonal square-root
+   family, and its native extraction.
+5. The diagonal prerequisite itself, a square-root full-product theorem for
    the fixed finite aperiodic diagonal monoid. The manuscript obtains it
    through the Jones development and Auinger's theorem; neither is complete in
    Lean.

@@ -480,10 +480,15 @@ import MonoidProduct.Trichotomy.PaperForms
 import MonoidProduct.Trichotomy.Semigroup
 import MonoidProduct.Tropical.AdjacentSaturation
 import MonoidProduct.Tropical.BatchedCoefficient
+import MonoidProduct.Tropical.Block.Clusters
 import MonoidProduct.Tropical.Block.Defs
 import MonoidProduct.Tropical.Block.Green
 import MonoidProduct.Tropical.Block.Paths
 import MonoidProduct.Tropical.Block.Special
+import MonoidProduct.Tropical.Block.StreamLower
+import MonoidProduct.Tropical.Block.StreamPatterns
+import MonoidProduct.Tropical.Block.StreamReduction
+import MonoidProduct.Tropical.Block.StreamUpper
 import MonoidProduct.Tropical.Breadth
 import MonoidProduct.Tropical.Defs
 import MonoidProduct.Tropical.ExponentialCoefficient

@@ -103,7 +103,8 @@ blocks. It maps the new proof to existing code and records the unfinished
 Jones and hidden-unitriangular prerequisites. The general block-product
 square-root theorem is planned work, not an implemented result.
 Its algebraic layer is formalized in `Tropical/Block/`: the block monoid,
-block paths, and Green-class endpoint products. See the
+block paths, Green-class endpoint products, and the finite local stream
+reduction as an exact identity on visible macroletters. See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 
 ## M₂ square-root product bound

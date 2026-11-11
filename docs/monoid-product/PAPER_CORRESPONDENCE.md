@@ -1027,12 +1027,14 @@ Names without a full namespace in each row use that row's indicated namespace;
 all are under `MonoidProduct`. The headline query-complexity proposition has
 not been added to the Lean API, even conditionally on a packaged oracle.
 
-## Block upper triangular max-plus products: algebraic layer
+## Block upper triangular max-plus products: algebraic layer and stream reduction
 
 Source: `square-root-products-and-optimization.tex` (cited by LaTeX label).
 The query theorem `main:statement` / `main:block-product` is **not**
-formalized. What is formalized is the block algebra it works in and the
-Green-class algebra of `alg:green` and `alg:gap-product`. See
+formalized. What is formalized is the block algebra it works in, the
+Green-class algebra of `alg:green` and `alg:gap-product`, and the finite local
+stream reduction `alg:stream-reduction` as an exact identity on visible
+macroletters. See
 `docs/tropical/BLOCK_TRIANGULAR_STATUS.md` for the exact scope. All names are
 in namespace `MonoidProduct.BlockTriangular`.
 
@@ -1043,13 +1045,19 @@ in namespace `MonoidProduct.BlockTriangular`.
 | Diagonal projection `δ` (`alg:section`) | `BlockLetter.diagHom`, `diagBlock_tmul`, `diagBlock_wordMat`, `diagHom_blockProd` | A monoid homomorphism onto `D = ∏ D_r`, read off the matrix; diagonal blocks of a product are Boolean products. |
 | Full product | `wordMat`, `blockProd`, `blockProd_mat`, `fullProd`, `fullProd_eq_linProd`, `wordMat_eq_bot_of_blk_lt` | The exact max-plus product of a word, equal to the library's `linProd`. |
 | Target statement of `main:statement` | `ProductSqrtBound`, `productSqrtBound_iff`, `zero_mem_queryCounts_fullProd_zero` | A definition only: one `C ≥ 0` per configuration, then every finite record alphabet, letter map and length, with an attained `q ≤ C·√n` in `QueryCounts` at error `1/3` for the whole matrix. Not proved. The empty word needs no query. |
-| Block paths (proof of `alg:stream-reduction`) | `wordMat_eq_sup_bpathMono`, `card_bchanges_le`, `card_bchanges_lt`, `tpathWeight_eq_ite`, `tpathWeight_eq_sum_bchanges`, `wordMat_eq_bot_iff`, `exists_optimal_bpath` | Only block-monotone paths count (ordinary states unrestricted inside a block); at most `blk t − blk s ≤ k − 1` block changes; weight is `-∞` or the sum at the block changes; exact `-∞` entries; optimal paths. The stream reduction itself is not formalized. |
+| Block paths | `wordMat_eq_sup_bpathMono`, `card_bchanges_le`, `card_bchanges_lt`, `tpathWeight_eq_ite`, `tpathWeight_eq_sum_bchanges`, `wordMat_eq_bot_iff`, `exists_optimal_bpath` | Only block-monotone paths count (ordinary states unrestricted inside a block); at most `blk t − blk s ≤ k − 1` block changes; weight is `-∞` or the sum at the block changes; exact `-∞` entries; optimal paths. |
 | `main:special-cases` (algebra only) | `scalarConfig`, `scalarMulEquiv`, `scalarMulEquiv_blockProd`; `oneBlock`, `oneBlockMulEquiv`, `oneBlockMulEquiv_blockProd` | Scalar diagonal blocks give `UTrop k` and one block gives `D`, as monoid isomorphisms. The regular-representation embedding and the colored-inversion encoding are not formalized. |
 | `alg:green` | `rEq_mul_of_twoIdeal_eq`, `lEq_mul_of_twoIdeal_eq`, `eq_of_rEq_of_lEq`, `isRegularClass_iff_exists_mul`, `list_prod_eq_of_forall_mem` | Stability, trivial `H`-classes, regularity iff some product of two members stays in the class, and the endpoint determination of products staying in a class. |
 | `alg:endpoint-table`, `alg:gap-product` | `endpoint`, `endpoint_eq_some_iff`, `endpoint_list_prod`, `endpoint_rangeProd`, `gapProd`, `gapProd_eq_some`, `endpoint_diagHom_blockProd`, `diagBlock_wordMat_eq_of_endpoint` | The table `h_J(R, L)` on actual principal ideals; nonempty products that stay in the class (a hypothesis) are table entries; empty gaps are the identity. |
 | Induction over `J`-classes (proof of `main:block-product`) | `numAbove`, `numAbove_lt_of_ssubset`, `numAbove_lt_card`, `jClass_induction` | The number of classes strictly above decreases going up; induction from larger classes to smaller ones. |
+| `alg:ordered-objective` | `orderedObjective`, `le_orderedObjective`, `orderedObjective_le` | `max_{j₁ < ⋯ < j_t} ∑ g_r(j_r)` over strictly increasing index tuples; `-∞` when there is none. |
+| `alg:cluster-shift`, `alg:strict-shift` | `Pattern.cstart`, `Pattern.strict_shift`; `Clusters.shift`, `Clusters.mem_fiber_iff`, `Clusters.eq_cval_add`, `Clusters.add_two_le_cstart_succ` | `σ_r` is the prefix sum of the cluster lengths; in `ℤ`, a nonempty gap is the same as `j_r < j_{r+1}`. On the path side, clusters are the level sets of `c_q − q`. |
+| `alg:stream-reduction` | `Pattern`, `Pattern.Valid`, `validPatterns`, `card_pattern`, `stream`, `window`, `stream_window`, `patternObjective`, `wordMat_eq_sup_patternObjective`, `wordMat_entry_cases`, `exists_stream_reduction` | Exact identity for `blk s < blk t` on a visible word whose diagonal tuples and diagonal product lie in one `J`-class (no regularity assumed). The valid patterns form a fixed finite set (an explicit count depending only on the configuration); widths are between `1` and `k − 1`; each stream reads a window of radius `k` with sentinels and the prepared first and last diagonal labels. Adjacent selections impose identity evolution; a one-letter gap is tested from both sides on the same letter. Both directions: `patternObjective_le`, `pathPattern_valid`, `tpathWeight_le_patternObjective`. The hidden-macroletter implementation (mass inflation, `hid:unitriangular`) is not formalized. |
 
-Regressions: `Tropical/Block/AlgebraChecks.lean` (a Boolean diagonal move to a
+Regressions: `Tropical/Block/StreamChecks.lean` (the empty ordered objective,
+sentinels, strict shifts with an empty and a one-letter gap, the one-letter gap
+table entry, and a concrete two-cluster decomposition),
+`Tropical/Block/AlgebraChecks.lean` (a Boolean diagonal move to a
 smaller state index followed by a jump, an all-missing entry, zero, one and
 identity letters) and `Tropical/Block/GreenChecks.lean` (the Brandt monoid
 `B₂¹`: a regular class that is not closed under multiplication, the endpoint
