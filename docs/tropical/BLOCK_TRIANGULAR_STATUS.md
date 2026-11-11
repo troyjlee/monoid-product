@@ -1,0 +1,79 @@
+# Block upper triangular max-plus products: formalization status
+
+Source: `square-root-products-and-optimization.tex`, cited by LaTeX label.
+Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md).
+
+This is a partial formalization. The square-root query theorem
+`main:statement` / `main:block-product` is **not** proved in Lean. Its
+statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
+it. No new axioms or unfinished proof placeholders are introduced. All names
+below are in namespace `MonoidProduct.BlockTriangular`.
+
+## Proved: block algebra and block paths
+
+`MonoidProduct/Tropical/Block/Defs.lean`, `Paths.lean`, `Special.lean`.
+
+- **Representation.** `BMat m` holds Boolean matrices under the Boolean
+  product, with the faithful multiplicative max-plus embedding `BMat.toTrop`.
+  A `BlockConfig` fixes `k ≥ 1`, positive block sizes and, for each block, a
+  finite aperiodic `Submonoid` of Boolean matrices. States are `Fin d` with
+  `d = ∑ d_r`, identified with `Σ r, Fin d_r` by the explicit equivalence
+  `BlockConfig.idx`.
+- **Block letters.** `BlockLetter cfg` is a monoid under max-plus
+  multiplication: lower blocks are `-∞`, diagonal blocks are images of elements
+  of `D_r` (not necessarily triangular), and strictly upper blocks are
+  arbitrary. `BlockLetter.diagHom : BlockLetter cfg →* ∏ r, D_r` reads the
+  diagonal labels off the matrix. `BlockLetter.build` assembles a letter from
+  its diagonal tuple and upper entries.
+- **Products.** `wordMat` and `fullProd` give the exact product of a word; it
+  equals the library's `linProd`, and its diagonal blocks are Boolean products
+  (`diagBlock_wordMat`).
+- **Block paths.** An entry of a product is the best weight of a state path
+  whose block index never decreases (`wordMat_eq_sup_bpathMono`). Ordinary
+  states may decrease inside a block. A block path makes at most
+  `blk t − blk s ≤ k − 1` block changes. Its weight is `-∞` unless every stay is
+  allowed, and then it is the sum of the entries used at the block changes
+  (`tpathWeight_eq_ite`). Entries are `-∞` exactly when every block path is
+  (`wordMat_eq_bot_iff`), and finite entries are attained (`exists_optimal_bpath`).
+- **Special cases.** Scalar diagonal blocks give `UTrop k`
+  (`scalarMulEquiv`); a single block gives its diagonal monoid
+  (`oneBlockMulEquiv`).
+- **Target statement.** `ProductSqrtBound cfg` fixes the quantifier order:
+  one `C ≥ 0` for the configuration, then every finite record alphabet, letter
+  map and length, with an attained native query count `q ≤ C·√n` at error
+  `1/3` for the whole matrix. The empty word needs no query
+  (`zero_mem_queryCounts_fullProd_zero`).
+
+## Proved: Green classes and endpoint products
+
+`MonoidProduct/Tropical/Block/Green.lean`, generic in a finite aperiodic
+monoid and specialised to `D = ∏ r, D_r`.
+
+- `alg:green`: stability, trivial `H`-classes, and a class is regular iff some
+  product of two of its members stays in it. A nonempty product staying in a
+  class is determined by its first factor's `R`-class and its last factor's
+  `L`-class.
+- `alg:endpoint-table`: `endpoint a R L`, on actual principal ideals.
+- `alg:gap-product`: a nonempty product that stays in the class is the table
+  entry at its endpoints. Survival in the class is a hypothesis, and the Brandt
+  monoid check shows it cannot be dropped. `gapProd` returns the identity for
+  empty gaps.
+- Induction over `J`-classes from larger to smaller, measured by the number of
+  classes strictly above (`jClass_induction`).
+
+## Remaining obligations
+
+1. The finite local stream reduction `alg:stream-reduction` as an exact
+   identity on a visible list of macroletters.
+2. Exact-history composition with pointwise profiles, and the hidden-atom
+   source interface.
+3. Hidden OR, colored inversion and optimization on weighted hidden atoms;
+   the hidden unitriangular theorem `hid:unitriangular`.
+4. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
+   `alg:atom-access`, `alg:nonregular`), and mass inflation (`mass:inflation`).
+5. The block theorem conditional on a diagonal square-root family, then its
+   native extraction.
+6. The diagonal prerequisite itself, a square-root full-product theorem for
+   the fixed finite aperiodic diagonal monoid. The manuscript obtains it
+   through the Jones development and Auinger's theorem; neither is complete in
+   Lean.

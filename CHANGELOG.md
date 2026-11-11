@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- Began the block upper triangular max-plus product formalization
+  (`square-root-products-and-optimization.tex`) with its algebraic layer in
+  `Tropical/Block/`. `Defs` sets up Boolean matrices, block configurations
+  (fixed block sizes and finite aperiodic Boolean diagonal monoids), the block
+  monoid with its diagonal homomorphism, the full product of a word, and the
+  statement `ProductSqrtBound` of `main:statement` as a definition with the
+  coefficient fixed before the alphabet. `Paths` proves the block path
+  formula: only block-monotone state paths contribute, at most `k - 1` block
+  changes, zero-weight stays, exact missing paths and optimal paths. `Special`
+  identifies scalar diagonal blocks with `UTrop k` and a single block with its
+  diagonal monoid. `Green` proves `alg:green`, the endpoint table and
+  `alg:gap-product` (survival in the class is a hypothesis; empty gaps are the
+  identity), and induction over `J`-classes. Regression files cover a
+  downward Boolean move inside a block, missing paths, and a regular class of
+  the Brandt monoid that is not closed under multiplication. No query bound
+  for block products is proved yet. Status:
+  `docs/tropical/BLOCK_TRIANGULAR_STATUS.md`.
+
 - Began the exponential-width tropical product formalization with pure-letter
   path geometry, the saturated all-pairs-to-adjacent scalar reduction, exact
   path-host erasure, neighbor-potential and auxiliary-moment estimates, the
