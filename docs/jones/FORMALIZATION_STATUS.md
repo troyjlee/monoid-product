@@ -1,0 +1,672 @@
+# Jones formalization status
+
+## Scope and source
+
+Thirty-five foundation modules are proved and exported, including the actual
+finite Jones monoid with graph-derived multiplication, associativity, rank
+monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
+quotients with canonical zero for nonempty ideals. Concrete cup insertion,
+contraction, both local derivative branches, and the two-factor formula are
+also proved. The general inflation-product law and arbitrary-word
+factorization are not yet proved.
+No complete Jones quantum query algorithm or upper bound is claimed.
+The existing fixed-height partial-translation theorems are unchanged.
+
+Current Jones manuscript `jones.tex` checked on 2026-11-08:
+SHA-256: `99c3de589b0700642ad477f0855850dc65091c8e088c2f6953a4eea69a45a225`.
+References below use stable source labels because the manuscript's section
+numbers have changed since the first overlap formalization.
+
+## Concrete planar pairings
+
+`MonoidProduct/Jones/Diagram.lean` defines `Diagram n` as a fixed-point-free
+involution on the actual `2*n` boundary vertices, with a no-interlacing
+condition for chords in cyclic boundary order. The upper row runs left to
+right; the lower row runs right to left around the boundary. This is the
+static connectivity model of `sec:jones-background`.
+
+- `Diagram.identity` is the reversal pairing, joining corresponding columns.
+- `Diagram.rank` counts upper vertices joined to the lower row.
+- `Diagram.rank_le` and `Diagram.rank_identity` prove the width bound and
+  full rank of the vertical identity.
+- `Diagram.through_order` derives order preservation from noncrossing.
+- `Diagram.rank_eq_iff_identity` proves full rank iff vertical identity,
+  including width zero. This also supplies the full-rank base fact used in
+  the hook-generation argument in `sec:ladder`.
+
+Finiteness is derived from the concrete partner map. Diagram-valued stacking,
+associativity, and the actual monoid instance are constructed below, as are
+rank parity and concrete hooks. Both local derivative branches are now proved
+below; general inflation composition, arbitrary-word factorization, and hook
+generation remain open rather than fields of an assumed Jones monoid.
+
+## Actual stacking connectivity
+
+`MonoidProduct/Jones/Stacking.lean` builds the physical three-row graph of
+two diagrams with their shared middle boundary identified. Its edges are
+exactly the constituent strings. `Diagram.Stacked` restricts their
+reflexive-symmetric-transitive connectivity closure to the external rows;
+entirely internal components then have no outer-boundary representatives.
+
+- `stacked_equivalence` proves equivalence of external connectivity.
+- `stacked_upper_cup`, `stacked_lower_cup`, and `stacked_through` construct
+  the direct surviving cup and composed-through paths.
+- `stacked_identity_right` and `stacked_identity_left` prove that placing a
+  vertical identity below or above preserves exactly the original diagram's
+  connectivity, by explicit path collapse and lifting.
+- `StackingChecks.twoCups_stacked` proves that stacking the width-two cup
+  diagram with itself leaves precisely the two original external cups.
+  Additional examples exhibit the middle component and show that it creates
+  no external through string.
+
+Matching and noncrossing closure have now been proved and an actual
+Diagram-valued stacking operation constructed in the following modules.
+The later associativity module completes the monoid laws. The identity
+theorems in this module are at the connectivity-relation level; the later
+planarity module proves actual diagram equalities.
+
+## Unique partners and matching closure of arbitrary stacks
+
+`MonoidProduct/Jones/AlternatingMatching.lean` proves a general finite
+alternating-graph theorem. One involution follows strings and has no fixed
+points. Another performs gluing and fixes exactly the external endpoints.
+`period_even` shows the alternating orbit of an external endpoint has even
+period. `existsUnique_boundary_partner` gives precisely one other external
+endpoint in its component, without an acyclicity hypothesis. Closed internal
+components and parallel edges of different colors are allowed.
+
+`MonoidProduct/Jones/StackMatching.lean` constructs these involutions on the
+doubled boundary of two actual diagrams and proves that its connectivity
+is exactly the three-row connectivity in `Stacking` by explicit path maps.
+
+- `Diagram.existsUnique_stacked_partner` proves every external endpoint has
+  exactly one distinct external endpoint connected to it.
+- `Diagram.stackMate` chooses that uniquely proved partner. Its no-fixed-point
+  and involution laws are proved, not supplied as diagram-model fields.
+- `Diagram.stacked_iff_eq_or_stackMate` proves that each external component
+  consists exactly of the endpoint and its mate.
+- `Diagram.stackBoundaryMate` transports this actual matching to the cyclic
+  `Fin (2*n)` boundary representation, with no fixed points and involution.
+- `Diagram.stackBoundaryMate_identity_right` and
+  `Diagram.stackBoundaryMate_identity_left` recover the original diagram's
+  complete mate function under identity stacking.
+
+The planarity construction below now proves noncrossing of this same mate
+map and packages it as `Diagram n`; associativity is then proved below.
+Rank monotonicity and both local cup-derivative branches are now proved below.
+The general inflation-product law and arbitrary-word factorization remain open.
+
+## Noncrossing closure and Diagram-valued stacking
+
+`MonoidProduct/Jones/Noncrossing.lean` proves the finite-order gluing lemma:
+merging the equivalence blocks containing two adjacent live boundary
+vertices preserves noncrossing. The live set can have deleted gaps, and
+subsequently removing boundary vertices preserves the property.
+
+`MonoidProduct/Jones/StackPlanarity.lean` concatenates the cyclic boundary
+orders of two diagrams and glues middle columns from left to right. Each
+step joins adjacent remaining vertices. Noncrossing is maintained throughout,
+and explicit path maps prove that the final relation is exactly the actual
+three-row stacking relation already constructed.
+
+- `Diagram.stackBoundaryMate_noncrossing` proves the required no-interlacing
+  condition for the extracted concrete mate map.
+- `Diagram.stack` now returns an actual `Diagram n`, with all three invariants
+  proved: involution, no fixed points, and noncrossing. Closed internal
+  components have no external representatives.
+- `Diagram.stack_identity_right` and `Diagram.stack_identity_left` prove
+  both identity equations as equalities of diagrams.
+- `Diagram.stack_connected_iff` proves that this output has exactly the
+  external connectivity of the original three-row graph.
+- `Diagram.eq_of_connected_iff` proves that row-labelled connectivity
+  determines the entire diagram.
+- `StackPlanarityChecks.twoCups_stack_self` proves the width-two internal-loop
+  erasure example as an actual planar diagram equality, with a rank-zero
+  regression and separate width-zero and identity regressions.
+
+This completes closure of binary stacking. The following construction now
+also proves associativity and supplies the actual monoid instance. Rank
+monotonicity is then proved from surviving cups. Concrete hooks are also
+constructed below. The local derivative identity is proved later; its general
+composition law, arbitrary-word factorization, and hook generation remain open.
+
+## Associativity and the concrete finite Jones monoid
+
+`MonoidProduct/Jones/ConnectivityElimination.lean` proves the general
+internal-vertex elimination theorem. Replacing an equivalence relation on
+the full vertex space by its restriction to the attachment boundary preserves
+all resulting boundary connectivity after additional edges are attached.
+The proof requires no finiteness or embedding injectivity and permits closed
+internal components. `boundary_connectivity_iff` uses no proof axioms.
+
+`MonoidProduct/Jones/StackAssociativity.lean` identifies both bracketings of
+three actual diagrams with one four-row connectivity graph. The elimination
+theorem justifies replacing either adjacent pair by its already-proved
+boundary connectivity, and diagram extensionality yields equality.
+
+- `Diagram.stack_assoc` proves actual diagram-valued stacking is associative.
+- `Diagram.instMonoid` is the noncomputable `Monoid (Diagram n)` instance,
+  with multiplication `stack` and unit the vertical identity. Together with
+  the existing `Finite` instance, this constructs the finite Jones monoid.
+- `Diagram.mul_eq_stack` and `Diagram.one_eq_identity` expose the precise
+  operations used by the instance, with no abstract multiplication assumption.
+- Regressions verify associative and unit laws, the empty-word product,
+  concatenation of words, width-two cup idempotence, and its positive powers.
+
+This is a mathematical monoid construction, not an efficient evaluation
+algorithm or a Jones quantum query theorem. The following modules prove
+rank monotonicity and ideals, then the local cup derivative and neighboring-
+hook relation. Distant-hook commutation, generation, aperiodicity, general
+inflation composition, and the event-hierarchy connection remain open.
+
+## Rank monotonicity, ideals, and finite collapse quotients
+
+`Jones/Rank.lean` proves the two concrete rank inequalities from
+`sec:jones-background`; `Jones/RankIdeals.lean` constructs the rank ideals
+and their actual collapse quotient monoids used in `sec:ladder`.
+
+- `lowerThrough_card_eq_rank` counts lower through endpoints by following
+  the concrete partner map from upper endpoints.
+- `paired_upper_mul` and `paired_lower_mul` prove that each upper cup of the
+  left factor and each lower cup of the right factor survives multiplication.
+  The corresponding through-endpoint subsets prove `rank_mul_le_left` and
+  `rank_mul_le_right`, with no assumed rank-compatible multiplication.
+- `rank_sandwich_le`, the positive-power and word-product bounds, and
+  `mul_eq_one_iff` follow for actual diagram products. The last theorem says
+  a product is one exactly when both factors are one; it does not establish
+  aperiodicity at nonidentity idempotents.
+- `rankIdeal p` is the concrete rank-at-most-`p` ideal. Both absorption laws,
+  sandwich and word closure, and monotonicity in the threshold are proved.
+  The ideal is the whole monoid exactly when `n≤p`, hence proper exactly
+  when `p<n`.
+- `rankCongruence p` identifies precisely equal diagrams or two ideal
+  members. `RankQuotient n p` is its finite monoid quotient, with the actual
+  surjective monoid map `rankProjection p`. All diagrams outside the ideal
+  remain distinct.
+- The class of an actual ideal member absorbs every quotient element on
+  both sides and differs from one when `p<n`. Nontriviality is proved from
+  properness and an explicit ideal member. No member is assumed for an
+  empty ideal, so a zero class is not invented at unsupported thresholds.
+
+`RankChecks.disjoint_hooks_rank_zero` constructs two width-four rank-two
+hooks whose actual stacked product has rank zero. Thus a word can enter a
+rank ideal without any individual letter belonging to that ideal. The
+regressions also check threshold-dependent quotient equality, width zero,
+proper-ideal identity exclusion, and a concrete nontrivial quotient.
+
+The next modules supply rank parity, witnesses at all permitted ranks, and
+a canonical `MonoidWithZero` interface for nonempty rank ideals. The finite
+quotient construction alone supplies neither the amplified product oracle
+required by `QuotientFinder` nor the final quantum theorem.
+See `RANK_IDEALS.md` for the detailed API and empty-ideal distinction.
+
+## Exact ranks, concrete hooks, adjacent cups, and quotient zero
+
+`Jones/RankParity`, `Jones/CupBlocks`, `Jones/AdjacentCups`, and
+`Jones/RankZero` establish additional concrete foundations from
+`sec:jones-background` and prerequisites for `lem:derivative`.
+
+- `rank_mod_two` counts the fixed-point-free pairing of upper cup endpoints
+  to prove that rank has the width's parity. `rank_add_two_le_of_ne_one`
+  proves that every nonidentity diagram loses at least two through strings.
+- `cupBlock n a k h` constructs nested cups in both rows of `2*k` consecutive
+  columns, with vertical strings elsewhere. Its partner map is explicitly
+  defined and proved noncrossing; its rank is `n-2*k`. `exists_rank_iff`
+  proves that ranks are exactly the values at most `n` of the same parity.
+- `hook n a h` is the adjacent hook at zero-based columns `a,a+1`.
+  Its two named cup pairings, rank `n-2`, and nonidentity are proved.
+  `hook_mul_self` proves its actual stacking idempotence. More generally,
+  `mul_self_of_vertical_through` proves idempotence for every diagram whose
+  through strings are vertical, including all cup blocks.
+- `exists_adjacent_upper_cup_in` finds an adjacent cup inside any upper cup
+  by finite descent using noncrossing. Every nonidentity diagram therefore
+  contains an adjacent upper cup. No removal operation is assumed or built
+  by this existence theorem.
+- `minimalRankDiagram n` is an explicit diagram of rank `n%2`, proving
+  `rankIdeal_nonempty_iff`: the ideal at threshold `p` is nonempty exactly
+  when `n%2≤p`.
+- Under `[Fact (n%2≤p)]`, `RankQuotient n p` gains a `MonoidWithZero` instance
+  with zero the projected minimum-rank diagram. Under `[Fact (p<n)]` it is
+  also nontrivial. `rankProjection_eq_zero_iff` and its word-product form
+  identify quotient zero exactly with actual product rank at most `p`.
+
+No zero instance is installed for an empty odd-width rank-zero ideal.
+At width zero, the nonempty quotient is correctly allowed to satisfy `0=1`.
+The eighteen regressions include those boundary cases, exact and impossible
+ranks, hook idempotence, adjacent cups, and proper-quotient zero laws.
+
+The following modules now construct combined outer cup insertion/removal,
+one-cup diagrams with differing upper/lower cup positions, both local bridge
+formulas, and neighboring-hook absorption. General inflation composition,
+arbitrary-word factorization, distant-hook commutation, and hook generation
+remain open. A concrete quotient-product algorithm is still required.
+See `CUP_STRUCTURE.md` for this earlier milestone's precise scope.
+
+## Concrete cup insertion, contraction, and local derivative
+
+`Jones/CupInsertion`, `CupRemoval`, `CupInflation`, `CupDeflation`, `CupBridge`,
+`CupBridgeSeparated`, and `CupDerivative` prove the two local bridge cases
+and outer rank preservation from `lem:derivative` using actual diagrams.
+
+- `insertCup` inserts a paired adjacent boundary pair while preserving every
+  old mate through an explicit ordered embedding. `removeCup` restricts and
+  reindexes the actual mate map. Both inverses and unique reconstruction
+  are proved. A single boundary insertion changes the row cut and is not
+  claimed to preserve rank.
+- `inflateCups d a b` inserts one upper and one lower cup with independently
+  chosen positions, realizing the combined outer action `A_a d B_b` without
+  separate rectangular objects. `deflateCups` contracts specified cups.
+  Both inverses, exact surviving-endpoint pairing, and exact rank
+  preservation hold for every middle diagram `d`.
+- `oneCup a b` inflates identity, with independent upper/lower positions.
+  Its rank and two cups characterize it uniquely; `oneCup_self_eq_hook`
+  identifies its symmetric case with the existing hook.
+- `cupDerivativeBridge_of_close` gives identity when the two middle cup
+  indices differ by at most one. The coincident internal loop and both
+  adjacent orientations are justified by actual stacked paths.
+- `cupDerivativeBridge_of_separated` gives the smaller one-cup diagram:
+  its upper index is `c` if `c<b`, otherwise `c-2`; its lower index is `b`
+  if `b<c`, otherwise `b-2`. The surviving cups and every through connection
+  are proved using paths and the explicit deletion-index identity.
+- `contractedOneCupProduct_independent` proves independence from the outer
+  cup choices. `oneCup_mul_factorization` gives the exact two-factor formula
+  `oneCup a b * oneCup c z = (cupDerivativeBridge b c).inflateCups a z`.
+  The product and its bridge have equal rank.
+- `hook_mul_hook_mul_of_close` proves neighboring-hook absorption; equality
+  of the two hook positions is also allowed.
+
+The stronger law for arbitrary middle diagrams remains unproved:
+`inflateCups d a b * inflateCups e c z =
+  inflateCups (d * cupDerivativeBridge b c * e) a z`.
+Only its `d=e=identity` case is proved here. Consequently the arbitrary
+nonempty-word factorization `eq:diagramfactor` is not yet proved, and this
+is not the full conclusion of `lem:derivative`. Distant-hook commutation,
+hook generation, and the iterated event correspondence also remain open.
+See `CUP_DERIVATIVE.md` for the exact APIs and boundary-case distinctions.
+
+## Weighted continuation geometry
+
+`MonoidProduct/Jones/Overlap.lean` formalizes part of `lem:overlap` in
+`sec:overlap`. It uses finite sets of closed physical hulls, with actual
+start and finish coordinates. It does not assume that overlapping bases
+are disjoint or postulate the desired budgets.
+
+- The left and right bases retain all parent addresses before the pivot end
+  and from the successor start respectively. Duplicated addresses receive
+  depth `d+1` in both children, exactly halving their real weights.
+- `split_mass_le` proves `K_L+K_R≤K`, including possible gaps.
+- `split_admissible` proves preservation of `d+coverage≤w`: at every duplicated
+  address the eligible pivot covers that address and is absent from both
+  child eligible lists, paying the added depth.
+- `mass_card_comparison` proves `K≤|P|≤2^w K` on an admissible input.
+- `split_eligible_count` proves `s_L+s_R+1=s` for valid strictly ordered
+  hulls and consecutive source records. Eligibility selects starts, and the
+  successor is allowed to be ineligible. These are explicit hypotheses to
+  discharge when instantiating the concrete Jones event hierarchy. The
+  structural order and hull-validity hypotheses are now supplied by the
+  generic `EventHierarchy.level` construction below.
+- END restriction preserves the promise, cannot increase mass, and strictly
+  decreases eligibility whenever the pivot was eligible.
+
+Target-count and outgoing-volume conservation, the event interpretation,
+and complete recursion descent remain open.
+
+## Exact valid-output purification
+
+`MonoidProduct/Jones/SamplerPurification.lean` proves the finite-vector
+content of `lem:purify` and the common normalization step of `lem:sampler`.
+It reuses the existing pointwise geometric-kernel purifier; it is a genuine
+conditional construction, not a construction of the Jones source sampler.
+
+The inputs are one retained-history `Preparation`, a total validity predicate
+for each label, finite positive-semidefinite exact validity Gram factors
+with pointwise load bounds, and strictly positive raw valid mass. The actual
+Jones procedure and these witnesses have not yet been supplied.
+
+- `exists_purified_query_gram` constructs one exact physical-query Gram
+  witness of load at most `rawCharge / eventMass valid` on each side.
+- `exists_purified_vectors` realizes finite unit label-block states and finite
+  query vectors. Invalid blocks vanish exactly; each valid label has its
+  original probability divided by the actual valid mass.
+- `useful_mass_conditioning` gives useful mass `g/p` with the same denominator
+  as the query load. Positive useful mass implies positive valid mass when
+  useful labels are valid.
+- `exists_simultaneously_funded_gram` proves both load bounds for the same
+  witness, assuming both raw bounds `D≤g*F₀` and `D≤g*F₁` for that one input
+  preparation and validity family. It does not assert those bounds for an
+  unspecified Jones procedure.
+- If EMPTY is the only valid label, `empty_verification_cancels` and
+  `charge_decomposition_of_only_empty` retain its original verification
+  charge once. The remaining invalid-label verification charges are still
+  included and divided by valid mass.
+
+Here `rawCharge = 2 * preparation cost + sum(probability * verification cost)`.
+The factor two is explicit. There is no assumed uniform validity-success
+lower bound and no second success-probability loss. The endpoint supplies
+finite mathematical vectors, not a newly constructed native Jones circuit.
+
+## Fresh source isolation and the all-mask ledger
+
+`MonoidProduct/Jones/SourceIsolation.lean` proves the fresh-mask step of
+`lem:sampler` for a fixed finite family of physical hulls. It reuses the
+proved public-block thinning probability library. Source starts must lie
+in the public base; distinct source records must have distinct starts for
+isolation. Hull interiors may overlap and several starts may occupy one block.
+
+- `freshMask` is a constructed zero-query retained-history preparation with
+  uniform distribution on independently chosen padded block slots. It uses
+  no source locations or volume information.
+- `selected_sourceWeight_average` proves the exact unconditional average
+  `sourceWeight(R)/B` for any fixed hull weights.
+- `goodMask_probability_lower` lower-bounds unique isolation in a supplied
+  subset `C` together with selected weight at most `W` by
+  `(|C|/B)*(1-|R|/B) - sourceWeight(R)/B/W`. The weight must be nonnegative,
+  `B>0`, and `W>0`. It subtracts an unconditional Markov loss; it does not
+  condition the volume average on isolation or assume their independence.
+- `afterMask` binds this fresh preparation to any supplied finite finder.
+  Its probability, work, useful mass, and complete preparation-plus-validity
+  charge are exactly the averages over all masks, including failed branches,
+  using one common final-label verification-cost function.
+- `afterMask_good_probability` subtracts finder error once, assuming its
+  stated correctness bound on every good isolation mask.
+- `guardedFinder` returns failure without calling the finder when the
+  selected base is empty. Its verification charge remains `cost failure x`,
+  which is zero only when the supplied failure verifier has zero load.
+  `guarded_afterMask_good_probability` proves that the guard preserves the
+  same success bound because a good mask cannot select an empty base.
+
+The higher-level Jones finder, its conditional correctness and cap, its total
+validity factors, and the identification of these weights with event
+outgoing volume remain open. So do the central subset size, adequate scale
+selection, and volume-mixture budgets needed for constant useful mass and
+the final two simultaneous load bounds. There is no claimed full sampler.
+
+## Constructed level-zero physical finder
+
+`MonoidProduct/Jones/BaseFinder.lean` constructs first/last eligible-active
+search, the level-zero base used in `lem:cappedfinder`. It starts from the
+existing native verified-minimum trial, takes `t+1` independent repetitions,
+and retains the smallest reported local index. Last search reverses only
+the fixed public list. Pullback sends every query factor to the original
+physical address; no input-dependent ordering or hidden event oracle is used.
+
+- `eligibleFinder` constructs its own increasing enumeration of any public
+  finite eligible set. It needs no externally supplied ordering proof.
+- `eligibleFinder_correct` proves canonical first/last success at least
+  `1 - (1/6561)^(t+1)` on every input. `eligibleCanonical_some_iff` gives
+  exact membership, activity, and extremality of the specified output.
+- `eligibleFinder_verified` proves every emitted coordinate is eligible and
+  active, including on histories with an incorrect extremal answer.
+- `eligibleFinder_empty` returns NONE with certainty if all eligible
+  addresses are inactive, regardless of active letters elsewhere.
+- `eligibleFinder_unique` proves the same success probability for an isolated
+  active eligible address, without assuming a finder correctness interface.
+- `finder_cost` and `eligibleFinder_cost` bound the constructed preparation
+  work by `(t+1)*4718593*sqrt(|P|)` for a public base containing eligibility.
+  Empty eligibility returns NONE directly with zero queries.
+- `finder_gram_data` supplies exact finite physical Gram-difference factors
+  with both loads at most twice that explicit preparation-cost bound.
+
+The hook--identity specialization uses the symbolic alphabet
+`Option (Fin (width-1))`: NONE is identity and SOME i is a hook symbol.
+Concrete hooks are now constructed above; identifying the symbolic alphabet
+with those diagrams in this finder remains open. This
+module constructs a retained-history preparation from native finite trials;
+it does not supply a new final Jones product circuit. Higher-level event
+finding and composition with the actual source-isolation finder obligations
+remain open. The conditional physical quotient finder described below now
+constructs first-minimal-interval search from supplied quotient-product calls.
+
+## Consecutive-pair event hierarchy and crossing geometry
+
+`MonoidProduct/Jones/EventHierarchy.lean` constructs finite levels from
+singleton hulls at an initial set of physical addresses. At each step, it
+keeps the hull of each consecutive source pair whose explicit bridge test
+succeeds. The predicate may vary by level. This proves structural assertions
+of `lem:events` and the crossing-list argument inside `lem:cappedfinder`.
+
+- `level_strictlyOrdered` and `level_valid` derive strictly ordered starts
+  and ends and valid physical hulls at every level, with no assumed rank
+  semantics or disjointness.
+- `crossing_first_mem_candidates` proves that a crossing pair's first child
+  either crosses the cut or is the rightmost eligible wholly-left source.
+  The successor is taken from the full source list and need not be eligible.
+- `crossing_next_eq` proves exact recovery of higher-level crossing hulls
+  from checked candidate successors. `crossingPairs_card_le` controls the
+  number of checks using uniqueness of the actual immediate successor.
+- `level_crossing_card_le` bounds level-`t` crossing hulls by `t`.
+  The lower candidate list used for level `t+1` has at most `t+1` entries.
+- `level_coverage_le` proves closed-coordinate multiplicity at most `t+1`,
+  including the possible hull ending exactly at the coordinate.
+- `next_restrict` and `level_restrict` prove closed-interval locality:
+  restricting initial addresses yields exactly the original full hulls
+  contained in the interval. Bridge tests are kept identical under
+  restriction; no new adjacency or truncated record is introduced.
+- `level_initial_admissible` discharges the depth-zero weighted-overlap
+  promise with width `t+1` on every public base and eligible set.
+
+Crossing means `start≤m<finish`, whereas wholly left means `finish≤m`.
+In particular, a singleton at the cut does not cross and must remain a
+wholly-left candidate. The proofs allow positive-length hull overlap.
+
+The bridge tests and initial active set are mathematical data; no quantum
+algorithm receives unknown event sets for free. Their identification with
+concrete Jones derivative records and minimal-rank intervals remains open.
+So do the actual higher-level physical finder and complete recursive budgets.
+
+## Physical quotient search and first minimal intervals
+
+`Jones/QuotientSearch`, `Jones/MinimalIdealIntervals`, and
+`Jones/QuotientFinder` prove the first-interval bisection portion of
+`lem:quotientfinder`. They work for a finite nontrivial monoid with zero and
+an explicit letter map. Concrete Jones rank-collapse quotient monoids are now
+constructed above, including canonical zero and permitted-rank witnesses.
+The concrete finder/lift connection and exact dual conversion are now
+supplied below. Constructing the required product-preparation family remains
+an open algorithmic obligation.
+
+- `WordFamily.toBlocks` pulls a supplied amplified full-word quotient-product
+  preparation back to each physical block. The lower-quotient oracle must
+  have expected preparation cost at most `C*(d+1)*sqrt(N)` and correctness
+  at least `1-(1/8)^(d+1)`. Neither its construction nor a Jones instance is
+  assumed to have been completed by this module.
+- `cachedCore` constructs both directions of cached physical bisection.
+  The cache is multiplied in physical order, so a nonzero half-block that
+  annihilates a nonzero prefix is handled correctly. Error probabilities
+  form a summable geometric tail. Finite fuel bounds every branch, and
+  `cachedCore_bounds` keeps all supported boundaries inside their public
+  bracket even when the oracle answers are wrong.
+- `Minimal.proper_nonzero` derives full interval minimality from the two
+  endpoint deletions. `First.minimal`, `First.start_le`, and `First.unique`
+  prove that the first zero prefix followed by its last zero suffix selects
+  the unique first minimal interval in both start and end order. Overlap is
+  permitted. `zero_iff_contains_minimal` characterizes absence exactly.
+- `findFirst` constructs absence detection and both endpoint searches.
+  `findFirst_correct` gives success at least `1-5*(1/8)^(d+3)` on every input,
+  including true absence. Empty and reversed windows return NONE without
+  any quotient queries. The exact `firstSpec` is a semantic specification,
+  not input-dependent information available to the algorithm.
+- `findFirst_cost` bounds expected preparation work by
+  `33*C*(d+16)*sqrt(|J|)` on every input. Continuation bounds hold for every
+  cache and intermediate boundary, including erroneous ones, but the oracle
+  contract bounds expected cost, not each history's query count.
+- `findFirst_gram_data` retains normalized finite output kernels, the exact
+  physical Gram identity, and both Gram loads bounded by
+  `66*C*(d+16)*sqrt(|J|)`.
+
+There is no fixed worst-case native-circuit bound here. The following
+modules now supply the symmetric last finder and total bounded-error
+verification of minimal hulls and actual product labels. The final modules
+below also derive exact validity duals and instantiate the concrete rank
+quotient. Its product oracle and composition into the eligible-event finder
+and quotient ladder remain open.
+
+## Last minimal intervals and total product-label verification
+
+`Jones/QuotientLastFinder`, `Jones/QuotientValidity`,
+`Jones/QuotientProductRecovery`, and `Jones/ReesQuotientBridge` extend
+`lem:quotientfinder` at the finite retained-history preparation level.
+The amplified quotient-product oracle remains explicit input data.
+
+- `Last.minimal`, `Last.unique`, `Last.finish_ge`, and `exists_last` prove
+  the exact last interval and its agreement with both endpoint orders.
+  `findLast` searches backward and then forward, always multiplying cached
+  factors in physical order. It needs no commutativity or reversed-word
+  oracle and allows overlapping minimal intervals.
+- `findLast_correct` has error at most `5*(1/8)^(d+3)` on every input,
+  including absence. Expected cost is at most `33*C*(d+16)*sqrt(N)`;
+  `findLast_gram_data` gives exact physical PSD kernels and both loads
+  bounded by `66*C*(d+16)*sqrt(N)`.
+- `checkMinimal` queries the full and two endpoint-deleted products.
+  `checkMinimal_correct` has no candidate-validity premise: its error is at
+  most `3*(1/8)^(d+1)` and expected cost at most `3*C*(d+1)*sqrt(N)`.
+  Empty and reversed candidates are rejected without queries.
+- `NonzeroLift` explicitly specifies a total lift of nonzero quotient
+  images to their original monoid values. `recoverProduct` queries the
+  right-deleted product, lifts it, and multiplies by an exact one-query
+  physical endpoint read. Correctness needs a nonzero right deletion,
+  which every genuine minimal interval has. Error is at most `(1/8)^(d+1)`.
+  Expected cost is at most `C*(d+1)*sqrt(N)+1` on every input, including
+  invalid intervals and erroneous intermediate quotient answers.
+- `checkProductLabel_correct` verifies both minimality and the proposed
+  original-monoid value on every input and every label. Error is at most
+  `4*(1/8)^(d+1)`, hence at most `1/16` at depth one. Expected cost is at most
+  `(4*C*(d+1)+1)*sqrt(N)`; malformed intervals have actual zero cost.
+- The existing generic proper `ReesQuot` supplies the proved `reesLift`,
+  `MonoidWithZero`, and nontriviality. `rees_product_zero_iff` and
+  `rees_minimal_iff` identify physical zero tests with ideal membership of
+  original-monoid interval products.
+
+Here `N` is the literal physical span, not the number of unknown events.
+`C` comes from the assumed quotient oracle. The total verifiers here are
+bounded-error preparations. The next modules derive their exact validity
+duals and prove a nonzero lift directly for the concrete Jones rank quotient,
+without requiring an isomorphism to the generic Rees representation. No
+Jones quotient-product family or native worst-case compiler is constructed.
+The final query theorem remains open.
+See `QUOTIENT_LAST_VALIDITY.md` for the complete scope.
+
+## Exact validity and concrete rank-quotient finder duals
+
+`Jones/QuotientExactValidity` applies the existing inputwise Boolean
+exactification theorem to the actual physical verifiers. It proves the
+exact-validity step of `lem:quotientfinder` at the dual/Gram level, rather
+than assuming validity factors.
+
+- `minimalValid_gram` and `productLabelValid_gram` give exact PSD physical
+  factors with each input's load at most eight times the actual depth-one
+  verifier cost on that input. Proposed hulls and product values may be false.
+- Uniform validity dual costs are `48*C*sqrt(N)` for minimality and
+  `(64*C+8)*sqrt(N)` for minimality with an original-monoid product label.
+  Zero-span candidates have zero cost.
+- `outputValid_hasDual` derives total equality-to-output duals by relabeling
+  an actual preparation of success at least `15/16`: cost at most `8*c`
+  from expected preparation cost at most `c`.
+- `hasDual_of_accuratePreparation` then derives an exact-output dual of cost
+  at most `40*c`. For both canonical first and last hull specifications,
+  the equality dual costs `4224*C*sqrt(N)` and the exact-output dual costs
+  `21120*C*sqrt(N)`, including NONE and malformed proposed outputs.
+
+`Jones/RankQuotientFinder` instantiates this machinery for the actual finite
+Jones stacking monoid and `RankQuotient w p`, under explicit conditions
+`w%2≤p` and `p<w` (nonempty and proper rank ideal).
+
+- `rankLift` proves that any nonzero quotient class lifts to its unique
+  actual diagram, using the already proved rank congruence. Its value at
+  zero is total but no correctness promise is made for erroneous zero reads.
+- `product_zero_iff` and `minimal_iff_rankMinimal` identify quotient tests
+  with ranks of actual physical stacked products. Every proper contained
+  subinterval of a rank-minimal hull stays above the threshold, and a host
+  drops to rank at most `p` exactly when it contains such a hull.
+- The canonical first and last outputs are sound and extremal among these
+  concrete rank-minimal hulls, allowing overlap.
+- Given `RankProductFamily letter`, the module proves both physical finder
+  correctness results, their exact-output duals, actual-diagram recovery,
+  and exact total validity for proposed original diagram labels. This family
+  is an amplified full-product preparation for this very quotient and the
+  original physical alphabet, not a stronger hidden event oracle.
+
+No inhabitant of `RankProductFamily` is constructed or asserted. The duals
+remain conditional on that supplied family; they do not prove an unconditional
+Jones product algorithm or a native worst-case compiler for arbitrary adaptive
+preparations. Derivative-record recovery, event-hierarchy identification,
+higher capped eligible finding, and the quotient ladder remain open.
+See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
+
+## Still open
+
+1. Prove the general inflation multiplication law for arbitrary middle
+   diagrams and the resulting arbitrary nonempty-word factorization. Prove
+   distant-hook commutation and hook generation. Combined cup insertion/
+   contraction, exact outer rank preservation, both local bridge cases,
+   and the two-factor derivative formula are now proved.
+2. Instantiate the proved event hierarchy with actual Jones derivative
+   records and bridge tests, and prove the hierarchy's correspondence with
+   actual rank-minimal intervals (`sec:geometry`). Endpoint order, locality with unchanged bridge tests,
+   and multiplicity are proved for the generic constructed hierarchy.
+3. Instantiate the overlap geometry for those events, proving target-count
+   and outgoing-volume conservation and complete recursion descent.
+4. Construct the actual source sampler and its total validity witnesses;
+   prove useful-mass and both all-input raw load bounds (`lem:sampler`).
+5. Construct the eligible-event dual, lower-link-pattern action, rank-layer
+   reconstruction, concrete quotient-product oracles and quotient ladder, and
+   final native query theorem. Conditional minimal-interval search
+   from a supplied quotient oracle is now proved in both directions, with
+   exact-output duals and exact total product-label validity. The concrete
+   Jones quotient/lift connection is proved, but its product family has not
+   been constructed.
+
+## Verification
+
+Verified on 2026-11-08 with the repository's pinned Lean 4.35.0-rc2:
+
+- `lake build MonoidProduct.Jones.RankExactChecks`: passed (9021 jobs).
+- `lake build MonoidProduct.Jones.CupDerivativeChecks`: passed (3110 jobs).
+- `LEAN_NUM_THREADS=1 lake build`: passed (10018 jobs), including all thirty-five
+  foundation exports, 266 permanent Jones axiom guards, 118 regression
+  examples, and four named loop-erasure, idempotence, and strict-rank-loss
+  regression theorems.
+  Existing dependency warnings were replayed; the final integrated Jones
+  modules and checks introduce no warnings.
+- `python3 scripts/export-monoid.py --check-only`: passed on a 932-module
+  snapshot. All thirty-five Jones production modules and ten Jones check
+  modules in that snapshot are included in the root build.
+- `git diff --check`: passed.
+- Eighty-six Jones guards are in `MonoidProductChecks.lean`; the imported
+  stacking, matching, planarity, associativity, quotient-finder, rank,
+  cup-structure, last/validity, rank-exact, and derivative checks contribute
+  another 180. Every guard checks the declaration's exact axiom set. Of the
+  266 declarations, 254 use `propext`, `Classical.choice`, and `Quot.sound`;
+  nine use only `propext` and `Quot.sound`; one uses only `propext`; and two
+  use no axioms, including `boundary_connectivity_iff`. No proof placeholders
+  or new axiom declarations occur in the forty-five integrated Jones source/
+  check files. Separate audits of all 42 public rank declarations, all 33
+  cup-structure declarations, and all 82 local cup-derivative declarations
+  also found only permitted standard axioms. Two cup-index definitions are
+  axiom-free.
+
+Regression coverage includes overlap weights and pivot deletion, empty bases
+and boundaries, the invalid `s≤K` inequality, vertical and rank-zero diagrams,
+internal stack loops and unique partners, same-block source isolation,
+all-output verification charges, sparse first/last active search, crossing
+candidates, endpoint coverage, interval restriction, and initial admissibility.
+The monoid regressions check the actual associative and unit instances,
+the empty word, concatenated products, width-two cup idempotence, and every
+positive power of that diagram. The quotient regressions cover zero-divisor
+cache multiplication, overlapping minimal intervals, the canonical first pair,
+singleton zero, empty/reversed windows, and full-word-to-block oracle use.
+The new rank regressions add strict loss from two rank-two factors to rank
+zero, exact quotient collapse/separation, and properness edge cases. The
+cup-structure regressions add exact and impossible ranks, adjacent hooks and
+idempotence, parity-controlled empty ideals, canonical quotient-zero laws,
+and the width-zero trivial quotient. The last/validity regressions cover
+last overlapping intervals, false and malformed labels, exact endpoint
+reads, generic Rees lift semantics, and the depth-one error bound. Hook
+generation, aperiodicity, and a Jones quantum query bound remain unproved.
+The exact-validity regressions check concrete quotient lifts, actual rank
+minimality, zero-span duals, and conditional original-diagram label duals.
+The derivative regressions cover insertion/removal on the empty strip,
+asymmetric cups, coincident and both adjacent/separated bridge orientations,
+nonzero shifted indices, rank preservation/loss, and neighboring-hook
+absorption. General inflation multiplication and arbitrary-word
+factorization are not claimed.

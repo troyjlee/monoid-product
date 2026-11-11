@@ -95,6 +95,14 @@ Chan optimization, error coupling, padding and negative-profit preprocessing
 are all supplied rather than assumed. See the
 [formalization status and proof map](docs/stock-root/FORMALIZATION_STATUS.md).
 
+## Planned block triangular product extension
+
+The [block triangular max-plus formalization plan](docs/tropical/BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md)
+covers fixed aperiodic Boolean diagonal blocks and arbitrary numerical upper
+blocks. It maps the new proof to existing code and records the unfinished
+Jones and hidden-unitriangular prerequisites. The general block-product
+square-root theorem is planned work, not an implemented result.
+
 ## M₂ square-root product bound
 
 [`Dyck/M2/RootUpperBound.lean`](MonoidProduct/Dyck/M2/RootUpperBound.lean)

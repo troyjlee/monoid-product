@@ -2,6 +2,71 @@
 
 ## Unreleased
 
+- Began the exponential-width tropical product formalization with pure-letter
+  path geometry, the saturated all-pairs-to-adjacent scalar reduction, exact
+  path-host erasure, neighbor-potential and auxiliary-moment estimates, the
+  width-three-based exponential recurrence envelope, and the sharp batched
+  square-root-binomial coefficient. The quantum root-product theorem remains
+  open: no clean locator/hidden-OR construction or width recurrence is assumed
+  as an axiom. Added axiom guards and a precise scope/dependency document at
+  `docs/tropical/EXPONENTIAL_WIDTH_STATUS.md`.
+
+- Began the Jones formalization with thirty-five proved foundations:
+  `Jones/Diagram` gives concrete noncrossing boundary pairings and full rank
+  iff vertical identity; `Jones/Stacking` gives actual three-row connectivity
+  with both identity laws; `Jones/Overlap` proves weighted continuation
+  geometry; `Jones/SamplerPurification` constructs finite valid-label and
+  query vectors from explicit preparation and total-validity data; and
+  `Jones/SourceIsolation` constructs a zero-query public mask with exact
+  all-mask cost and volume laws, a low-volume isolation bound, and an
+  empty-base guard. `Jones/BaseFinder` constructs amplified first/last
+  eligible-active search from native verified minimum trials, with proved
+  correctness, all-input costs, and physical Gram factors.
+  `Jones/AlternatingMatching` and `Jones/StackMatching` prove that arbitrary
+  stacked connectivity has exactly two external endpoints per boundary
+  component and extract the actual fixed-point-free mate involution.
+  `Jones/EventHierarchy` constructs finite consecutive-pair event levels
+  with strict endpoint order, complete crossing candidates, multiplicity,
+  interval locality, and initial weighted admissibility. Its bridge tests
+  remain explicit data, with Jones rank semantics still open.
+  `Jones/Noncrossing` and `Jones/StackPlanarity` prove noncrossing closure
+  by adjacent-boundary gluing and construct actual Diagram-valued stacking
+  with both identity laws and exact connectivity semantics.
+  `Jones/ConnectivityElimination` and `Jones/StackAssociativity` now prove
+  associativity through a common four-row graph and install the actual
+  finite Jones monoid instance. `Jones/QuotientSearch`,
+  `Jones/MinimalIdealIntervals`, and `Jones/QuotientFinder` construct physical
+  first-minimal-interval search conditional on an amplified quotient-product
+  preparation, with explicit error, expected preparation-cost, and physical
+  Gram-load bounds. They do not claim a worst-case native query circuit or
+  construct the Jones quotient oracle. `Jones/Rank` proves both concrete
+  product-rank inequalities, and `Jones/RankIdeals` constructs two-sided rank
+  ideals and their finite collapse quotient monoids. Absorbing quotient
+  classes require an actual ideal member. `Jones/RankParity`, `CupBlocks`,
+  `AdjacentCups`, and `RankZero` now prove exact possible ranks, construct
+  every adjacent hook and its idempotence, find adjacent cups in nonidentity
+  diagrams, and install canonical quotient zero exactly for nonempty ideals.
+  `Jones/QuotientLastFinder`, `QuotientValidity`, `QuotientProductRecovery`,
+  and `ReesQuotientBridge` add last-interval search, total bounded-error
+  verification of minimal hulls and original-product labels, and the proved
+  generic Rees nonzero lift. All preparation-cost bounds retain an explicit
+  quotient oracle. `Jones/QuotientExactValidity` now derives inputwise exact
+  validity and canonical-output duals, while `Jones/RankQuotientFinder`
+  proves the concrete quotient lift, physical rank-minimality semantics, and
+  conditional finder/label duals. The actual rank-product family is still
+  supplied as a hypothesis; no unconditional Jones algorithm or native
+  worst-case compiler is claimed. Seven cup-derivative modules now construct
+  boundary insertion/removal, rank-preserving outer inflation/contraction,
+  asymmetric one-cup diagrams, both local bridge branches, the exact
+  two-factor derivative formula, and neighboring-hook absorption. General
+  inflation multiplication and arbitrary-word factorization remain open.
+  There are 266 permanent axiom guards, 118 regression examples, and four
+  named loop-erasure, idempotence, and strict-rank-loss regressions.
+  Distant-hook commutation, generation and general derivative composition, the
+  remaining higher-level finder and complete sampler, and the Jones quantum
+  query theorem remain open. See
+  `docs/jones/FORMALIZATION_STATUS.md` for the precise scope.
+
 - Completed the unconditional general-height `2^{O(k³)} sqrt(n)` full-product
   quantum query bound in `Dyck/FixedHeight/RootQuery`. The theorem supplies
   actual finite native circuits over arbitrary Mₖ letters, with success at

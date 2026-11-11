@@ -4,13 +4,24 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
 import MonoidProduct
+import MonoidProduct.Jones.CupDerivativeChecks
+import MonoidProduct.Jones.CupStructureChecks
+import MonoidProduct.Jones.LastValidityChecks
+import MonoidProduct.Jones.QuotientFinderChecks
+import MonoidProduct.Jones.RankChecks
+import MonoidProduct.Jones.RankExactChecks
+import MonoidProduct.Jones.StackingChecks
+import MonoidProduct.Jones.StackMatchingChecks
+import MonoidProduct.Jones.StackPlanarityChecks
+import MonoidProduct.Jones.StackAssociativityChecks
 
 /-!
 # MonoidProduct axiom checks
 
 Every headline theorem of the semigroup product development is asserted, via
-`#guard_msgs`, to depend on exactly `[propext, Classical.choice, Quot.sound]`,
-the axioms of ordinary classical mathematics in Lean. If a `sorry` (the axiom
+`#guard_msgs`, to depend only on `[propext, Classical.choice, Quot.sound]`,
+the axioms of ordinary classical mathematics in Lean. Each check records its
+exact axiom set, which may be a proper subset. If a `sorry` (the axiom
 `sorryAx`) or any new axiom enters a proof upstream, this file stops compiling,
 so CI turns the axiom policy into a build invariant.
 
@@ -6921,3 +6932,778 @@ info: 'MonoidProduct.Graph.vertexFailureProfile_one_strongCertificateSize' depen
 /-- info: 'MonoidProduct.FixedHeight.heightIterateCoefficient_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.FixedHeight.heightIterateCoefficient_cubic
+
+/-! ## Jones weighted overlap continuation geometry -/
+
+/-- info: 'MonoidProduct.Jones.split_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.split_mass_le
+
+/-- info: 'MonoidProduct.Jones.split_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.split_admissible
+
+/-- info: 'MonoidProduct.Jones.mass_card_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.mass_card_comparison
+
+/-- info: 'MonoidProduct.Jones.split_eligible_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.split_eligible_count
+
+/-- info: 'MonoidProduct.Jones.end_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.end_admissible
+
+/-- info: 'MonoidProduct.Jones.end_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.end_mass_le
+
+/-- info: 'MonoidProduct.Jones.end_eligible_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.end_eligible_card_lt
+
+section JonesOverlapExamples
+open MonoidProduct.Jones
+
+-- Three full source hulls overlap. Their starts stay in original coordinates.
+example : coverage {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩} {0, 2, 4} 3 = 2 := by decide
+
+-- Both children retain overlap addresses 2 and 3 at half weight.
+example :
+    mass (leftBase (Finset.range 8) ⟨0, 4⟩)
+        (splitDepth (fun _ => 0) ⟨0, 4⟩ ⟨2, 6⟩) +
+      mass (rightBase (Finset.range 8) ⟨2, 6⟩)
+        (splitDepth (fun _ => 0) ⟨0, 4⟩ ⟨2, 6⟩) = 8 := by
+  norm_num [mass, leftBase, rightBase, splitDepth, weight, Finset.sum_range_succ,
+    Finset.sum_filter]
+
+-- The pivot is deleted; the two remaining eligible sources go to the right.
+example :
+    (eligibleSources (leftSources {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩} ⟨0, 4⟩)
+      (leftEligible (Finset.range 8) {0, 2, 4} ⟨0, 4⟩ ⟨2, 6⟩)).card = 0 ∧
+    (eligibleSources (rightSources {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩} ⟨2, 6⟩)
+      (rightEligible (Finset.range 8) {0, 2, 4} ⟨2, 6⟩)).card = 2 := by decide
+
+-- Empty bases have zero mass; no reciprocal of this mass is introduced here.
+example (depth : ℕ → ℕ) : mass ∅ depth = 0 := by simp [mass]
+
+-- Source count is NOT bounded by weighted mass, even on an admissible input.
+example : Admissible 2 {⟨0, 0⟩, ⟨1, 1⟩} {0, 1} {0, 1} (fun _ => 1) := by
+  intro z hz
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+  rcases hz with rfl | rfl <;> decide
+
+example : ¬ (2 : ℝ) ≤ mass {0, 1} (fun _ => 1) := by
+  norm_num [mass, weight]
+
+end JonesOverlapExamples
+
+/-! ## Jones concrete planar pairings -/
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.Diagram.rank_le
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.Diagram.rank_identity
+
+/-- info: 'MonoidProduct.Jones.Diagram.through_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.Diagram.through_order
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_eq_iff_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.Diagram.rank_eq_iff_identity
+
+section JonesDiagramExamples
+open MonoidProduct.Jones
+
+-- The empty boundary is admitted and has a unique pairing.
+example (d : Diagram 0) : d = Diagram.identity 0 := by
+  apply d.rank_eq_iff_identity.mp
+  exact Nat.eq_zero_of_le_zero d.rank_le
+
+-- Upper and lower columns are paired correctly, including arbitrary width.
+example {n : ℕ} (i : Fin n) :
+    (Diagram.identity n).mate (Diagram.upper i) = Diagram.lower i := by simp
+
+/-- The width-two diagram with a cup in each row has no through strings. -/
+private def jonesTwoCups : Diagram 2 where
+  mate i := if i = 0 then 1 else if i = 1 then 0 else if i = 2 then 3 else 2
+  involutive := by intro i; fin_cases i <;> decide
+  no_fixed := by decide
+  noncrossing := by decide
+
+example : jonesTwoCups.rank = 0 := by decide
+
+-- The model includes genuine nonidentity pairings.
+example : jonesTwoCups ≠ Diagram.identity 2 := by
+  intro h
+  have hr := congrArg Diagram.rank h
+  have hz : jonesTwoCups.rank = 0 := by decide
+  rw [hz, Diagram.rank_identity] at hr
+  omega
+
+end JonesDiagramExamples
+
+/-! ## Jones exact valid-output purification -/
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.validMass_pos_of_useful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.validMass_pos_of_useful
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.useful_mass_conditioning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.useful_mass_conditioning
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.exists_purified_query_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.exists_purified_query_gram
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.exists_simultaneously_funded_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.exists_simultaneously_funded_gram
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.exists_purified_vectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.exists_purified_vectors
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.validMass_eq_empty_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.validMass_eq_empty_probability
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.empty_verification_cancels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.empty_verification_cancels
+
+/-- info: 'MonoidProduct.Jones.SamplerPurification.charge_decomposition_of_only_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SamplerPurification.charge_decomposition_of_only_empty
+
+/-! ## Jones fresh public-mask isolation -/
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.starts_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.starts_card
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.selectedSources_singleton_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.selectedSources_singleton_iff
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.selected_sourceWeight_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.selected_sourceWeight_average
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.goodMask_probability_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.goodMask_probability_lower
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.freshMask_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.freshMask_cost
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.freshMask_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.freshMask_prob
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.freshMask_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.freshMask_event
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.afterMask_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.afterMask_prob
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.afterMask_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.afterMask_cost
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.afterMask_rawCharge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.afterMask_rawCharge
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.afterMask_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.afterMask_event
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.afterMask_good_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.afterMask_good_probability
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.GoodMask.selected_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.GoodMask.selected_nonempty
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.guardedFinder_empty_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.guardedFinder_empty_cost
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.guardedFinder_empty_charge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.guardedFinder_empty_charge
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.guarded_afterMask_good_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.SourceIsolation.guarded_afterMask_good_probability
+
+section JonesSourceIsolationExamples
+
+attribute [local instance] Classical.propDecidable
+
+open MonoidProduct.Jones MonoidProduct.Jones.SourceIsolation
+open MonoidProduct.Jones.SamplerPurification
+open MonoidProduct.Infix.CappedQueryStopped
+open MonoidProduct.FixedHeight.CarrierThinning MonoidProduct.M2
+
+
+-- Positive-length hull overlap does not affect the unconditional volume average.
+example : stratifiedAverage (fun σ : Mask (Finset.range 7) 4 =>
+    sourceWeight (selectedSources {⟨0, 4⟩, ⟨2, 6⟩} (by decide) σ) (fun _ => 5)) = 5 / 2 := by
+  rw [selected_sourceWeight_average _ _ _ (by
+    intro e he
+    simp only [Finset.mem_insert, Finset.mem_singleton] at he
+    rcases he with rfl | rfl <;> decide)]
+  norm_num [sourceWeight]
+
+-- Both starts may be in the same block. No independence of source indicators is assumed.
+example : (5 / 32 : ℝ) ≤ stratifiedAverage (fun σ : Mask (Finset.range 7) 8 =>
+    if GoodMask {⟨0, 4⟩, ⟨2, 6⟩} {⟨0, 4⟩, ⟨2, 6⟩} (by decide) (fun _ => 5) 40 σ
+      then 1 else 0) := by
+  classical
+  have h := goodMask_probability_lower (P := Finset.range 7)
+    {⟨0, 4⟩, ⟨2, 6⟩} {⟨0, 4⟩, ⟨2, 6⟩} (by decide : 0 < 8) (fun _ => 5) 40
+    (by intro e he; simp only [Finset.mem_insert, Finset.mem_singleton] at he
+        rcases he with rfl | rfl <;> decide)
+    (fun _ h => h)
+    (by intro e he f hf
+        simp only [Finset.mem_insert, Finset.mem_singleton] at he hf
+        rcases he with rfl | rfl <;> rcases hf with rfl | rfl <;> simp)
+    (by intro e he; norm_num) (by norm_num)
+  norm_num [sourceWeight] at h
+  exact h
+
+-- An empty public base never invokes the supplied finder.
+example (σ : Mask ∅ 2) (x : Fin 1 → Bool) :
+    (guardedFinder ∅ (by decide) false
+      (fun _ => (Preparation.pure true : Preparation (Fin 1) Bool Bool)) σ).cost x = 0 := by
+  apply guardedFinder_empty_cost
+  simp [selectedCarrier]
+
+-- Failure outputs do not silently discard a nonzero verification charge.
+example (σ : Mask ∅ 2) (x : Fin 1 → Bool) :
+    rawCharge (guardedFinder ∅ (by decide) false
+      (fun _ => (Preparation.pure true : Preparation (Fin 1) Bool Bool)) σ)
+      (fun _ _ => 7) x = 7 := by
+  apply guardedFinder_empty_charge
+  simp [selectedCarrier]
+
+end JonesSourceIsolationExamples
+
+/-! ## Jones constructed base finders -/
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.localFinder_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.localFinder_verified
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.localFinder_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.localFinder_empty
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.localFinder_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.localFinder_correct
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.localFinder_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.localFinder_cost
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.coordinate_injective' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.coordinate_injective
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.finder_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.finder_verified
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.finder_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.finder_empty
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.finder_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.finder_correct
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.finder_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.finder_cost
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.canonical_extremal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.canonical_extremal
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.canonical_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.canonical_none_iff
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.finder_gram_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.finder_gram_data
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.publicCoordinate_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.publicCoordinate_strictMono
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.publicCoordinate_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.publicCoordinate_mem
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.exists_publicCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.exists_publicCoordinate
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.eligibleFinder_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.eligibleFinder_verified
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.eligibleCanonical_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.eligibleCanonical_some_iff
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.eligibleFinder_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.eligibleFinder_correct
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.eligibleFinder_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.eligibleFinder_empty
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.eligibleFinder_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.eligibleFinder_unique
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.eligibleFinder_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.eligibleFinder_cost
+
+/-- info: 'MonoidProduct.Jones.BaseFinder.hookFinder_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.BaseFinder.hookFinder_verified
+
+section JonesBaseFinderExamples
+
+open MonoidProduct.Jones.BaseFinder
+open MonoidProduct.Infix.CappedQueryStopped
+
+
+-- Sparse eligibility keeps original physical coordinates: first active is 2.
+example : eligibleCanonical ({0, 2, 4} : Finset (Fin 5)) false id
+    (fun i => decide (i = 2 ∨ i = 4)) = some 2 := by
+  rw [eligibleCanonical_some_iff]
+  decide
+
+-- Reversing only the public list gives the true last active address, 4.
+example : eligibleCanonical ({0, 2, 4} : Finset (Fin 5)) true id
+    (fun i => decide (i = 2 ∨ i = 4)) = some 4 := by
+  rw [eligibleCanonical_some_iff]
+  decide
+
+-- The wholly-left level-zero search includes an eligible cut coordinate itself.
+example : eligibleCanonical ({0, 1, 2} : Finset (Fin 5)) true id
+    (fun i => decide (i = 2)) = some 2 := by
+  rw [eligibleCanonical_some_iff]
+  decide
+
+-- Noneligible active letters do not produce an eligible pivot.
+example (t : ℕ) : (eligibleFinder ({0, 2, 4} : Finset (Fin 5)) false id t).prob
+    (fun i => decide (i = 1)) none = 1 := by
+  apply eligibleFinder_empty
+  decide
+
+-- An empty public set is handled directly without any physical query.
+example (t : ℕ) (x : Fin 5 → Bool) : (eligibleFinder ∅ true id t).cost x = 0 := by
+  simp [eligibleFinder, finder, Preparation.pure]
+
+-- Unique active source correctness follows from the actual finder, not an axiom.
+example (t : ℕ) : 1 - (1 / 6561 : ℝ) ^ (t + 1) ≤
+    (eligibleFinder ({0, 2, 4} : Finset (Fin 5)) true id t).prob
+      (fun i => decide (i = 2)) (some 2) := by
+  apply eligibleFinder_unique <;> decide
+
+end JonesBaseFinderExamples
+
+/-! ## Jones finite consecutive-pair event hierarchy -/
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.mem_pairs
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.mem_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.mem_next
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.consecutive_successor_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.consecutive_successor_unique
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.finish_le_of_start_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.finish_le_of_start_le
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.next_strictlyOrdered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.next_strictlyOrdered
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.next_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.next_valid
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.lastLeft_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.lastLeft_card_le_one
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.lastLeft_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.lastLeft_nonempty
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.candidates_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.candidates_subset
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.candidates_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.candidates_card_le
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.crossing_first_mem_candidates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.crossing_first_mem_candidates
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.mem_crossingPairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.mem_crossingPairs
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.crossing_next_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.crossing_next_eq
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.crossingPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.crossingPairs_card_le
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.crossing_next_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.crossing_next_card_le
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.points_strictlyOrdered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.points_strictlyOrdered
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.crossing_points_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.crossing_points_eq_empty
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.level_strictlyOrdered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.level_strictlyOrdered
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.level_crossing_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.level_crossing_card_le
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.ending_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.ending_card_le_one
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.coverage_le_crossing_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.coverage_le_crossing_add_one
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.level_coverage_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.level_coverage_le
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.consecutive_restrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.consecutive_restrict_iff
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.pairHull_within_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.pairHull_within_iff
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.next_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.next_restrict
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.points_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.points_restrict
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.level_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.level_restrict
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.level_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.level_valid
+
+/-- info: 'MonoidProduct.Jones.EventHierarchy.level_initial_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Jones.EventHierarchy.level_initial_admissible
+
+section JonesEventHierarchyExamples
+
+open MonoidProduct.Jones MonoidProduct.Jones.EventHierarchy
+
+
+-- A singleton at the cut is not crossing but must remain a wholly-left candidate.
+example : pointHull 2 ∈ candidates {pointHull 0, pointHull 2, pointHull 4} {2} 2 := by
+  norm_num [candidates, crossing, whollyLeft, lastLeft, eligibleSources, Crosses, pointHull]
+
+-- The successor is found in the entire source list, even when it is ineligible.
+example : (pointHull 0, pointHull 2) ∈
+    crossingPairs {pointHull 0, pointHull 2, pointHull 4} {0} 1 (fun _ _ => True) := by
+  have ho : StrictlyOrdered {pointHull 0, pointHull 2, pointHull 4} := by
+    norm_num [StrictlyOrdered, pointHull]
+  rw [mem_crossingPairs ho]
+  norm_num [Consecutive, Crosses, pointHull, pairHull]
+
+-- Two consecutive source hulls can overlap in a positive-length interval.
+example : Consecutive {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩} ⟨0, 4⟩ ⟨2, 6⟩ := by norm_num [Consecutive]
+
+-- Such an overlapping first child is in the complete crossing candidate list.
+example : (⟨0, 4⟩ : Hull) ∈ candidates {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩} {0} 3 := by
+  norm_num [candidates, crossing, whollyLeft, lastLeft, eligibleSources, Crosses]
+
+-- Fully contained consecutive children remain consecutive under restriction.
+example : Consecutive (restrict {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩} 0 6) ⟨0, 4⟩ ⟨2, 6⟩ := by
+  apply (consecutive_restrict_iff
+    (by norm_num [StrictlyOrdered] : StrictlyOrdered {⟨0, 4⟩, ⟨2, 6⟩, ⟨4, 8⟩})
+    (by decide) (by decide)).mpr
+  norm_num [Consecutive]
+
+-- Closed endpoint coverage includes a level-zero singleton at the cut.
+example : coverage (level {2} (fun _ _ _ => True) 0) {2} 2 = 1 := by
+  norm_num [level, points, pointHull, coverage, covering, Finset.filter_singleton]
+
+-- The depth-zero weighted promise now follows for every constructed level.
+example (A P E : Finset ℕ) (bridge : ℕ → Hull → Hull → Prop) :
+    Admissible 4 (level A bridge 3) P E (fun _ => 0) :=
+  level_initial_admissible A P E bridge 3
+
+end JonesEventHierarchyExamples
+
+/-! ## Exponential-width tropical foundations -/
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.widest_le_selfCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.widest_le_selfCross
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.selfCross_of_saturation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.selfCross_of_saturation
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.row_mono_of_no_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.row_mono_of_no_adjacent
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.cross_le_of_no_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.cross_le_of_no_adjacent
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.hasCross_iff_hasAdjacentCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.hasCross_iff_hasAdjacentCross
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.internal_or_cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.internal_or_cross_iff
+
+/-- info: 'MonoidProduct.Tropical.AdjacentSaturation.unsaturated_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.AdjacentSaturation.unsaturated_counterexample
+
+/-- info: 'MonoidProduct.Tropical.sum_sq_weighted_sqrt_choose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.sum_sq_weighted_sqrt_choose
+
+/-- info: 'MonoidProduct.Tropical.sum_weighted_sqrt_choose_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.sum_weighted_sqrt_choose_le
+
+/-- info: 'MonoidProduct.Tropical.batched_coefficient_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.batched_coefficient_le
+
+/-- info: 'MonoidProduct.Tropical.batched_coefficient_distance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.batched_coefficient_distance_le
+
+/-- info: 'MonoidProduct.Tropical.quadratic_le_four_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.quadratic_le_four_pow
+
+/-- info: 'MonoidProduct.Tropical.recurrence_quadratic_le_exponential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.recurrence_quadratic_le_exponential
+
+/-- info: 'MonoidProduct.Tropical.log_additive_le_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.log_additive_le_quadratic
+
+/-- info: 'MonoidProduct.Tropical.recurrence_log_le_exponential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.recurrence_log_le_exponential
+
+/-- info: 'MonoidProduct.Tropical.recurrence_log_from_three_le_exponential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.recurrence_log_from_three_le_exponential
+
+/-- info: 'MonoidProduct.Tropical.recurrence_log_width_le_exponential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.recurrence_log_width_le_exponential
+
+/-- info: 'MonoidProduct.Tropical.polynomial_mul_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.polynomial_mul_pow_le
+
+/-- info: 'MonoidProduct.Tropical.sqrt_mul_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.sqrt_mul_pow_le
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.pathFlag_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.pathFlag_split
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.pathFlag_erase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.pathFlag_erase
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.neighbor_young' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.neighbor_young
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.forward_neighbor_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.forward_neighbor_sum_le
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.backward_neighbor_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.backward_neighbor_sum_le
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.total_neighbor_load_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.total_neighbor_load_le
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.erased_potential_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.erased_potential_le
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.average_load_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.average_load_le
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.auxiliary_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.auxiliary_first_moment
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.auxiliary_second_moment_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.auxiliary_second_moment_le
+
+section TropicalExponentialExamples
+
+open MonoidProduct.Tropical.AdjacentSaturation
+open MonoidProduct.Tropical.NeighborPotential
+
+-- With no blocks or one block there is no ordered/adjacent positive cross.
+example {T : Type*} (r c : ℕ → T → ℝ) (τ : ℝ) : ¬ HasCross 1 r c τ := by
+  rintro ⟨i, j, t, hij, hjn, h⟩
+  omega
+
+-- A singleton host has no edge, even if every edge flag is true.
+example : ¬ pathFlag 0 1 (fun _ => False) (fun _ => True) := by
+  rintro (⟨i, hlo, hhi, h⟩ | ⟨i, hlo, hhi, h⟩)
+  · exact h
+  · omega
+
+-- The stated recurrence envelope covers the first inductive width.
+example (C : ℕ → ℝ) (K : ℝ) (hK : 0 ≤ K)
+    (hstep : ∀ w, 3 ≤ w → C (w + 1) ≤
+      K * (C w + ((w : ℝ) + 1) * Real.log ((w : ℝ) + 2))) :
+    C 4 ≤ max 16 (C 3) * max 4 (2 * K) := by
+  simpa using MonoidProduct.Tropical.recurrence_log_from_three_le_exponential C K hK hstep 1
+
+end TropicalExponentialExamples
+
+/-! Pure tropical path linkage and mass normalization. -/
+
+/-- info: 'MonoidProduct.Tropical.NeighborPotential.mass_weights_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.NeighborPotential.mass_weights_sum_one
+
+/-- info: 'MonoidProduct.IsPure.step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.IsPure.step
+
+/-- info: 'MonoidProduct.tpathWeight_ne_bot_pure_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.tpathWeight_ne_bot_pure_steps
+
+/-- info: 'MonoidProduct.tpathWeight_ne_bot_pure_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.tpathWeight_ne_bot_pure_monotone
+
+/-- info: 'MonoidProduct.nearestNeighbor_paths_intersect' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.nearestNeighbor_paths_intersect
+
+/-- info: 'MonoidProduct.pure_tpaths_intersect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.pure_tpaths_intersect
+
+/-- info: 'MonoidProduct.exists_optimal_pure_tpath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.exists_optimal_pure_tpath
+
+/-- info: 'MonoidProduct.linProd_eq_sup_tpathPure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.linProd_eq_sup_tpathPure
