@@ -19,6 +19,7 @@ import MonoidProduct.Tropical.Block.GreenChecks
 import MonoidProduct.Tropical.Block.StreamChecks
 import MonoidProduct.Tropical.HiddenAtoms.InterfaceChecks
 import MonoidProduct.Tropical.HiddenAtoms.InflationChecks
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Checks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -10464,6 +10465,397 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Tropical.ExactHistory.HasProfile.seq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Tropical.ExactHistory.HasProfile.seq
+
+
+/-! ## Block upper triangular max-plus products: hidden neighbour OR -/
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.mem_subStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.mem_subStarts
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.lo_le_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.lo_le_of_valid
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.lt_hi_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.lt_hi_of_valid
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.locate_fst'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.locate_fst'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.locate_snd_fst'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.locate_snd_fst'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.locate_eq_locate'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.locate_eq_locate'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.locate_start'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.locate_start'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.mass_start_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.mass_start_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.start_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.start_ge
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.stop_le'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.stop_le'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.start_mem_subStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.start_mem_subStarts
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_mass_subStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_mass_subStarts
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.potential_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.potential_nonneg
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.potential_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.potential_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.valid_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.valid_left
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.valid_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.valid_right
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.rank_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.rank_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.subStarts_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.subStarts_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_subStarts_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_subStarts_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.potential_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.potential_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hit_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hit_mono
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.target_of_hits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.target_of_hits
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.target_split_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.target_split_of
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.pivot_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.pivot_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.qLen_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.qLen_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.pivot_mem_geom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.pivot_mem_geom
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.start_pivot_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.start_pivot_mem
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.target_of_tested' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.target_of_tested
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.target_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.target_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.qLen_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.qLen_pos
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.qLen_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.qLen_ge
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.child_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.child_contract
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.child_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.child_large
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.pivot_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.pivot_count
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.pivot_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.pivot_mem
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sampleTick_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sampleTick_mem
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sampleTick_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sampleTick_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.mass_le_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.mass_le_rank
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_Ico_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_Ico_mass
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sample_expect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sample_expect
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sample_mean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sample_mean
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sample_cost_mean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sample_cost_mean
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sample_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sample_nonneg
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sample_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sample_le_one
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sample_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sample_sq_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_optLocate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_optLocate
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_primary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_primary
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_auxiliary
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.kappa_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.kappa_pos
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.clip_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.clip_range
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.clip_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.clip_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.observe_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.observe_range
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.weights_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.weights_pos
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.weights_of_not' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.weights_of_not
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.expect_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.expect_fst
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.expect_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.expect_snd
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.expect_le_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.expect_le_const
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.masses_primary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.masses_primary
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.valid_left'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.valid_left'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.valid_right'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.valid_right'
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.samples_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.samples_range
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.weights_reached' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.weights_reached
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.samples_mean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.samples_mean
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.samples_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.samples_second
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.unit_load_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.unit_load_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.load_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.load_eq_zero
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.continuation_saved' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.continuation_saved
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.mass_start' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.mass_start
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_pivot_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_pivot_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_left_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_left_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_right_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_right_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.nbrRoot_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.nbrRoot_nonneg
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.sum_nbrRoot_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.sum_nbrRoot_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.primaryCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.primaryCost_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.auxCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.auxCost_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.aux_mean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.aux_mean
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.child_term_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.child_term_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.aux_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.aux_mean_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.preparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.preparation
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.base_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.base_le_budget
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.target_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.target_congr
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.ticks_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.ticks_eq_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.branch_some' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.branch_some
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.rank_children_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.rank_children_lt
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.family_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.family_of_profile
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_ticks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_ticks
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.base_family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.base_family
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.history
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.exists_localData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.exists_localData
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_neighborOr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.hasProfile_neighborOr
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.unit_neighborOr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.unit_neighborOr
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_subStarts_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_subStarts_host
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_subStarts_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_subStarts_sub
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_target_host' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_target_host
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_target_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.ex_target_sub
+
+/-- info: 'MonoidProduct.HiddenAtoms.NeighborOr.Checks.target_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.NeighborOr.Checks.target_empty
 
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/

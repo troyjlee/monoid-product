@@ -542,6 +542,12 @@ import MonoidProduct.Tropical.HiddenAtoms.Anchors
 import MonoidProduct.Tropical.HiddenAtoms.ScannerLocator
 import MonoidProduct.Tropical.HiddenAtoms.RootPrep
 import MonoidProduct.Tropical.HiddenAtoms.Inflation
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Defs
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Geometry
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.History
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Ledger
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Preparation
+import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Recursion
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

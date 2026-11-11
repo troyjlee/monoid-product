@@ -6,7 +6,8 @@ Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PL
 This is a partial formalization. The square-root query theorem
 `main:statement` / `main:block-product` is **not** proved in Lean; the
 algebraic layer, the finite local stream reduction, the factor and source
-contracts and their closure under fixed neighbourhoods (mass inflation) are. Its
+contracts, their closure under fixed neighbourhoods (mass inflation) and the
+hidden neighbour OR are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -178,11 +179,38 @@ monoid and specialised to `D = ∏ r, D_r`.
   bound has the same form.
 - **Not included:** the remark on arbitrary fixed mass caps `aR`.
 
+## Proved: hidden neighbour OR
+
+`MonoidProduct/Tropical/HiddenAtoms/NeighborOr/` (`Defs`, `Geometry`, `History`,
+`Ledger`, `Preparation`, `Recursion`; namespace `MonoidProduct.HiddenAtoms.NeighborOr`).
+
+- **Statement** (`hid:neighbor-or`, `hasProfile_neighborOr`). For a partition
+  with the containing-atom locator of coefficient `c` and public Boolean
+  functions `v` of an atom and `e` of two adjacent atoms (endpoints and
+  payloads, no ordinal), the OR of `v` over the atoms of the host and of `e`
+  over its adjacent pairs has profile `10^7 c √L`. Only the locator is used.
+- **Recursion** (`adv:erasure`, through the library's promised recursion
+  `NeighborORPromised.root_profile`). States are whole-atom subhosts `[a, b)`;
+  the pivot is a public tick of the middle quarter; its atom and its two
+  neighbours inside the subhost are located; a true tested value ends the
+  branch; otherwise the atom is erased, leaving the children `[a, s)` and
+  `[t, b)` with no edge across the erasure (`target_split`). Each nonempty child
+  gets one public uniform sample, `U = √(D/M)`, with exact moments
+  (`sample_mean`, `sample_sq_le`).
+- **Ledger.** Potential `Φ = ∑ d^{3/2}` and budget `B (10000 √L - Φ/L)` with
+  `B = 1000 c`. The expected preparation is at most `49 c Φ/L` against a saving of
+  `100 c Φ/L` (`preparation`), and the continuation saves enough in every case
+  (`continuation_saved`): terminal, two children after a small or a large
+  erasure, and one or both children empty (`adv:reciprocal` via
+  `exact_reciprocal_bounds`). Subhosts of mass at most `16` are solved by
+  locating every tick (`base_family`).
+
 ## Remaining obligations
 
-1. Hidden OR, colored inversion and optimization on weighted hidden atoms;
-   the hidden unitriangular theorem `hid:unitriangular`, against the
-   interface above.
+1. Colored inversion and fixed-arity optimization on weighted hidden atoms
+   (`hid:cip`, `opt:chan`, `hid:twostream`), building on the hidden neighbour OR
+   and the erasure recursion; the hidden unitriangular theorem
+   `hid:unitriangular`, against the interface above.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface
    above, to which mass inflation then applies.

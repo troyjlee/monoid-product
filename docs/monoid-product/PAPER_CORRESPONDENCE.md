@@ -1244,3 +1244,20 @@ Not formalized: the remark extending the scanner to arbitrary fixed mass caps
 the host ends, inflated coordinates and masses beside a huge atom, radius zero,
 capped steps refusing the huge neighbour, a walk stopping at it, a sentinel
 window entry, and mass inflation applied to unit atoms).
+
+## Block upper triangular max-plus products: hidden neighbour OR
+
+Source: `square-root-products-and-optimization.tex`, `hid:neighbor-or` with
+`adv:reciprocal` and `adv:erasure`. Names in `MonoidProduct.HiddenAtoms.NeighborOr`.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `hid:neighbor-or` | `hasProfile_neighborOr`, `target` | Locator coefficient `c`, public `v` (one atom) and `e` (two adjacent atoms), each given endpoints and payloads; the OR over the host has profile `10^7 c √L`. An edge counts only when both atoms lie in the (sub)host. |
+| `adv:erasure` (instantiated) | `State`, `valid`, `rank`, `potential`, `profile`, `pivot`, `primary`, `tested`, `branch`, `auxiliary`, `localData`, `exists_localData`, `base_family` | Whole-atom subhosts; middle-quarter public pivots; the pivot atom and its two in-subhost neighbours are located; erasure gives the children `[a, s)`, `[t, b)` with no inserted edge; subhosts of mass `≤ 16` solved directly. Through `NeighborORPromised.root_profile`. |
+| Erasure geometry | `potential_split`, `target_split`, `target_of_tested`, `child_contract`, `child_large`, `pivot_count`, `qLen_ge`, `potential_le`, `erasure` | `Φ = Φ_left + d^{3/2} + Φ_right`; children at most `3L/4`, at least `L/4` after a small erasure; pivot probability at most `5d/L`. |
+| Auxiliary samples | `sample_mean`, `sample_sq_le`, `sample_le_one`, `sample_cost_mean`, `samples_mean`, `samples_second` | `U = √(D/M)` for a public uniform tick: `E U = Φ_child/M^{3/2}`, `E U^2 ≤ E U`. |
+| Histories | `primaryCost`, `auxCost`, `hasProfile_primary`, `hasProfile_auxiliary`, `history` | Three locator calls for the primary label, one per nonempty child for the auxiliary label, composed on exact fibers. |
+| `adv:reciprocal` and the ledger | `weights`, `continuation_saved`, `preparation`, `kappa` | Budget `B (10000 √L - Φ/L)`, `B = 1000 c`; expected preparation `≤ 49 c Φ/L`, saving `100 c Φ/L`; continuation cases: terminal, small and large erasures, one or both children empty. |
+
+Regressions: `Tropical/HiddenAtoms/NeighborOr/Checks.lean` (neighbour OR on
+unit atoms, an edge not counted across a subhost end, the empty subhost).

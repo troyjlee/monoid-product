@@ -241,6 +241,14 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized the hidden neighbour OR `hid:neighbor-or` of the block triangular
+  manuscript (`Tropical/HiddenAtoms/NeighborOr/`). On a partition with a
+  containing-atom locator of coefficient `c`, the OR of public vertex and
+  adjacent-edge tests has profile `10^7 c √L`, by the reciprocal-weight erasure
+  recursion on whole-atom subhosts: middle-quarter pivots, located neighbours,
+  public child samples with exact moments, and the existing promised recursion
+  and scalar ledger.
+
 - Formalized the fixed-neighbourhood closure `mass:inflation` of the block
   triangular manuscript (`Tropical/HiddenAtoms/Inflation.lean` and its
   supporting modules). Derived records of the `2h + 1` base atoms around each

@@ -107,8 +107,8 @@ block paths, Green-class endpoint products, and the finite local stream
 reduction as an exact identity on visible macroletters. The diagonal
 square-root prerequisite is stated as an explicit hypothesis, and the
 hidden-atom source contracts are in `Tropical/HiddenAtoms/`, with ordinary
-unit atoms as a proved instance and closure under fixed neighbourhoods (mass
-inflation). See the
+unit atoms as a proved instance, closure under fixed neighbourhoods (mass
+inflation), and the hidden neighbour OR. See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 
 ## M₂ square-root product bound
