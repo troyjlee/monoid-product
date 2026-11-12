@@ -568,6 +568,12 @@ import MonoidProduct.Tropical.HiddenAtoms.Cip.Recursion
 import MonoidProduct.Tropical.HiddenAtoms.Cip.Unit
 import MonoidProduct.Tropical.HiddenAtoms.Stretch
 import MonoidProduct.Tropical.HiddenAtoms.TwoStream
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Defs
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Pieces
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Completion
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Base
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Reduction
+import MonoidProduct.Tropical.HiddenAtoms.Utri.SmallWidth
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

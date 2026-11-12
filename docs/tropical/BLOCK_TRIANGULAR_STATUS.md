@@ -8,7 +8,9 @@ This is a partial formalization. The square-root query theorem
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
-colored inversion and two ordered streams on hidden atoms are. Its
+colored inversion, two ordered streams on hidden atoms, and the first stage of
+hidden unitriangular products (widths at most three, the numerical completion
+step and the reduction to pure state paths) are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -321,9 +323,52 @@ monoid and specialised to `D = ∏ r, D_r`.
   `qQuery ≤ 8192 (1 + 2 cipConst √(2n))`; with `u = -z`, `v = z` this is the stock
   threshold `τ < z_j - z_i` for thresholds of every sign.
 
+## Proved: hidden unitriangular products, first stage
+
+`MonoidProduct/Tropical/HiddenAtoms/Utri/` (namespace
+`MonoidProduct.HiddenAtoms.Unitriangular`). The letters are `k × k` max-plus
+matrices of the located atoms, `L : ℕ × ℕ × P → TMat k`.
+
+- **Semantics.** `hprod A L u x` is the ordered product of the letters of the
+  atoms whose left end lies in `u = [a, b)`, and `product A L x` is the product
+  over the host. It splits at every tick (`hprod_split`), an atom alone gives its
+  letter (`hprod_atom`), it is the project's ordered product `linProd` of the
+  sorted atoms (`hprod_eq_linProd`), and a whole-atom subhost has the parent's
+  product (`product_restrict`).
+- **Bound statements.** `PureBound k C`, `ThresholdBound k T` and `UtriBound k C`
+  quantify over every promise, payload type and physical source with the strong
+  interface of coefficients `c`, `K c`, and over all letters (pure, pure with a
+  real top threshold, unitriangular). The profile is `C (1 + K) c √L` with `C`
+  fixed first, so it is uniform over all finite numerical alphabets.
+  `UtriBound k C` is the statement of `hid:unitriangular`.
+- **Numerical completion** (`hid:completion`, `pureBound_of_thresholdBound`): the
+  full products of pure width `k + 1` and the top thresholds of pure width `k + 2`
+  give the full products of pure width `k + 2`. The optimizer of `opt:chan` runs on
+  the top entry with the crossing value `crossVal` (the cut letters and the
+  children's products with erased tops, `topEntry_hprod_eq_foldr`); two products
+  of width `k + 1` give all proper entries.
+- **The pure base** (`hid:pure-base`): `thresholdBound_two` is the vertex-only
+  hidden OR and `thresholdBound_three` is two ordered streams; with the
+  completion step they give `pureBound_two` and `pureBound_three`.
+- **State paths** (`utriBound_of_pureBound`): the `2^k` pure chain products
+  (`chainLetter`, `product_eq_sup_chain`) determine the product of arbitrary
+  unitriangular letters, so pure bounds up to width `k` give `UtriBound k`.
+- **Widths at most three** (`utriBound_le_three`, `qQueryOn_product_le`):
+  `hid:unitriangular` for `k ≤ 3` with coefficient `16 · widthThreeConst`, and the
+  literal native cap `8192 (1 + C (1 + K) c √L)`. On ordinary arrays
+  (`Checks.unit_utri_qQuery_le`) the exact product of `n` unitriangular matrices of
+  width at most three from any finite alphabet has
+  `qQuery ≤ 8192 (1 + 80 · widthThreeConst · √n)`.
+
+The width step for pure width `k ≥ 4` (saturation, the dyadic hulls, the gaps,
+the hull scans, the paid macro-atom locator and the hidden OR on macro-atoms,
+`hid:switching` to `hid:macro-locator`) is not formalized yet; it is the proof of
+`ThresholdBound (k + 2)` from `PureBound (k + 1)` that the completion step and
+the state-path reduction then turn into `hid:unitriangular` for every width.
+
 ## Remaining obligations
 
-1. The hidden unitriangular theorem `hid:unitriangular`, against the interface
+1. The width step of `hid:unitriangular` for pure width `k ≥ 4`, described
    above.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface

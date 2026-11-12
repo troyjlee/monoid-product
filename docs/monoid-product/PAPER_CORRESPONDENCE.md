@@ -1320,3 +1320,25 @@ Source: `square-root-products-and-optimization.tex`, `hid:twostream`. Names in
 Regressions: `Tropical/HiddenAtoms/TwoStreamChecks.lean` (stretched halves of a
 non-unit atom, a pair across atoms, no pair inside one atom, negative thresholds,
 `τ = -∞`, and stock thresholds of every sign on ordinary arrays).
+
+## Block upper triangular max-plus products: hidden unitriangular products, first stage
+
+Source: `square-root-products-and-optimization.tex`, `hid:unitriangular`,
+`hid:pure-base`, `hid:completion`. Names in `MonoidProduct.HiddenAtoms.Unitriangular`.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| The product `X_1 ⋯ X_m` of the atom payloads | `lprod`, `hprod`, `product`, `hprod_split`, `hprod_atom`, `hprod_eq_linProd`, `product_restrict`, `topEntry`, `topEntry_hprod_le` | Letters `L : ℕ × ℕ × P → TMat k` of the located atoms; atoms ordered by left end; splitting at every tick. |
+| Statement of `hid:unitriangular`; pure and threshold variants | `UtriBound`, `PureBound`, `ThresholdBound` | Strong interface of coefficients `c`, `K c`; profile `C (1 + K) c √L`, `C` fixed before the partition, source, letters and threshold. |
+| `hid:completion`, first paragraph: cuts, crossing value, `M_{1k}(I) = max {V_cross, M_{1k}(I_j)}`, two previous-width products | `pieces`, `crossVal`, `hprod_eq_pieces`, `topEntry_lprod_pieces`, `gaps_pieces_subset`, `topEntry_hprod_eq_foldr`, `crossVal_congr`, `hasProfile_crossVal`, `pureBound_of_thresholdBound`, `completionConst` | `opt:chan` through `Chan.hasProfile_hiddenOpt`; threshold `-∞` from real thresholds (`FiniteThresholdBottom.profile`). |
+| `hid:pure-base`, `k = 2` (extremum, vertex OR) | `topEntry_product_two`, `thresholdBound_two`, `pureBound_two` | `NeighborOr.hasProfile_neighborOr` with vertex tests only. |
+| `hid:pure-base`, `k = 3` (two ordered streams) | `topEntry_product_three`, `thresholdBound_three`, `pureBound_three` | `TwoStream.hasProfile_twoStream`. |
+| `hid:completion`, last paragraph: increasing state paths | `chainLetter`, `isPure_chainLetter`, `product_eq_sup_chain`, `utriBound_of_pureBound` | `2^k` chains, coefficient `2^(k+1) C`. |
+| `hid:unitriangular` for `k ≤ 3`; native cap | `utriBound_le_three`, `qQueryOn_product_le`, `Checks.unit_utri_qQuery_le` | Coefficient `16 · widthThreeConst`; cap `8192 (1 + C (1 + K) c √L)`; ordinary arrays `8192 (1 + 80 · widthThreeConst · √n)`. |
+
+Not yet formalized: the width step for pure width `k ≥ 4` (`hid:switching`
+to `hid:macro-locator` and the final hidden OR), i.e. `ThresholdBound (k + 2)`
+from `PureBound (k + 1)`.
+
+Regressions: `Tropical/HiddenAtoms/Utri/Checks.lean` (the product of a
+three-atom host, splitting inside an atom, ordinary arrays).
