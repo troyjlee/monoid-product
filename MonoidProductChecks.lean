@@ -12114,7 +12114,7 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.stock_threshold_qQuery_le
 
-/-! ## Block upper triangular max-plus products: hidden unitriangular products, first stage -/
+/-! ## Block upper triangular max-plus products: hidden unitriangular products through width three and numerical completion -/
 
 /-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.lprod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -241,9 +241,9 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
-- Formalized the first stage of hidden unitriangular products
-  `hid:unitriangular` (`Tropical/HiddenAtoms/Utri/`). It covers the exact
-  hidden product of matrix letters on the atoms and the numerical completion
+- Formalized hidden unitriangular products `hid:unitriangular` through
+  width three (`Tropical/HiddenAtoms/Utri/`). It covers the exact hidden
+  product of matrix letters on the atoms and the numerical completion
   step: pure threshold tests and the previous width give the full product. It
   also covers the pure base, with the vertex OR at width two and two ordered
   streams at width three, and the reduction of arbitrary unitriangular letters

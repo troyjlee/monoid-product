@@ -1321,7 +1321,7 @@ Regressions: `Tropical/HiddenAtoms/TwoStreamChecks.lean` (stretched halves of a
 non-unit atom, a pair across atoms, no pair inside one atom, negative thresholds,
 `τ = -∞`, and stock thresholds of every sign on ordinary arrays).
 
-## Block upper triangular max-plus products: hidden unitriangular products, first stage
+## Block upper triangular max-plus products: hidden unitriangular products through width three and numerical completion
 
 Source: `square-root-products-and-optimization.tex`, `hid:unitriangular`,
 `hid:pure-base`, `hid:completion`. Names in `MonoidProduct.HiddenAtoms.Unitriangular`.

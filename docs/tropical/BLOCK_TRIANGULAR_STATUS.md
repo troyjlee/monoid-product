@@ -8,8 +8,8 @@ This is a partial formalization. The square-root query theorem
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
-colored inversion, two ordered streams on hidden atoms, and the first stage of
-hidden unitriangular products (widths at most three, the numerical completion
+colored inversion, two ordered streams on hidden atoms, and hidden
+unitriangular products through width three (with the numerical completion
 step and the reduction to pure state paths) are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
@@ -323,7 +323,7 @@ monoid and specialised to `D = ∏ r, D_r`.
   `qQuery ≤ 8192 (1 + 2 cipConst √(2n))`; with `u = -z`, `v = z` this is the stock
   threshold `τ < z_j - z_i` for thresholds of every sign.
 
-## Proved: hidden unitriangular products, first stage
+## Proved: hidden unitriangular products through width three and numerical completion
 
 `MonoidProduct/Tropical/HiddenAtoms/Utri/` (namespace
 `MonoidProduct.HiddenAtoms.Unitriangular`). The letters are `k × k` max-plus
