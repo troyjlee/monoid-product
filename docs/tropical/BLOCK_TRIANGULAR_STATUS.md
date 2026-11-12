@@ -9,8 +9,8 @@ algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
 colored inversion, two ordered streams on hidden atoms, and hidden
-unitriangular products through width three (with the numerical completion
-step and the reduction to pure state paths) are. Its
+unitriangular products of every width (`hid:unitriangular`, with the numerical
+completion step, the reduction to pure state paths and the width step) are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -362,9 +362,8 @@ matrices of the located atoms, `L : ℕ × ℕ × P → TMat k`.
 
 The width step for pure width `k ≥ 4` is the proof of `ThresholdBound (k + 2)`
 from `PureBound (k + 1)` that the completion step and the state-path reduction
-then turn into `hid:unitriangular` for every width. Its saturation geometry is
-formalized (next section); the source map, the paid macro-atom locator and the
-hidden OR on macro-atoms are not.
+then turn into `hid:unitriangular` for every width. Its saturation geometry and
+its macro-atoms are formalized in the next two sections.
 
 ## Proved: saturation geometry of hidden words
 
@@ -414,19 +413,68 @@ strong interface.
   window among hulls of capped height (`firstMid`, `lastMid`) all have profile
   `O(accConst C (1 + K) c √R)`.
 
+## Proved: macro-atoms, the width step and every width
+
+Same directory and namespace; pure letters of width `k + 4`, and every cost
+assumes `PureBound (k + 3) C` on the strong interface. `q` is the last hull of
+the input (`IsLastHull`), found by the paid `lastHull` on the whole tree
+(`lastHull_root_eq_some_iff`).
+
+- **Macro-atoms** (`hid:sources`). `macroPart A L τ q` is a hidden partition of the
+  same host whose boundaries are the host ends and the midpoints of the hulls
+  other than `q` (`preHulls`, `mbd`). The source word of a macro-atom
+  (`source`, `srcEnd`) is the word of the atoms centered from the right end of the
+  hull at its left boundary to the right end of the hull at its right boundary:
+  the atoms after the hull `H_{i-1}` through `H_i` (`nhi_le_center_iff`,
+  `center_lt_nlo_iff`). The last source runs to the host end and contains `q` and
+  the hull-free tail. The sources tile the word (`product_eq_sources`) and each is
+  saturated (`sat_source`). The payload of a macro-atom is its capped source word.
+- **The hidden OR** (`hid:adjacent`). On an input whose last hull is `q`, the top
+  threshold is the neighbour OR on the macro-atoms of the vertex flag (capped
+  source top above `τ`) and the neighbouring flag (an interior cross of two
+  adjacent payloads above `τ`) (`threshold_iff_target`, from the list form
+  `lprod_gt_iff_adjacent` of the neighbouring-block identity). Without a hull the
+  threshold fails (`not_threshold_of_no_hull`).
+- **The macro-atom locator** (`hid:macro-locator`). A doubling search
+  (`round`, `search`) looks for the nearest hull midpoints on both sides of a point
+  within distance `2^r`, among hulls of length at most `2^(r+1)`, with windows
+  clipped below `q`'s midpoint. A decisive round names the macro-atom
+  (`round_correct`), and the search is decisive by the macro-atom's scale
+  (`done_of_mass_le`, `two_pow_firstDone_le`). The payload is computed from the
+  incident hulls (`payload`, `payload_eq`: their spans, then `gapCap` and `hullCap`;
+  for the last macro-atom also `hullCap q` and the tail). On every promise whose
+  inputs have last hull `q` the macro partition has the containing-atom locator
+  with coefficient `20000 accConst C (1 + K) c` (`hasLocator_macroPart`,
+  `hid:macro-profile`).
+- **The width step** (`thresholdBound_step`, `hid:threshold-cost`): `lastHull`,
+  then on each of its fibers the hidden neighbour OR on the macro-atoms, gives
+  `ThresholdBound (k + 4) (10^12 accConst C)`; with the completion step,
+  `pureBound_step`.
+- **Every width** (`pureBound_all`, `utriBound_all`): `PureBound k (pureConst k)`
+  for every `k`, and `hid:unitriangular` for every width with coefficient
+  `utriConst k = 2^(k+1) ∑_{r ≤ k} pureConst r`, uniform over all finite numerical
+  alphabets, with the native cap `qQueryOn_product_le_utriConst`. On ordinary
+  arrays (`SourceChecks.unit_utri_qQuery_le_all`) the exact product of `n`
+  unitriangular matrices of any width `k` from any finite alphabet has
+  `qQuery ≤ 8192 (1 + 5 · utriConst k · √n)`.
+- **Departures.** The manuscript keeps `H_s` and the hull-free tail as a literal
+  known right context after a separate preprocessing. Here only `q = H_s` is
+  fixed (the fiber of `lastHull`), and the locator of the last macro-atom
+  recomputes that context, still at cost `O(√D_s)`; the early exit on a positive
+  suffix is the vertex flag of the last macro-atom. The search's hull-length cap
+  is `2R` instead of `4R`. The tree has depth `⌈log₂ L⌉` without padding, and "no
+  hull" replaces a separate root saturation test.
+
 ## Remaining obligations
 
-1. The rest of the width step of `hid:unitriangular` for pure width `k ≥ 4`:
-   the source map of the saturated hulls (`hid:sources`), the paid macro-atom
-   locator (`hid:macro-locator`), and the hidden OR on the macro-atoms.
-2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
+1. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface
    above, to which mass inflation then applies.
-3. Combining the stream reduction with mass inflation and the hidden
+2. Combining the stream reduction with mass inflation and the hidden
    unitriangular theorem, which gives a paid implementation on hidden
    macroletters; then the block theorem conditional on a diagonal square-root
    family, and its native extraction.
-4. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
+3. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
    a square-root full-product theorem for the fixed finite aperiodic diagonal
    monoid. The manuscript obtains it
    through the Jones development and Auinger's theorem; neither is complete in

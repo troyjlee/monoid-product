@@ -241,6 +241,18 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Completed hidden unitriangular products `hid:unitriangular` for every
+  width (`Tropical/HiddenAtoms/Utri/`). The midpoints of the saturated hulls
+  other than the last one cut the host into macro-atoms whose source words
+  tile the input and are saturated. On these the top threshold is the hidden
+  neighbour OR of the capped source tops and the adjacent crosses. A doubling
+  search over hull midpoints together with gap and hull words gives the
+  macro-atoms a containing-atom locator of cost `O(C c √D)`. Hence top
+  thresholds of pure width `k + 4` follow from full products of width `k + 3`,
+  the completion step and the induction give pure products of every width, and
+  the state-path reduction gives `hid:unitriangular` for every width with an
+  explicit coefficient and the native query cap.
+
 - Formalized the saturation geometry of hidden words used by the width step
   of `hid:unitriangular` (`Tropical/HiddenAtoms/Utri/`). Words are assigned to
   the nodes of a fixed dyadic tree by atom centers, and saturation is the

@@ -99,8 +99,9 @@ are all supplied rather than assumed. See the
 
 The [block triangular max-plus formalization plan](docs/tropical/BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md)
 covers fixed aperiodic Boolean diagonal blocks and arbitrary numerical upper
-blocks. It maps the new proof to existing code and records the unfinished
-Jones and hidden-unitriangular prerequisites. The general block-product
+blocks. It maps the new proof to existing code and records its two
+prerequisites: the Jones development (unfinished) and hidden unitriangular
+products (now formalized, see below). The general block-product
 square-root theorem is planned work, not an implemented result.
 Its algebraic layer is formalized in `Tropical/Block/`: the block monoid,
 block paths, Green-class endpoint products, and the finite local stream
@@ -110,8 +111,7 @@ hidden-atom source contracts are in `Tropical/HiddenAtoms/`, with ordinary
 unit atoms as a proved instance, closure under fixed neighbourhoods (mass
 inflation), the hidden neighbour OR, fixed-arity optimization on hidden
 atoms, hidden colored inversion, two ordered streams on hidden atoms,
-hidden unitriangular products of width at most three, and the saturated-hull
-geometry of hidden words used for larger widths.
+and hidden unitriangular products of every width (`hid:unitriangular`).
 See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 

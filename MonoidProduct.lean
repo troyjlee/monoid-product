@@ -580,6 +580,14 @@ import MonoidProduct.Tropical.HiddenAtoms.Utri.NodeAccess
 import MonoidProduct.Tropical.HiddenAtoms.Utri.Gaps
 import MonoidProduct.Tropical.HiddenAtoms.Utri.HullScan
 import MonoidProduct.Tropical.HiddenAtoms.Utri.HullMid
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Sources
+import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroOr
+import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroSearch
+import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroRound
+import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroPayload
+import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroWords
+import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroLocator
+import MonoidProduct.Tropical.HiddenAtoms.Utri.WidthStep
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

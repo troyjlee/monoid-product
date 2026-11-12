@@ -1336,10 +1336,9 @@ Source: `square-root-products-and-optimization.tex`, `hid:unitriangular`,
 | `hid:completion`, last paragraph: increasing state paths | `chainLetter`, `isPure_chainLetter`, `product_eq_sup_chain`, `utriBound_of_pureBound` | `2^k` chains, coefficient `2^(k+1) C`. |
 | `hid:unitriangular` for `k ≤ 3`; native cap | `utriBound_le_three`, `qQueryOn_product_le`, `Checks.unit_utri_qQuery_le` | Coefficient `16 · widthThreeConst`; cap `8192 (1 + C (1 + K) c √L)`; ordinary arrays `8192 (1 + 80 · widthThreeConst · √n)`. |
 
-Not yet formalized: the width step for pure width `k ≥ 4` (`hid:switching`
-to `hid:macro-locator` and the final hidden OR), i.e. `ThresholdBound (k + 2)`
-from `PureBound (k + 1)`. Its saturation geometry is formalized in the next
-section.
+The width step for pure width `k ≥ 4` (`hid:switching` to `hid:macro-locator`
+and the final hidden OR), i.e. `ThresholdBound (k + 2)` from `PureBound (k + 1)`,
+is formalized in the next two sections.
 
 Regressions: `Tropical/HiddenAtoms/Utri/Checks.lean` (the product of a
 three-atom host, splitting inside an atom, ordinary arrays).
@@ -1364,11 +1363,36 @@ width `k + 4`; every cost assumes `PureBound (k + 3) C`. Names in
 | `hid:hull-scan`: first or last hull in a window | `descend`, `descendR`, `descend_spec`, `descendR_spec`, `hasProfile_descend`, `hullsIn`, `firstHull`, `lastHull`, `firstHull_eq_some_iff`, `lastHull_eq_some_iff`, `hasProfile_firstHull`, `hasProfile_lastHull` | All cover nodes are tested, then one descent; profile `80 accConst C (1 + K) c √(b - a)`. |
 | `hid:hull-scan`: crossing hulls and midpoints with a length cap | `crossHulls`, `crossHull`, `card_crossHulls_le_one`, `crossHull_eq_some_iff`, `hasProfile_crossHull`, `midHulls`, `firstMid`, `lastMid`, `firstMid_eq_some_iff`, `lastMid_eq_some_iff`, `hasProfile_firstMid`, `hasProfile_lastMid` | Height cap `h` with window length at most `2^h`; profiles `40` and `400 accConst C (1 + K) c √(2^h)`. |
 
-Not yet formalized: `hid:sources`, `hid:macro-locator`, the hidden OR on the
-macro-atoms, and hence `ThresholdBound (k + 4)` from `PureBound (k + 3)`.
+The source map, the macro-atom locator and the hidden OR on the macro-atoms
+are in the next section.
 
 Regressions: `Tropical/HiddenAtoms/Utri/DyadicChecks.lean` (center assignment of
 a large atom to a small node, a missed lone atom in an unsaturated node, exact
 scans with two atoms, nodes past the host end; on ordinary arrays node words,
 saturation and hulls agree with `DyadicNode.product`, `DyadicNode.Saturated` and
 `DyadicNode.MinimalSaturated`).
+
+## Block upper triangular max-plus products: macro-atoms and every width
+
+Source: `square-root-products-and-optimization.tex`, `hid:sources`,
+`hid:source-map`, `hid:adjacent`, `hid:macro-locator`, `hid:macro-profile`,
+`hid:midpoint-separation`, `hid:threshold-cost`, `hid:completion`,
+`hid:unitriangular`. Pure letters of width `k + 4`; every cost assumes
+`PureBound (k + 3) C`; `a = accConst C (1 + K) c`. Names in
+`MonoidProduct.HiddenAtoms.Unitriangular`.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| The last hull `H_s` | `IsLastHull`, `lastHull_root_eq_some_iff`, `lastHull_root_eq_none_iff` | Found by the paid `lastHull` on `[lo, lo + 2^D)`, which contains every node. |
+| `hid:source-map`: macro-atoms and source words | `preHulls`, `mbd`, `macroBase`, `macroPart`, `srcEnd`, `source`, `nhi_le_center_iff`, `center_lt_nlo_iff`, `product_eq_sources`, `sat_source` | Boundaries: host ends and midpoints of the hulls other than `q`; the source of `[m_{i-1}, m_i)` is the word of the atoms centered in `[nhi H_{i-1}, nhi H_i)`, i.e. `(e_{i-1}, e_i]`; the last source runs to the host end. Payload: the capped source word. |
+| `hid:adjacent` and the final hidden OR | `lprod_gt_iff_adjacent`, `dom_of_sat`, `selfCross_of_sat`, `vFlag`, `eFlag`, `threshold_iff_target`, `not_threshold_of_no_hull` | On every input whose last hull is `q`; vertex flags are not assumed false. |
+| `hid:macro-locator`: doubling search | `leftLo`, `leftHi`, `rightHi`, `round`, `Done`, `leftEnd`, `rightEnd`, `search`, `firstDone`, `round_correct`, `done_of_mass_le`, `done_firstDone`, `two_pow_firstDone_le`, `hasProfile_round`, `hasProfile_search` | Midpoint scans at scale `2^r` with hull-length cap `2^(r+1)` (the manuscript uses `4R`), windows clipped below `q`'s midpoint; profile `5000 a √(2^firstDone)`, `2^firstDone ≤ 2 D_i`. |
+| `hid:macro-locator`: paid capped source words, `hid:macro-profile` | `nodeSpan`, `srcLeft`, `gapRight`, `tailLeft`, `payload`, `payCost`, `payload_eq`, `payCost_le`, `hasProfile_payload`, `macroLocate`, `macroLocate_eq`, `locConst`, `hasLocator_macroPart` | Spans of the incident hulls, then `gapCap` and `hullCap`; the last macro-atom recomputes the right context (`hullCap q` and the tail) instead of keeping it as known data. Locator coefficient `20000 accConst C (1 + K) c` on every promise whose inputs have last hull `q`. |
+| `hid:threshold-cost` | `thresholdConst`, `thresholdBound_step` | `ThresholdBound (k + 4) (10^12 accConst C)`; tree depth `⌈log₂ L⌉`, no padding. |
+| `hid:completion` and the pure induction | `pureBound_step`, `pureConst`, `pureBound_all` | Full pure products of every width. |
+| `hid:unitriangular`, every width | `utriConst`, `utriBound_all`, `qQueryOn_product_le_utriConst` | Coefficient `2^(k+1) ∑_{r ≤ k} pureConst r`, uniform over all finite numerical alphabets; native cap `8192 (1 + utriConst k (1 + K) c √L)`. |
+
+Regressions: `Tropical/HiddenAtoms/Utri/SourceChecks.lean` (the flags read only
+what capping keeps; a single hull gives one macro-atom whose payload is the capped
+whole word; the width step at width four; on ordinary arrays, `O(√n)` queries for
+unitriangular products of every width from any finite alphabet).
