@@ -7,8 +7,8 @@ This is a partial formalization. The square-root query theorem
 `main:statement` / `main:block-product` is **not** proved in Lean; the
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
-hidden neighbour OR, fixed-arity optimization on hidden atoms and hidden
-colored inversion are. Its
+hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
+colored inversion and two ordered streams on hidden atoms are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -288,11 +288,43 @@ monoid and specialised to `D = ∏ r, D_r`.
   `qQuery (CIP n) (1/3) ≤ 8192 (1 + 2 cipConst √n)`, a second proof of the
   colored-inversion square-root bound.
 
+## Proved: two ordered streams
+
+`MonoidProduct/Tropical/HiddenAtoms/Stretch.lean` and `TwoStream.lean`
+(namespace `MonoidProduct.HiddenAtoms`).
+
+- **`hid:twostream`** (`TwoStream.hasProfile_twoStream`,
+  `TwoStream.qQueryOn_twoStream_le`). For two fields `u, v : ℕ × ℕ × P → Trop`
+  of the located atoms (a missing field is `-∞`) and a threshold `τ : Trop`, the
+  predicate "some atom `s` strictly before an atom `s'` has `τ < u(s) + v(s')`"
+  (`TwoStream.Pred`) has clean cost `cipConst c √(2L)` with only the
+  containing-atom locator of coefficient `c`, and the literal cap
+  `8192 (1 + cipConst c √(2L))`. Finite thresholds may be negative
+  (`TwoStream.pred_coe_iff`); for `τ = -∞` the predicate is the existence of an
+  ordered pair of finite fields (`TwoStream.pred_bot_iff`).
+- **Stretching** (`Partition.stretch`). Every atom `[s, t)` becomes the two atoms
+  `[2s, s + t)` and `[s + t, 2t)` of the original mass; the payload of a half is
+  the original answer and the side. A containing query at a stretched tick `p` is
+  the original one at `p / 2` (`Partition.stretch_locate`, `Partition.stretch_mass`),
+  so the locator keeps its coefficient (`Partition.HasLocator.stretch`).
+- **Encoding.** The left half carries `B(v)` and the right half `R(τ - u)`
+  (`B(1)` and `R(0)` for `τ = -∞`; idle for a missing field). A colored inversion
+  of the stretched records is exactly an ordered pair of distinct atoms above the
+  threshold (`TwoStream.pred_iff_inv`, `TwoStream.twoStream_eq_cip`): blue before
+  red inside an atom rules out using both fields of one atom. Hidden colored
+  inversion on the stretched partition, of host mass `2L`, gives the bound; its
+  whole-atom subhosts keep the stretched locator and the original source map even
+  when a child endpoint separates the two halves of one atom.
+- **Ordinary arrays** (`TwoStream.unit_pred_iff`,
+  `TwoStream.unit_twoStream_qQuery_le`): `∃ i < j, τ < fu (x i) + fv (x j)` for
+  fields of a finite alphabet and every `τ : Trop` has
+  `qQuery ≤ 8192 (1 + 2 cipConst √(2n))`; with `u = -z`, `v = z` this is the stock
+  threshold `τ < z_j - z_i` for thresholds of every sign.
+
 ## Remaining obligations
 
-1. The two-stream encoding (`hid:twostream`) on top of hidden colored inversion,
-   and the hidden unitriangular theorem `hid:unitriangular`, against the
-   interface above.
+1. The hidden unitriangular theorem `hid:unitriangular`, against the interface
+   above.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface
    above, to which mass inflation then applies.

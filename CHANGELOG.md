@@ -241,6 +241,15 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized two ordered streams `hid:twostream` on hidden atoms
+  (`Tropical/HiddenAtoms/Stretch.lean`, `Tropical/HiddenAtoms/TwoStream.lean`).
+  For two fields of the atoms with missing values `-∞` and any threshold in
+  `ℝ ∪ {-∞}`, deciding whether some atom before another has field sum above
+  the threshold has clean cost `O(c √L)` with only a containing-atom locator,
+  and a literal native query cap. Every atom is stretched into a blue half and
+  a red half of the original mass, and hidden colored inversion is applied.
+  On ordinary arrays this decides stock thresholds of every sign.
+
 - Formalized hidden colored inversion `hid:cip` (`Tropical/HiddenAtoms/Cip/`,
   `Tropical/HiddenAtoms/Reflect.lean`). With only a containing-atom locator of
   coefficient `c`, colored inversion over the atoms of a hidden partition has

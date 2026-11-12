@@ -22,6 +22,7 @@ import MonoidProduct.Tropical.HiddenAtoms.InflationChecks
 import MonoidProduct.Tropical.HiddenAtoms.NeighborOr.Checks
 import MonoidProduct.Tropical.HiddenAtoms.Chan.Checks
 import MonoidProduct.Tropical.HiddenAtoms.Cip.Checks
+import MonoidProduct.Tropical.HiddenAtoms.TwoStreamChecks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -11881,6 +11882,236 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.HiddenAtoms.Cip.Checks.inv_order
 
+
+/-! ## Block upper triangular max-plus products: two ordered streams -/
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_pay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_pay
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_hi_sub_lo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_hi_sub_lo
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.halfOut' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.halfOut
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.halfOut_orig' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.halfOut_orig
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.halfOut_injective' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.halfOut_injective
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.mem_stretch_bd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.mem_stretch_bd
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.two_mul_mem_stretch_bd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.two_mul_mem_stretch_bd
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.split_mem_stretch_bd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.split_mem_stretch_bd
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_bd_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_bd_trichotomy
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_start' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_start
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_stop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_stop
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_locate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_locate
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_mass
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.HasLocator.stretch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.HasLocator.stretch
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_locate_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_locate_left
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_locate_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_locate_right
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.mem_stretch_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.mem_stretch_starts
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.stretch_right_lt_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.stretch_right_lt_left
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.redRec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.redRec
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.blueRec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.blueRec
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.redRec_ne_blue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.redRec_ne_blue
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.blueRec_ne_red' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.blueRec_ne_red
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.red_lt_blue_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.red_lt_blue_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Pred' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Pred
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.twoStream' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.twoStream
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.trec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.trec
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.pred_coe_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.pred_coe_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.pred_bot_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.pred_bot_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.mem_subStarts_host' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.mem_subStarts_host
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.pred_iff_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.pred_iff_inv
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.twoStream_eq_cip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.twoStream_eq_cip
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.hasProfile_twoStream' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.hasProfile_twoStream
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.qQueryOn_twoStream_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.qQueryOn_twoStream_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.UnitPred' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.UnitPred
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.unitTwoStream' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.unitTwoStream
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.unitArr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.unitArr
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.unit_pred_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.unit_pred_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.unit_twoStream_qQuery_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.unit_twoStream_qQuery_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_stretch_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_stretch_left
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_stretch_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_stretch_right
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_stretch_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_stretch_mass
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.uEx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.uEx
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.vLate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.vLate
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.vSame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.vSame
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.vNeg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.vNeg
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_starts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_starts
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_locate_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_locate_1
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_locate_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_locate_9
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_locate_0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_locate_0
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_pos
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_same_atom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_same_atom
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_neg_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_neg_threshold
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_neg_threshold'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_neg_threshold'
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_bot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.ex_bot
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.stock_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.stock_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.TwoStream.Checks.stock_threshold_qQuery_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.TwoStream.Checks.stock_threshold_qQuery_le
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

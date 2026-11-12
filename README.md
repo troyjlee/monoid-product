@@ -109,7 +109,8 @@ square-root prerequisite is stated as an explicit hypothesis, and the
 hidden-atom source contracts are in `Tropical/HiddenAtoms/`, with ordinary
 unit atoms as a proved instance, closure under fixed neighbourhoods (mass
 inflation), the hidden neighbour OR, fixed-arity optimization on hidden
-atoms, and hidden colored inversion. See the
+atoms, hidden colored inversion, and two ordered streams on hidden atoms.
+See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 
 ## M₂ square-root product bound

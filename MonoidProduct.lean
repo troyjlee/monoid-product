@@ -566,6 +566,8 @@ import MonoidProduct.Tropical.HiddenAtoms.Cip.Ledger
 import MonoidProduct.Tropical.HiddenAtoms.Cip.Preparation
 import MonoidProduct.Tropical.HiddenAtoms.Cip.Recursion
 import MonoidProduct.Tropical.HiddenAtoms.Cip.Unit
+import MonoidProduct.Tropical.HiddenAtoms.Stretch
+import MonoidProduct.Tropical.HiddenAtoms.TwoStream
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

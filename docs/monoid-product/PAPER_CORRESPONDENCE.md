@@ -1302,3 +1302,21 @@ Source: `square-root-products-and-optimization.tex`, `hid:cip` (with `hid:phi`,
 Regressions: `Tropical/HiddenAtoms/Cip/Checks.lean` (the unit-atom profile of
 ordinary colored inversion, negative outcomes on a compatible subhost, the empty
 subhost, the atom order).
+
+## Block upper triangular max-plus products: two ordered streams
+
+Source: `square-root-products-and-optimization.tex`, `hid:twostream`. Names in
+`MonoidProduct.HiddenAtoms` unless stated otherwise.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `hid:twostream` | `TwoStream.Pred`, `TwoStream.twoStream`, `TwoStream.hasProfile_twoStream`, `TwoStream.qQueryOn_twoStream_le` | Fields `u, v : ℕ × ℕ × P → Trop` of the located atoms (missing = `-∞`), threshold `τ : Trop`; locator only; clean cost `cipConst c √(2L)` and the native cap `8192 (1 + cipConst c √(2L))` at error `1/3`. |
+| Stretching to mass `2 d_i`, halves of mass `d_i` | `Partition.stretch`, `Partition.halfOut`, `Partition.mem_stretch_bd`, `Partition.stretch_start`, `Partition.stretch_stop`, `Partition.stretch_locate`, `Partition.stretch_mass`, `Partition.mem_stretch_starts`, `Partition.stretch_locate_left`, `Partition.stretch_locate_right`, `Partition.stretch_right_lt_left` | Atom `[s, t)` becomes `[2s, s + t)` and `[s + t, 2t)`; the payload of a half is the original answer and the side. |
+| Containing query after division by two | `Partition.HasLocator.stretch` | Same coefficient and source map; each half is charged the original mass. |
+| Order `B(v_i), R(τ - u_i)`; missing field gives `I` | `TwoStream.redRec`, `TwoStream.blueRec`, `TwoStream.trec`, `TwoStream.red_lt_blue_iff`, `TwoStream.pred_iff_inv`, `TwoStream.twoStream_eq_cip` | A colored inversion of the stretched records is exactly an ordered pair of distinct atoms above the threshold. |
+| Threshold `-∞` (finite ordered pair) and negative thresholds | `TwoStream.pred_bot_iff`, `TwoStream.pred_coe_iff` | Records `B(1)`, `R(0)` for `τ = -∞`. |
+| Ordinary arrays (unit atoms) | `TwoStream.UnitPred`, `TwoStream.unitTwoStream`, `TwoStream.unit_pred_iff`, `TwoStream.unit_twoStream_qQuery_le` | `qQuery ≤ 8192 (1 + 2 cipConst √(2n))` for every `τ : Trop`, uniformly in the finite alphabet. |
+
+Regressions: `Tropical/HiddenAtoms/TwoStreamChecks.lean` (stretched halves of a
+non-unit atom, a pair across atoms, no pair inside one atom, negative thresholds,
+`τ = -∞`, and stock thresholds of every sign on ordinary arrays).
