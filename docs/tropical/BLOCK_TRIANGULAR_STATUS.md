@@ -7,7 +7,8 @@ This is a partial formalization. The square-root query theorem
 `main:statement` / `main:block-product` is **not** proved in Lean; the
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
-hidden neighbour OR and fixed-arity optimization on hidden atoms are. Its
+hidden neighbour OR, fixed-arity optimization on hidden atoms and hidden
+colored inversion are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -232,12 +233,66 @@ monoid and specialised to `D = ∏ r, D_r`.
   `200 (10^7 + 1536) c √L`, with threshold tests from the hidden neighbour OR on
   subhosts (`NeighborOr.hasProfile_target_valid`).
 
+## Proved: hidden colored inversion
+
+`MonoidProduct/Tropical/HiddenAtoms/Cip/` (`Defs`, `Semantics`, `Summary`,
+`Search`, `LeftSearch`, `Geometry`, `Average`, `History`, `Ledger`,
+`Preparation`, `Recursion`, `Unit`) and `HiddenAtoms/Reflect.lean` (namespace
+`MonoidProduct.HiddenAtoms`).
+
+- **`hid:cip`** (`Cip.hasProfile_cip`, `Cip.qQueryOn_cip_le`). Every atom carries
+  one record `rec (start, stop, payload) ∈ CRecord ℝ` (idle, red `R(α)` or blue
+  `B(β)`); a colored inversion is a red atom strictly before a blue atom of larger
+  value, in atom order. With only the containing-atom locator of coefficient `c`
+  (no scanner), colored inversion over the atoms of the host has clean cost
+  `cipConst c √L`, `cipConst = 10^8 (1 + cr)`, `cr = 20 (1 + ks)`,
+  `ks = 400 (10^7 + 1536)`, independent of the partition, the records and the
+  value alphabet, and a bounded-error algorithm with the literal cap
+  `8192 (1 + cipConst c √L)`.
+- **Summaries.** The extremum summary of a whole-atom interval (maximum of `-α`
+  over red atoms, of `β` over blue atoms) is two hidden maxima on the restricted
+  partition (`Cip.hasProfile_summ`, cost `ks c √M`); it is good exactly for a
+  compatible interval (`Cip.good_summ_iff`). No colored-inversion subroutine is
+  used.
+- **Exact radius search** (`Cip.rsearch`, `Cip.hasProfile_rsearch`,
+  `Cip.rsearch_det`). From a known compatible prefix, doubling rounds locate the
+  atom of the probe tick and summarize the prefix through it; at the first
+  failure, a cached bisection on the unknown whole-atom interval summarizes only
+  the atoms between the cache and the located midpoint atom. The transcript costs
+  `cr c (√R + ovR)` and determines the radius end `rad` and the right guard; the
+  overshoot charge `ovR` is the root mass of the atom of the tick
+  `min (s + 2R - 1) (b - 1)` (the failed probe's atom is that atom or has mass at
+  most `R`). The doubling rounds summarize `[s, stop H)` from scratch rather than
+  only the extension, at the same order of cost.
+- **Bands.** The left extension of a band is the radius search of the reflected
+  partition (`Partition.reflect`, ticks `p ↦ lo + hi - p`, the same input and
+  payloads; `HasLocator.reflect`), so compatibility, radii and overshoots
+  transfer (`Cip.compat_reflect`, `Cip.rad_reflect`, `Cip.hasProfile_lsearch`).
+  The band outcome (`Cip.classify`) is a positive certificate for a blue right
+  guard or a red left guard, a negative one for a compatible whole subhost, and
+  otherwise the erasure of the guarded band with the exact identity
+  `cip u = cip (a, w) || cip (v, b)` (`Cip.classify_term`, `Cip.cip_split`).
+- **Ledgers.** The potential `Φ = ∑ d √R` (`Cip.phi`) satisfies
+  `∑ d^{3/2} ≤ Φ ≤ L^{3/2}`, restriction monotonicity (`Cip.phi_restrict`) and the
+  weighted loss `Φ ≤ Φ_- + Φ_+ + 2 d √L` (`Cip.phi_loss`). Averages over a uniform
+  pivot: band average `∑ d √(band) ≤ (3/2) Φ` (`Cip.band_average`, plateaus of
+  the radius end are initial segments of their band) and the overshoot averages
+  (`Cip.ovR_average`, `Cip.ovL_average`). Auxiliary samples are exact child radii
+  at uniform ticks, `U = √(R/M)`, with `E U = Φ_child/M^{3/2}` and `E U² ≤ E U`
+  (`Cip.samples_mean`, `Cip.samples_second`). The round is closed by the existing
+  promised reciprocal-weight recursion (`Cip.preparation`,
+  `Cip.continuation_saved`, `Cip.localData`).
+- **Unit atoms** (`Cip.unit_cip_eq`, `Cip.CIP_qQuery_le`): ordinary colored
+  inversion over a finite totally ordered alphabet is the unit-atom instance
+  (values replaced by their ranks), giving
+  `qQuery (CIP n) (1/3) ≤ 8192 (1 + 2 cipConst √n)`, a second proof of the
+  colored-inversion square-root bound.
+
 ## Remaining obligations
 
-1. Colored inversion on weighted hidden atoms and the two-stream encoding
-   (`hid:cip`, `hid:twostream`), building on the hidden neighbour OR, the
-   erasure recursion and hidden-atom optimization; the hidden unitriangular theorem
-   `hid:unitriangular`, against the interface above.
+1. The two-stream encoding (`hid:twostream`) on top of hidden colored inversion,
+   and the hidden unitriangular theorem `hid:unitriangular`, against the
+   interface above.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface
    above, to which mass inflation then applies.

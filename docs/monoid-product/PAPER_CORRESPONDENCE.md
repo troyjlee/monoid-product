@@ -1277,3 +1277,28 @@ Source: `square-root-products-and-optimization.tex`, `opt:chan`. Names in
 Regressions: `Tropical/HiddenAtoms/Chan/Checks.lean` (the maximum over the
 letters of a word through unit atoms, no cut children for small subhosts, the
 native cap of the hidden maximum).
+
+## Block upper triangular max-plus products: hidden colored inversion
+
+Source: `square-root-products-and-optimization.tex`, `hid:cip` (with `hid:phi`,
+`hid:phibounds`, `hid:radiuscost`, `hid:radiusaverage`, `hid:bandaverage`,
+`hid:erasureidentity`, `hid:weightedloss`, `hid:cipmoments`). Names in
+`MonoidProduct.HiddenAtoms.Cip` unless stated otherwise.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `hid:cip` | `cip`, `Inv`, `hasProfile_cip`, `qQueryOn_cip_le`, `cipConst` | Records `CRecord ℝ` of the located atoms; locator only; clean cost `cipConst c √L` and the native cap `8192 (1 + cipConst c √L)` at error `1/3`; constants independent of the partition, the records and the alphabet. |
+| Extremum summaries | `summ`, `Good`, `comb`, `single`, `good_summ_iff`, `summ_split`, `summ_single`, `hasProfile_summ`, `ks` | Two hidden maxima (`Chan.hasProfile_hiddenMax`) on the restricted partition; cost `ks c √M`. |
+| Compatible prefixes, `hid:phi`, `hid:phibounds` | `Compat`, `rad`, `bandL`, `phi`, `rad_spec`, `le_rad`, `not_compat_rad`, `rad_cap`, `rad_mono`, `bandL_spec`, `bandL_le`, `not_compat_bandL`, `phi_le`, `pow_le_phi`, `phi_restrict` | Exact radii with right end `b`; restriction can only decrease radii. |
+| Finding the exact prefix, `hid:radiuscost` | `bprobe`, `bisect`, `dprobe`, `dbl`, `rsearch`, `RProm`, `rout`, `ovR`, `hasProfile_rsearch`, `rsearch_det`, `cr` | Doubling, then cached bisection; cost `cr c (√R + ovR)`; the transcript determines the radius end and the right guard. Doubling rounds re-summarize the whole tested prefix. |
+| Canonical bands | `Partition.reflect`, `Partition.HasLocator.reflect`, `rrec`, `lsearch`, `LProm`, `lout`, `ovL`, `compat_reflect`, `rad_reflect`, `ovR_reflect`, `hasProfile_lsearch`, `lsearch_det` | The left extension is the radius search of the reflected partition. |
+| `hid:radiusaverage`, `hid:bandaverage` | `sum_Ico_start`, `sample_expect'`, `band_average`, `ovR_average`, `ovL_average` | `∑ d √band ≤ (3/2) Φ`; overshoot charges at most `3 Φ` and `4 Φ`. |
+| Guards, `hid:erasureidentity` | `classify`, `classifyOf`, `Lab`, `branch`, `primary`, `right_guard_cases`, `left_guard_cases`, `classify_term`, `classify_erase`, `left_guard_blue`, `right_guard_red`, `cip_split` | Positive certificate, compatible whole host, or erasure of the guarded band with the exact identity. |
+| `hid:weightedloss` | `phi_loss`, `band_contract`, `band_large` | `Φ - 2 d √L ≤ Φ_- + Φ_+`; children of mass at most `3L/4`, at least `L/4` after a small erasure. |
+| Auxiliary samples, `hid:cipmoments` | `childSample`, `auxiliary`, `usample`, `samples`, `samples_mean`, `samples_second`, `weights`, `weights_pos`, `weights_reached` | `U = √(R_child/M)` at a uniform tick, exact moments. |
+| The recursion (`adv:erasure`) | `pcost`, `acost`, `hasProfile_primary`, `hasProfile_auxiliary`, `history`, `preparation`, `continuation_saved`, `base_family`, `localData`, `kap`, `budget` | Budget `κ c (10000 √L - Φ/L)`, `κ = 10^4 (1 + cr)`; reuses `NeighborORPromised.root_profile`. |
+| `cs:cip` (decision part) from unit atoms | `vrank`, `recU`, `unit_cip_eq`, `CIP_qQuery_le` | Ordinary colored inversion is the unit-atom instance; `qQuery (CIP n) (1/3) ≤ 8192 (1 + 2 cipConst √n)`. |
+
+Regressions: `Tropical/HiddenAtoms/Cip/Checks.lean` (the unit-atom profile of
+ordinary colored inversion, negative outcomes on a compatible subhost, the empty
+subhost, the atom order).

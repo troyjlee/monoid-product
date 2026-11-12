@@ -241,6 +241,17 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized hidden colored inversion `hid:cip` (`Tropical/HiddenAtoms/Cip/`,
+  `Tropical/HiddenAtoms/Reflect.lean`). With only a containing-atom locator of
+  coefficient `c`, colored inversion over the atoms of a hidden partition has
+  clean cost `O(c √L)` and a literal native query cap, uniformly in the records
+  and the value alphabet. The proof is the reciprocal-weight erasure recursion
+  with potential `∑ d √R`: an exact radius search (doubling, then cached
+  bisection with hidden-maximum summaries), the left band extension as the same
+  search on the reflected partition, the guarded erasure identity, the band and
+  overshoot averages and the weighted potential loss. Unit atoms recover the
+  colored-inversion square-root bound.
+
 - Formalized fixed-arity record optimization `opt:chan` on hidden atoms
   (`Tropical/HiddenAtoms/Chan/`): threshold tests and a crossing value over the
   whole-atom gaps between `256` located cut atoms give clean cost `O(c √L)`
