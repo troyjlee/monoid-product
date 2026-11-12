@@ -109,8 +109,9 @@ square-root prerequisite is stated as an explicit hypothesis, and the
 hidden-atom source contracts are in `Tropical/HiddenAtoms/`, with ordinary
 unit atoms as a proved instance, closure under fixed neighbourhoods (mass
 inflation), the hidden neighbour OR, fixed-arity optimization on hidden
-atoms, hidden colored inversion, two ordered streams on hidden atoms, and
-hidden unitriangular products of width at most three.
+atoms, hidden colored inversion, two ordered streams on hidden atoms,
+hidden unitriangular products of width at most three, and the saturated-hull
+geometry of hidden words used for larger widths.
 See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 

@@ -360,16 +360,65 @@ matrices of the located atoms, `L : ℕ × ℕ × P → TMat k`.
   width at most three from any finite alphabet has
   `qQuery ≤ 8192 (1 + 80 · widthThreeConst · √n)`.
 
-The width step for pure width `k ≥ 4` (saturation, the dyadic hulls, the gaps,
-the hull scans, the paid macro-atom locator and the hidden OR on macro-atoms,
-`hid:switching` to `hid:macro-locator`) is not formalized yet; it is the proof of
-`ThresholdBound (k + 2)` from `PureBound (k + 1)` that the completion step and
-the state-path reduction then turn into `hid:unitriangular` for every width.
+The width step for pure width `k ≥ 4` is the proof of `ThresholdBound (k + 2)`
+from `PureBound (k + 1)` that the completion step and the state-path reduction
+then turn into `hid:unitriangular` for every width. Its saturation geometry is
+formalized (next section); the source map, the paid macro-atom locator and the
+hidden OR on macro-atoms are not.
+
+## Proved: saturation geometry of hidden words
+
+Same directory and namespace; pure letters of width `k + 4`, and every cost
+assumes the full products of pure width `k + 3` (`PureBound (k + 3) C`) on the
+strong interface.
+
+- **Saturation** (`hid:U`). `widest M` is `U(M)` with zero-based states and
+  `Sat τ M` is `τ < U(M)`; it reads only proper entries (`widest_eraseTop`).
+- **Center-assigned words.** `cStarts A x a b` are the atoms whose center lies in
+  the real window `[a, b)` and `cprod` is their ordered product. Centers increase
+  with the atoms, so a window's word is a contiguous run: it splits at every real
+  point (`cprod_split`), it is the product of its whole-atom span
+  (`cprod_eq_hprod_span`), and on a whole-atom window it is the product of the
+  subhost (`cprod_eq_hprod`). Two distinct atoms centered in a window have mass
+  below twice its length (`mass_lt_of_two`). Saturation persists under
+  contiguous extension (`sat_cprod_mono`), words of at most one atom are
+  unsaturated, and unsaturated words have top entry at most `τ`.
+- **The fixed dyadic tree** (`hid:dyadic`). The array development's tree
+  `DyadicNode D` is placed at the host's left end; a node is assigned the atoms
+  whose center lies in it (`nStarts`, `nprod`), even when they extend beyond it.
+  Nodes past the host end are assigned nothing, which replaces padding. Hulls
+  (`IsHull`) are the minimal saturated nodes; saturation passes to ancestors
+  (`nodeSat_hereditary`), a node is saturated iff it contains a hull
+  (`nodeSat_iff_exists_hull`), both children of a hull have atoms, the span of a
+  hull's word satisfies `hid:hull-span` (`hull_span`), and distinct hulls have
+  disjoint intervals and words (`hull_separated`, `hull_disjoint`). The capped
+  word of a hull is its proper word with the capped interior cross of its two
+  children as top entry (`hull_cap_eq`, `hid:hull-cross`).
+- **Paid node access** (`hid:node-geometry`). `winSpan` and `winProper` read a
+  window with the size-capped scans and then compute two products of width
+  `k + 3` on the scanned whole-atom span; they are defined on every input, and
+  they are exact when the window's atoms have mass at most twice the scale
+  (`winProper_eq_some`). Saturation tests (`hasProfile_nodeSat`) and capped hull
+  words (`hullCap`, `hullCap_eq`, `hasProfile_hullCap`) cost
+  `O(accConst C (1 + K) c √|Q|)` with `accConst C = 4 + 8C`. A node whose scans
+  miss a lone large atom is unsaturated anyway.
+- **Gaps** (`hid:gap`). A whole-atom window containing no hull is tiled by its
+  ordered maximal dyadic tiles; each tile assigns only atoms of mass at most
+  four times its length (`tile_mass_le`) and is unsaturated, so the capped ordered
+  product of the paid tile words is the capped word of the gap (`gapCap_eq`), at
+  profile `32 accConst C (1 + K) c √(g₂ - g₁)` (`hasProfile_gapCap`).
+- **Hull scans** (`hid:hull-scan`). The descent (`descend`, `descendR`) finds the
+  first or last hull below a saturated node at geometric cost; the first or last
+  hull lying in a public window (`firstHull`, `lastHull`), the hull crossing a
+  tick with a height cap (`crossHull`), and the first or last hull midpoint in a
+  window among hulls of capped height (`firstMid`, `lastMid`) all have profile
+  `O(accConst C (1 + K) c √R)`.
 
 ## Remaining obligations
 
-1. The width step of `hid:unitriangular` for pure width `k ≥ 4`, described
-   above.
+1. The rest of the width step of `hid:unitriangular` for pure width `k ≥ 4`:
+   the source map of the saturated hulls (`hid:sources`), the paid macro-atom
+   locator (`hid:macro-locator`), and the hidden OR on the macro-atoms.
 2. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
    `alg:atom-access`, `alg:nonregular`), producing instances of the interface
    above, to which mass inflation then applies.

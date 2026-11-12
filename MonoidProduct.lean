@@ -574,6 +574,12 @@ import MonoidProduct.Tropical.HiddenAtoms.Utri.Completion
 import MonoidProduct.Tropical.HiddenAtoms.Utri.Base
 import MonoidProduct.Tropical.HiddenAtoms.Utri.Reduction
 import MonoidProduct.Tropical.HiddenAtoms.Utri.SmallWidth
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Saturation
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Dyadic
+import MonoidProduct.Tropical.HiddenAtoms.Utri.NodeAccess
+import MonoidProduct.Tropical.HiddenAtoms.Utri.Gaps
+import MonoidProduct.Tropical.HiddenAtoms.Utri.HullScan
+import MonoidProduct.Tropical.HiddenAtoms.Utri.HullMid
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

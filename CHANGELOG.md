@@ -241,6 +241,17 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized the saturation geometry of hidden words used by the width step
+  of `hid:unitriangular` (`Tropical/HiddenAtoms/Utri/`). Words are assigned to
+  the nodes of a fixed dyadic tree by atom centers, and saturation is the
+  widest switching bound. Hulls are minimal saturated nodes, with the span,
+  disjointness and capped-cross identities of the manuscript. Saturation
+  tests, capped hull words, capped words of hull-free gaps, and first, last,
+  crossing and midpoint hull scans have clean costs `O(C c √R)`, given the full
+  products of the previous width. Each is built from size-capped scans and
+  previous-width products on whole-atom spans. The source map, the macro-atom
+  locator and the final hidden OR remain open.
+
 - Formalized hidden unitriangular products `hid:unitriangular` through
   width three (`Tropical/HiddenAtoms/Utri/`). It covers the exact hidden
   product of matrix letters on the atoms and the numerical completion

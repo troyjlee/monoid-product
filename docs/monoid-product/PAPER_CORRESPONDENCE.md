@@ -1338,7 +1338,37 @@ Source: `square-root-products-and-optimization.tex`, `hid:unitriangular`,
 
 Not yet formalized: the width step for pure width `k ≥ 4` (`hid:switching`
 to `hid:macro-locator` and the final hidden OR), i.e. `ThresholdBound (k + 2)`
-from `PureBound (k + 1)`.
+from `PureBound (k + 1)`. Its saturation geometry is formalized in the next
+section.
 
 Regressions: `Tropical/HiddenAtoms/Utri/Checks.lean` (the product of a
 three-atom host, splitting inside an atom, ordinary arrays).
+
+## Block upper triangular max-plus products: saturation geometry of hidden words
+
+Source: `square-root-products-and-optimization.tex`, `hid:switching`,
+`hid:dyadic`, `hid:node-geometry`, `hid:gap`, `hid:hull-scan`. Pure letters of
+width `k + 4`; every cost assumes `PureBound (k + 3) C`. Names in
+`MonoidProduct.HiddenAtoms.Unitriangular`.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| `hid:U`, saturation `U > τ` | `widest`, `Sat`, `widest_eraseTop`, `sat_eraseTop` | Zero-based states: `U = M_{0,k+2} + M_{1,k+3} - M_{1,k+2}`, `-∞` if a defining entry is missing; only proper entries are read. |
+| Words assigned by atom centers | `cStarts`, `cprod`, `cprod_split`, `cprod_eq_hprod`, `cprod_eq_hprod_span`, `cprod_eq_linProd`, `center_lt_center`, `mass_lt_of_two` | Real centers `(s + t)/2`, half-open windows; a window's word is a contiguous run of atoms. |
+| `hid:pure-algebra` (2), monotonicity under extension; singletons unsaturated; `M_{1k} ≤ U` | `sat_cprod_mono`, `not_sat_cprod_of_card_le_one`, `top_le_widest`, `top_le_of_not_sat` | From `pure_linProd_switchingBound_tmul_left/right` on the actual words. |
+| `hid:hull-cross` | `capValue_top_tmul_eq_cross`, `hull_cap_eq` | Capped top of a hull = capped interior cross of its children. |
+| `hid:dyadic`: fixed tree, center assignment | `nlo`, `nhi`, `len`, `nmid`, `nStarts`, `nprod`, `nprod_split`, `nStarts_split` | `DyadicNode D` placed at `A.lo`; nodes past the host end have empty words (no padding atoms). |
+| `hid:node-geometry`: hulls, antichain, `hid:hull-span`, disjoint words | `NodeSat`, `IsHull`, `nodeSat_hereditary`, `isHull_iff_children`, `nodeSat_iff_exists_hull`, `mass_lt_of_two_le_card`, `hull_children_nonempty`, `hull_span`, `hull_separated`, `hull_disjoint`, `hull_eq_of_nlo_eq` | Hulls are minimal saturated nodes of the fixed tree; span bounds in integers `2m ≤ 2f + 3h`, `f < m < e`, `2e ≤ 2m + 3h`. |
+| `hid:node-geometry`: paid tests and capped hull words | `winSpan`, `winProper`, `winSpan_valid`, `winProper_eq_some`, `hasProfile_winSpan`, `hasProfile_winProper`, `accConst`, `nodeSat_iff_winProper`, `hasProfile_nodeSat`, `winSpan_hull`, `hullCap`, `hullCap_eq`, `hasProfile_hullCap` | Size-capped scans then two width-`(k+3)` products on the scanned span; profiles `accConst C (1 + K) c √R`, `2 accConst C (1 + K) c √|Q|`, `6 accConst C (1 + K) c √|H|`, `accConst C = 4 + 8C`. |
+| `hid:gap`, `hid:gap-sum` | `tile_mass_le`, `tile_not_nodeSat`, `hprod_eq_tiles`, `gapTiles`, `tileWord`, `gapCap`, `gapCap_eq`, `hasProfile_gapCap` | Ordered maximal tiles, scans at scale `2|Q|`; profile `32 accConst C (1 + K) c √(g₂ - g₁)`. |
+| `hid:hull-scan`: first or last hull in a window | `descend`, `descendR`, `descend_spec`, `descendR_spec`, `hasProfile_descend`, `hullsIn`, `firstHull`, `lastHull`, `firstHull_eq_some_iff`, `lastHull_eq_some_iff`, `hasProfile_firstHull`, `hasProfile_lastHull` | All cover nodes are tested, then one descent; profile `80 accConst C (1 + K) c √(b - a)`. |
+| `hid:hull-scan`: crossing hulls and midpoints with a length cap | `crossHulls`, `crossHull`, `card_crossHulls_le_one`, `crossHull_eq_some_iff`, `hasProfile_crossHull`, `midHulls`, `firstMid`, `lastMid`, `firstMid_eq_some_iff`, `lastMid_eq_some_iff`, `hasProfile_firstMid`, `hasProfile_lastMid` | Height cap `h` with window length at most `2^h`; profiles `40` and `400 accConst C (1 + K) c √(2^h)`. |
+
+Not yet formalized: `hid:sources`, `hid:macro-locator`, the hidden OR on the
+macro-atoms, and hence `ThresholdBound (k + 4)` from `PureBound (k + 3)`.
+
+Regressions: `Tropical/HiddenAtoms/Utri/DyadicChecks.lean` (center assignment of
+a large atom to a small node, a missed lone atom in an unsaturated node, exact
+scans with two atoms, nodes past the host end; on ordinary arrays node words,
+saturation and hulls agree with `DyadicNode.product`, `DyadicNode.Saturated` and
+`DyadicNode.MinimalSaturated`).

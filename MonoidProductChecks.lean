@@ -24,6 +24,7 @@ import MonoidProduct.Tropical.HiddenAtoms.Chan.Checks
 import MonoidProduct.Tropical.HiddenAtoms.Cip.Checks
 import MonoidProduct.Tropical.HiddenAtoms.TwoStreamChecks
 import MonoidProduct.Tropical.HiddenAtoms.Utri.Checks
+import MonoidProduct.Tropical.HiddenAtoms.Utri.DyadicChecks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -12315,6 +12316,268 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.Checks.unit_utri_qQuery_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.HiddenAtoms.Unitriangular.Checks.unit_utri_qQuery_le
+
+/-! ## Block upper triangular max-plus products: saturation geometry of hidden words -/
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.widest_eraseTop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.widest_eraseTop
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.sat_eraseTop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.sat_eraseTop
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.not_sat_of_isPure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.not_sat_of_isPure
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.center_lt_center' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.center_lt_center
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.mass_lt_of_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.mass_lt_of_two
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.cprod_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.cprod_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.cprod_eq_linProd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.cprod_eq_linProd
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.cprod_eq_hprod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.cprod_eq_hprod
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.cprod_eq_hprod_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.cprod_eq_hprod_span
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.sat_cprod_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.sat_cprod_mono
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.not_sat_cprod_of_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.not_sat_cprod_of_card_le_one
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.top_le_of_not_sat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.top_le_of_not_sat
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.capValue_top_tmul_eq_cross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.capValue_top_tmul_eq_cross
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.nprod_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.nprod_split
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.nodeSat_hereditary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.nodeSat_hereditary
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.not_nodeSat_leaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.not_nodeSat_leaf
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.isHull_iff_children' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.isHull_iff_children
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.nodeSat_iff_exists_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.nodeSat_iff_exists_hull
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_height_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_height_pos
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.mass_lt_of_two_le_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.mass_lt_of_two_le_card
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_children_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_children_nonempty
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_span
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_separated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_separated
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_disjoint
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_eq_of_nlo_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_eq_of_nlo_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hull_cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hull_cap_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.tile_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.tile_mass_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.tile_not_nodeSat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.tile_not_nodeSat
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hprod_eq_tiles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hprod_eq_tiles
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.winSpan_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.winSpan_valid
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.winSpan_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.winSpan_eq_some
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.winProper_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.winProper_eq_some
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_winSpan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_winSpan
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_winProper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_winProper
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.nodeSat_iff_winProper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.nodeSat_iff_winProper
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.winSpan_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.winSpan_hull
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hullCap_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hullCap_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_nodeSat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_nodeSat
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_hullCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_hullCap
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.gapCap_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.gapCap_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_gapCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_gapCap
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.descend_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.descend_spec
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.descendR_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.descendR_spec
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.firstHull_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.firstHull_eq_some_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.lastHull_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.lastHull_eq_some_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_descend
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_descendR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_descendR
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_firstHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_firstHull
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_lastHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_lastHull
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.card_crossHulls_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.card_crossHulls_le_one
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.crossHull_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.crossHull_eq_some_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.firstMid_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.firstMid_eq_some_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.lastMid_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.lastMid_eq_some_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_crossHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_crossHull
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_firstMid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_firstMid
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_lastMid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.hasProfile_lastMid
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_nStarts_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_nStarts_small
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_winSpan_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_winSpan_small
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_small_not_sat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_small_not_sat
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_winSpan_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_winSpan_left
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_nStarts_past' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.ex_nStarts_past
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_nStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_nStarts
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_nprod_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_nprod_eq
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_nodeSat_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_nodeSat_iff
+
+/-- info: 'MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_isHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Unitriangular.DyadicChecks.unit_isHull_iff
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 
