@@ -13,7 +13,8 @@ unitriangular products of every width (`hid:unitriangular`, with the numerical
 completion step, the reduction to pure state paths and the width step), and,
 conditional on diagonal products and the products of the higher classes, the
 diagonal hulls of a `J`-class with their paid access, nonregular classes, and
-the macroletters as a hidden partition are. Its
+the macroletters as a hidden partition with the strong interface (canonical atom
+access) are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -526,16 +527,65 @@ every promise where the whole word's diagonal tuple lies in the class of `b`).
   window length at most `2^(h+1)` ticks, so hulls inside the window satisfy it
   automatically.
 
+## Proved: canonical atom access
+
+`MonoidProduct/Tropical/HiddenAtoms/DelimScan.lean`, `DelimScanLast.lean`, and
+`MonoidProduct/Tropical/Block/Hulls/Delims.lean`, `AtomPay.lean`, `ScanFirst.lean`,
+`ScanLast.lean`, `Access.lean`. Conditional on the same two hypotheses, on every
+promise in the class whose last hull is `q` (the fiber of the paid last-hull
+search), the macroletter partition `macroPart q` satisfies the strong hidden-atom
+interface (`alg:atom-access`).
+
+- **Scans from delimiter searches**, for any hidden partition
+  (`firstIn_eq_pick`, `lastIn_eq_pick`). Let `m` be the integer mass cap of the
+  scale `R` and `E` a *visible* set of boundaries (`VisibleSet`): it contains both
+  ends of every atom of mass at most `m`, and a boundary outside `E` between two
+  elements of `E` forces them more than `m` apart. Then the first scan of a window
+  `[α, β)` of length at most `R` is decided by three searches of `E`: the last
+  element `p` in `[α - m, α]`, the first `q` in `(α, α + m]`, and the first `r` in
+  `(q, q + m]`. It reports `[p, q)` if that pair passes the scan test, otherwise
+  `[q, r)` if that pair passes, otherwise nothing. The last scan is the mirror
+  image, with `[β - m, β)`, `[β, β + m]` and `[p - m, p)`. This is the
+  manuscript's `p`, `q`, `r` argument with the strict and weak conventions of
+  half-open atoms and windows.
+- **Visible delimiters** (`visDelims`): the host ends and the midpoints of the hulls
+  left of `q` of height at most `h`; they form a visible set for every cap
+  `m ≤ 2^h` (`visibleSet_visDelims`), because a hull midpoint is at least half the
+  hull length from every other delimiter (`len_le_of_mem_mbd`). The first or last
+  visible delimiter of a window is one capped midpoint search of the window clipped
+  before `q`'s midpoint plus the literal sentinels (`isMinIn_firstOf`,
+  `isMaxIn_lastOf`); `q`'s midpoint is not a delimiter. Distinct nodes have
+  distinct midpoints (`dmid_injective`), so the represented word of an atom is a
+  public function of its endpoints (`srcEnd_eq_pubEnd`).
+- **Paid macroletters** (`atomPay`): the hull-free gap from the end of the left
+  hull to the right hull, then that hull; for the last atom the gap up to `q`, `q`
+  and the hull-free final tail. On the promise it is the macroletter at every atom
+  (`atomPay_eq`), and its cost is at most `144 (1 + A + C) √mass` (`payCost_le`).
+  Only pairs of mass at most the cap are ever paid for.
+- **The scanner and the locator.** The paid scans (`firstScan`, `lastScan`: three
+  capped midpoint searches and one payload) equal the scans of the partition on the
+  promise and cost `scanConst A C √R` with `scanConst A C = 10000 (1 + A + C)`
+  (`hasProfile_firstIn_macro`, `hasProfile_lastIn_macro`, `hasScanner_macroPart`).
+  The containing locator follows with coefficient `16 scanConst A C`
+  (`hasLocator_macroPart`), and `hasStrongInterface_macroPart` gives the strong
+  interface `(16 scanConst A C, 1/16)`, also on the fiber of the last-hull search
+  (`hasStrongInterface_lastHull`). Whole-atom restrictions keep it, with their
+  boundary delimiters as shared sentinels (`HasStrongInterface.restrict`).
+- **Departures.** The locator is derived from the scanner by the general doubling
+  search `HasScanner.hasLocator` (as for mass inflation), not by the manuscript's
+  direct doubling search over delimiter searches; the cost has the same form. The
+  manuscript's "prepared last hull and final tail" are not a separate shared
+  context: the last macroletter recomputes `q` and the tail, which its tick mass
+  pays for (the host has the doubled length). Searches use height caps
+  (`capOf R ≤ 2^h`) and search windows of at most `m + 1` ticks.
+
 ## Remaining obligations
 
-1. The paid access of the macroletters (`alg:atom-access`): the containing-atom
-   locator and the capped center scanner of `macroPart`, i.e. instances of the
-   strong interface, to which mass inflation then applies.
-2. Combining the stream reduction with mass inflation and the hidden
-   unitriangular theorem, which gives a paid implementation on hidden
-   macroletters; then the block theorem conditional on a diagonal square-root
-   family, and its native extraction.
-3. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
+1. Combining the stream reduction with mass inflation and the hidden
+   unitriangular theorem on the macroletters, which gives a paid implementation
+   on hidden macroletters; then the block theorem conditional on a diagonal
+   square-root family, and its native extraction.
+2. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
    a square-root full-product theorem for the fixed finite aperiodic diagonal
    monoid. The manuscript obtains it
    through the Jones development and Auinger's theorem; neither is complete in

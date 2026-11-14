@@ -241,6 +241,16 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized canonical atom access for the macroletters of the block
+  triangular theorem (`alg:atom-access`, `Tropical/Block/Hulls/Access.lean`),
+  under the same two hypotheses. A generic theorem decides both size-capped
+  center scans of any hidden partition by three searches of a visible
+  delimiter set (`Tropical/HiddenAtoms/DelimScan.lean`). For the macroletters
+  these are capped hull-midpoint searches, and the payload of a found atom is
+  computed from its incident hull and hull-free gap. The scanner costs
+  `10000 (1 + A + C) √R`; the containing locator and the strong hidden-atom
+  interface follow, also on the fiber of the last-hull search.
+
 - Formalized the diagonal hulls of the block triangular theorem
   (`Tropical/Block/Hulls/`), conditional on canonical diagonal products and the
   weighted products of the strictly higher `J`-classes. Intrinsic dyadic hulls
@@ -250,8 +260,7 @@ Earlier entries below describe intermediate milestones before this closure.
   `O((1 + A + C) √R)`, and every higher-class call is preceded by its diagonal
   check. A nonregular class has a single hull, so its weighted products follow
   (`alg:nonregular`). The macroletters (`alg:source-delimiters`) form a hidden
-  partition whose payloads multiply to the word and lie in the class. Their
-  paid locator and scanner remain open.
+  partition whose payloads multiply to the word and lie in the class.
 
 - Completed hidden unitriangular products `hid:unitriangular` for every
   width (`Tropical/HiddenAtoms/Utri/`). The midpoints of the saturated hulls

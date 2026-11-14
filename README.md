@@ -113,8 +113,9 @@ inflation), the hidden neighbour OR, fixed-arity optimization on hidden
 atoms, hidden colored inversion, two ordered streams on hidden atoms,
 and hidden unitriangular products of every width (`hid:unitriangular`).
 The diagonal hulls of a `J`-class, their paid access, nonregular classes
-and the macroletter partition are in `Tropical/Block/Hulls/`, conditional
-on diagonal products and the products of the higher classes. See the
+and the macroletter partition with its locator and scanner (canonical atom
+access) are in `Tropical/Block/Hulls/`, conditional on diagonal products and
+the products of the higher classes. See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 
 ## M₂ square-root product bound

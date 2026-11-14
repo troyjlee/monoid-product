@@ -27,6 +27,7 @@ import MonoidProduct.Tropical.HiddenAtoms.Utri.Checks
 import MonoidProduct.Tropical.HiddenAtoms.Utri.DyadicChecks
 import MonoidProduct.Tropical.HiddenAtoms.Utri.SourceChecks
 import MonoidProduct.Tropical.Block.Hulls.Checks
+import MonoidProduct.Tropical.Block.Hulls.AccessChecks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -13179,6 +13180,208 @@ end TropicalExponentialExamples
  Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.Checks.nonregular_window
+
+/-! ## Block upper triangular max-plus products: canonical atom access -/
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.mem_winCC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.mem_winCC
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.mem_winOC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.mem_winOC
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.mem_winCO' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.mem_winCO
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.winCC_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.winCC_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.winOC_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.winOC_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.winCO_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.winCO_le
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.pick_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.pick_eq_some
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.IsMaxIn.congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.IsMaxIn.congr
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.IsMinIn.congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.IsMinIn.congr
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.starts_stop_of_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.starts_stop_of_consecutive
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.VisibleSet.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.VisibleSet.consecutive
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.le_cap_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.le_cap_of_pos
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.firstIn_eq_none_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.firstIn_eq_none_of_lt
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.lastIn_eq_none_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.lastIn_eq_none_of_lt
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.firstIn_eq_pick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.firstIn_eq_pick
+
+/-- info: 'MonoidProduct.HiddenAtoms.Partition.lastIn_eq_pick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.HiddenAtoms.Partition.lastIn_eq_pick
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.dmid_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.dmid_injective
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.nodeAt_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.nodeAt_eq_some_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.nodeAt_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.nodeAt_eq_none_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.srcEnd_eq_pubEnd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.srcEnd_eq_pubEnd
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.len_le_of_mem_mbd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.len_le_of_mem_mbd
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.visibleSet_visDelims' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.visibleSet_visDelims
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.isMinIn_firstOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.isMinIn_firstOf
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.isMaxIn_lastOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.isMaxIn_lastOf
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.le_capOf_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.le_capOf_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.capOf_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.capOf_le_pow
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.scanConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.scanConst_nonneg
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.scanCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.scanCost_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.atomPay_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.atomPay_eq
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.payCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.payCost_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasProfile_atomPay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasProfile_atomPay
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.firstScan_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.firstScan_eq
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasProfile_firstScan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasProfile_firstScan
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasProfile_firstIn_macro' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasProfile_firstIn_macro
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.lastScan_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.lastScan_eq
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasProfile_lastScan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasProfile_lastScan
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasProfile_lastIn_macro' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasProfile_lastIn_macro
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasScanner_macroPart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasScanner_macroPart
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasLocator_macroPart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasLocator_macroPart
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasStrongInterface_macroPart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasStrongInterface_macroPart
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.hasStrongInterface_lastHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.hasStrongInterface_lastHull
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.dmid_last_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.dmid_last_not_mem
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.visDelims_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.visDelims_subset
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.firstPair_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.firstPair_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.lastPair_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.lastPair_le
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.macro_firstIn_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.macro_firstIn_small
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.macro_lastIn_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.macro_lastIn_small
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.single_hull_firstIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.single_hull_firstIn
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.prepare_lastHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.prepare_lastHull
+
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.Checks.restrict_hasStrongInterface' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Hulls.Checks.restrict_hasStrongInterface
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

@@ -595,6 +595,13 @@ import MonoidProduct.Tropical.Block.Hulls.Pieces
 import MonoidProduct.Tropical.Block.Hulls.Mid
 import MonoidProduct.Tropical.Block.Hulls.Nonregular
 import MonoidProduct.Tropical.Block.Hulls.Sources
+import MonoidProduct.Tropical.HiddenAtoms.DelimScan
+import MonoidProduct.Tropical.HiddenAtoms.DelimScanLast
+import MonoidProduct.Tropical.Block.Hulls.Delims
+import MonoidProduct.Tropical.Block.Hulls.AtomPay
+import MonoidProduct.Tropical.Block.Hulls.ScanFirst
+import MonoidProduct.Tropical.Block.Hulls.ScanLast
+import MonoidProduct.Tropical.Block.Hulls.Access
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator
