@@ -23,7 +23,7 @@ or the midpoint of a hull left of `q` of height at most `h` (`visDelims`).
   scan of the partition (`firstIn_eq_pick` with the visible delimiters, and `atomPay_eq`).
 * `hasProfile_firstScan`: the history is the three searches followed by one payload on each
   fiber; the reported pair is an actual atom of mass at most `m`, so the payload costs at most
-  `144 (1 + A + C) √m`, and the output mask doubles the total: `scanCost A C R`.
+  `72 (1 + A + C) √m`, and the output mask doubles the total: `scanCost A C R`.
 * `hasProfile_firstIn_macro`: the first scan of the macroletters costs `scanConst A C √R`
   (below scale `1/2` it is the constant `none`).
 -/
@@ -161,7 +161,7 @@ theorem hasProfile_firstScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (h
           (fun z : {x // firstSearch a letter read q x R α = o} => z.1)).ofKer fun z w => ?_
         rw [e, e, hv]
         rfl
-  have hB : 0 ≤ 144 * (1 + A + C) * Real.sqrt (capOf R : ℝ) :=
+  have hB : 0 ≤ 72 * (1 + A + C) * Real.sqrt (capOf R : ℝ) :=
     mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (Real.sqrt_nonneg _)
   have h3 := h2.seq
     (g := fun x => (firstPair a letter read q x R α β).map fun st =>
@@ -187,7 +187,7 @@ theorem hasProfile_firstScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (h
         · simp only [e, hP, Option.map_some, Option.some.injEq]
         · simp only [e, hP, Option.elim_some, le_refl]
   have hd : ∀ x, (firstPair a letter read q x R α β).elim 0
-      (fun st => payCost q A C st.1 st.2) ≤ 144 * (1 + A + C) * Real.sqrt (capOf R : ℝ) := by
+      (fun st => payCost q A C st.1 st.2) ≤ 72 * (1 + A + C) * Real.sqrt (capOf R : ℝ) := by
     intro x
     rcases hP : firstPair a letter read q x R α β with _ | ⟨s, t⟩
     · exact hB

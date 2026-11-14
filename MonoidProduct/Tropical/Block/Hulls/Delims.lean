@@ -382,7 +382,7 @@ theorem scanConst_nonneg {A C : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) : 0 ≤ scanC
 macroletter payload of mass at most `capOf R`, doubled by the final output mask. -/
 noncomputable def scanCost (A C R : ℝ) : ℝ :=
   2 * (1200 * A * Real.sqrt ((2 ^ hgtOf R : ℕ) : ℝ) +
-    144 * (1 + A + C) * Real.sqrt (capOf R : ℝ))
+    72 * (1 + A + C) * Real.sqrt (capOf R : ℝ))
 
 theorem scanCost_le {A C R : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) (hR : 0 < R) (hm : capOf R ≠ 0) :
     scanCost A C R ≤ scanConst A C * Real.sqrt R := by

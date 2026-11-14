@@ -560,7 +560,7 @@ interface (`alg:atom-access`).
 - **Paid macroletters** (`atomPay`): the hull-free gap from the end of the left
   hull to the right hull, then that hull; for the last atom the gap up to `q`, `q`
   and the hull-free final tail. On the promise it is the macroletter at every atom
-  (`atomPay_eq`), and its cost is at most `144 (1 + A + C) √mass` (`payCost_le`).
+  (`atomPay_eq`), and its cost is at most `72 (1 + A + C) √mass` (`payCost_le`).
   Only pairs of mass at most the cap are ever paid for.
 - **The scanner and the locator.** The paid scans (`firstScan`, `lastScan`: three
   capped midpoint searches and one payload) equal the scans of the partition on the

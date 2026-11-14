@@ -20,8 +20,10 @@ higher-class call is preceded by its diagonal check.
   consecutive delimiters leave no whole hull in the gap, and `q` is the last hull).
 * `hasProfile_atomPay`: the profile `payCost q A C s t`, a public function of the pair (the
   pieces, doubled once by the output mask that multiplies them).
-* `payCost_le`: at an actual atom the cost is at most `144 (1 + A + C) √mass`, because every
-  piece lies inside the represented word, which is no longer than the atom (`srcSpan_le_mass`).
+* `payCost_le`: at an actual atom the cost is at most `72 (1 + A + C) √mass`: the pieces lie
+  inside the represented word, which is no longer than the atom (`srcSpan_le_mass`); for the last
+  atom they fill at most half of it (the host has the doubled length), and Cauchy–Schwarz absorbs
+  the output mask's factor two.
 -/
 
 namespace MonoidProduct.BlockTriangular.Hulls
@@ -157,23 +159,61 @@ theorem atomPay_eq (hx : InClass a letter read x) (hq : IsLastHull a letter read
       hullProd_eq hx hq.1, freeProd_eq hx h2 le_rfl htail, wprod_split hle h1.le,
       wprod_split (hle.trans h1.le) h2]
 
-/-- **The cost of a paid macroletter** is at most `144 (1 + A + C) √mass` at an actual atom. -/
+/-- Two weighted pieces of total length at most `M` (Cauchy–Schwarz). -/
+private theorem ap_two_piece {g h M : ℝ} (hg : 0 ≤ g) (hh : 0 ≤ h) (hM : g + h ≤ M) :
+    2 * (32 * Real.sqrt g + 8 * Real.sqrt h) ≤ 72 * Real.sqrt M := by
+  have hM0 : 0 ≤ M := by linarith
+  have hg2 := Real.sq_sqrt hg
+  have hh2 := Real.sq_sqrt hh
+  have hM2 := Real.sq_sqrt hM0
+  apply le_of_sq_le_sq _ (by positivity)
+  nlinarith [sq_nonneg (8 * Real.sqrt g - 32 * Real.sqrt h)]
+
+/-- Three weighted pieces of total length at most `M / 2` (Cauchy–Schwarz). -/
+private theorem ap_three_piece {g h t M : ℝ} (hg : 0 ≤ g) (hh : 0 ≤ h) (ht : 0 ≤ t)
+    (hM : 2 * (g + h + t) ≤ M) :
+    2 * (32 * Real.sqrt g + 8 * Real.sqrt h + 32 * Real.sqrt t) ≤ 72 * Real.sqrt M := by
+  have hM0 : 0 ≤ M := by linarith
+  have hg2 := Real.sq_sqrt hg
+  have hh2 := Real.sq_sqrt hh
+  have ht2 := Real.sq_sqrt ht
+  have hM2 := Real.sq_sqrt hM0
+  apply le_of_sq_le_sq _ (by positivity)
+  nlinarith [sq_nonneg (8 * Real.sqrt g - 32 * Real.sqrt h),
+    sq_nonneg (32 * Real.sqrt g - 32 * Real.sqrt t),
+    sq_nonneg (32 * Real.sqrt h - 8 * Real.sqrt t)]
+
+/-- On the doubled lattice a delimiter is at most twice its source end. -/
+private theorem ap_le_twice_end {s : ℕ} (hs : s ∈ mbd a letter read q x) :
+    s ≤ 2 * pubEnd D s := by
+  rw [← srcEnd_eq_pubEnd hs]
+  rcases mem_mbd.1 hs with rfl | rfl | ⟨u, hu, rfl⟩
+  · rw [srcEnd_zero]
+  · rw [srcEnd_top, pow_succ]
+    omega
+  · rw [srcEnd_dmid hu]
+    have hd : dmid u = u.lo + u.hi := rfl
+    have hlt := u.lo_lt_hi
+    omega
+
+/-- **The cost of a paid macroletter** is at most `72 (1 + A + C) √mass` at an actual atom: the
+pieces' lengths add up to at most the mass (to at most half of it for the last atom, on the
+doubled lattice), and Cauchy–Schwarz absorbs the output mask's factor two. -/
 theorem payCost_le {A C : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) {s : ℕ}
     (hs : s ∈ (macroPart a letter read q).starts x) :
     payCost q A C s ((macroPart a letter read q).stop x s) ≤
-      144 * (1 + A + C) * Real.sqrt ((macroPart a letter read q).mass x s) := by
+      72 * (1 + A + C) * Real.sqrt ((macroPart a letter read q).mass x s) := by
   have hsB : s ∈ mbd a letter read q x := (mem_starts.1 hs).1
   have hshi : s < 2 ^ (D + 1) := (mem_starts.1 hs).2
   obtain ⟨htB, hst⟩ := stop_mem (A := macroPart a letter read q) (x := x) (p := s) hshi
+  have hM : (macroPart a letter read q).mass x s = (macroPart a letter read q).stop x s - s :=
+    mass_of_mem (A := macroPart a letter read q) hsB
   have hspan := srcSpan_le_mass hs
   rw [srcEnd_eq_pubEnd hsB] at hspan
   have hK : 0 ≤ 1 + A + C := by linarith
   have hpow : 2 ^ (D + 1) = 2 * 2 ^ D := by rw [pow_succ, mul_comm]
-  generalize (macroPart a letter read q).mass x s = M at hspan ⊢
-  generalize (macroPart a letter read q).stop x s = t at htB hst hspan ⊢
-  have hM0 := Real.sqrt_nonneg (M : ℝ)
-  have hsq : ∀ k : ℕ, k ≤ M → Real.sqrt (k : ℝ) ≤ Real.sqrt M := fun k hk =>
-    Real.sqrt_le_sqrt (by exact_mod_cast hk)
+  generalize (macroPart a letter read q).mass x s = M at hspan hM ⊢
+  generalize (macroPart a letter read q).stop x s = t at htB hst hspan hM ⊢
   cases h : nodeAt D t with
   | some w =>
     have hw := ap_mem_preHulls htB h
@@ -186,26 +226,26 @@ theorem payCost_le {A C : ℝ} (hA : 0 ≤ A) (hC : 0 ≤ C) {s : ℕ}
       exact ap_srcEnd_le hsB hshi fun u hu hus =>
         hi_le_lo_of_dmid_lt (mem_preHulls.1 hu).1 hw'.1 (by omega)
     rw [← hwt, srcEnd_dmid hw] at hspan
-    have b1 := hsq (w.lo - pubEnd D s) (by omega)
-    have b2 := hsq (len w) (by omega)
+    have hsum : (w.lo - pubEnd D s) + len w ≤ M := by omega
+    have hb := ap_two_piece (g := ((w.lo - pubEnd D s : ℕ) : ℝ)) (h := (len w : ℝ))
+      (M := (M : ℝ)) (by positivity) (by positivity) (by exact_mod_cast hsum)
     simp only [payCost, h]
-    nlinarith [mul_le_mul_of_nonneg_left b1 hK, mul_le_mul_of_nonneg_left b2 hK,
-      mul_nonneg hK hM0]
+    convert mul_le_mul_of_nonneg_left hb hK using 1 <;> ring
   | none =>
     have htop := ap_eq_top htB (by omega) h
     subst htop
-    rw [srcEnd_top] at hspan
     have hl := hi_eq q
     have h2 := q.hi_le_length
     have hle : pubEnd D s ≤ q.lo := by
       rw [← srcEnd_eq_pubEnd hsB]
       exact ap_srcEnd_le hsB hshi fun u hu _ => (mem_preHulls.1 hu).2
-    have b1 := hsq (q.lo - pubEnd D s) (by omega)
-    have b2 := hsq (len q) (by omega)
-    have b3 := hsq (2 ^ D - q.hi) (by omega)
+    have he := ap_le_twice_end hsB
+    have hsum : 2 * ((q.lo - pubEnd D s) + len q + (2 ^ D - q.hi)) ≤ M := by omega
+    have hb := ap_three_piece (g := ((q.lo - pubEnd D s : ℕ) : ℝ)) (h := (len q : ℝ))
+      (t := ((2 ^ D - q.hi : ℕ) : ℝ)) (M := (M : ℝ)) (by positivity) (by positivity)
+      (by positivity) (by exact_mod_cast hsum)
     simp only [payCost, h]
-    nlinarith [mul_le_mul_of_nonneg_left b1 hK, mul_le_mul_of_nonneg_left b2 hK,
-      mul_le_mul_of_nonneg_left b3 hK]
+    convert mul_le_mul_of_nonneg_left hb hK using 1 <;> ring
 
 section Cost
 

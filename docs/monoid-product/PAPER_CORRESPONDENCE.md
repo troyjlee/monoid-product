@@ -1435,7 +1435,7 @@ proof. Generic names in `MonoidProduct.HiddenAtoms.Partition`, the others in
 | --- | --- | --- |
 | The `p`, `q`, `r` delimiters of the capped center scanner, and its reflection | `VisibleSet`, `PairOK`, `pick`, `IsMaxIn`, `IsMinIn`, `firstIn_eq_pick`, `lastIn_eq_pick`, `VisibleSet.consecutive`, `winCC`, `winOC`, `winCO` | Any hidden partition; integer mass cap `m` of `R`; windows of length `≤ R`. |
 | Eligible delimiters; the omitted-hull separation; the excluded last-hull midpoint | `visDelims`, `len_le_of_mem_mbd`, `visibleSet_visDelims`, `firstOf`, `lastOf`, `isMinIn_firstOf`, `isMaxIn_lastOf` | Hulls of height `≤ h` with `m ≤ 2^h`; searches clipped before `q`'s midpoint, literal host-end sentinels. |
-| The payload from the incident hull and the gap | `dmid_injective`, `nodeAt`, `pubEnd`, `srcEnd_eq_pubEnd`, `atomPay`, `atomPay_eq`, `payCost`, `hasProfile_atomPay`, `payCost_le` | `144 (1 + A + C) √mass` at an actual atom. |
+| The payload from the incident hull and the gap | `dmid_injective`, `nodeAt`, `pubEnd`, `srcEnd_eq_pubEnd`, `atomPay`, `atomPay_eq`, `payCost`, `hasProfile_atomPay`, `payCost_le` | `72 (1 + A + C) √mass` at an actual atom. |
 | The size-capped atom-center scanner | `capOf`, `hgtOf`, `firstScan`, `lastScan`, `firstScan_eq`, `lastScan_eq`, `scanCost`, `scanCost_le`, `hasProfile_firstIn_macro`, `hasProfile_lastIn_macro`, `hasScanner_macroPart` | `scanConst A C √R`, `scanConst A C = 10000 (1 + A + C)`. |
 | The containing lookup and the hidden-source interface | `hasLocator_macroPart`, `hasStrongInterface_macroPart`, `hasStrongInterface_lastHull` | Locator `16 scanConst A C √d` from the scanner (`HasScanner.hasLocator`); interface `(16 scanConst A C, 1/16)`. |
 

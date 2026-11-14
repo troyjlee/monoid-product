@@ -221,7 +221,7 @@ theorem hasProfile_lastScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC
       rw [Option.map_some, Option.map_some, h3]
   · -- the payload is that of an actual atom of mass at most `capOf R`
     have hd : (lastPair a letter read q x R α β).elim 0 (fun st => payCost q A C st.1 st.2) ≤
-        144 * (1 + A + C) * Real.sqrt (capOf R : ℝ) := by
+        72 * (1 + A + C) * Real.sqrt (capOf R : ℝ) := by
       rcases hst : lastPair a letter read q x R α β with _ | ⟨s, t⟩
       · rw [Option.elim_none]
         exact mul_nonneg (mul_nonneg (by norm_num) hK) (Real.sqrt_nonneg _)
