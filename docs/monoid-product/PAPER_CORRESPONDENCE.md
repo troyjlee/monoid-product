@@ -1396,3 +1396,30 @@ Regressions: `Tropical/HiddenAtoms/Utri/SourceChecks.lean` (the flags read only
 what capping keeps; a single hull gives one macro-atom whose payload is the capped
 whole word; the width step at width four; on ordinary arrays, `O(√n)` queries for
 unitriangular products of every width from any finite alphabet).
+
+## Block upper triangular max-plus products: diagonal hulls, hull access and macroletters
+
+Source: `square-root-products-and-optimization.tex`, `alg:section` (the subsection
+on dyadic hulls and their source geometry), `alg:hull-gap`,
+`alg:source-delimiters`, `alg:nonregular`. Names in
+`MonoidProduct.BlockTriangular.Hulls`. Every cost assumes
+`DiagonalRootFamily cfg.Diag A`; the products also assume `AboveFamily cfg a C`
+and `0 ≤ C`.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Weighted and diagonal interval products | `wprod`, `dprod`, `diagHom_wprod`, `wprod_split`, `dprod_split`, `wprod_clip`, `twoIdeal_dprod_subset` | Identity padding past the word; `J`-monotonicity of interval products. |
+| Canonical diagonal products and the induction hypothesis `C_{>J}` | `DiagonalRootFamily`, `ClassFamily`, `AboveFamily`, `ClassFamily.window`, `hasProfile_dprod` | Hypotheses; profiles `A √R` and `C √R` on windows. |
+| A higher-class call preceded by its diagonal check | `checkedProd`, `checkedProd_eq`, `hasProfile_checkedProd` | `2 (A + C) √R` at every input. |
+| Saturated nodes and intrinsic hulls | `NodeSat`, `IsHull`, `InClass`, `nodeSat_hereditary`, `isHull_iff_children`, `isHull_leaf_iff`, `nodeSat_iff_exists_hull`, `hull_separated`, `above_of_not_nodeSat`, `class_of_contains_hull`, `nodeSat_root`, `exists_hull` | Saturated leaves are hulls. |
+| `alg:hull-gap` (1): whole-hull test, first/last hull | `descend`, `descendR`, `hullsIn`, `firstHull`, `lastHull`, `descend_spec`, `hasProfile_nodeSat`, `hasProfile_descend`, `hasProfile_firstHull`, `hasProfile_lastHull` | All maximal cover nodes tested, then a descent; `80 A √R`. |
+| `alg:hull-gap` (2), (3): hull and hull-free products | `hullProd`, `hullProd_eq`, `hasProfile_hullProd`, `freeProd`, `freeProd_eq`, `hasProfile_freeProd` | `8 (1 + A + C) √len`, `32 (1 + A + C) √R`. |
+| `alg:hull-gap`: capped midpoint searches | `dmid`, `coverHull`, `hasProfile_coverHull`, `midHulls`, `firstMid`, `lastMid`, `hasProfile_firstMid`, `hasProfile_lastMid` | Doubled lattice; height cap `h`, window length `≤ 2^(h+1)` ticks; `400 A √(2^h)`. |
+| `alg:nonregular` | `hull_unique`, `nonregConst`, `classFamily_of_nonregular` | Coefficient `1000 (1 + A + C)`. |
+| `alg:source-delimiters` and the represented words `Z_i` | `IsLastHull`, `lastHull_root_eq_some_iff`, `exists_lastHull`, `preHulls`, `mbd`, `macroBase`, `macroPart`, `srcEnd`, `source`, `macroWord`, `macroWord_prod`, `class_source`, `srcSpan_le_mass` | Delimiters doubled (`x_i ↦ 2 x_i`); the last hull is excluded and the last macroletter runs to the end. |
+
+Regressions: `Tropical/Block/Hulls/Checks.lean` (a saturated leaf is a hull; one
+hull gives one atom carrying the whole word; the last atom carries `q` and the
+final tail; the macroletters multiply to the word; one coefficient for a
+nonregular class, and its window form). The paid locator and scanner of the
+macroletters (`alg:atom-access`) are not formalized.

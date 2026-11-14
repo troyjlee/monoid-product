@@ -588,6 +588,13 @@ import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroPayload
 import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroWords
 import MonoidProduct.Tropical.HiddenAtoms.Utri.MacroLocator
 import MonoidProduct.Tropical.HiddenAtoms.Utri.WidthStep
+import MonoidProduct.Tropical.Block.Hulls.Family
+import MonoidProduct.Tropical.Block.Hulls.Tree
+import MonoidProduct.Tropical.Block.Hulls.Scan
+import MonoidProduct.Tropical.Block.Hulls.Pieces
+import MonoidProduct.Tropical.Block.Hulls.Mid
+import MonoidProduct.Tropical.Block.Hulls.Nonregular
+import MonoidProduct.Tropical.Block.Hulls.Sources
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

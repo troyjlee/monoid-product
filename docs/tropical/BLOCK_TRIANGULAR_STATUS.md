@@ -8,9 +8,12 @@ This is a partial formalization. The square-root query theorem
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
-colored inversion, two ordered streams on hidden atoms, and hidden
+colored inversion, two ordered streams on hidden atoms, hidden
 unitriangular products of every width (`hid:unitriangular`, with the numerical
-completion step, the reduction to pure state paths and the width step) are. Its
+completion step, the reduction to pure state paths and the width step), and,
+conditional on diagonal products and the products of the higher classes, the
+diagonal hulls of a `J`-class with their paid access, nonregular classes, and
+the macroletters as a hidden partition are. Its
 statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
 it. No new axioms or unfinished proof placeholders are introduced. All names
 below are in namespace `MonoidProduct.BlockTriangular` unless stated
@@ -465,11 +468,69 @@ the input (`IsLastHull`), found by the paid `lastHull` on the whole tree
   is `2R` instead of `4R`. The tree has depth `⌈log₂ L⌉` without padding, and "no
   hull" replaces a separate root saturation test.
 
+## Proved: diagonal hulls, hull access and macroletters
+
+`MonoidProduct/Tropical/Block/Hulls/`, namespace
+`MonoidProduct.BlockTriangular.Hulls`. A word of block letters is read through a
+letter map from the physical records on a finite promise; `wprod` is the weighted
+product of a position interval (identity padding past the word, free) and `dprod`
+its diagonal tuple. Everything is conditional on two hypotheses, neither of which
+is proved for a nontrivial monoid: `DiagonalRootFamily cfg.Diag A`, and
+`AboveFamily cfg a C`, the weighted products of every `J`-class strictly above
+the class of `a` with one coefficient (`ClassFamily cfg b C`: profile `C √n` on
+every promise where the whole word's diagonal tuple lies in the class of `b`).
+
+- **Checked higher-class calls.** `checkedProd` computes the diagonal tuple of an
+  interval first and calls the promised routine of that tuple's class only on its
+  fibers strictly above `a` (`hasProfile_checkedProd`, `2 (A + C) √R`). Every
+  higher-class product below goes through it, so each such call is preceded by a
+  diagonal-class check in the exact history. `ClassFamily.window`,
+  `hasProfile_dprod`: windows of the word.
+- **Intrinsic hulls.** On the fixed dyadic tree of the positions, a node is
+  saturated when its diagonal tuple lies in the ideal below the class (`NodeSat`),
+  and a hull is a minimal saturated node (`IsHull`). Saturated leaves are hulls
+  (`isHull_leaf_iff`), unlike the numerical saturation of the unitriangular
+  development. Saturation is hereditary, an internal hull has two unsaturated
+  children (`isHull_iff_children`), every saturated node contains a hull, and
+  distinct hulls are disjoint. On the promise `InClass` (the whole word's diagonal
+  tuple in the class) an unsaturated node lies strictly above the class, every
+  interval containing a hull lies in it, and a hull exists.
+- **Hull and gap access** (`alg:hull-gap`). Whole-hull test and first or last hull
+  of a window (`firstHull`, `lastHull`: all maximal cover nodes tested, then a
+  descent, `80 A √R`; only dyadic nodes are tested, never the window itself). The
+  weighted product of a hull from its two children (`hullProd`, a leaf is read
+  directly, `8 (1 + A + C) √len`), and of a window containing no whole hull from
+  its cover tiles (`freeProd`, `32 (1 + A + C) √R`; the window's own product may
+  lie in the class). The hull containing a position (`coverHull`) and the first or
+  last hull midpoint in a window among hulls of capped height (`firstMid`,
+  `lastMid`, `400 A √(2^h)`); longer crossing hulls are filtered, never paid.
+- **Nonregular classes** (`alg:nonregular`). A nonregular class has at most one
+  hull on the promise (`hull_unique`), and its weighted products follow from the
+  hypotheses with coefficient `1000 (1 + A + C)` (`classFamily_of_nonregular`):
+  find the hull, then the product before it, the hull, and the product after it.
+- **Macroletters** (`alg:source-delimiters`). With `q` the last hull
+  (`IsLastHull`, found by the paid `lastHull` of the whole tree), the delimiters
+  are the host ends and the midpoints of the other hulls (`preHulls`, `mbd`), and
+  `macroPart q` is a hidden partition whose payload is the macroletter `source`:
+  the weighted product of `(r_{i-1}, r_i]`, from the end of one hull to the end of
+  the next, with the last macroletter running to the end and containing `q` and
+  the final tail. The macroletters multiply to the word (`macroWord_prod`), each
+  lies in the class on the promise (`class_source`), and each represents at most
+  as many positions as its atom's mass (`srcSpan_le_mass`).
+- **Departures.** Midpoints use the manuscript's own factor-two rescaling: position
+  `i` occupies the ticks `[2i, 2i + 2)` and the hull `[l, r)` has midpoint tick
+  `l + r`, so masses double. Hull searches use diagonal calls only, so they cost
+  `O(A √R)`, below the manuscript's `O((A + C) √R)`. The tree extends past the word
+  with free identity padding. All cover nodes are tested instead of stopping at
+  the first saturated one (same bound). The midpoint cap is a height cap with
+  window length at most `2^(h+1)` ticks, so hulls inside the window satisfy it
+  automatically.
+
 ## Remaining obligations
 
-1. Physical diagonal hulls, macroletters and their access (`alg:hull-gap`,
-   `alg:atom-access`, `alg:nonregular`), producing instances of the interface
-   above, to which mass inflation then applies.
+1. The paid access of the macroletters (`alg:atom-access`): the containing-atom
+   locator and the capped center scanner of `macroPart`, i.e. instances of the
+   strong interface, to which mass inflation then applies.
 2. Combining the stream reduction with mass inflation and the hidden
    unitriangular theorem, which gives a paid implementation on hidden
    macroletters; then the block theorem conditional on a diagonal square-root

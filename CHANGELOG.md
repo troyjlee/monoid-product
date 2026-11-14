@@ -241,6 +241,18 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized the diagonal hulls of the block triangular theorem
+  (`Tropical/Block/Hulls/`), conditional on canonical diagonal products and the
+  weighted products of the strictly higher `J`-classes. Intrinsic dyadic hulls
+  of a class, with saturated leaves, are disjoint and exist on the class
+  promise. Whole-hull searches, hull products, hull-free products through
+  higher-class cover tiles, and capped hull-midpoint searches have clean costs
+  `O((1 + A + C) √R)`, and every higher-class call is preceded by its diagonal
+  check. A nonregular class has a single hull, so its weighted products follow
+  (`alg:nonregular`). The macroletters (`alg:source-delimiters`) form a hidden
+  partition whose payloads multiply to the word and lie in the class. Their
+  paid locator and scanner remain open.
+
 - Completed hidden unitriangular products `hid:unitriangular` for every
   width (`Tropical/HiddenAtoms/Utri/`). The midpoints of the saturated hulls
   other than the last one cut the host into macro-atoms whose source words
