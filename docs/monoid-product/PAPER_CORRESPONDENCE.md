@@ -1443,3 +1443,27 @@ Regressions: `Tropical/Block/Hulls/AccessChecks.lean` (the last hull's midpoint 
 not a delimiter; chosen pairs never exceed the cap; small scales report nothing;
 one hull gives one atom found by a scan with the whole word; the last-hull
 preparation cost; whole-atom restrictions keep the interface).
+
+## Block upper triangular max-plus products: the conditional block theorem
+
+Source: `square-root-products-and-optimization.tex`, `main:block-product` (with
+`alg:finite-recurrence`) and `main:statement`. Generic names in
+`MonoidProduct.HiddenAtoms.Unitriangular`, the class step and induction in
+`MonoidProduct.BlockTriangular.Hulls`, the endpoints in
+`MonoidProduct.BlockTriangular`. The only hypothesis of the endpoints is
+`DiagonalRootFamily cfg.Diag A` (the manuscript's `jt:aperiodic`).
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Neighbourhood streams as functions of one derived payload (applying `mass:inflation`) | `hostList`, `payWord`, `idxWindow`, `payWin`, `hostList_succ`, `nextB_iter_hostList`, `prevB_iter_hostList`, `nbrAtom_hostList`, `payWin_nbrAtom`, `hostList_inflate`, `product_inflate`, `product_inflate_payWin` | Any hidden partition; the sorted index is semantic only. One inflation of radius `k` whose derived record is the whole window. |
+| Ordered objectives by `hid:unitriangular` (`alg:ordered-objective`) | `selMat`, `isUtri_selMat`, `topEntry_lprod_selMat` | `max_{j₁<⋯<j_t} ∑ g_r(j_r)` is the top entry of a product of `(t+1)×(t+1)` unitriangular letters; empty maximum `-∞`. |
+| The stream reduction on the hidden macroletters; prepared first and last labels | `macroZ`, `blockProd_macroZ`, `class_macroZ`, `class_blockProd_macroZ`, `firstLabel_macroZ`, `lastLabel_macroZ`, `window_eq_idxWindow`, `patLetter`, `topEntry_product_inflate`, `wprod_eq_of_patterns` | Promise in the class with last hull `q`; labels read by the locator at the two extreme ticks. |
+| One class step, `C_J ≤ K_{D,k}(1 + P T_k)(A_D + C_{>J})` | `ObjIdx`, `blockCoef`, `hasProfile_rootFiber`, `hasProfile_labelFiber`, `hasProfile_lastFiber`, `stepConst`, `stepFactor`, `stepConst_eq`, `classFamily_step` | `stepConst cfg A C = 3·10^9 (k+1)^2 (1 + d² |patterns| utriConst k)(1 + A + C)`; every class, no regularity case split. |
+| The finite class induction | `classConst`, `classFamily_all`, `classFamily_uniform`, `productConst`, `hasProfile_product_of_diagonalRoot` | Recursion over `numAbove` (finitely many classes); profile `productConst cfg A √n` on every finite promise. |
+| `main:block-product` and `main:statement` | `hasDual_product_sqrt_of_diagonalRoot`, `product_queryCounts_of_diagonalRoot`, `product_qQuery_sqrt_of_diagonalRoot`, `rootQueryConst`, `productSqrtBound_of_diagonalRoot` | Conditional on `DiagonalRootFamily cfg.Diag A`; `rootQueryConst = 8192 (1 + productConst cfg A)`, fixed before the alphabet and the length; zero queries for `n = 0`. |
+| `main:special-cases`, scalar diagonal monoids | `diagonalRootFamily_of_subsingleton`, `productSqrtBound_scalar` | Unconditional for scalar diagonal blocks (max-plus upper unitriangular products). |
+
+Regressions: `Tropical/Block/TheoremChecks.lean` (sentinels of the first atom's
+window and the window centre; one letter and one stream; more streams than letters;
+the displayed step coefficient; the top class needs no higher family; the empty
+word; two alphabets with one coefficient; width three unconditionally).

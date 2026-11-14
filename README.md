@@ -102,7 +102,10 @@ covers fixed aperiodic Boolean diagonal blocks and arbitrary numerical upper
 blocks. It maps the new proof to existing code and records its two
 prerequisites: the Jones development (unfinished) and hidden unitriangular
 products (now formalized, see below). The general block-product
-square-root theorem is planned work, not an implemented result.
+square-root theorem is now proved conditional on the diagonal square-root family
+(`productSqrtBound_of_diagonalRoot`), and unconditionally for scalar diagonal
+blocks (`productSqrtBound_scalar`); the diagonal family itself, for nontrivial
+aperiodic diagonal monoids, is not proved.
 Its algebraic layer is formalized in `Tropical/Block/`: the block monoid,
 block paths, Green-class endpoint products, and the finite local stream
 reduction as an exact identity on visible macroletters. The diagonal
@@ -115,7 +118,9 @@ and hidden unitriangular products of every width (`hid:unitriangular`).
 The diagonal hulls of a `J`-class, their paid access, nonregular classes
 and the macroletter partition with its locator and scanner (canonical atom
 access) are in `Tropical/Block/Hulls/`, conditional on diagonal products and
-the products of the higher classes. See the
+the products of the higher classes; the class step, the class induction and the
+native extraction are in `Tropical/Block/ClassStep.lean`, `Induction.lean` and
+`RootQuery.lean`. See the
 [block triangular status](docs/tropical/BLOCK_TRIANGULAR_STATUS.md).
 
 ## M₂ square-root product bound

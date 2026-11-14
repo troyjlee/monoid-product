@@ -241,6 +241,21 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Proved the block triangular theorem (`main:block-product`) conditional only on
+  the diagonal square-root family: `productSqrtBound_of_diagonalRoot` gives the
+  target statement `ProductSqrtBound cfg`, with a clean dual of cost
+  `productConst cfg A √n`, an attained native query count at most
+  `8192 (1 + productConst cfg A) √n` and zero queries for the empty word
+  (`Tropical/Block/RootQuery.lean`). Each `J`-class step composes the last-hull
+  search, the locator labels, one mass inflation of radius `k` and the hidden
+  unitriangular products of all `d² |patterns|` stream objectives, written as top
+  entries of products of selection matrices, with coefficient
+  `3·10^9 (k + 1)^2 (1 + d² |patterns| utriConst k) (1 + A + C)`; the finite class
+  induction follows (`Tropical/Block/ClassStep.lean`, `Induction.lean`). Trivial
+  diagonal monoids satisfy the diagonal family, so scalar diagonal blocks (max-plus
+  upper unitriangular products) have the bound unconditionally
+  (`productSqrtBound_scalar`).
+
 - Formalized canonical atom access for the macroletters of the block
   triangular theorem (`alg:atom-access`, `Tropical/Block/Hulls/Access.lean`),
   under the same two hypotheses. A generic theorem decides both size-capped

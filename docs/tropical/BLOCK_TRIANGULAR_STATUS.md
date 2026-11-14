@@ -4,21 +4,25 @@ Source: `square-root-products-and-optimization.tex`, cited by LaTeX label.
 Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md).
 
 This is a partial formalization. The square-root query theorem
-`main:statement` / `main:block-product` is **not** proved in Lean; the
+`main:statement` / `main:block-product` is proved in Lean **conditional on the
+diagonal square-root family** `DiagonalRootFamily cfg.Diag A` (the manuscript's
+`jt:aperiodic`), which is the only remaining hypothesis: for every configuration
+with such a family, `productSqrtBound_of_diagonalRoot` proves the target
+statement `ProductSqrtBound cfg`, with a coefficient fixed from the configuration
+and `A` before the alphabet and the length. No instance of the diagonal family is
+proved for a nontrivial diagonal monoid; for trivial diagonal monoids it holds with
+coefficient `0`, so the theorem is unconditional for scalar diagonal blocks, i.e.
+for max-plus upper unitriangular products (`productSqrtBound_scalar`). The
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
 colored inversion, two ordered streams on hidden atoms, hidden
-unitriangular products of every width (`hid:unitriangular`, with the numerical
-completion step, the reduction to pure state paths and the width step), and,
-conditional on diagonal products and the products of the higher classes, the
-diagonal hulls of a `J`-class with their paid access, nonregular classes, and
-the macroletters as a hidden partition with the strong interface (canonical atom
-access) are. Its
-statement is fixed as the definition `ProductSqrtBound`, and nothing assumes
-it. No new axioms or unfinished proof placeholders are introduced. All names
-below are in namespace `MonoidProduct.BlockTriangular` unless stated
-otherwise.
+unitriangular products of every width (`hid:unitriangular`), the diagonal hulls
+of a `J`-class with their paid access, nonregular classes, the macroletters as a
+hidden partition with the strong interface (canonical atom access), the class
+step and the class induction are all proved. No new axioms or unfinished proof
+placeholders are introduced. All names below are in namespace
+`MonoidProduct.BlockTriangular` unless stated otherwise.
 
 ## Proved: block algebra and block paths
 
@@ -579,13 +583,77 @@ interface (`alg:atom-access`).
   pays for (the host has the doubled length). Searches use height caps
   (`capOf R ≤ 2^h`) and search windows of at most `m + 1` ticks.
 
+## Proved: the block theorem conditional on the diagonal family
+
+`MonoidProduct/Tropical/HiddenAtoms/AtomIndex.lean`, `InflateProduct.lean`, and
+`MonoidProduct/Tropical/Block/Selection.lean`, `MacroStreams.lean`,
+`RootFiber.lean`, `ClassStep.lean`, `Induction.lean`, `RootQuery.lean`
+(`main:block-product`, `alg:finite-recurrence`, `main:statement`).
+
+- **Atoms in order** (namespace `MonoidProduct.HiddenAtoms.Unitriangular`). The
+  sorted left ends of the atoms (`hostList`) index the payloads as a word
+  (`payWord`). The neighbour walks of mass inflation are index shifts
+  (`nextB_iter_hostList`, `prevB_iter_hostList`); the neighbour at offset `r - h`
+  of the `i`-th atom is the `(i + r - h)`-th atom, or the sentinel exactly when
+  that index is outside the word (`nbrAtom_hostList`). Hence the hidden product
+  over the window-inflated partition is the ordered product, over the indices of
+  the payload word, of the letters of its windows of radius `h`
+  (`product_inflate_payWin`). The index is a semantic device: no query reads it.
+- **Ordered objectives as unitriangular top entries.** With the selection matrices
+  `selMat` (the unit on the diagonal, the stream values on the superdiagonal), the
+  top entry of the ordered product is `max_{j₁ < ⋯ < j_t} ∑_r g_r(j_r)`
+  (`topEntry_lprod_selMat`), so `hid:unitriangular` computes every ordered
+  objective of `alg:ordered-objective`.
+- **The streams on the macroletters.** On the promise, the macroletters `macroZ`
+  multiply to the word and they and their product lie in the class
+  (`blockProd_macroZ`, `class_macroZ`, `class_blockProd_macroZ`), which are the
+  hypotheses of the stream reduction; the prepared first and last labels are read
+  by the containing locator at the two extreme ticks (`firstLabel_macroZ`,
+  `lastLabel_macroZ`). On one mass inflation of radius `k` whose derived record is
+  the whole window, the top entry of the hidden product of a pattern's selection
+  matrices is the pattern's objective (`topEntry_product_inflate`); the diagonal
+  tuple and all objectives determine the product (`wprod_eq_of_patterns`).
+- **One class step** (`Hulls.classFamily_step`): from `DiagonalRootFamily cfg.Diag A`
+  and the products of the strictly higher classes `AboveFamily cfg a C`, the
+  products of the class of `a` with coefficient
+  `stepConst cfg A C = 3·10^9 (k + 1)^2 (1 + d² |patterns| utriConst k) (1 + A + C)`,
+  the form of `alg:finite-recurrence` (`stepConst_eq`, `TheoremChecks.stepConst_formula`).
+  The layers are composed on exact shared histories, each with one output mask:
+  the paid last-hull search of the root window, the first and last macroletters by
+  the locator (`hasProfile_lastFiber`), the inflated root context
+  (`hasProfile_labelFiber`), and on each root fiber the diagonal tuple and the
+  hidden unitriangular products of all `d² |patterns|` objectives
+  (`hasProfile_rootFiber`). The host is `[0, 2^D)` with `D = ⌈log₂ n⌉`, so the tick
+  mass is less than `4n`; the empty word is a constant.
+- **The class induction** (`Hulls.classFamily_all`, `classFamily_uniform`): along
+  the measure `numAbove` of `alg:green`, with coefficients `classConst cfg A m`
+  defined by a recursion over the finitely many classes (not over the word length,
+  so no logarithm of `n` enters). `hasProfile_product_of_diagonalRoot`: on every
+  finite promise, the diagonal tuple of the word and then the routine of its class,
+  with profile `productConst cfg A · √n`.
+- **The block theorem and native extraction.**
+  `hasDual_product_sqrt_of_diagonalRoot` (clean dual of cost
+  `productConst cfg A · √n` for every finite record alphabet),
+  `product_queryCounts_of_diagonalRoot` (an attained bounded-error query count at
+  most `rootQueryConst cfg A · √n`, `rootQueryConst = 8192 (1 + productConst)`, the
+  whole output matrix correct with probability at least `2/3`; zero queries for the
+  empty word), `product_qQuery_sqrt_of_diagonalRoot`, and
+  `productSqrtBound_of_diagonalRoot : DiagonalRootFamily cfg.Diag A →
+  ProductSqrtBound cfg`. `diagonalRootFamily_of_subsingleton` and
+  `productSqrtBound_scalar`: the unconditional scalar-diagonal case.
+- **Departures.** No regular/nonregular case split: the stream reduction holds for
+  every class once the macroletters and their product lie in it, so the macroletter
+  route serves every class (`Hulls.classFamily_of_nonregular` remains available
+  with a smaller coefficient but is not used). One mass inflation of radius `k`,
+  carrying the whole window, serves every entry and pattern, instead of one
+  inflation per pattern. All `d² |patterns|` objectives are computed, including
+  those of invalid patterns and of entries on or below the block diagonal, whose
+  values are not used; their number depends only on the configuration. The
+  recurrence uses `1 + A + C` in place of `A_D + max(1, C_{>J})`.
+
 ## Remaining obligations
 
-1. Combining the stream reduction with mass inflation and the hidden
-   unitriangular theorem on the macroletters, which gives a paid implementation
-   on hidden macroletters; then the block theorem conditional on a diagonal
-   square-root family, and its native extraction.
-2. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
+1. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
    a square-root full-product theorem for the fixed finite aperiodic diagonal
    monoid. The manuscript obtains it
    through the Jones development and Auinger's theorem; neither is complete in

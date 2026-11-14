@@ -602,6 +602,14 @@ import MonoidProduct.Tropical.Block.Hulls.AtomPay
 import MonoidProduct.Tropical.Block.Hulls.ScanFirst
 import MonoidProduct.Tropical.Block.Hulls.ScanLast
 import MonoidProduct.Tropical.Block.Hulls.Access
+import MonoidProduct.Tropical.HiddenAtoms.AtomIndex
+import MonoidProduct.Tropical.HiddenAtoms.InflateProduct
+import MonoidProduct.Tropical.Block.Selection
+import MonoidProduct.Tropical.Block.MacroStreams
+import MonoidProduct.Tropical.Block.RootFiber
+import MonoidProduct.Tropical.Block.ClassStep
+import MonoidProduct.Tropical.Block.Induction
+import MonoidProduct.Tropical.Block.RootQuery
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator
