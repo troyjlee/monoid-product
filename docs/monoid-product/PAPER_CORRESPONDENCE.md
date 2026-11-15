@@ -1035,6 +1035,24 @@ separate obligations.
 Regressions: `Jones/EventsChecks.lean` (distant and adjacent hooks, an identity
 gap, three distant hooks on six strands with a level-two event of rank zero).
 
+## Derivative-record recovery
+
+`Jones/EventRecords`, `EventRecordsHook`, `InitialQuotient`, `RecordRecovery` prove
+`lem:records` of `jones.tex`, conditional on product families for the rank quotients
+`R_1, …, R_q`. Names in `MonoidProduct.Jones`; the last two modules use the namespace
+`RecordRecovery`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Records and the bridge rule | `recordBridge`, `castPair`, `activeRecord`, `eventRecord`, `eventRecord_isSome_iff`, `eventRecord_bound`, `eventRecord_succ`, `inside_pairHull_iff`, `consecutive_iff_no_inside` | The record of a level-`t` event is a one-cup diagram of `J_{k+2-2t}`; a level-`(t+1)` record is the bridge of the records of its two consecutive defining events, the only level-`t` events inside it; consecutivity is the exclusion of an event inside `[st(e)+1, en(f)-1]`. |
+| Records of hook–identity words, quotient windows | `levelFact`, `jonesRecord`, `jonesRecord_zero`, `jonesRecord_isSome_iff`, `jonesRecord_succ`, `hookProd_eq_winProd`, `mem_jonesEvents_iff_rankMinimal`, `firstSpec_lastSpec_of_mem_jonesEvents_succ` | Level-`t` events are the rank-minimal windows of threshold `k - 2t` when that is a possible rank; inside a level-`(t+1)` event the first and last minimal windows of `R_t` are its defining events. |
+| Level one uses first/last-active search | `initialFact`, `initial_wordProd_eq`, `initialFamily`, `initialFamily_coefficient` | The `R_0` product is zero exactly when some letter is a hook; the constructed first-active finder is a product family for `R_0` with coefficient `4718593`. |
+| `lem:records` | `Ladder`, `Ladder.coefficient_nonneg`, `Ladder.ofUpper`, `Ladder.blocks`, `readRecord`, `readRecord_correct`, `readRecord_cost`, `recoverRecord`, `recoverRecord_correct`, `recoverRecord_cost`, `recordLabelValid`, `checkRecordLabel`, `checkRecordLabel_correct`, `checkRecordLabel_cost`, `recordLabelValid_hasDual` | Recovery of a genuine level-`t` record with error `(2^{t+1}-2)(1/8)^{depth+2}`; expected cost `(2^{t+1}-1)(66C(depth+16)+1)√(b+1-a)` on every input and proposed hull; total verification of a hull, its actual product and its record on every input and label, with an exact validity dual of cost `O_q(C√(b+1-a))`. The families for `R_1, …, R_q` are hypotheses. |
+
+Regressions: `Jones/RecordsChecks.lean` (level-zero records, adjacent cups, records
+depending on the order of two commuting hooks, a level-two record;
+`product_does_not_determine_record`).
+
 
 
 ## Exponential-width tropical products: complete qualitative upper bound

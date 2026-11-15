@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Forty-two foundation modules are proved and exported, including the actual
+Forty-six foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -344,7 +344,55 @@ The reduction of `cor:aperiodic` to `thm:jones` on hook–identity letters and
   (`jonesEvents_restrict`) apply to the actual Jones events.
 
 The records are the derivative letters themselves; their physical recovery
-(`lem:records`) and every quantum cost remain open.
+(`lem:records`) is proved in the next section.
+
+## Derivative records and record recovery
+
+`Jones/EventRecords`, `EventRecordsHook`, `InitialQuotient` and `RecordRecovery`
+prove `lem:records`, conditional on supplied rank-quotient product families for
+the levels `1, …, q` (the same interface as `RankProductFamily` below).
+
+- `eventRecord k L t h` is the record of a level-`t` hull: the letter on `h` in
+  the `t`-th cup derivative, a one-cup diagram of `J_{k+2-2t}` written with cup
+  positions in `Fin (k + 1)` (`eventRecord_bound`). It exists exactly on the
+  level-`t` events (`eventRecord_isSome_iff`). `eventRecord_succ`: a
+  level-`(t+1)` event is the pair hull of two consecutive level-`t` events, and
+  its record is their bridge (`recordBridge`, the rule of `lem:derivative`).
+  `inside_pairHull_iff`: it contains exactly those two level-`t` events.
+  `consecutive_iff_no_inside` proves the exclusion test of the manuscript's
+  proof: two events are consecutive exactly when no event lies inside
+  `[st(e)+1, en(f)-1]`.
+- For hook–identity words, `jonesRecord` specializes the records,
+  `hookProd_eq_winProd` converts closed intervals to half-open windows, and
+  `mem_jonesEvents_iff_rankMinimal` identifies the level-`t` events with the
+  rank-minimal windows of threshold `k - 2t` whenever that is a possible rank.
+  `firstSpec_lastSpec_of_mem_jonesEvents_succ`: inside a level-`(t+1)` event the
+  canonical first and last minimal windows of `R_t` are its two defining events.
+- `initialFamily k` constructs the level-zero quotient family: the `R_0` product
+  is zero exactly when some letter is a hook (`initial_wordProd_eq`), so the
+  constructed first-active finder computes it, with coefficient `4718593`. This
+  is the ordinary first/last-active search of the manuscript at level one; no
+  product oracle is assumed for it.
+- `Ladder k q` holds product families for `R_0, …, R_q` with a common
+  coefficient bound `C`; `Ladder.ofUpper` takes `R_0` from `initialFamily`.
+  `recoverRecord` reads the letter at level zero; at level `t + 1` it finds the
+  first and last minimal windows of `R_t` inside the proposed hull, recursively
+  recovers both records on guarded subranges, and applies the bridge.
+  `recoverRecord_correct`: on a genuine level-`t` event it returns the record
+  with error at most `(2^{t+1} - 2)(1/8)^{depth+2}`. `recoverRecord_cost`: on
+  every input and every proposed hull, the expected cost is at most
+  `(2^{t+1} - 1)(66 C (depth + 16) + 1) √(b + 1 - a)`.
+- `checkRecordLabel` verifies "`[a, b]` is a level-`q` event with actual product
+  `v` and record `ρ`": the `R_q` product-label check, then record recovery and
+  comparison. It is correct on every input and every label
+  (`checkRecordLabel_correct`) with root-span cost (`checkRecordLabel_cost`), and
+  `recordLabelValid_hasDual` gives the exact validity dual of cost
+  `8((4C(q+3)+1) + (2^{q+1}-1)(66C(q+18)+1)) √(b + 1 - a)`.
+
+The actual product does not determine the record: `RecordsChecks` has
+`h_0 h_3 = h_3 h_0` in `J_5` with records `D_{1,0}` and `D_{0,1}`, so the two
+labels are verified separately. The families for `R_1, …, R_q` remain
+hypotheses; their construction is the quotient ladder.
 
 ## Weighted continuation geometry
 
@@ -657,32 +705,39 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
 ## Still open
 
-1. Recover derivative records physically (`lem:records`). The identification of
-   the event hierarchy with the rank-minimal intervals (`lem:events`) is now
-   proved, with the records carried by the cup derivative (see "The event
-   lemma" above).
-2. Instantiate the overlap geometry for those events, proving target-count
+1. Instantiate the overlap geometry for those events, proving target-count
    and outgoing-volume conservation and complete recursion descent.
-3. Construct the actual source sampler and its total validity witnesses;
+2. Construct the actual source sampler and its total validity witnesses;
    prove useful-mass and both all-input raw load bounds (`lem:sampler`).
-4. Construct the eligible-event dual, lower-link-pattern action, rank-layer
+3. Construct the eligible-event dual, lower-link-pattern action, rank-layer
    reconstruction, concrete quotient-product oracles and quotient ladder, and
-   final native query theorem. Conditional minimal-interval search
+   final native query theorem. Derivative-record recovery (`lem:records`) is
+   proved from the families of the lower quotients (see "Derivative records
+   and record recovery"). Conditional minimal-interval search
    from a supplied quotient oracle is now proved in both directions, with
    exact-output duals and exact total product-label validity. The concrete
    Jones quotient/lift connection is proved, but its product family has not
    been constructed.
-5. Prove Auinger's generation theorem `thm:auinger`. It is the named statement
+4. Prove Auinger's generation theorem `thm:auinger`. It is the named statement
    `AuingerGeneration` in `Tropical/Block/RootJones.lean`. The Krohn–Rhodes theorem
    for finite aperiodic monoids is formalized (`KrohnRhodes/Main.lean`), so it is
    equivalent to `ResetCascadeJones`: every cascade of two-state resets
    `resetCascade n` divides a finite direct product of Jones monoids
    (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). Together with the square-root family on the
    hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
-   items 1–4) it gives the upper bound of `cor:aperiodic` and the block triangular
+   items 1–3) it gives the upper bound of `cor:aperiodic` and the block triangular
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-16 for the derivative-record modules: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/EventRecords`, `EventRecordsHook`,
+`InitialQuotient`, `RecordRecovery` and `RecordsChecks` build without warnings.
+They add 35 exact axiom guards to `MonoidProductChecks.lean` (24 theorems and
+instances of the four production modules, the definitions `initialFamily` and
+`Ladder.ofUpper`, and 9 regression theorems), each depending on a subset of
+`propext`, `Classical.choice` and `Quot.sound`.
 
 Verified on 2026-11-16 for the inflation-product, hook-generation and
 aperiodicity modules: `lake build MonoidProduct MonoidProductChecks` and

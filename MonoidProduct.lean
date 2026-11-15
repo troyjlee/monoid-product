@@ -342,12 +342,15 @@ import MonoidProduct.Jones.CupInsertion
 import MonoidProduct.Jones.CupRemoval
 import MonoidProduct.Jones.Diagram
 import MonoidProduct.Jones.EventHierarchy
+import MonoidProduct.Jones.EventRecords
+import MonoidProduct.Jones.EventRecordsHook
 import MonoidProduct.Jones.EventWord
 import MonoidProduct.Jones.Events
 import MonoidProduct.Jones.EventsHook
 import MonoidProduct.Jones.Flip
 import MonoidProduct.Jones.HookGeneration
 import MonoidProduct.Jones.InflationProduct
+import MonoidProduct.Jones.InitialQuotient
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
 import MonoidProduct.Jones.Overlap
@@ -362,6 +365,7 @@ import MonoidProduct.Jones.RankIdeals
 import MonoidProduct.Jones.RankParity
 import MonoidProduct.Jones.RankQuotientFinder
 import MonoidProduct.Jones.RankZero
+import MonoidProduct.Jones.RecordRecovery
 import MonoidProduct.Jones.ReesQuotientBridge
 import MonoidProduct.Jones.SamplerPurification
 import MonoidProduct.Jones.SourceIsolation

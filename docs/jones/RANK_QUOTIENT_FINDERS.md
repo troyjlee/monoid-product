@@ -70,9 +70,12 @@ duals, actual-diagram product recovery, and exact total diagram-label validity.
 
 No theorem here constructs or postulates an inhabitant of `RankProductFamily`.
 In particular, this is not an unconditional square-root product algorithm for
-Jones monoids. Constructing the lower quotient families, recovering derivative
-records, identifying the rank-minimal hulls with the event hierarchy, and
+Jones monoids. Constructing the lower quotient families for levels `t ≥ 1` and
 assembling the higher capped eligible finder and quotient ladder remain open.
+The identification of the rank-minimal hulls with the event hierarchy and
+derivative-record recovery from supplied families are now proved
+(`EventRecordsHook.lean`, `RecordRecovery.lean`), and the level-zero family is
+constructed (`InitialQuotient.lean`).
 The earlier generic exact-validity-conversion gap is now discharged.
 
 ## Checks and integration
@@ -91,7 +94,8 @@ original-diagram validity duals. Every checked declaration depends only on
 Both production modules are exported and the permanent checks are included
 in the aggregate check target. The earlier generic exact-validity conversion
 and concrete quotient/lift gaps are closed. Construction of the actual
-Jones product family and derivative records remains open.
+Jones product families for levels `t ≥ 1` remains open; derivative records are
+now recovered from them (`RecordRecovery.lean`).
 
 Verified on 2026-11-08 with Lean 4.35.0-rc2: the focused permanent-check
 build passes (9,021 jobs), including all 29 exact guards and 12 regressions.

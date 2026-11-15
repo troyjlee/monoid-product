@@ -241,6 +241,14 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Proved derivative-record recovery `lem:records` (`Jones/EventRecords.lean`,
+  `EventRecordsHook.lean`, `InitialQuotient.lean`, `RecordRecovery.lean`): event
+  records follow the bridge recursion, events are the rank-minimal windows of the
+  rank quotients, the level-zero quotient family is constructed from first-active
+  search, and from supplied families for the levels `1, …, q` a record is recovered
+  and a hull/product/record label is verified on every input with root-span cost and
+  an exact validity dual.
+
 - Proved the Jones event lemma `lem:events` (`Jones/EventWord.lean`, `Events.lean`,
   `EventsHook.lean`): the cup derivative of placed one-cup words preserves interval
   ranks, and the level-`t` events are exactly the inclusion-minimal intervals of rank

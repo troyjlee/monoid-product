@@ -16,6 +16,7 @@ import MonoidProduct.Jones.StackPlanarityChecks
 import MonoidProduct.Jones.StackAssociativityChecks
 import MonoidProduct.Jones.HookGenerationChecks
 import MonoidProduct.Jones.EventsChecks
+import MonoidProduct.Jones.RecordsChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
@@ -14311,6 +14312,148 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.EventsChecks.rank_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.EventsChecks.rank_three
+
+/-! ## Derivative-record recovery -/
+
+/-- info: 'MonoidProduct.Jones.eventRecord_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.eventRecord_isSome_iff
+
+/-- info: 'MonoidProduct.Jones.eventRecord_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.eventRecord_bound
+
+/-- info: 'MonoidProduct.Jones.eventRecord_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.eventRecord_succ
+
+/-- info: 'MonoidProduct.Jones.inside_pairHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.inside_pairHull_iff
+
+/-- info: 'MonoidProduct.Jones.consecutive_iff_no_inside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.consecutive_iff_no_inside
+
+/-- info: 'MonoidProduct.Jones.levelFact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.levelFact
+
+/-- info: 'MonoidProduct.Jones.levelFact_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.levelFact_lt
+
+/-- info: 'MonoidProduct.Jones.jonesRecord_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesRecord_zero
+
+/-- info: 'MonoidProduct.Jones.jonesRecord_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesRecord_isSome_iff
+
+/-- info: 'MonoidProduct.Jones.jonesRecord_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesRecord_succ
+
+/-- info: 'MonoidProduct.Jones.hookProd_eq_winProd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.hookProd_eq_winProd
+
+/-- info: 'MonoidProduct.Jones.mem_jonesEvents_iff_rankMinimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.mem_jonesEvents_iff_rankMinimal
+
+/-- info: 'MonoidProduct.Jones.firstSpec_lastSpec_of_mem_jonesEvents_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.firstSpec_lastSpec_of_mem_jonesEvents_succ
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.initialFact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.initialFact
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.initial_wordProd_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.initial_wordProd_eq
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.initialFamily_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.initialFamily_coefficient
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.Ladder.coefficient_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.Ladder.coefficient_nonneg
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.readRecord_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.readRecord_correct
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.readRecord_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.readRecord_cost
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.recoverRecord_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.recoverRecord_correct
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.recoverRecord_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.recoverRecord_cost
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.checkRecordLabel_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.checkRecordLabel_correct
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.checkRecordLabel_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.checkRecordLabel_cost
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.recordLabelValid_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.recordLabelValid_hasDual
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.record_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.record_zero
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.record_zero_identity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.record_zero_identity
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.bridge_adjacent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.bridge_adjacent
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.record_one_forward' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.record_one_forward
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.record_one_reverse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.record_one_reverse
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.product_forward_eq_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.product_forward_eq_reverse
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.product_does_not_determine_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.product_does_not_determine_record
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.record_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.record_two
+
+/-- info: 'MonoidProduct.Jones.RecordsChecks.record_two_children' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordsChecks.record_two_children
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.initialFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.initialFamily
+
+/-- info: 'MonoidProduct.Jones.RecordRecovery.Ladder.ofUpper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RecordRecovery.Ladder.ofUpper
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 
