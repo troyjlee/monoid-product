@@ -241,6 +241,18 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Proved that the diagonal square-root family is closed under division and
+  finite direct products (`jg:division-closure`, `Tropical/Block/RootClosure.lean`)
+  with explicit coefficients, and derived it for finite commutative aperiodic
+  monoids, Rees matrix monoids over the trivial group, the Boolean unitriangular
+  monoids `UT_k(𝔹)` and the partial-translation monoids `Mₖ` from their proved
+  square-root duals (`RootInstances.lean`). The block triangular theorem is
+  therefore unconditional when every diagonal block divides a finite direct
+  product of such monoids, for example commutative blocks, diagonal entries `0`
+  or `-∞`, unitriangular Boolean blocks and partial-translation blocks via a
+  faithful Boolean representation of `Mₖ` (`RootBlocks.lean`). The general finite
+  aperiodic diagonal family is still open.
+
 - Proved the block triangular theorem (`main:block-product`) conditional only on
   the diagonal square-root family: `productSqrtBound_of_diagonalRoot` gives the
   target statement `ProductSqrtBound cfg`, with a clean dual of cost

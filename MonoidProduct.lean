@@ -610,6 +610,9 @@ import MonoidProduct.Tropical.Block.RootFiber
 import MonoidProduct.Tropical.Block.ClassStep
 import MonoidProduct.Tropical.Block.Induction
 import MonoidProduct.Tropical.Block.RootQuery
+import MonoidProduct.Tropical.Block.RootClosure
+import MonoidProduct.Tropical.Block.RootInstances
+import MonoidProduct.Tropical.Block.RootBlocks
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

@@ -1467,3 +1467,24 @@ Regressions: `Tropical/Block/TheoremChecks.lean` (sentinels of the first atom's
 window and the window centre; one letter and one stream; more streams than letters;
 the displayed step coefficient; the top class needs no higher family; the empty
 word; two alphabets with one coefficient; width three unconditionally).
+
+## Block upper triangular max-plus products: division closure and diagonal root families
+
+Source: `square-root-products-and-optimization.tex`, `jg:division-closure`, and the
+diagonal prerequisite of `main:block-product` for particular diagonal monoids.
+Names in `MonoidProduct.BlockTriangular`. The general case (`jt:aperiodic`, through
+`jt:jones` and `jg:auinger`) is not formalized.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Division of monoids | `Divides`, `Divides.refl`, `Divides.of_injective`, `Divides.of_surjective`, `Divides.trans` | Homomorphic image of a submonoid. |
+| `jg:division-closure` | `DiagonalRootFamily.comap`, `submonoid`, `ofMulEquiv`, `map`, `of_divides`, `prod`, `pi`, `mono`, `self`, `of_self` | Clean duals with explicit coefficients: `A` (injective), `2A` (surjective, divisors, relabelling by `of_self`), `2 (A + B)`, `2 ∑ᵢ Aᵢ` (finite products). |
+| The class of monoids with a square-root bound | `HasRootFamily`, `hasRootFamily_iff`, `HasRootFamily.of_subsingleton`, `comap`, `submonoid`, `ofMulEquiv`, `map`, `of_divides`, `prod`, `pi`, `of_divides_pi` | Closed under division and finite direct products. |
+| Base monoids with proved square-root duals | `diagonalRootFamily_comm`, `diagonalRootFamily_rees`, `diagonalRootFamily_but`, `exists_diagonalRootFamily_dyck`, `hasRootFamily_comm`, `hasRootFamily_rees`, `hasRootFamily_but`, `hasRootFamily_dyck` | Commutative aperiodic (`16 √|M|`), `Rees1 P` (`2 (8 z(P) c + 48)`), `UT_k(𝔹)` (`8 √(k choose 2)`), `Mₖ` (`2^(c (k+1)^3)`, one `c` for all `k`). |
+| The diagonal family from the blocks; the block theorem for these diagonal monoids | `diagonalRootFamily_diag`, `hasRootFamily_diag`, `productSqrtBound_of_hasRootFamily`, `productSqrtBound_of_blocks`, `productSqrtBound_of_divides`, `productSqrtBound_of_comm`, `boolDiagConfig`, `productSqrtBound_boolDiag`, `utriSubmonoid`, `utriHom`, `isAperiodic_utriSubmonoid`, `productSqrtBound_of_le_utri`, `utriConfig`, `productSqrtBound_utriConfig`, `dyckBoolHom`, `dyckBoolHom_injective`, `partialTranslations`, `productSqrtBound_of_embeds_dyck`, `dyckConfig`, `productSqrtBound_dyckConfig` | Unconditional for commutative blocks, diagonal entries `0`/`-∞`, unitriangular Boolean blocks, and blocks embedding in some `Mₖ` (faithful Boolean representation on heights `0, …, k`). |
+
+Regressions: `Tropical/Block/RootClosureChecks.lean` (`A₂¹` and `B₂¹`; a direct
+product of one monoid of each kind; the empty product with coefficient `0`; the
+Boolean partial translations divide `Mₖ`; three Boolean diagonal entries; `M₁`;
+two unitriangular blocks; a configuration with a partial-translation block and a
+unitriangular block).

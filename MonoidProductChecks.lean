@@ -29,6 +29,7 @@ import MonoidProduct.Tropical.HiddenAtoms.Utri.SourceChecks
 import MonoidProduct.Tropical.Block.Hulls.Checks
 import MonoidProduct.Tropical.Block.Hulls.AccessChecks
 import MonoidProduct.Tropical.Block.TheoremChecks
+import MonoidProduct.Tropical.Block.RootClosureChecks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -13629,6 +13630,244 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.BlockTriangular.TheoremChecks.productSqrtBound_width_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.TheoremChecks.productSqrtBound_width_three
+
+/-! ## Block upper triangular max-plus products: division closure and diagonal root families -/
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.refl' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.refl
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.of_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.of_injective
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.of_surjective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.of_surjective
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.trans
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.mono
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.self
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.of_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.of_self
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.comap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.comap
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.submonoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.submonoid
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.ofMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.ofMulEquiv
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.map
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.of_divides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.of_divides
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.prod
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.pi
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.of_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.of_subsingleton
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.comap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.comap
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.submonoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.submonoid
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.ofMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.ofMulEquiv
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.map
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.of_divides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.of_divides
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.prod
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.pi
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.of_divides_pi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.of_divides_pi
+
+/-- info: 'MonoidProduct.BlockTriangular.diagonalRootFamily_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagonalRootFamily_comm
+
+/-- info: 'MonoidProduct.BlockTriangular.diagonalRootFamily_rees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagonalRootFamily_rees
+
+/-- info: 'MonoidProduct.BlockTriangular.diagonalRootFamily_but' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagonalRootFamily_but
+
+/-- info: 'MonoidProduct.BlockTriangular.exists_diagonalRootFamily_dyck' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.exists_diagonalRootFamily_dyck
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_comm
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_rees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_rees
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_but' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_but
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_dyck' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_dyck
+
+/-- info: 'MonoidProduct.BlockTriangular.diagonalRootFamily_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.diagonalRootFamily_diag
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_diag
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_hasRootFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_hasRootFamily
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_blocks
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_divides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_divides
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_comm
+
+/-- info: 'MonoidProduct.BlockTriangular.isAperiodic_top_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.isAperiodic_top_one
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_boolDiag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_boolDiag
+
+/-- info: 'MonoidProduct.BlockTriangular.utriHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.utriHom_injective
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_utri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_utri
+
+/-- info: 'MonoidProduct.BlockTriangular.isAperiodic_utriSubmonoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.isAperiodic_utriSubmonoid
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_le_utri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_le_utri
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_utriConfig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_utriConfig
+
+/-- info: 'MonoidProduct.BlockTriangular.dyckBoolHom_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.dyckBoolHom_injective
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_partialTranslations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_partialTranslations
+
+/-- info: 'MonoidProduct.BlockTriangular.isAperiodic_partialTranslations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.isAperiodic_partialTranslations
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_embeds_dyck' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_embeds_dyck
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_dyckConfig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_dyckConfig
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.hasRootFamily_A2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.hasRootFamily_A2
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.hasRootFamily_B2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.hasRootFamily_B2
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.hasRootFamily_four_kinds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.hasRootFamily_four_kinds
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.diagonalRootFamily_pi_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.diagonalRootFamily_pi_empty
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.divides_partialTranslations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.divides_partialTranslations
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_boolDiag_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_boolDiag_three
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_dyck_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_dyck_one
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_utri_two_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_utri_two_three
+
+/-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_mixed
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

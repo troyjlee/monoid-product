@@ -9,10 +9,16 @@ diagonal square-root family** `DiagonalRootFamily cfg.Diag A` (the manuscript's
 `jt:aperiodic`), which is the only remaining hypothesis: for every configuration
 with such a family, `productSqrtBound_of_diagonalRoot` proves the target
 statement `ProductSqrtBound cfg`, with a coefficient fixed from the configuration
-and `A` before the alphabet and the length. No instance of the diagonal family is
-proved for a nontrivial diagonal monoid; for trivial diagonal monoids it holds with
-coefficient `0`, so the theorem is unconditional for scalar diagonal blocks, i.e.
-for max-plus upper unitriangular products (`productSqrtBound_scalar`). The
+and `A` before the alphabet and the length. The diagonal family is closed under
+division and finite direct products (`jg:division-closure`), and it is proved for
+finite commutative aperiodic monoids, Rees matrix monoids over the trivial group,
+the Boolean unitriangular monoids `UT_k(𝔹)` and the partial-translation monoids
+`Mₖ`. The theorem is therefore unconditional whenever every diagonal block divides
+a finite direct product of such monoids: for example commutative diagonal blocks,
+diagonal entries `0` or `-∞`, unitriangular Boolean blocks and partial-translation
+blocks, as well as scalar diagonal blocks, i.e. max-plus upper unitriangular
+products (`productSqrtBound_scalar`). For a general finite aperiodic diagonal
+monoid the family is not proved. The
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
@@ -651,10 +657,63 @@ interface (`alg:atom-access`).
   values are not used; their number depends only on the configuration. The
   recurrence uses `1 + A + C` in place of `A_D + max(1, C_{>J})`.
 
+## Proved: division closure and diagonal root families
+
+`MonoidProduct/Tropical/Block/RootClosure.lean`, `RootInstances.lean`,
+`RootBlocks.lean` (`jg:division-closure`).
+
+- **Division closure.** `Divides N M` says that `N` is a homomorphic image of a
+  submonoid of `M`; it is reflexive and transitive and contains submonoids and
+  quotients (`Divides.refl`, `Divides.trans`, `Divides.of_injective`,
+  `Divides.of_surjective`). The diagonal family transfers with explicit
+  coefficients: unchanged along injective homomorphisms, i.e. to submonoids and
+  isomorphic monoids (`DiagonalRootFamily.comap`, `submonoid`, `ofMulEquiv`);
+  `2A` along surjective homomorphisms (`map`: a fixed lift of each letter, the
+  product upstairs, the homomorphism applied to the output) and to divisors
+  (`of_divides`); `2 (A + B)` and `2 ∑ᵢ Aᵢ` to binary and finite direct products
+  (`prod`, `pi`: all coordinate products on one shared history). `of_self`: a dual
+  for the words over the monoid itself gives the family for every record alphabet,
+  at a factor `2` for relabelling the records by the letter map. `HasRootFamily M`
+  (some coefficient exists) is closed under all of these
+  (`HasRootFamily.of_divides`, `HasRootFamily.pi`, `HasRootFamily.of_divides_pi`,
+  …).
+- **Base families**, each obtained from an unconditional dual already proved in
+  the library. Finite commutative aperiodic monoids, coefficient `16 √|M|`
+  (`diagonalRootFamily_comm`). Rees matrix monoids `Rees1 P` over the trivial
+  group, including `A₂¹` and `B₂¹`, coefficient `2 (8 z(P) c + 48)`, where `z(P)`
+  is the number of zero sandwich entries and `c = Infix.infixSqrtConstant`
+  (`diagonalRootFamily_rees`). Boolean unitriangular monoids `UT_k(𝔹)`,
+  `8 √(k choose 2)` (`diagonalRootFamily_but`). Partial-translation monoids `Mₖ`,
+  `2^(c (k+1)^3)` with one exponent `c` for every height
+  (`exists_diagonalRootFamily_dyck`).
+- **The block theorem for these diagonal blocks.** One family per block gives one
+  for `cfg.Diag`, with coefficient `2 ∑ᵣ Aᵣ` (`diagonalRootFamily_diag`). Hence
+  `productSqrtBound_of_blocks` (every block has a root family) and
+  `productSqrtBound_of_divides` (every block divides a monoid that has one). The
+  unconditional instances are:
+  - commutative diagonal blocks (`productSqrtBound_of_comm`);
+  - max-plus upper triangular matrices whose diagonal entries are `0` or `-∞`
+    (`boolDiagConfig`, `productSqrtBound_boolDiag`);
+  - unitriangular Boolean blocks (`utriSubmonoid`, a copy of `UT_m(𝔹)`,
+    `productSqrtBound_of_le_utri`, `utriConfig`);
+  - blocks embedding in a partial-translation monoid, through its faithful
+    Boolean representation on the heights `0, …, k` (`dyckBoolHom`,
+    `partialTranslations`, `productSqrtBound_of_embeds_dyck`, `dyckConfig`;
+    `M₁ = B₂¹`).
+
+  The regressions are in `RootClosureChecks.lean`. They include a configuration
+  with one partial-translation block and one unitriangular block.
+- **Departures.** The closure is proved for clean duals rather than for
+  algorithms. Coordinate products are computed by one dual on a shared history,
+  so no error amplification is needed. Output post-processing and record
+  relabelling each cost the general factor `2`. `HasRootFamily` uses the classical
+  decidable equality; `hasRootFamily_iff` shows that this choice is immaterial.
+
 ## Remaining obligations
 
-1. The diagonal prerequisite itself, an instance of `DiagonalRootFamily`:
-   a square-root full-product theorem for the fixed finite aperiodic diagonal
-   monoid. The manuscript obtains it
-   through the Jones development and Auinger's theorem; neither is complete in
-   Lean.
+1. The diagonal prerequisite for a general finite aperiodic diagonal monoid, an
+   instance of `DiagonalRootFamily`. The manuscript obtains it from the Jones
+   square-root theorem (`jt:jones`) and Auinger's generation theorem
+   (`jg:auinger`: every finite aperiodic monoid divides a finite direct product
+   of Jones monoids), combined with the division closure, which is now proved.
+   Neither the Jones theorem nor Auinger's theorem is in Lean.

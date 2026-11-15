@@ -104,8 +104,12 @@ prerequisites: the Jones development (unfinished) and hidden unitriangular
 products (now formalized, see below). The general block-product
 square-root theorem is now proved conditional on the diagonal square-root family
 (`productSqrtBound_of_diagonalRoot`), and unconditionally for scalar diagonal
-blocks (`productSqrtBound_scalar`); the diagonal family itself, for nontrivial
-aperiodic diagonal monoids, is not proved.
+blocks (`productSqrtBound_scalar`). The diagonal family is closed under
+division and finite direct products and holds for commutative aperiodic, Rees,
+Boolean unitriangular and partial-translation monoids, so the theorem is also
+unconditional for diagonal blocks dividing finite products of these
+(`productSqrtBound_of_blocks`); for a general finite aperiodic diagonal monoid
+the diagonal family is not proved.
 Its algebraic layer is formalized in `Tropical/Block/`: the block monoid,
 block paths, Green-class endpoint products, and the finite local stream
 reduction as an exact identity on visible macroletters. The diagonal
