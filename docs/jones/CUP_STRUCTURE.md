@@ -85,7 +85,8 @@ cumulative verification, including subsequent quotient modules.
 The later modules described in `CUP_DERIVATIVE.md` now construct the combined
 outer cup action and contraction, asymmetric one-cup diagrams, both local
 bridge identities, exact outer rank preservation, and neighboring-hook
-absorption. The general inflation multiplication law and arbitrary-word
-factorization remain open, as do distant-hook commutation, generation, and
-the final query-complexity theorem. Separate rectangular objects `A_a` and
+absorption. The general inflation multiplication law, arbitrary-word
+factorization, distant-hook commutation, and generation are proved in
+`Jones/InflationProduct`, `HookGeneration`, and `Aperiodic`; the final
+query-complexity theorem remains open. Separate rectangular objects `A_a` and
 `B_b` are not introduced; their combined action is explicit.

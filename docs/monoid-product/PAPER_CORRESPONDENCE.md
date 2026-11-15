@@ -981,8 +981,9 @@ finder, and the quotient ladder remain separate obligations.
 
 `Jones/CupInsertion`, `CupRemoval`, `CupInflation`, `CupDeflation`, `CupBridge`,
 `CupBridgeSeparated`, and `CupDerivative` prove the two local bridge branches
-and outer rank preservation of `lem:derivative`. They do not yet prove its
-arbitrary nonempty-word factorization `eq:diagramfactor`.
+and outer rank preservation of `lem:derivative`. Its general multiplication law
+and the arbitrary nonempty-word factorization `eq:diagramfactor` are in the next
+section.
 
 | Manuscript step | Lean declaration in `MonoidProduct.Jones.Diagram` | Exact scope |
 | --- | --- | --- |
@@ -995,9 +996,28 @@ arbitrary nonempty-word factorization `eq:diagramfactor`.
 | Exact two-factor derivative | `contractedOneCupProduct_independent`, `oneCup_mul_factorization`, `rank_oneCup_mul_eq_bridge` | Bridge independent of outer cup positions; the two one-cup factors equal its outer inflation with the same rank. |
 | Neighboring-hook relation | `hook_mul_hook_mul_of_close` | `h_a*h_b*h_a=h_a` for coincident or adjacent positions. |
 
-The missing general multiplication law is
-`inflateCups d a b * inflateCups e c z =
- inflateCups (d * cupDerivativeBridge b c * e) a z`.
+
+## Jones inflation products, hook generation, and aperiodicity
+
+`Jones/InflationProduct`, `Flip`, `HookGeneration`, and `Aperiodic` complete
+`lem:derivative`, prove the hook relations and the hook-generation argument in
+the proof of `thm:jones`, and prove that every Jones monoid is aperiodic. No Jones
+quantum query bound is claimed.
+
+| Manuscript step | Lean declaration in `MonoidProduct.Jones.Diagram` | Exact scope |
+| --- | --- | --- |
+| Coincident middle cups | `inflateCups_mul_inflateCups`, `inflateCups_mul_oneCup`, `oneCup_mul_inflateCups`, `inflateCupsMulHom` | `(A_a x B_c)(A_c y B_z) = A_a (x y) B_z` for arbitrary middle diagrams, proved on the actual three-row stack (paths mapped both ways, one internal loop discarded). |
+| General multiplication law (`lem:derivative`) | `inflateCups_mul_inflateCups_bridge` | `inflateCups d a b * inflateCups e c z = inflateCups (d * cupDerivativeBridge b c * e) a z`. |
+| `eq:diagramfactor` | `bridgeWord`, `prod_oneCup_eq_inflateCups` | Every nonempty list of one-cup diagrams; the bridges of consecutive middle cups multiplied in order. |
+| One-cup diagrams as hook words | `oneCup_eq_prod_up`, `oneCup_eq_prod_down`, `oneCup_mem_closure_hooks` | `D_{a,b} = h_a h_{a+1} ⋯ h_b` (`a ≤ b`) and the decreasing word (`b ≤ a`). |
+| Hook relations (`sec:jones-background`) | `hook_mul_self`, `hook_mul_hook_mul_of_close`, `hook_mul_hook_comm` | Idempotence, neighbouring absorption, and commutation for `\|a - b\| ≥ 2`. |
+| Innermost cups and the decomposition `A_a y B_b` | `flip`, `flip_flip`, `flip_one`, `flip_eq_one_iff`, `flip_paired_iff`, `exists_adjacent_lower_cup_of_ne_one`, `exists_eq_inflateCups_of_ne_one` | Vertical reflection exchanges the rows; every nonidentity diagram has adjacent upper and lower cups. |
+| Hooks generate `J_r` (proof of `thm:jones`) | `hooks`, `closure_hooks`, `mem_closure_hooks`, `hookLetter`, `exists_hookList`, `exists_hookWord` | `Submonoid.closure (hooks n) = ⊤`; one common padded length for all hook–identity words. The route differs from the manuscript's extra-strand embedding: inflation at coincident positions is multiplicative and a hook of the smaller strip inflates to two one-cup diagrams. |
+| Aperiodicity of `J_r` | `eq_of_cups_subset`, `eq_of_mul_eq_of_rank_le`, `isAperiodicMonoid`, `nontrivial` | A diagram is determined by its cups and rank; every maximal subgroup is trivial. `J_r` is nontrivial for `r ≥ 2`. |
+
+Regressions: `Jones/HookGenerationChecks.lean` (identity and nonidentity middle
+factors, a separated bridge, a three-letter one-cup word, both one-cup formulas,
+the narrowest distant hooks, `J_0`, `J_1`, `J_2`, an idempotent hook product).
 The current proof handles `d=e=identity`, not arbitrary middle diagrams.
 Without the general law, the arbitrary-word factorization is not claimed.
 Distant-hook commutation, hook generation, the iterated event correspondence,
@@ -1473,7 +1493,7 @@ word; two alphabets with one coefficient; width three unconditionally).
 Source: `square-root-products-and-optimization.tex`, `jg:division-closure`, and the
 diagonal prerequisite of `main:block-product` for particular diagonal monoids.
 Names in `MonoidProduct.BlockTriangular`. The general case (`jt:aperiodic`, through
-`jt:jones` and `jg:auinger`) is not formalized.
+`jt:jones` and `jg:auinger`) is reduced in the next section to two unformalized inputs.
 
 | Manuscript component | Lean declarations | Exact scope |
 | --- | --- | --- |
@@ -1488,3 +1508,23 @@ product of one monoid of each kind; the empty product with coefficient `0`; the
 Boolean partial translations divide `Mₖ`; three Boolean diagonal entries; `M₁`;
 two unitriangular blocks; a configuration with a partial-translation block and a
 unitriangular block).
+
+## Block upper triangular max-plus products: the reduction to Jones and Auinger
+
+Source: `square-root-products-and-optimization.tex`, the last paragraph of the proof
+of `jt:jones`, `jg:auinger`, and `jt:aperiodic`. Names in
+`MonoidProduct.BlockTriangular`. Two inputs are not formalized and appear as named
+propositions: `JonesSqrtBound` (a square-root family on the hook–identity alphabet
+of every Jones monoid, the quantum part of `jt:jones`) and `AuingerGeneration`
+(`jg:auinger`). The algebra used is in the previous Jones section.
+
+| Manuscript component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Arbitrary letters by fixed-length words (proof of `jt:jones`) | `RootFamilyOn`, `DiagonalRootFamily.rootFamilyOn`, `DiagonalRootFamily.of_words`, `HasRootFamily.of_words` | A family on one fixed alphabet gives the diagonal family, coefficient `2 A √c` for words of length `c`; each virtual position reads one original record. |
+| `jt:jones`, arbitrary letters from hook–identity letters | `JonesHookRootFamily`, `exists_diagonalRootFamily_jones_of_hook`, `hasRootFamily_jones_iff`, `hasRootFamily_jones_of_le_two` | Coefficient `2 A √c`, `c` the common hook-word length; unconditional for `n ≤ 2`. |
+| `jg:auinger` | `AuingerGeneration`, `isAperiodicMonoid_of_divides_jones`, `auingerGeneration_iff` | Division form for the concrete Jones monoids. A statement, not a theorem; the easy inclusion (divisors of finite products of Jones monoids are aperiodic) is proved. |
+| `jt:aperiodic` (upper bound) and the block theorem | `JonesSqrtBound`, `hasRootFamily_of_auinger`, `hasRootFamily_of_auinger_jones`, `productSqrtBound_of_auinger_jones` | Conditional on `AuingerGeneration` and `JonesSqrtBound`: every finite aperiodic monoid has a diagonal family, and `ProductSqrtBound cfg` holds for every configuration. |
+
+Regressions: `Tropical/Block/RootJonesChecks.lean` (`J_0`, `J_1`, `J_2`; the
+hook–identity family of `J_2`; a product of Jones monoids of widths `3` and `5` is
+aperiodic; words of length zero).

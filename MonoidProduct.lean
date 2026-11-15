@@ -328,6 +328,7 @@ import MonoidProduct.Infix.VerifiedSearch
 import MonoidProduct.Infix.VerifiedSearchAlphabet
 import MonoidProduct.Infix.VerifiedSearchIndexed
 import MonoidProduct.Jones.AdjacentCups
+import MonoidProduct.Jones.Aperiodic
 import MonoidProduct.Jones.AlternatingMatching
 import MonoidProduct.Jones.BaseFinder
 import MonoidProduct.Jones.ConnectivityElimination
@@ -341,6 +342,9 @@ import MonoidProduct.Jones.CupInsertion
 import MonoidProduct.Jones.CupRemoval
 import MonoidProduct.Jones.Diagram
 import MonoidProduct.Jones.EventHierarchy
+import MonoidProduct.Jones.Flip
+import MonoidProduct.Jones.HookGeneration
+import MonoidProduct.Jones.InflationProduct
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
 import MonoidProduct.Jones.Overlap
@@ -613,6 +617,8 @@ import MonoidProduct.Tropical.Block.RootQuery
 import MonoidProduct.Tropical.Block.RootClosure
 import MonoidProduct.Tropical.Block.RootInstances
 import MonoidProduct.Tropical.Block.RootBlocks
+import MonoidProduct.Tropical.Block.RootWords
+import MonoidProduct.Tropical.Block.RootJones
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

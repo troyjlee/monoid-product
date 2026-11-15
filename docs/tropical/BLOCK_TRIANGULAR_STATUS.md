@@ -18,7 +18,11 @@ a finite direct product of such monoids: for example commutative diagonal blocks
 diagonal entries `0` or `-∞`, unitriangular Boolean blocks and partial-translation
 blocks, as well as scalar diagonal blocks, i.e. max-plus upper unitriangular
 products (`productSqrtBound_scalar`). For a general finite aperiodic diagonal
-monoid the family is not proved. The
+monoid the family is proved only conditionally, on two named statements that are
+not formalized: the square-root bound for Jones monoids on the hook–identity
+alphabet (`JonesSqrtBound`) and Auinger's generation theorem
+(`AuingerGeneration`). Under both, `productSqrtBound_of_auinger_jones` gives the
+theorem for every configuration. The
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
@@ -711,11 +715,75 @@ interface (`alg:atom-access`).
   relabelling each cost the general factor `2`. `HasRootFamily` uses the classical
   decidable equality; `hasRootFamily_iff` shows that this choice is immaterial.
 
+## Proved: Jones algebra and the reduction of the general diagonal family
+
+`MonoidProduct/Jones/InflationProduct.lean`, `Flip.lean`, `HookGeneration.lean`,
+`Aperiodic.lean` (namespace `MonoidProduct.Jones.Diagram`) and
+`MonoidProduct/Tropical/Block/RootWords.lean`, `RootJones.lean` (`jg:cup-bridge`,
+`jg:one-cup-hooks`, `jt:jones-generators`, the arbitrary-letter step of `jt:jones`,
+the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
+
+- **Inflation products.** `inflateCups x a b` is the square form of `A_a x B_b`.
+  Coincident middle cups close one discarded loop:
+  `(A_a x B_c)(A_c y B_z) = A_a (x y) B_z` (`inflateCups_mul_inflateCups`, proved by
+  mapping paths of the three-row stack in both directions). The general law
+  `(A_a x B_b)(A_c y B_z) = A_a (x · B_b A_c · y) B_z`, with the concrete bridge
+  `cupDerivativeBridge b c` (`inflateCups_mul_inflateCups_bridge`), and
+  `jg:derivative-factorization` for every nonempty list of one-cup diagrams
+  (`bridgeWord`, `prod_oneCup_eq_inflateCups`).
+- **Hooks.** `D_{a,b} = h_a h_{a+1} ⋯ h_b` for `a ≤ b` and the decreasing word for
+  `b ≤ a` (`oneCup_eq_prod_up`, `oneCup_eq_prod_down`); distant hooks commute
+  (`hook_mul_hook_comm`). Every nonidentity diagram is `A_a y B_b`
+  (`exists_eq_inflateCups_of_ne_one`; the adjacent lower cup comes from the vertical
+  reflection `flip`). **The hooks generate `J_n`** (`closure_hooks`), and every
+  diagram is a word of one common length `c` over the hook–identity alphabet
+  (`hookLetter`, `exists_hookWord`).
+- **Aperiodicity.** A diagram is determined by its cups and its rank
+  (`eq_of_cups_subset`); so `e g = g = g e` with `rank e ≤ rank g` forces `e = g`
+  (`eq_of_mul_eq_of_rank_le`), every maximal subgroup is trivial, and every `J_n` is
+  aperiodic (instance `Diagram.isAperiodicMonoid`).
+- **Fixed-length words.** `RootFamilyOn ι A`: a square-root family on one fixed
+  alphabet `G` read through `ι : G → M`. If every element of `M` is a `G`-word of
+  one length `c`, the diagonal family follows with coefficient `2 A √c`
+  (`DiagonalRootFamily.of_words`): each virtual position of the expanded word reads
+  one original record.
+- **Jones monoids.** `JonesHookRootFamily n A` (a family on the hook–identity
+  alphabet of `J_n`) gives `DiagonalRootFamily (Diagram n) (2 A √c)`
+  (`exists_diagonalRootFamily_jones_of_hook`, the arbitrary-letter step of
+  `jt:jones`); conversely (`hasRootFamily_jones_iff`). For `n ≤ 2` the family is
+  unconditional (`hasRootFamily_jones_of_le_two`: `J_0`, `J_1` are trivial and
+  `J_2 = {1, h_0}` is commutative).
+- **Auinger's theorem.** `AuingerGeneration` is the statement that every finite
+  aperiodic monoid divides a finite direct product of the concrete Jones monoids.
+  The easy inclusion is proved (`isAperiodicMonoid_of_divides_jones`), so the
+  statement is equivalent to the Jones monoids generating the pseudovariety of
+  finite aperiodic monoids (`auingerGeneration_iff`).
+- **The general theorem from its two inputs.** `hasRootFamily_of_auinger` (Auinger's
+  theorem and families for all Jones monoids give one for every finite aperiodic
+  monoid), `hasRootFamily_of_auinger_jones`, and
+  `productSqrtBound_of_auinger_jones : AuingerGeneration → JonesSqrtBound →
+  ProductSqrtBound cfg` for every configuration.
+
+  The regressions are in `Jones/HookGenerationChecks.lean` and
+  `Tropical/Block/RootJonesChecks.lean`.
+- **Departures.** The manuscript generates `A_a y B_b` through `y` with two extra
+  vertical strands. Here inflation at coincident positions is multiplicative, the
+  identity inflates to a hook, and a hook of the smaller strip inflates to a product
+  of two one-cup diagrams by the separated bridge formula. The manuscript uses the
+  aperiodicity of `J_n` implicitly (in `jg:auinger`); it is proved here. The two
+  unformalized inputs are named propositions in the statements, not fields of a
+  structure.
+
 ## Remaining obligations
 
 1. The diagonal prerequisite for a general finite aperiodic diagonal monoid, an
-   instance of `DiagonalRootFamily`. The manuscript obtains it from the Jones
-   square-root theorem (`jt:jones`) and Auinger's generation theorem
-   (`jg:auinger`: every finite aperiodic monoid divides a finite direct product
-   of Jones monoids), combined with the division closure, which is now proved.
-   Neither the Jones theorem nor Auinger's theorem is in Lean.
+   instance of `DiagonalRootFamily`. Every step from the manuscript's two inputs is
+   proved (`productSqrtBound_of_auinger_jones`); the inputs themselves are not:
+   - `JonesSqrtBound`: a square-root family on the hook–identity alphabet of every
+     Jones monoid, the quantum part of `jt:jones` (the event hierarchy, the sampler
+     and the quotient ladder; see "Still open" in `docs/jones/FORMALIZATION_STATUS.md`);
+   - `AuingerGeneration`: Auinger's theorem (`jg:auinger`), whose proof rests on
+     Krohn–Rhodes theory.
+
+   Until both are proved, the unconditional general endpoints of the plan remain
+   open.

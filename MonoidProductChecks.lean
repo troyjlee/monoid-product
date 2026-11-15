@@ -14,6 +14,7 @@ import MonoidProduct.Jones.StackingChecks
 import MonoidProduct.Jones.StackMatchingChecks
 import MonoidProduct.Jones.StackPlanarityChecks
 import MonoidProduct.Jones.StackAssociativityChecks
+import MonoidProduct.Jones.HookGenerationChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
 import MonoidProduct.Tropical.Block.StreamChecks
@@ -30,6 +31,7 @@ import MonoidProduct.Tropical.Block.Hulls.Checks
 import MonoidProduct.Tropical.Block.Hulls.AccessChecks
 import MonoidProduct.Tropical.Block.TheoremChecks
 import MonoidProduct.Tropical.Block.RootClosureChecks
+import MonoidProduct.Tropical.Block.RootJonesChecks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -13868,6 +13870,224 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.RootClosureChecks.productSqrtBound_mixed
+
+/-! ## Jones algebra and the reduction of the general diagonal family -/
+
+/-- info: 'MonoidProduct.Jones.Diagram.inflateCups_mul_inflateCups' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.inflateCups_mul_inflateCups
+
+/-- info: 'MonoidProduct.Jones.Diagram.inflateCups_mul_oneCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.inflateCups_mul_oneCup
+
+/-- info: 'MonoidProduct.Jones.Diagram.oneCup_mul_inflateCups' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.oneCup_mul_inflateCups
+
+/-- info: 'MonoidProduct.Jones.Diagram.inflateCups_mul_inflateCups_bridge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.inflateCups_mul_inflateCups_bridge
+
+/-- info: 'MonoidProduct.Jones.Diagram.inflateCupsMulHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.inflateCupsMulHom_apply
+
+/-- info: 'MonoidProduct.Jones.Diagram.prod_oneCup_eq_inflateCups' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.prod_oneCup_eq_inflateCups
+
+/-- info: 'MonoidProduct.Jones.Diagram.flip_mate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.flip_mate
+
+/-- info: 'MonoidProduct.Jones.Diagram.flip_flip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.flip_flip
+
+/-- info: 'MonoidProduct.Jones.Diagram.flip_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.flip_one
+
+/-- info: 'MonoidProduct.Jones.Diagram.flip_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.flip_eq_one_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.flip_paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.flip_paired_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_adjacent_lower_cup_of_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_adjacent_lower_cup_of_ne_one
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_eq_inflateCups_of_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_eq_inflateCups_of_ne_one
+
+/-- info: 'MonoidProduct.Jones.Diagram.hook_mem_hooks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.hook_mem_hooks
+
+/-- info: 'MonoidProduct.Jones.Diagram.oneCup_eq_prod_up' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.oneCup_eq_prod_up
+
+/-- info: 'MonoidProduct.Jones.Diagram.oneCup_eq_prod_down' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.oneCup_eq_prod_down
+
+/-- info: 'MonoidProduct.Jones.Diagram.oneCup_mem_closure_hooks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.oneCup_mem_closure_hooks
+
+/-- info: 'MonoidProduct.Jones.Diagram.closure_hooks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.closure_hooks
+
+/-- info: 'MonoidProduct.Jones.Diagram.mem_closure_hooks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.mem_closure_hooks
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_hookList' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_hookList
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_hookWord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_hookWord
+
+/-- info: 'MonoidProduct.Jones.Diagram.eq_of_cups_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.eq_of_cups_subset
+
+/-- info: 'MonoidProduct.Jones.Diagram.eq_of_mul_eq_of_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.eq_of_mul_eq_of_rank_le
+
+/-- info: 'MonoidProduct.Jones.Diagram.isAperiodicMonoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.isAperiodicMonoid
+
+/-- info: 'MonoidProduct.Jones.Diagram.hook_mul_hook_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.hook_mul_hook_comm
+
+/-- info: 'MonoidProduct.Jones.Diagram.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.nontrivial
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.identity_inflate_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.identity_inflate_mul
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.inflate_mul_separated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.inflate_mul_separated
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.three_oneCups' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.three_oneCups
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.oneCup_up_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.oneCup_up_example
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.oneCup_down_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.oneCup_down_example
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.hook_comm_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.hook_comm_four
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.hooks_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.hooks_zero
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.diagram_one_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.diagram_one_eq_one
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.diagram_two_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.diagram_two_cases
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.hook_pair_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.hook_pair_idempotent
+
+/-- info: 'MonoidProduct.Jones.HookGenerationChecks.aperiodic_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.HookGenerationChecks.aperiodic_six
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.rootFamilyOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.rootFamilyOn
+
+/-- info: 'MonoidProduct.BlockTriangular.DiagonalRootFamily.of_words' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.DiagonalRootFamily.of_words
+
+/-- info: 'MonoidProduct.BlockTriangular.HasRootFamily.of_words' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.HasRootFamily.of_words
+
+/-- info: 'MonoidProduct.BlockTriangular.exists_diagonalRootFamily_jones_of_hook' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.exists_diagonalRootFamily_jones_of_hook
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_jones_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_jones_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_jones_of_le_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_jones_of_le_two
+
+/-- info: 'MonoidProduct.BlockTriangular.isAperiodicMonoid_of_divides_jones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.isAperiodicMonoid_of_divides_jones
+
+/-- info: 'MonoidProduct.BlockTriangular.auingerGeneration_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.auingerGeneration_iff
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_of_auinger' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_of_auinger
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_of_auinger_jones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_of_auinger_jones
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_auinger_jones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_auinger_jones
+
+/-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.hasRootFamily_jones_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootJonesChecks.hasRootFamily_jones_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.hasRootFamily_jones_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootJonesChecks.hasRootFamily_jones_one
+
+/-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.hasRootFamily_jones_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootJonesChecks.hasRootFamily_jones_two
+
+/-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.jonesHookRootFamily_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootJonesChecks.jonesHookRootFamily_two
+
+/-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.isAperiodic_jones_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootJonesChecks.isAperiodic_jones_pair
+
+/-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.diagonalRootFamily_unit_words' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootJonesChecks.diagonalRootFamily_unit_words
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

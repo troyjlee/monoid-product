@@ -83,9 +83,9 @@ and nontriviality of the concrete width-four rank-two quotient.
 Rank parity, all rank-level witnesses, and the general adjacent-hook family
 are proved by the later cup-structure modules, not by this rank module alone.
 Combined cup insertion/contraction and both local derivative branches are
-now proved in later modules. General inflation multiplication, arbitrary-word
-factorization, distant-hook commutation and generation remain open. No Jones quantum query
-bound is claimed by these modules.
+now proved in later modules, as are general inflation multiplication,
+arbitrary-word factorization, distant-hook commutation and generation. No Jones
+quantum query bound is claimed by these modules.
 
 ## Verification
 

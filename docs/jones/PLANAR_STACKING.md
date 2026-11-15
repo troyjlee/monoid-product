@@ -66,10 +66,10 @@ closed-loop example.
 
 Associativity and the monoid instance, rank inequalities and parity, and
 combined outer cup insertion/contraction with both local derivative cases
-are now proved in later modules. General inflation multiplication and the
-arbitrary nonempty-word factorization remain open. Connecting these diagram
-identities to the event hierarchy and the final Jones query construction
-also remains open. See `FORMALIZATION_STATUS.md` for current scope.
+are now proved in later modules, as are general inflation multiplication and
+the arbitrary nonempty-word factorization (`Jones/InflationProduct`).
+Connecting these diagram identities to the event hierarchy and the final Jones
+query construction remains open. See `FORMALIZATION_STATUS.md` for current scope.
 
 ## Verification
 

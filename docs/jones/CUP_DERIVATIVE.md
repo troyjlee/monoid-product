@@ -102,15 +102,16 @@ loss, and neighboring-hook absorption. The guarded proofs use only
 `propext`, `Classical.choice`, and `Quot.sound`; the index-commutation proof
 does not require classical choice.
 
-The key remaining composition theorem is the general middle-diagram law
+The general middle-diagram law
 
     inflateCups d a b * inflateCups e c z
-      = inflateCups (d * cupDerivativeBridge b c * e) a z.
+      = inflateCups (d * cupDerivativeBridge b c * e) a z
 
-It would yield the paper's arbitrary nonempty-word factorization by
-induction. This milestone proves its `d = e = identity` case, not the general
-law. Hook generation, distant-hook commutation, the iterated minimal-event
-correspondence, and the final Jones query-complexity theorem also remain open.
+is proved later in `Jones/InflationProduct` (`inflateCups_mul_inflateCups_bridge`),
+with the arbitrary nonempty-word factorization; hook generation and distant-hook
+commutation are in `Jones/HookGeneration` and `Jones/Aperiodic`. These modules
+prove only its `d = e = identity` case. The iterated minimal-event correspondence
+and the final Jones query-complexity theorem remain open.
 
 
 ## Aggregate verification
@@ -124,6 +125,6 @@ theorems in these seven modules finds only the permitted standard axioms.
 
 The cumulative Jones integration now includes 266 exact axiom guards, 118
 examples, and four named regression theorems across 35 production and ten
-check modules. These counts do not change the stated gap: arbitrary middle-
-diagram inflation multiplication and arbitrary-word factorization are not
-proved here.
+check modules. Arbitrary middle-diagram inflation multiplication and
+arbitrary-word factorization are not proved in these seven modules; they are
+proved in `Jones/InflationProduct`.

@@ -2,13 +2,14 @@
 
 ## Scope and source
 
-Thirty-five foundation modules are proved and exported, including the actual
+Thirty-nine foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
-contraction, both local derivative branches, and the two-factor formula are
-also proved. The general inflation-product law and arbitrary-word
-factorization are not yet proved.
+contraction, both local derivative branches, the two-factor formula, the
+general inflation-product law, the arbitrary nonempty-word factorization,
+distant-hook commutation, hook generation with fixed-length hook words, and
+aperiodicity of every Jones monoid are also proved.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -36,9 +37,9 @@ static connectivity model of `sec:jones-background`.
 
 Finiteness is derived from the concrete partner map. Diagram-valued stacking,
 associativity, and the actual monoid instance are constructed below, as are
-rank parity and concrete hooks. Both local derivative branches are now proved
-below; general inflation composition, arbitrary-word factorization, and hook
-generation remain open rather than fields of an assumed Jones monoid.
+rank parity and concrete hooks. Both local derivative branches, general
+inflation composition, arbitrary-word factorization, and hook generation are
+proved below, not assumed as fields of a Jones monoid.
 
 ## Actual stacking connectivity
 
@@ -93,8 +94,8 @@ is exactly the three-row connectivity in `Stacking` by explicit path maps.
 
 The planarity construction below now proves noncrossing of this same mate
 map and packages it as `Diagram n`; associativity is then proved below.
-Rank monotonicity and both local cup-derivative branches are now proved below.
-The general inflation-product law and arbitrary-word factorization remain open.
+Rank monotonicity, both local cup-derivative branches, the general
+inflation-product law and the arbitrary-word factorization are proved below.
 
 ## Noncrossing closure and Diagram-valued stacking
 
@@ -127,8 +128,8 @@ three-row stacking relation already constructed.
 This completes closure of binary stacking. The following construction now
 also proves associativity and supplies the actual monoid instance. Rank
 monotonicity is then proved from surviving cups. Concrete hooks are also
-constructed below. The local derivative identity is proved later; its general
-composition law, arbitrary-word factorization, and hook generation remain open.
+constructed below. The local derivative identity, its general composition law,
+the arbitrary-word factorization, and hook generation are proved later.
 
 ## Associativity and the concrete finite Jones monoid
 
@@ -155,9 +156,9 @@ boundary connectivity, and diagram extensionality yields equality.
 
 This is a mathematical monoid construction, not an efficient evaluation
 algorithm or a Jones quantum query theorem. The following modules prove
-rank monotonicity and ideals, then the local cup derivative and neighboring-
-hook relation. Distant-hook commutation, generation, aperiodicity, general
-inflation composition, and the event-hierarchy connection remain open.
+rank monotonicity and ideals, the local cup derivative, the hook relations,
+general inflation composition, generation, and aperiodicity. The
+event-hierarchy connection remains open.
 
 ## Rank monotonicity, ideals, and finite collapse quotients
 
@@ -173,8 +174,8 @@ and their actual collapse quotient monoids used in `sec:ladder`.
   `rank_mul_le_right`, with no assumed rank-compatible multiplication.
 - `rank_sandwich_le`, the positive-power and word-product bounds, and
   `mul_eq_one_iff` follow for actual diagram products. The last theorem says
-  a product is one exactly when both factors are one; it does not establish
-  aperiodicity at nonidentity idempotents.
+  a product is one exactly when both factors are one; it does not by itself
+  establish aperiodicity at nonidentity idempotents (proved in `Jones/Aperiodic`).
 - `rankIdeal p` is the concrete rank-at-most-`p` ideal. Both absorption laws,
   sandwich and word closure, and monotonicity in the threshold are proved.
   The ideal is the whole monoid exactly when `n≤p`, hence proper exactly
@@ -237,9 +238,10 @@ ranks, hook idempotence, adjacent cups, and proper-quotient zero laws.
 
 The following modules now construct combined outer cup insertion/removal,
 one-cup diagrams with differing upper/lower cup positions, both local bridge
-formulas, and neighboring-hook absorption. General inflation composition,
-arbitrary-word factorization, distant-hook commutation, and hook generation
-remain open. A concrete quotient-product algorithm is still required.
+formulas, and neighboring-hook absorption; general inflation composition,
+arbitrary-word factorization, distant-hook commutation, and hook generation are
+proved in `Jones/InflationProduct`, `HookGeneration`, and `Aperiodic`. A concrete
+quotient-product algorithm is still required.
 See `CUP_STRUCTURE.md` for this earlier milestone's precise scope.
 
 ## Concrete cup insertion, contraction, and local derivative
@@ -275,14 +277,47 @@ and outer rank preservation from `lem:derivative` using actual diagrams.
 - `hook_mul_hook_mul_of_close` proves neighboring-hook absorption; equality
   of the two hook positions is also allowed.
 
-The stronger law for arbitrary middle diagrams remains unproved:
-`inflateCups d a b * inflateCups e c z =
-  inflateCups (d * cupDerivativeBridge b c * e) a z`.
-Only its `d=e=identity` case is proved here. Consequently the arbitrary
-nonempty-word factorization `eq:diagramfactor` is not yet proved, and this
-is not the full conclusion of `lem:derivative`. Distant-hook commutation,
-hook generation, and the iterated event correspondence also remain open.
-See `CUP_DERIVATIVE.md` for the exact APIs and boundary-case distinctions.
+These modules prove only the `d=e=identity` case of the law for arbitrary
+middle diagrams. The general law, the nonempty-word factorization
+`eq:diagramfactor`, distant-hook commutation, and hook generation are proved in
+the next section. The iterated event correspondence remains open. See
+`CUP_DERIVATIVE.md` for the exact APIs and boundary-case distinctions.
+
+## Inflation products, hook generation, and aperiodicity
+
+`Jones/InflationProduct`, `Flip`, `HookGeneration`, and `Aperiodic` complete
+`lem:derivative`, prove the hook relations of `sec:jones-background` and the
+hook-generation argument in the proof of `thm:jones`, and prove that every Jones
+monoid is aperiodic.
+
+- `inflateCups_mul_inflateCups`: coincident middle cups,
+  `inflateCups x a c * inflateCups y c z = inflateCups (x * y) a z`, for arbitrary
+  middle diagrams. The proof maps paths of the actual three-row stack in both
+  directions; the two middle cups form the one discarded internal loop.
+- `inflateCups_mul_inflateCups_bridge`: the general law
+  `inflateCups d a b * inflateCups e c z =
+  inflateCups (d * cupDerivativeBridge b c * e) a z`, from the coincident case and
+  the two-factor formula. `prod_oneCup_eq_inflateCups` with `bridgeWord`: the
+  nonempty-word factorization `eq:diagramfactor`.
+- `oneCup_eq_prod_up`, `oneCup_eq_prod_down`: `D_{a,b} = h_a h_{a+1} ⋯ h_b` and
+  the decreasing word. `hook_mul_hook_comm`: distant hooks commute.
+- `flip`: vertical reflection of a diagram, an involution exchanging the two rows
+  (`flip_paired_iff`). It gives an adjacent lower cup in every nonidentity diagram
+  (`exists_adjacent_lower_cup_of_ne_one`), so every nonidentity diagram is
+  `inflateCups y a b` (`exists_eq_inflateCups_of_ne_one`).
+- `closure_hooks`: the hooks generate `J_r`. Inflation at coincident positions is
+  multiplicative, the identity inflates to a hook, and a hook of the smaller strip
+  inflates to a product of two one-cup diagrams by the separated bridge formula;
+  this replaces the manuscript's embedding with two extra vertical strands.
+  `hookLetter` and `exists_hookWord`: one common padded length for hook–identity
+  words, as used for arbitrary input letters in `thm:jones`.
+- `eq_of_cups_subset`: a diagram is determined by its cups and its rank.
+  `eq_of_mul_eq_of_rank_le` then shows that every maximal subgroup is trivial, so
+  every Jones monoid is aperiodic (instance `Diagram.isAperiodicMonoid`).
+
+The reduction of `cor:aperiodic` to `thm:jones` on hook–identity letters and
+`thm:auinger`, through these results and the division closure, is in
+`Tropical/Block/RootJones.lean`; both inputs remain unproved there.
 
 ## Weighted continuation geometry
 
@@ -595,28 +630,38 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
 ## Still open
 
-1. Prove the general inflation multiplication law for arbitrary middle
-   diagrams and the resulting arbitrary nonempty-word factorization. Prove
-   distant-hook commutation and hook generation. Combined cup insertion/
-   contraction, exact outer rank preservation, both local bridge cases,
-   and the two-factor derivative formula are now proved.
-2. Instantiate the proved event hierarchy with actual Jones derivative
+1. Instantiate the proved event hierarchy with actual Jones derivative
    records and bridge tests, and prove the hierarchy's correspondence with
    actual rank-minimal intervals (`sec:geometry`). Endpoint order, locality with unchanged bridge tests,
    and multiplicity are proved for the generic constructed hierarchy.
-3. Instantiate the overlap geometry for those events, proving target-count
+2. Instantiate the overlap geometry for those events, proving target-count
    and outgoing-volume conservation and complete recursion descent.
-4. Construct the actual source sampler and its total validity witnesses;
+3. Construct the actual source sampler and its total validity witnesses;
    prove useful-mass and both all-input raw load bounds (`lem:sampler`).
-5. Construct the eligible-event dual, lower-link-pattern action, rank-layer
+4. Construct the eligible-event dual, lower-link-pattern action, rank-layer
    reconstruction, concrete quotient-product oracles and quotient ladder, and
    final native query theorem. Conditional minimal-interval search
    from a supplied quotient oracle is now proved in both directions, with
    exact-output duals and exact total product-label validity. The concrete
    Jones quotient/lift connection is proved, but its product family has not
    been constructed.
+5. Prove Auinger's generation theorem `thm:auinger`, whose proof rests on
+   Krohn–Rhodes theory. It is the named statement `AuingerGeneration` in
+   `Tropical/Block/RootJones.lean`. Together with the square-root family on the
+   hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
+   items 1–4) it gives the upper bound of `cor:aperiodic` and the block triangular
+   theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-16 for the inflation-product, hook-generation and
+aperiodicity modules: `lake build MonoidProduct MonoidProductChecks` and
+`python3 scripts/export-monoid.py --check-only` pass, and `Jones/InflationProduct`,
+`Flip`, `HookGeneration`, `Aperiodic` and `HookGenerationChecks` build without
+warnings. They add 37 exact axiom guards to `MonoidProductChecks.lean` (26 theorems
+of the four production modules and the 11 regression theorems), each depending on
+exactly `propext`, `Classical.choice` and `Quot.sound`. The earlier verification
+below is unchanged.
 
 Verified on 2026-11-08 with the repository's pinned Lean 4.35.0-rc2:
 
@@ -662,11 +707,13 @@ idempotence, parity-controlled empty ideals, canonical quotient-zero laws,
 and the width-zero trivial quotient. The last/validity regressions cover
 last overlapping intervals, false and malformed labels, exact endpoint
 reads, generic Rees lift semantics, and the depth-one error bound. Hook
-generation, aperiodicity, and a Jones quantum query bound remain unproved.
+generation and aperiodicity are proved (see above); a Jones quantum query bound
+remains unproved.
 The exact-validity regressions check concrete quotient lifts, actual rank
 minimality, zero-span duals, and conditional original-diagram label duals.
 The derivative regressions cover insertion/removal on the empty strip,
 asymmetric cups, coincident and both adjacent/separated bridge orientations,
 nonzero shifted indices, rank preservation/loss, and neighboring-hook
 absorption. General inflation multiplication and arbitrary-word
-factorization are not claimed.
+factorization are proved in `Jones/InflationProduct`; their regressions are in
+`Jones/HookGenerationChecks.lean`.

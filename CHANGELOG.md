@@ -241,6 +241,20 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Completed the Jones algebra: the general multiplication law for inflated
+  diagrams and the nonempty one-cup word factorization (`Jones/InflationProduct.lean`),
+  the vertical reflection and adjacent lower cups (`Flip.lean`), the one-cup hook
+  words, distant hook commutation and hook generation of every Jones monoid with
+  fixed-length hook–identity words (`HookGeneration.lean`, `Aperiodic.lean`), and
+  aperiodicity of every Jones monoid. Reduced the general diagonal family to two
+  named, unformalized inputs (`Tropical/Block/RootWords.lean`, `RootJones.lean`): the
+  hook–identity square-root bound for Jones monoids (`JonesSqrtBound`) and
+  Auinger's generation theorem (`AuingerGeneration`). Proved fixed-length word
+  extension of square-root families, the arbitrary-letter step of the Jones
+  theorem, the easy inclusion of Auinger's theorem, the unconditional families of
+  `J_0`, `J_1`, `J_2`, and the block theorem for every configuration conditional on
+  the two inputs (`productSqrtBound_of_auinger_jones`).
+
 - Proved that the diagonal square-root family is closed under division and
   finite direct products (`jg:division-closure`, `Tropical/Block/RootClosure.lean`)
   with explicit coefficients, and derived it for finite commutative aperiodic

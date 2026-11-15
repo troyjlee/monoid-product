@@ -61,9 +61,9 @@ by the user.
 
 The monoid structure alone does not prove the later rank and cup theorems.
 Subsequent modules now prove rank inequalities, parity, combined outer cup
-insertion/contraction, and both local derivative branches. General inflation
-multiplication, arbitrary-word factorization, hook generation, aperiodicity,
-and the event-hierarchy connection remain open. No Jones quantum query bound
+insertion/contraction, both local derivative branches, general inflation
+multiplication, arbitrary-word factorization, hook generation, and
+aperiodicity. The event-hierarchy connection remains open. No Jones quantum query bound
 is claimed by this milestone. See `FORMALIZATION_STATUS.md` for current scope.
 
 ## Verification
