@@ -139,8 +139,8 @@ monoid and specialised to `D = ∏ r, D_r`.
   of cost `A √n`. Window, promise and block-diagonal forms
   (`DiagonalRootFamily.window`, `promise`, `diagonal_window`, `diagonal_full`)
   restrict the family and pull it back along coordinate embeddings, so they
-  introduce no new product oracle. Nothing proves an instance for a nontrivial
-  monoid.
+  introduce no new product oracle. Instances for particular monoids are proved
+  later (see "Proved: division closure and diagonal root families").
 - **Hidden atoms** (namespace `MonoidProduct.HiddenAtoms`). A `Partition`
   fixes a public host `[lo, hi)` of integer ticks; each input determines its
   boundaries, hence consecutive half-open atoms, and their payloads.
@@ -485,11 +485,13 @@ the input (`IsLastHull`), found by the paid `lastHull` on the whole tree
 `MonoidProduct.BlockTriangular.Hulls`. A word of block letters is read through a
 letter map from the physical records on a finite promise; `wprod` is the weighted
 product of a position interval (identity padding past the word, free) and `dprod`
-its diagonal tuple. Everything is conditional on two hypotheses, neither of which
-is proved for a nontrivial monoid: `DiagonalRootFamily cfg.Diag A`, and
-`AboveFamily cfg a C`, the weighted products of every `J`-class strictly above
-the class of `a` with one coefficient (`ClassFamily cfg b C`: profile `C √n` on
-every promise where the whole word's diagonal tuple lies in the class of `b`).
+its diagonal tuple. Everything is conditional on two hypotheses:
+`DiagonalRootFamily cfg.Diag A`, and `AboveFamily cfg a C`, the weighted products
+of every `J`-class strictly above the class of `a` with one coefficient
+(`ClassFamily cfg b C`: profile `C √n` on every promise where the whole word's
+diagonal tuple lies in the class of `b`). The class induction of the block
+theorem below derives `AboveFamily` from the diagonal family, and the diagonal
+family is proved for the monoids listed under the division closure.
 
 - **Checked higher-class calls.** `checkedProd` computes the diagonal tuple of an
   interval first and calls the promised routine of that tuple's class only on its

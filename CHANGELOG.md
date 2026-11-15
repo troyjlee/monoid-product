@@ -383,8 +383,9 @@ Earlier entries below describe intermediate milestones before this closure.
   ownership, whole-atom restriction, window clipping, identity padding,
   lattice refinement and the right-closed conversion.
   `Tropical/HiddenAtoms/UnitAtoms.lean` proves that ordinary unit atoms
-  satisfy the strong interface. No instance of the diagonal family for a
-  nontrivial monoid is provided.
+  satisfy the strong interface. This change provides no instance of the
+  diagonal family for a nontrivial monoid; the division-closure entry above
+  adds them.
 
 - Formalized the finite local stream reduction `alg:stream-reduction` of the
   block triangular manuscript as an exact identity on a visible word of

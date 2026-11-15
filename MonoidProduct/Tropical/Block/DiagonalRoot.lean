@@ -9,14 +9,18 @@ set_option linter.style.header false
 The block theorem of `square-root-products-and-optimization.tex` uses canonical
 diagonal products with clean coefficient `A_D`: an interval of length `L` has
 diagonal-product cost at most `A_D √L` (Section `alg:section`, where it is
-supplied by `jt:aperiodic`).  Here it is an explicit hypothesis, not a theorem.
+supplied by `jt:aperiodic`).  In this file it is an explicit hypothesis.
 
 * `DiagonalRootFamily M A`: for every finite physical record alphabet `S`,
   every letter map `δ : S → M` and every length `n`, the ordered product
   `δ(x₀) ⋯ δ(x_{n-1})` has a clean factorization on the physical word with
-  cost at most `A √n`.  One coefficient serves every alphabet.  Nothing in the
-  library proves an instance for a nontrivial monoid; it is the prerequisite
-  that the block theorem is to be conditioned on.
+  cost at most `A √n`.  One coefficient serves every alphabet.  It is the only
+  hypothesis of the block theorem (`productSqrtBound_of_diagonalRoot`).
+  `RootInstances.lean` proves instances for finite commutative aperiodic
+  monoids, Rees matrix monoids over the trivial group, `UT_k(𝔹)` and the
+  partial-translation monoids `Mₖ`; `RootClosure.lean` transfers them to
+  divisors and finite direct products.  The general finite aperiodic case
+  (`jt:aperiodic`) is not proved.
 
 The derived forms below call nothing but the family itself.  The family at the
 window's length is restricted to the promise and pulled back along the
