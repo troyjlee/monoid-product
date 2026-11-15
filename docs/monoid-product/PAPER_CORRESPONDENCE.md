@@ -1526,3 +1526,24 @@ of every Jones monoid, the quantum part of `jt:jones`) and `AuingerGeneration`
 Regressions: `Tropical/Block/RootJonesChecks.lean` (`J_0`, `J_1`, `J_2`; the
 hook–identity family of `J_2`; a product of Jones monoids of widths `3` and `5` is
 aperiodic; words of length zero).
+
+## Block upper triangular max-plus products: Krohn–Rhodes and Auinger's theorem
+
+Source: `square-root-products-and-optimization.tex`, `jg:auinger` (cited there from
+Auinger, whose proof combines the Krohn–Rhodes theorem with a Jones-specific
+construction). Names in `MonoidProduct.KrohnRhodes` and `MonoidProduct.BlockTriangular`.
+The Jones-specific step is not formalized and appears as the named proposition
+`ResetCascadeJones`.
+
+| Component | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Division of transformation monoids | `Covers`, `Covers.refl`, `Covers.mono`, `Covers.trans`, `Covers.closure`, `Covers.divides` | Explicit invariant code set and decoding; covering generators suffices; a cover gives `Divides` of the monoids. |
+| Iterated wreath products of the reset monoid `U₂` | `IsCascadeMap`, `cascade`, `resetCascade`, `finite_cascade`, `isAperiodicMonoid_cascade`, `CascadeCovered`, `cascadeCovered_iff`, `CascadeCovered.of_covers`, `wreath`, `CascadeCovered.wreath` | Each bit kept or reset according to the old bits below it. |
+| Decomposition of a finite aperiodic semigroup | `exists_decomposition` | Right simple, monogenic, or a proper right ideal union a proper subsemigroup. |
+| Krohn–Rhodes theorem, aperiodic case | `actionMonoid`, `rightZero_of_rightSimple`, `cascadeCovered_rightZero`, `cascadeCovered_monogenic`, `covers_wreath`, `cascadeCovered_actionMonoid`, `krohnRhodes_aperiodic` | Every finite aperiodic monoid divides some `resetCascade n`. |
+| `jg:auinger` | `ResetCascadeJones`, `auingerGeneration_iff_resetCascadeJones`, `resetCascade_one_cases`, `divides_resetCascade_one_jones`, `productSqrtBound_of_resetCascadeJones` | `AuingerGeneration ↔ ResetCascadeJones`; the one-bit cascade divides `J_3`. `ResetCascadeJones` is a statement, not a theorem. |
+
+Regressions: `KrohnRhodes/Checks.lean` (the empty cascade, a cascade's explicit
+stabilisation exponent, a two-element right-zero semigroup, `UT_3(𝔹)`) and
+`Tropical/Block/RootAuingerChecks.lean` (the one-bit cascade has three elements; `J_4`
+divides a cascade).

@@ -241,6 +241,15 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Formalized the Krohn–Rhodes theorem for finite aperiodic monoids
+  (`KrohnRhodes/`): covers of transformation monoids, cascades of two-state resets
+  and their closure under wreath products, the decomposition of a finite aperiodic
+  semigroup, and `krohnRhodes_aperiodic` (every finite aperiodic monoid divides a
+  cascade of resets). Reduced Auinger's generation theorem to the named statement
+  that every cascade of resets divides a finite product of Jones monoids
+  (`auingerGeneration_iff_resetCascadeJones`, `Tropical/Block/RootAuinger.lean`),
+  proved for one bit.
+
 - Completed the Jones algebra: the general multiplication law for inflated
   diagrams and the nonempty one-cup word factorization (`Jones/InflationProduct.lean`),
   the vertical reflection and adjacent lower cups (`Flip.lean`), the one-cup hook

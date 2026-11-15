@@ -366,6 +366,12 @@ import MonoidProduct.Jones.StackAssociativity
 import MonoidProduct.Jones.StackMatching
 import MonoidProduct.Jones.StackPlanarity
 import MonoidProduct.Jones.Stacking
+import MonoidProduct.KrohnRhodes.Base
+import MonoidProduct.KrohnRhodes.Cascade
+import MonoidProduct.KrohnRhodes.Cover
+import MonoidProduct.KrohnRhodes.Decomposition
+import MonoidProduct.KrohnRhodes.Main
+import MonoidProduct.KrohnRhodes.Wreath
 import MonoidProduct.Layer.Lower
 import MonoidProduct.Matroid
 import MonoidProduct.Matroid.Certificates
@@ -619,6 +625,7 @@ import MonoidProduct.Tropical.Block.RootInstances
 import MonoidProduct.Tropical.Block.RootBlocks
 import MonoidProduct.Tropical.Block.RootWords
 import MonoidProduct.Tropical.Block.RootJones
+import MonoidProduct.Tropical.Block.RootAuinger
 import MonoidProduct.Tropical.ProfileCompose
 import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator

@@ -645,9 +645,12 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    exact-output duals and exact total product-label validity. The concrete
    Jones quotient/lift connection is proved, but its product family has not
    been constructed.
-5. Prove Auinger's generation theorem `thm:auinger`, whose proof rests on
-   Krohn–Rhodes theory. It is the named statement `AuingerGeneration` in
-   `Tropical/Block/RootJones.lean`. Together with the square-root family on the
+5. Prove Auinger's generation theorem `thm:auinger`. It is the named statement
+   `AuingerGeneration` in `Tropical/Block/RootJones.lean`. The Krohn–Rhodes theorem
+   for finite aperiodic monoids is formalized (`KrohnRhodes/Main.lean`), so it is
+   equivalent to `ResetCascadeJones`: every cascade of two-state resets
+   `resetCascade n` divides a finite direct product of Jones monoids
+   (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). Together with the square-root family on the
    hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
    items 1–4) it gives the upper bound of `cor:aperiodic` and the block triangular
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).

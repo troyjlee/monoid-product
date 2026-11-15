@@ -22,7 +22,9 @@ monoid the family is proved only conditionally, on two named statements that are
 not formalized: the square-root bound for Jones monoids on the hook–identity
 alphabet (`JonesSqrtBound`) and Auinger's generation theorem
 (`AuingerGeneration`). Under both, `productSqrtBound_of_auinger_jones` gives the
-theorem for every configuration. The
+theorem for every configuration. Through a formalized Krohn–Rhodes theorem for finite
+aperiodic monoids, Auinger's theorem is equivalent to `ResetCascadeJones`: every
+cascade of two-state resets divides a finite direct product of Jones monoids. The
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
@@ -774,6 +776,45 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   unformalized inputs are named propositions in the statements, not fields of a
   structure.
 
+## Proved: the aperiodic Krohn–Rhodes theorem and the reset-cascade form of Auinger's theorem
+
+`MonoidProduct/KrohnRhodes/` (namespace `MonoidProduct.KrohnRhodes`) and
+`MonoidProduct/Tropical/Block/RootAuinger.lean`.
+
+- **Covers.** Transformation monoids are submonoids of `Function.End X`. `Covers T S`:
+  an invariant code set and a decoding onto `X` under which every transformation in
+  `S` is simulated by one in `T`. Covers are reflexive and transitive, covering
+  generators covers the generated monoid, and a cover is a division of the monoids
+  (`Covers.divides`).
+- **Cascades of resets.** `cascade ι`: transformations of bit vectors in which each
+  bit is kept or reset, the choice depending only on the old bits below it (the
+  iterated wreath product of the two-state reset monoid); `resetCascade n` on `n`
+  bits. Cascades are finite and aperiodic and absorb wreath products
+  (`CascadeCovered.wreath`).
+- **Decomposition.** A finite aperiodic semigroup is right simple, monogenic, or the
+  union of a proper right ideal and a proper subsemigroup (`exists_decomposition`,
+  via a `J`-maximal element, its `R`-class and stability).
+- **The Krohn–Rhodes theorem for finite aperiodic monoids.** The action monoid of a
+  semigroup on `S¹` (left multiplications and constants) is covered by a cascade: the
+  base cases are right-zero semigroups and monogenic semigroups, and `V ∪ T` is
+  covered by the wreath product of the action monoids of `V` and `T`
+  (`covers_wreath`, `cascadeCovered_actionMonoid`). Hence every finite aperiodic
+  monoid divides some `resetCascade n` (`krohnRhodes_aperiodic`).
+- **Auinger's theorem.** `ResetCascadeJones` (a statement): every `resetCascade n`
+  divides a finite direct product of Jones monoids.
+  `auingerGeneration_iff_resetCascadeJones : AuingerGeneration ↔ ResetCascadeJones`.
+  The case `n = 1` is proved (`divides_resetCascade_one_jones`: the three resets of one
+  bit are the identity, `h_0` and `D_{1,0}` in `J_3`).
+  `productSqrtBound_of_resetCascadeJones`: `ResetCascadeJones` and `JonesSqrtBound`
+  give the block theorem for every configuration.
+
+  The regressions are in `KrohnRhodes/Checks.lean` and
+  `Tropical/Block/RootAuingerChecks.lean` (among them, `J_4` divides a cascade).
+- **Departures.** The manuscript cites Auinger's theorem; Auinger proves it with the
+  Krohn–Rhodes theorem and a construction specific to the Jones monoids. Only the
+  Krohn–Rhodes part is formalized. Transformation semigroups act on the left, and the
+  decomposition uses right ideals accordingly.
+
 ## Remaining obligations
 
 1. The diagonal prerequisite for a general finite aperiodic diagonal monoid, an
@@ -782,8 +823,10 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
    - `JonesSqrtBound`: a square-root family on the hook–identity alphabet of every
      Jones monoid, the quantum part of `jt:jones` (the event hierarchy, the sampler
      and the quotient ladder; see "Still open" in `docs/jones/FORMALIZATION_STATUS.md`);
-   - `AuingerGeneration`: Auinger's theorem (`jg:auinger`), whose proof rests on
-     Krohn–Rhodes theory.
+   - `AuingerGeneration`: Auinger's theorem (`jg:auinger`). With the formalized
+     Krohn–Rhodes theorem it is equivalent to `ResetCascadeJones`: every cascade of
+     two-state resets divides a finite direct product of Jones monoids (proved for one
+     bit).
 
    Until both are proved, the unconditional general endpoints of the plan remain
    open.

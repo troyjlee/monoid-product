@@ -15,6 +15,7 @@ import MonoidProduct.Jones.StackMatchingChecks
 import MonoidProduct.Jones.StackPlanarityChecks
 import MonoidProduct.Jones.StackAssociativityChecks
 import MonoidProduct.Jones.HookGenerationChecks
+import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
 import MonoidProduct.Tropical.Block.StreamChecks
@@ -32,6 +33,7 @@ import MonoidProduct.Tropical.Block.Hulls.AccessChecks
 import MonoidProduct.Tropical.Block.TheoremChecks
 import MonoidProduct.Tropical.Block.RootClosureChecks
 import MonoidProduct.Tropical.Block.RootJonesChecks
+import MonoidProduct.Tropical.Block.RootAuingerChecks
 import MonoidProduct.Tropical.BlockCrossChecks
 import MonoidProduct.Tropical.CappedProductChecks
 import MonoidProduct.Tropical.ContextualDeletionChecks
@@ -14088,6 +14090,128 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.BlockTriangular.RootJonesChecks.diagonalRootFamily_unit_words' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.RootJonesChecks.diagonalRootFamily_unit_words
+
+/-! ## The Krohn–Rhodes theorem for finite aperiodic monoids and the reset-cascade form of Auinger's theorem -/
+
+/-- info: 'MonoidProduct.KrohnRhodes.Covers.refl' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Covers.refl
+
+/-- info: 'MonoidProduct.KrohnRhodes.Covers.mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Covers.mono
+
+/-- info: 'MonoidProduct.KrohnRhodes.Covers.trans' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Covers.trans
+
+/-- info: 'MonoidProduct.KrohnRhodes.Covers.closure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Covers.closure
+
+/-- info: 'MonoidProduct.KrohnRhodes.Covers.divides' depends on axioms: [Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Covers.divides
+
+/-- info: 'MonoidProduct.KrohnRhodes.mem_cascade' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.mem_cascade
+
+/-- info: 'MonoidProduct.KrohnRhodes.finite_cascade' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.finite_cascade
+
+/-- info: 'MonoidProduct.KrohnRhodes.isAperiodicMonoid_cascade' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.isAperiodicMonoid_cascade
+
+/-- info: 'MonoidProduct.KrohnRhodes.cascadeCovered_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.cascadeCovered_iff
+
+/-- info: 'MonoidProduct.KrohnRhodes.CascadeCovered.of_covers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.CascadeCovered.of_covers
+
+/-- info: 'MonoidProduct.KrohnRhodes.CascadeCovered.wreath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.CascadeCovered.wreath
+
+/-- info: 'MonoidProduct.KrohnRhodes.exists_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.exists_decomposition
+
+/-- info: 'MonoidProduct.KrohnRhodes.leftMul_mem_actionMonoid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.leftMul_mem_actionMonoid
+
+/-- info: 'MonoidProduct.KrohnRhodes.const_mem_actionMonoid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.const_mem_actionMonoid
+
+/-- info: 'MonoidProduct.KrohnRhodes.rightZero_of_rightSimple' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.rightZero_of_rightSimple
+
+/-- info: 'MonoidProduct.KrohnRhodes.cascadeCovered_rightZero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.cascadeCovered_rightZero
+
+/-- info: 'MonoidProduct.KrohnRhodes.cascadeCovered_monogenic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.cascadeCovered_monogenic
+
+/-- info: 'MonoidProduct.KrohnRhodes.covers_wreath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.covers_wreath
+
+/-- info: 'MonoidProduct.KrohnRhodes.cascadeCovered_actionMonoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.cascadeCovered_actionMonoid
+
+/-- info: 'MonoidProduct.KrohnRhodes.krohnRhodes_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.krohnRhodes_aperiodic
+
+/-- info: 'MonoidProduct.KrohnRhodes.Checks.resetCascade_zero_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Checks.resetCascade_zero_subsingleton
+
+/-- info: 'MonoidProduct.KrohnRhodes.Checks.cascade_pow_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Checks.cascade_pow_stable
+
+/-- info: 'MonoidProduct.KrohnRhodes.Checks.cascadeCovered_rz2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Checks.cascadeCovered_rz2
+
+/-- info: 'MonoidProduct.KrohnRhodes.Checks.krohnRhodes_utri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Checks.krohnRhodes_utri
+
+/-- info: 'MonoidProduct.BlockTriangular.auingerGeneration_iff_resetCascadeJones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.auingerGeneration_iff_resetCascadeJones
+
+/-- info: 'MonoidProduct.BlockTriangular.resetCascade_one_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.resetCascade_one_cases
+
+/-- info: 'MonoidProduct.BlockTriangular.divides_resetCascade_one_jones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.divides_resetCascade_one_jones
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_resetCascadeJones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_resetCascadeJones
+
+/-- info: 'MonoidProduct.BlockTriangular.RootAuingerChecks.card_resetCascade_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootAuingerChecks.card_resetCascade_one
+
+/-- info: 'MonoidProduct.BlockTriangular.RootAuingerChecks.jones_four_divides_cascade' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.RootAuingerChecks.jones_four_divides_cascade
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 
