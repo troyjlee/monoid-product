@@ -241,6 +241,13 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Proved the Jones event lemma `lem:events` (`Jones/EventWord.lean`, `Events.lean`,
+  `EventsHook.lean`): the cup derivative of placed one-cup words preserves interval
+  ranks, and the level-`t` events are exactly the inclusion-minimal intervals of rank
+  at most `r - 2(t + 1)`, each of exactly that rank. For hook–identity words the events
+  are the generic consecutive-pair hierarchy with the rank bridge, so the coverage
+  bound and restriction locality hold for them.
+
 - Formalized the Krohn–Rhodes theorem for finite aperiodic monoids
   (`KrohnRhodes/`): covers of transformation monoids, cascades of two-state resets
   and their closure under wreath products, the decomposition of a finite aperiodic

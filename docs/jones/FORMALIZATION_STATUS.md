@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Thirty-nine foundation modules are proved and exported, including the actual
+Forty-two foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -319,6 +319,33 @@ The reduction of `cor:aperiodic` to `thm:jones` on hook–identity letters and
 `thm:auinger`, through these results and the division closure, is in
 `Tropical/Block/RootJones.lean`; both inputs remain unproved there.
 
+## The event lemma
+
+`Jones/EventWord`, `Events`, and `EventsHook` prove `lem:events`.
+
+- `Item k` places a letter of `J_{k+2}` (the identity or `D_{a,b}`) on a closed
+  physical hull; ordered lists have strictly increasing starts and ends.
+  `wordProd L J` multiplies the letters inside a closed interval.
+- `deriv` is the cup derivative: consecutive non-identity letters are replaced
+  by their bridge, a letter of `J_k` on the pair hull. `rank_wordProd_deriv`:
+  whenever `J` contains a non-identity letter, the derivative product over `J`
+  has the same rank (`eq:diagramfactor`).
+- `eventLevel k L t`: level `0` is the non-identity hulls, level `t + 1` is
+  level `t` of the derivative. `rank_wordProd_add_le_iff`: the product over `J`
+  has rank at most `p_t = r - 2(t + 1)` exactly when `J` contains a level-`t`
+  hull. `mem_eventLevel_iff_minimal`: the level-`t` hulls are exactly the
+  inclusion-minimal intervals of rank at most `p_t`;
+  `rank_wordProd_of_mem_eventLevel`: each has rank exactly `p_t`;
+  `eventLevel_succ_eq_next`: level `t + 1` is the consecutive-pair family of
+  level `t` selected by the rank bridge.
+- For hook–identity words, `jonesEvents_eq_level` identifies the events with the
+  generic `EventHierarchy.level` under the rank bridge, so strict order, the
+  coverage bound `t + 1` (`jonesEvents_coverage_le`), and restriction locality
+  (`jonesEvents_restrict`) apply to the actual Jones events.
+
+The records are the derivative letters themselves; their physical recovery
+(`lem:records`) and every quantum cost remain open.
+
 ## Weighted continuation geometry
 
 `MonoidProduct/Jones/Overlap.lean` formalizes part of `lem:overlap` in
@@ -630,10 +657,10 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
 ## Still open
 
-1. Instantiate the proved event hierarchy with actual Jones derivative
-   records and bridge tests, and prove the hierarchy's correspondence with
-   actual rank-minimal intervals (`sec:geometry`). Endpoint order, locality with unchanged bridge tests,
-   and multiplicity are proved for the generic constructed hierarchy.
+1. Recover derivative records physically (`lem:records`). The identification of
+   the event hierarchy with the rank-minimal intervals (`lem:events`) is now
+   proved, with the records carried by the cup derivative (see "The event
+   lemma" above).
 2. Instantiate the overlap geometry for those events, proving target-count
    and outgoing-volume conservation and complete recursion descent.
 3. Construct the actual source sampler and its total validity witnesses;

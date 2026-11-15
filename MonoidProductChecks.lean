@@ -15,6 +15,7 @@ import MonoidProduct.Jones.StackMatchingChecks
 import MonoidProduct.Jones.StackPlanarityChecks
 import MonoidProduct.Jones.StackAssociativityChecks
 import MonoidProduct.Jones.HookGenerationChecks
+import MonoidProduct.Jones.EventsChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
@@ -14212,6 +14213,104 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.BlockTriangular.RootAuingerChecks.jones_four_divides_cascade' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.RootAuingerChecks.jones_four_divides_cascade
+
+/-! ## The Jones event lemma -/
+
+/-- info: 'MonoidProduct.Jones.ItemsOrdered.deriv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ItemsOrdered.deriv
+
+/-- info: 'MonoidProduct.Jones.wordProd_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.wordProd_eq_one_iff
+
+/-- info: 'MonoidProduct.Jones.rank_wordProd_deriv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.rank_wordProd_deriv
+
+/-- info: 'MonoidProduct.Jones.exists_consecutive_of_mem_deriv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.exists_consecutive_of_mem_deriv
+
+/-- info: 'MonoidProduct.Jones.rank_wordProd_add_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.rank_wordProd_add_le_iff
+
+/-- info: 'MonoidProduct.Jones.eventLevel_strictlyOrdered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.eventLevel_strictlyOrdered
+
+/-- info: 'MonoidProduct.Jones.eventLevel_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.eventLevel_valid
+
+/-- info: 'MonoidProduct.Jones.mem_eventLevel_iff_minimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.mem_eventLevel_iff_minimal
+
+/-- info: 'MonoidProduct.Jones.rank_wordProd_of_mem_eventLevel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.rank_wordProd_of_mem_eventLevel
+
+/-- info: 'MonoidProduct.Jones.eventLevel_succ_eq_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.eventLevel_succ_eq_next
+
+/-- info: 'MonoidProduct.Jones.itemsOrdered_hookItems' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.itemsOrdered_hookItems
+
+/-- info: 'MonoidProduct.Jones.wordProd_hookItems' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.wordProd_hookItems
+
+/-- info: 'MonoidProduct.Jones.jonesEvents_eq_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesEvents_eq_level
+
+/-- info: 'MonoidProduct.Jones.mem_jonesEvents_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.mem_jonesEvents_iff
+
+/-- info: 'MonoidProduct.Jones.rank_hookProd_of_mem_jonesEvents' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.rank_hookProd_of_mem_jonesEvents
+
+/-- info: 'MonoidProduct.Jones.jonesEvents_strictlyOrdered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesEvents_strictlyOrdered
+
+/-- info: 'MonoidProduct.Jones.jonesEvents_coverage_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesEvents_coverage_le
+
+/-- info: 'MonoidProduct.Jones.jonesEvents_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.jonesEvents_restrict
+
+/-- info: 'MonoidProduct.Jones.EventsChecks.events_distant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EventsChecks.events_distant
+
+/-- info: 'MonoidProduct.Jones.EventsChecks.events_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EventsChecks.events_adjacent
+
+/-- info: 'MonoidProduct.Jones.EventsChecks.events_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EventsChecks.events_gap_zero
+
+/-- info: 'MonoidProduct.Jones.EventsChecks.events_gap_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EventsChecks.events_gap_one
+
+/-- info: 'MonoidProduct.Jones.EventsChecks.events_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EventsChecks.events_three
+
+/-- info: 'MonoidProduct.Jones.EventsChecks.rank_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EventsChecks.rank_three
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

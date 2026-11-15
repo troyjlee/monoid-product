@@ -342,6 +342,9 @@ import MonoidProduct.Jones.CupInsertion
 import MonoidProduct.Jones.CupRemoval
 import MonoidProduct.Jones.Diagram
 import MonoidProduct.Jones.EventHierarchy
+import MonoidProduct.Jones.EventWord
+import MonoidProduct.Jones.Events
+import MonoidProduct.Jones.EventsHook
 import MonoidProduct.Jones.Flip
 import MonoidProduct.Jones.HookGeneration
 import MonoidProduct.Jones.InflationProduct

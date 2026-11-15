@@ -53,8 +53,12 @@ algorithm, or claim a quantum cost for enumerating it.
 
 ## Remaining Jones-specific obligations
 
-The structural family still needs to be identified with the actual Jones
-record hierarchy. The bridge predicate must come from the cup-derivative
+The identification with the actual Jones events is now proved in
+`Jones/EventsHook.lean` (`jonesEvents_eq_level`): with the rank bridge "the pair
+hull has rank at most `p_{t+1}`", this hierarchy is exactly the family of
+rank-minimal intervals of `lem:events`. The text below records the obligations as
+they stood for this module alone. The structural family still needed to be
+identified with the actual Jones record hierarchy. The bridge predicate must come from the cup-derivative
 records, and those records must be proved compatible with interval
 restriction. Rank thresholds, endpoint minimality, and exact rank of these
 hulls require the Jones multiplication and derivative algebra.

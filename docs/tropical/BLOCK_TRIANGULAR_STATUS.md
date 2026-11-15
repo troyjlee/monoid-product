@@ -821,8 +821,10 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
    instance of `DiagonalRootFamily`. Every step from the manuscript's two inputs is
    proved (`productSqrtBound_of_auinger_jones`); the inputs themselves are not:
    - `JonesSqrtBound`: a square-root family on the hook–identity alphabet of every
-     Jones monoid, the quantum part of `jt:jones` (the event hierarchy, the sampler
-     and the quotient ladder; see "Still open" in `docs/jones/FORMALIZATION_STATUS.md`);
+     Jones monoid, the quantum part of `jt:jones` (the sampler, the eligible-event
+     duals and the quotient ladder; see "Still open" in
+     `docs/jones/FORMALIZATION_STATUS.md`). Its algebraic event lemma (`lem:events`,
+     `jg:events`) is proved in `Jones/Events.lean`;
    - `AuingerGeneration`: Auinger's theorem (`jg:auinger`). With the formalized
      Krohn–Rhodes theorem it is equivalent to `ResetCascadeJones`: every cascade of
      two-state resets divides a finite direct product of Jones monoids (proved for one

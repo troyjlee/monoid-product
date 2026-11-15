@@ -1021,6 +1021,21 @@ the narrowest distant hooks, `J_0`, `J_1`, `J_2`, an idempotent hook product).
 The iterated event correspondence and the final Jones query theorem remain
 separate obligations.
 
+## Jones event lemma
+
+`Jones/EventWord`, `Events`, `EventsHook` prove `lem:events` (`jg:events`,
+`jg:rank-event` in the block manuscript). Names in `MonoidProduct.Jones`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Placed one-cup words and the cup derivative | `Item`, `ItemsOrdered`, `wordProd`, `actives`, `bridgeLetter`, `deriv`, `activeHulls`, `ItemsOrdered.deriv`, `wordProd_eq_one_iff`, `rank_wordProd_deriv`, `exists_consecutive_of_mem_deriv` | Letters of `J_{k+2}` on closed hulls with strictly increasing starts and ends; the derivative's product over an interval containing a non-identity letter has the same rank. |
+| `lem:events` | `eventLevel`, `RankAtMost`, `IsMinimalInterval`, `rank_wordProd_add_le_iff`, `eventLevel_strictlyOrdered`, `eventLevel_valid`, `mem_eventLevel_iff_minimal`, `rank_wordProd_of_mem_eventLevel`, `eventLevel_succ_eq_next` | Level-`t` hulls are exactly the inclusion-minimal intervals of rank at most `p_t`, each of rank exactly `p_t`; level `t + 1` is the rank-bridged consecutive-pair family of level `t`. |
+| Hook–identity words | `hookItems`, `hookProd`, `activePositions`, `jonesEvents`, `rankBridge`, `itemsOrdered_hookItems`, `wordProd_hookItems`, `jonesEvents_eq_level`, `mem_jonesEvents_iff`, `rank_hookProd_of_mem_jonesEvents`, `jonesEvents_strictlyOrdered`, `jonesEvents_coverage_le`, `jonesEvents_restrict` | The events equal the generic `EventHierarchy.level` with the rank bridge; at most `t + 1` cover a coordinate; restriction locality. |
+
+Regressions: `Jones/EventsChecks.lean` (distant and adjacent hooks, an identity
+gap, three distant hooks on six strands with a level-two event of rank zero).
+
+
 
 ## Exponential-width tropical products: complete qualitative upper bound
 
