@@ -1018,10 +1018,8 @@ quantum query bound is claimed.
 Regressions: `Jones/HookGenerationChecks.lean` (identity and nonidentity middle
 factors, a separated bridge, a three-letter one-cup word, both one-cup formulas,
 the narrowest distant hooks, `J_0`, `J_1`, `J_2`, an idempotent hook product).
-The current proof handles `d=e=identity`, not arbitrary middle diagrams.
-Without the general law, the arbitrary-word factorization is not claimed.
-Distant-hook commutation, hook generation, the iterated event correspondence,
-and the final Jones query theorem remain separate obligations.
+The iterated event correspondence and the final Jones query theorem remain
+separate obligations.
 
 
 ## Exponential-width tropical products: complete qualitative upper bound
