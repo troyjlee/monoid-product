@@ -19,8 +19,10 @@ import MonoidProduct.KrohnRhodes.Decomposition
   covers `actionMonoid S`, by strong induction on `|S|` using `exists_decomposition` and the base
   cases.
 * `krohnRhodes_aperiodic`: **every finite aperiodic monoid divides a cascade of two-state
-  resets**, `Divides M (resetCascade n)` for some `n`.  The monoid `M` acts faithfully on
-  `M¹ = WithOne M` by left multiplication.
+  resets**, `Divides M (resetCascade n)` for some `n`.  Left multiplication by elements of `M`
+  on `M¹ = WithOne M` is a faithful semigroup representation, not a monoid action (`leftMul 1`
+  moves the adjoined identity); the maps `x ↦ a * x` with `a ∈ M¹` form a submonoid of
+  `actionMonoid M` that maps onto `M`, which gives the division.
 -/
 
 namespace MonoidProduct.KrohnRhodes
