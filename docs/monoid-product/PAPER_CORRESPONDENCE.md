@@ -1053,6 +1053,24 @@ Regressions: `Jones/RecordsChecks.lean` (level-zero records, adjacent cups, reco
 depending on the order of two commuting hooks, a level-two record;
 `product_does_not_determine_record`).
 
+## Outgoing volumes and the Jones continuation
+
+`Jones/Volumes`, `SplitCounts`, `Continuation` prove `lem:volumes` and the remaining
+parts of `lem:overlap` of `jones.tex` for the actual events of a hook–identity word.
+Namespaces `MonoidProduct.Jones.Volumes`, `.SplitCounts`, `.Continuation`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Outgoing spans `d_J(e)`, `V_q`, `U_t` | `window`, `Within`, `outEnd`, `outSpan`, `levelVolume`, `volume`, `addressVolume`, `outEnd_of_consecutive`, `outEnd_of_last`, `start_lt_outEnd` | The span runs to the successor's end, or to `B` for the last member; spans of starts before `B` are positive. |
+| `lem:volumes` | `sum_length_eq`, `sum_outSpan_le`, `levelVolume_le`, `volume_le`, `outSpan_window_le`, `volume_eq_sum_address`, `addressVolume_window_le`, `volume_children_le`, `volume_two_children_le`, `volume_mono`, `volume_average` | `2 U_t ≤ t(t+1)(B-A)`; restriction never increases a span; subadditivity over children with pairwise disjoint eligibility, with physical overlap allowed; exact `1/D` thinning average under the fresh public mask. |
+| Target and END counts of `lem:overlap` | `leftSources_eq_window`, `rightSources_eq_window`, `split_targets_left`, `split_targets_right`, `split_target_count`, `end_sources_eq`, `end_source_count`, `end_targets_eq` | For any bridge-selected targets: `r_L + r_R = r` at a nontarget split, even when the successor is ineligible; END keeps all targets and all sources but the pivot. |
+| Jones events of an interval | `intervalEvents`, `intervalEvents_eq_level`, `intervalEvents_succ`, `intervalEvents_strictlyOrdered`, `intervalEvents_valid`, `within_intervalEvents`, `window_intervalEvents`, `intervalEvents_crossing_le`, `jonesVolume`, `jonesVolume_le`, `outSpan_intervalEvents_le`, `jonesVolume_children_le`, `jonesVolume_average` | The events contained in `[A, B]` are the events of the restricted word; `lem:volumes` for them. |
+| `lem:overlap` | `Node`, `Node.Valid`, `Node.sources`, `Node.targets`, `Node.mass`, `Node.outVolume`, `Node.Admissible`, `Node.leftChild`, `Node.rightChild`, `Node.endChild`, `IsPairSplit`, `IsEnd`, `Continues`, `mem_targets_iff`, `pairSplit_sources`, `pairSplit_targets`, `pairSplit_mass`, `pairSplit_volume`, `pairSplit_admissible`, `pairSplit_valid`, `pairSplit_length_lt`, `endChild_sources`, `endChild_targets`, `endChild_mass`, `endChild_volume`, `endChild_admissible`, `endChild_valid`, `endChild_length_le`, `Continues.eligible_card_lt`, `Continues.length_le`, `Continues.interval_le`, `continues_wellFounded`, `Continues.valid`, `Continues.admissible`, `Continues.sources_lt`, `Continues.mass_le`, `Continues.volume_le`, `root_admissible`, `Node.mass_comparison` | Equation `budgets` (`s_L + s_R = s - 1`, `r_L + r_R = r`, `K_L + K_R ≤ K`, `U_L + U_R ≤ U`), admissibility of both children, the END analogues, `K ≤ k ≤ 2^w K`, and well-founded continuation. |
+
+Regressions: `Jones/ContinuationChecks.lean` (a split of `h_0 h_2 h_4 h_0` in `J_8` at
+overlapping level-two events with a duplicated base address, the successor-end span,
+volumes, a span shortened by restriction, an END that keeps its interval).
+
 
 
 ## Exponential-width tropical products: complete qualitative upper bound

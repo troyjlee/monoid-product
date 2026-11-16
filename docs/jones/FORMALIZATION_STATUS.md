@@ -2,14 +2,15 @@
 
 ## Scope and source
 
-Forty-six foundation modules are proved and exported, including the actual
+Forty-nine foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
 contraction, both local derivative branches, the two-factor formula, the
 general inflation-product law, the arbitrary nonempty-word factorization,
 distant-hook commutation, hook generation with fixed-length hook words, and
-aperiodicity of every Jones monoid are also proved.
+aperiodicity of every Jones monoid are also proved, as is the finite
+outgoing-volume and weighted continuation geometry of the actual Jones events.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -411,15 +412,71 @@ are disjoint or postulate the desired budgets.
 - `mass_card_comparison` proves `K≤|P|≤2^w K` on an admissible input.
 - `split_eligible_count` proves `s_L+s_R+1=s` for valid strictly ordered
   hulls and consecutive source records. Eligibility selects starts, and the
-  successor is allowed to be ineligible. These are explicit hypotheses to
-  discharge when instantiating the concrete Jones event hierarchy. The
-  structural order and hull-validity hypotheses are now supplied by the
-  generic `EventHierarchy.level` construction below.
+  successor is allowed to be ineligible. These hypotheses are discharged for
+  the actual Jones events in `Continuation` (see "Outgoing volumes and the
+  Jones continuation").
 - END restriction preserves the promise, cannot increase mass, and strictly
   decreases eligibility whenever the pivot was eligible.
 
-Target-count and outgoing-volume conservation, the event interpretation,
-and complete recursion descent remain open.
+Target-count and outgoing-volume conservation, the event interpretation and
+complete recursion descent are proved in the next section.
+
+## Outgoing volumes and the Jones continuation
+
+`Jones/Volumes`, `SplitCounts` and `Continuation` prove `lem:volumes` and the
+rest of `lem:overlap` for the actual events of a hook–identity word. These
+are finite statements; no quantum algorithm is involved.
+
+- `outSpan S B e` is the outgoing span `d_J(e)` of `sec:overlap`: the least end
+  of a later member, capped by `B`. In a strictly ordered family inside
+  `[A, B]` this is the successor's end (`outEnd_of_consecutive`), not its
+  start, and `B` for the last member (`outEnd_of_last`). `levelVolume` is
+  `V_q(J, E)` and `volume lev t A B E` is `U_t(J, E) = ∑_{q<t} V_q(J, E)`.
+- `volume_le`: `2 U_t ≤ t (t + 1) (B - A)` whenever at most `q` level-`q`
+  members cross a cut. The proof telescopes successive starts
+  (`sum_outSpan_le`) and counts crossings (`sum_length_eq`).
+- `outSpan_window_le`: restriction to a subinterval never increases an
+  outgoing span. `volume_children_le`: children inside the parent with
+  pairwise disjoint eligible sets have total volume at most the parent's,
+  even when they overlap physically. `volume_average`: thinning eligibility
+  with the fresh public mask (each address kept with probability `1/D`)
+  divides the expected volume by `D` exactly, without conditioning.
+- `SplitCounts` works with an arbitrary bridge-selected target family. At a
+  nontarget pair split the children's eligible targets are exactly the
+  parent's eligible targets before, respectively after, the pivot
+  (`split_targets_left`, `split_targets_right`), so `r_L + r_R = r`
+  (`split_target_count`). At END the child keeps every eligible source but
+  the pivot and every target (`end_source_count`, `end_targets_eq`).
+- `Continuation` instantiates these with the Jones events.
+  `intervalEvents w q A B` are the level-`q` events contained in `[A, B]`;
+  `intervalEvents_eq_level` identifies them with the events of the word
+  restricted to `[A, B]`, and `intervalEvents_succ` with the rank-bridge pairs
+  of the level below. A `Node` is an interval `[lo, hi]` with a public base,
+  eligible starts and depths. Its sources are the eligible level-`t` events
+  and its targets the eligible level-`(t+1)` events (`mem_targets_iff`).
+- `IsPairSplit` (consecutive level-`t` events with a nontarget rank bridge and
+  an eligible pivot) and `IsEnd` (the last level-`t` event, eligible) define
+  the children `leftChild`, `rightChild` and `endChild` of `lem:overlap`.
+  `pairSplit_sources`, `pairSplit_targets`, `pairSplit_mass` and
+  `pairSplit_volume` prove equation `budgets`: `s_L + s_R + 1 = s`,
+  `r_L + r_R = r`, `K_L + K_R ≤ K` and `U_L + U_R ≤ U` for every level count.
+  `pairSplit_admissible` and `pairSplit_valid` show that both children
+  satisfy the weighted promise and keep their bases inside their intervals.
+  The `endChild_*` theorems give the END analogues (`r' = r` exactly).
+- Every step keeps the child inside the parent interval, does not lengthen it,
+  and strictly shrinks the eligible set (`Continues.eligible_card_lt`). Pair
+  splits strictly shorten the interval (`pairSplit_length_lt`), while an END
+  can leave it unchanged. Hence `continues_wellFounded`. `root_admissible`
+  gives the depth-zero promise on every input, and `Node.mass_comparison`
+  gives `K ≤ |P| ≤ 2^{t+1} K`.
+
+`ContinuationChecks` splits `h_0 h_2 h_4 h_0` in `J_8` at the overlapping
+level-two events `[0, 2]` and `[1, 3]`, whose bridge is not a target. The
+duplicated address `1` has depth one in both children, and the masses are
+`3/2 + 3/2 = 3`. The outgoing span of `[0, 2]` is `3`, measured to its
+successor's end, and the volumes `U_3` are `0 + 7 ≤ 13`. The checks also
+include a span that restriction shortens, and an END whose interval does not
+shrink.
 
 ## Exact valid-output purification
 
@@ -485,9 +542,9 @@ isolation. Hull interiors may overlap and several starts may occupy one block.
   `guarded_afterMask_good_probability` proves that the guard preserves the
   same success bound because a good mask cannot select an empty base.
 
-The higher-level Jones finder, its conditional correctness and cap, its total
-validity factors, and the identification of these weights with event
-outgoing volume remain open. So do the central subset size, adequate scale
+The higher-level Jones finder, its conditional correctness and cap, and its
+total validity factors remain open. For outgoing-volume weights the average
+is also `volume_average` in `Jones/Volumes`. So do the central subset size, adequate scale
 selection, and volume-mixture budgets needed for constant useful mass and
 the final two simultaneous load bounds. There is no claimed full sampler.
 
@@ -560,9 +617,11 @@ In particular, a singleton at the cut does not cross and must remain a
 wholly-left candidate. The proofs allow positive-length hull overlap.
 
 The bridge tests and initial active set are mathematical data; no quantum
-algorithm receives unknown event sets for free. Their identification with
-concrete Jones derivative records and minimal-rank intervals remains open.
-So do the actual higher-level physical finder and complete recursive budgets.
+algorithm receives unknown event sets for free. Their identification with the
+Jones rank-minimal intervals and derivative records is proved
+(`jonesEvents_eq_level`, `eventRecord_succ`), and so is the continuation
+geometry of `lem:overlap` (`Continuation`). The actual higher-level physical
+finder and the recursive budgets of `prop:lift` remain open.
 
 ## Physical quotient search and first minimal intervals
 
@@ -705,11 +764,11 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
 ## Still open
 
-1. Instantiate the overlap geometry for those events, proving target-count
-   and outgoing-volume conservation and complete recursion descent.
-2. Construct the actual source sampler and its total validity witnesses;
+1. Construct the actual source sampler and its total validity witnesses;
    prove useful-mass and both all-input raw load bounds (`lem:sampler`).
-3. Construct the eligible-event dual, lower-link-pattern action, rank-layer
+   The finite volume and continuation geometry it uses is proved (see
+   "Outgoing volumes and the Jones continuation").
+2. Construct the eligible-event dual, lower-link-pattern action, rank-layer
    reconstruction, concrete quotient-product oracles and quotient ladder, and
    final native query theorem. Derivative-record recovery (`lem:records`) is
    proved from the families of the lower quotients (see "Derivative records
@@ -718,17 +777,25 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    exact-output duals and exact total product-label validity. The concrete
    Jones quotient/lift connection is proved, but its product family has not
    been constructed.
-4. Prove Auinger's generation theorem `thm:auinger`. It is the named statement
+3. Prove Auinger's generation theorem `thm:auinger`. It is the named statement
    `AuingerGeneration` in `Tropical/Block/RootJones.lean`. The Krohn–Rhodes theorem
    for finite aperiodic monoids is formalized (`KrohnRhodes/Main.lean`), so it is
    equivalent to `ResetCascadeJones`: every cascade of two-state resets
    `resetCascade n` divides a finite direct product of Jones monoids
    (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). Together with the square-root family on the
    hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
-   items 1–3) it gives the upper bound of `cor:aperiodic` and the block triangular
+   items 1–2) it gives the upper bound of `cor:aperiodic` and the block triangular
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-16 for the continuation modules: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,
+and `Jones/Volumes`, `SplitCounts`, `Continuation` and `ContinuationChecks`
+build without warnings. They add 80 exact axiom guards to
+`MonoidProductChecks.lean` (67 theorems of the three production modules and
+13 regression theorems), each depending on exactly `propext`,
+`Classical.choice` and `Quot.sound`.
 
 Verified on 2026-11-16 for the derivative-record modules: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

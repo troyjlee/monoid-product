@@ -17,6 +17,7 @@ import MonoidProduct.Jones.StackAssociativityChecks
 import MonoidProduct.Jones.HookGenerationChecks
 import MonoidProduct.Jones.EventsChecks
 import MonoidProduct.Jones.RecordsChecks
+import MonoidProduct.Jones.ContinuationChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
@@ -14454,6 +14455,328 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.RecordRecovery.Ladder.ofUpper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.RecordRecovery.Ladder.ofUpper
+
+/-! ## Outgoing volumes and the Jones continuation -/
+
+/-- info: 'MonoidProduct.Jones.Volumes.window_eq_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.window_eq_restrict
+
+/-- info: 'MonoidProduct.Jones.Volumes.within_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.within_window
+
+/-- info: 'MonoidProduct.Jones.Volumes.window_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.window_subset
+
+/-- info: 'MonoidProduct.Jones.Volumes.window_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.window_window
+
+/-- info: 'MonoidProduct.Jones.Volumes.window_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.window_eq_self
+
+/-- info: 'MonoidProduct.Jones.Volumes.outEnd_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.outEnd_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.outEnd_le_finish' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.outEnd_le_finish
+
+/-- info: 'MonoidProduct.Jones.Volumes.outEnd_of_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.outEnd_of_consecutive
+
+/-- info: 'MonoidProduct.Jones.Volumes.outEnd_of_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.outEnd_of_last
+
+/-- info: 'MonoidProduct.Jones.Volumes.start_lt_outEnd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.start_lt_outEnd
+
+/-- info: 'MonoidProduct.Jones.Volumes.outEnd_window_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.outEnd_window_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.outSpan_window_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.outSpan_window_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.sum_length_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.sum_length_eq
+
+/-- info: 'MonoidProduct.Jones.Volumes.sum_outSpan_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.sum_outSpan_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.levelVolume_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.levelVolume_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.volume_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.volume_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.volume_eq_sum_address' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.volume_eq_sum_address
+
+/-- info: 'MonoidProduct.Jones.Volumes.addressVolume_window_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.addressVolume_window_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.volume_children_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.volume_children_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.volume_two_children_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.volume_two_children_le
+
+/-- info: 'MonoidProduct.Jones.Volumes.volume_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.volume_mono
+
+/-- info: 'MonoidProduct.Jones.Volumes.volume_average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Volumes.volume_average
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.leftSources_eq_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.leftSources_eq_window
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.rightSources_eq_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.rightSources_eq_window
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.split_targets_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.split_targets_left
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.split_targets_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.split_targets_right
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.split_target_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.split_target_count
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.end_sources_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.end_sources_eq
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.end_source_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.end_source_count
+
+/-- info: 'MonoidProduct.Jones.SplitCounts.end_targets_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SplitCounts.end_targets_eq
+
+/-- info: 'MonoidProduct.Jones.Continuation.intervalEvents_eq_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.intervalEvents_eq_level
+
+/-- info: 'MonoidProduct.Jones.Continuation.intervalEvents_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.intervalEvents_succ
+
+/-- info: 'MonoidProduct.Jones.Continuation.intervalEvents_strictlyOrdered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.intervalEvents_strictlyOrdered
+
+/-- info: 'MonoidProduct.Jones.Continuation.intervalEvents_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.intervalEvents_valid
+
+/-- info: 'MonoidProduct.Jones.Continuation.within_intervalEvents' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.within_intervalEvents
+
+/-- info: 'MonoidProduct.Jones.Continuation.window_intervalEvents' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.window_intervalEvents
+
+/-- info: 'MonoidProduct.Jones.Continuation.intervalEvents_crossing_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.intervalEvents_crossing_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.jonesVolume_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.jonesVolume_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.outSpan_intervalEvents_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.outSpan_intervalEvents_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.jonesVolume_children_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.jonesVolume_children_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.jonesVolume_average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.jonesVolume_average
+
+/-- info: 'MonoidProduct.Jones.Continuation.mem_targets_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.mem_targets_iff
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_sources
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_targets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_targets
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_mass
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_volume
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_admissible
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_valid
+
+/-- info: 'MonoidProduct.Jones.Continuation.pairSplit_length_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.pairSplit_length_lt
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_sources
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_targets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_targets
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_mass
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_volume
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_admissible
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_valid
+
+/-- info: 'MonoidProduct.Jones.Continuation.endChild_length_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.endChild_length_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.eligible_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.eligible_card_lt
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.length_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.length_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.interval_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.interval_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.continues_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.continues_wellFounded
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.valid
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.admissible
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.sources_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.sources_lt
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.mass_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.Continues.volume_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Continues.volume_le
+
+/-- info: 'MonoidProduct.Jones.Continuation.root_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.root_admissible
+
+/-- info: 'MonoidProduct.Jones.Continuation.Node.mass_comparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Continuation.Node.mass_comparison
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.events_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.events_two
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.events_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.events_three
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.consecutive_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.consecutive_two
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.bridge_not_target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.bridge_not_target
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.pairSplit_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.pairSplit_root
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.duplicated_address' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.duplicated_address
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.masses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.masses
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.sources_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.sources_split
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.outSpan_successor_end' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.outSpan_successor_end
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.volumes_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.volumes_split
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.restriction_shortens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.restriction_shortens
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.end_late' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.end_late
+
+/-- info: 'MonoidProduct.Jones.ContinuationChecks.end_same_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ContinuationChecks.end_same_interval
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

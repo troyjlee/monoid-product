@@ -241,6 +241,16 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Proved the outgoing-volume lemma `lem:volumes` and the rest of the weighted
+  continuation lemma `lem:overlap` for the actual Jones events (`Jones/Volumes.lean`,
+  `SplitCounts.lean`, `Continuation.lean`): `U_t ≤ t(t+1)/2 · L`, outgoing spans never
+  grow under restriction, children with disjoint eligibility have total volume at most
+  the parent's, and thinning divides the expected volume exactly. At a nontarget pair
+  split the source and target counts add exactly (`s_L + s_R = s - 1`, `r_L + r_R = r`),
+  mass and volume do not increase, both children stay admissible, and END keeps every
+  target. Every continuation step shrinks the eligible set, so continuation is well
+  founded.
+
 - Proved derivative-record recovery `lem:records` (`Jones/EventRecords.lean`,
   `EventRecordsHook.lean`, `InitialQuotient.lean`, `RecordRecovery.lean`): event
   records follow the bridge recursion, events are the rank-minimal windows of the

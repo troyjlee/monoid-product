@@ -332,6 +332,7 @@ import MonoidProduct.Jones.Aperiodic
 import MonoidProduct.Jones.AlternatingMatching
 import MonoidProduct.Jones.BaseFinder
 import MonoidProduct.Jones.ConnectivityElimination
+import MonoidProduct.Jones.Continuation
 import MonoidProduct.Jones.CupBlocks
 import MonoidProduct.Jones.CupBridge
 import MonoidProduct.Jones.CupBridgeSeparated
@@ -369,10 +370,12 @@ import MonoidProduct.Jones.RecordRecovery
 import MonoidProduct.Jones.ReesQuotientBridge
 import MonoidProduct.Jones.SamplerPurification
 import MonoidProduct.Jones.SourceIsolation
+import MonoidProduct.Jones.SplitCounts
 import MonoidProduct.Jones.StackAssociativity
 import MonoidProduct.Jones.StackMatching
 import MonoidProduct.Jones.StackPlanarity
 import MonoidProduct.Jones.Stacking
+import MonoidProduct.Jones.Volumes
 import MonoidProduct.KrohnRhodes.Base
 import MonoidProduct.KrohnRhodes.Cascade
 import MonoidProduct.KrohnRhodes.Cover

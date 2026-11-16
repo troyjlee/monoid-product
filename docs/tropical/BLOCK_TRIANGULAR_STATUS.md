@@ -824,9 +824,10 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
      Jones monoid, the quantum part of `jt:jones` (the sampler, the eligible-event
      duals and the quotient ladder; see "Still open" in
      `docs/jones/FORMALIZATION_STATUS.md`). Its algebraic event lemma (`lem:events`,
-     `jg:events`) is proved in `Jones/Events.lean`, and derivative-record recovery
+     `jg:events`) is proved in `Jones/Events.lean`, derivative-record recovery
      (`lem:records`) from the lower rank-quotient families in
-     `Jones/RecordRecovery.lean`;
+     `Jones/RecordRecovery.lean`, and the outgoing-volume and weighted continuation
+     geometry (`lem:volumes`, `lem:overlap`) in `Jones/Continuation.lean`;
    - `AuingerGeneration`: Auinger's theorem (`jg:auinger`). With the formalized
      Krohn–Rhodes theorem it is equivalent to `ResetCascadeJones`: every cascade of
      two-state resets divides a finite direct product of Jones monoids (proved for one
