@@ -241,6 +241,14 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Built the threshold detectors of the Jones source sampler from a supplied lower exact
+  dual (`Jones/ThresholdDetector.lean`, `SourceDetector.lean`): restriction to the detector
+  promise and global balancing (`eq:threshold`), extraction and amplification into actual
+  capped quantum algorithms with errors `η/(R+1)^a`, dyadic detector families with
+  deterministic caps that meet the sampler's cascade hypotheses, and the detector stage on
+  Jones continuation nodes with `eq:premature` and the late-YES bound. The lower dual itself
+  is not yet constructed.
+
 - Proved the probability and budget ledger of the Jones source sampler `lem:sampler`
   for supplied detectors and finders (`Jones/ThresholdCascade.lean`, `MaskChernoff.lean`,
   `ScaleEstimation.lean`, `SamplerBudget.lean`): the descending threshold cascade (exact

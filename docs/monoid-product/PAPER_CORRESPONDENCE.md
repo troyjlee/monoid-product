@@ -1087,9 +1087,26 @@ hypotheses. Namespaces `MonoidProduct.Jones.ThresholdCascade`, `.MaskChernoff`,
 | Fresh-mask stages and scale estimation | `stage`, `selectedSources_one`, `stage_cost_uniform`, `stage_prob_none_le`, `stage_prob_some_le`, `stage_cost_le`, `scaleEstimator`, `scaleEstimator_cost_le`, `scaleEstimator_empty_le`, `scaleEstimator_early_le`, `scaleEstimator_late_le`, `scaleEstimator_good_range` | Empty-base guard answering NO; late YES `≤ s/B + V/(BW) + 2η`; stage work through a common threshold `2^j ≤ μ/2`; EMPTY at `B = 1` with probability `≤ 2^a η/(s+1)^a`; early union bound, geometric late survival. |
 | Exponents and budgets | `ellog`, `alpha`, `beta`, `gamma`, `decay`, `allowanceCost`, `guessWeight`, `one_le_ellog`, `ellog_mono`, `ellog_mul_le`, `alpha_pos`, `beta_eq`, `alpha_add_beta`, `gamma_pos`, `le_beta`, `alpha_le_quarter`, `threshold_cost_eq`, `isolated_cap_le`, `two_pow_log_floor_le`, `stage_density_bound`, `scale_work_sum_le`, `premature_sum_le`, `guessWeight_nonneg`, `sum_guessWeight`, `guessWeight_ge`, `guessWeight_le`, `first_adequate_guess`, `guess_cost_le`, `dense_branch_le`, `dense_empty_eq`, `empty_charge_le`, `central_isolation_mass`, `volume_loss_le`, `ratio_negative`, `ratio_positive` | `eq:exponentdefinitions`, `eq:threshold`, `eq:isolatedcap`, `eq:oneguesswork`, the premature-stop sum, the volume mixture and first adequate guess, the dense branch, the EMPTY charge, and `eq:ratio-negative`/`eq:ratio-positive` from `eq:rawsimultaneous`; constants depend only on the fixed exponents. |
 
-Not covered: the threshold detectors (from the lower exact duals), the capped eligible
-finder `lem:cappedfinder`, the label validity duals, and the assembled sampler with its final
-simultaneous load bounds. Regressions: `Jones/SamplerChecks.lean`.
+Not covered: the capped eligible finder `lem:cappedfinder`, the label validity duals, and the
+assembled sampler with its final simultaneous load bounds. Regressions:
+`Jones/SamplerChecks.lean`.
+
+## Threshold detectors from a lower dual
+
+`Jones/ThresholdDetector`, `SourceDetector` build the promise detectors of `lem:sampler` and
+`lem:cappedfinder` from a supplied lower exact dual with `eq:invariant` loads. Namespaces
+`MonoidProduct.Jones.ThresholdDetector`, `.SourceDetector`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Restricting the lower dual and global scaling | `hasSource`, `SourceDual`, `SourceDual.load`, `SourceDual.load_nonneg`, `Promise`, `promise_hasDualOn` | Promise `R ≤ r ∨ (r = 0 ∧ U ≤ W)`, `R ≥ 1`, no positive volume condition; cost `sqrt(P N)`. |
+| Fixed-cap promise detector, errors `η/(R+1)^a` | `exists_promiseTrial`, `exists_thresholdTrial` | Native `OTrial` of budget `16384 t (1 + sqrt(P N))` and errors `(1/4)^t`; with `eq:invariant` loads, errors `(1/2)^e/(R+1)^a`. |
+| Descending dyadic detectors | `DyadicDetectors`, `exists_dyadicDetectors`, `detectorScale`, `DyadicDetectors.budget_geometric`, `.native_cap`, `.native_cap_add`, `.false_no`, `.false_yes`, `.cost_geometric` | Budgets `K(h+1)q^h`, `q = 2^{-δ/2}`, when each balanced cost is at least one; deterministic cap `K/(1-q)^2`; the cascade hypotheses of the sampler ledger. |
+| `eq:threshold` for the thinned instance | `detector_scale_le` | `b' ≤ c b B`, `k' ≤ c k/B`, `k' + W' ≤ c (k+W)/B` give cost `≤ c A A_W B^{-α} R^{-δ/2}`. |
+| Detectors on Jones continuation nodes | `thin`, `thin_sources`, `thin_valid`, `sources_start_mem`, `sources_start_inj`, `thin_outVolume_average`, `sourceCount`, `sourceVolume`, `jonesStage`, `jonesStage_native_law`, `jonesStage_native_cap`, `jonesStage_prob_none_le`, `jonesStage_prob_some_le` | The thinned node's sources are the selected sources; `E U_t = U_t/B`; the actual Jones stage has a deterministic per-mask cap and obeys `eq:premature` and the late-YES bound. |
+
+Not covered: the lower exact dual itself (`lem:base`, `prop:lift`). Regressions:
+`Jones/DetectorChecks.lean`.
 
 
 

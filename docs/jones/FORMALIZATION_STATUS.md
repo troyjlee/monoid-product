@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Fifty-three foundation modules are proved and exported, including the actual
+Fifty-five foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -11,7 +11,8 @@ general inflation-product law, the arbitrary nonempty-word factorization,
 distant-hook commutation, hook generation with fixed-length hook words, and
 aperiodicity of every Jones monoid are also proved, as is the finite
 outgoing-volume and weighted continuation geometry of the actual Jones events,
-and the probability and budget ledger of the source sampler.
+the probability and budget ledger of the source sampler, and its threshold
+detectors built from a supplied lower dual.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -629,6 +630,54 @@ block size one, and the exponents and guess weights at small parameters. It also
 builds a native cascade of three one-query read detectors: its budget is `3`, and
 it says YES with probability one on input `true`.
 
+## Threshold detectors from a lower dual
+
+`MonoidProduct/Jones/ThresholdDetector.lean` and `SourceDetector.lean` build the
+fixed-cap promise detectors of `lem:sampler` and `lem:cappedfinder` from the
+lower exact dual of the existence of an eligible source. The dual is supplied:
+a finite oriented family `SourceDual r` on the original query coordinates, with
+loads of the `eq:invariant` form (positives `A₁/r^δ`, negatives
+`A₀ sqrt(k + U)`). Constructing it (`lem:base`, `prop:lift`) is item 2 of
+"Still open".
+
+- `promise_hasDualOn` restricts the family to the promise
+  `R ≤ r ∨ (r = 0 ∧ U ≤ W)`, `R ≥ 1`, and balances the opposite loads by
+  reciprocal public scales: positive loads at most `P` and negative loads at
+  most `N` give a promise dual of cost `sqrt(P N)`. No positive volume
+  condition is used.
+- `exists_promiseTrial` turns it into an actual capped quantum algorithm
+  (`OTrial`), using the library's adversary-tightness extraction and majority
+  amplification. The budget is at most `16384 t (1 + sqrt(P N))` on every input,
+  and both errors are at most `(1/4)^t`.
+- `exists_thresholdTrial` gives errors `(1/2)^e/(R+1)^a` from the
+  `eq:invariant` loads, and `exists_dyadicDetectors` builds detectors at every
+  threshold `2^h`.
+- For the dyadic family (`DyadicDetectors`):
+  - budgets are `K(h+1)q^h` with `q = 2^{-δ/2}` once each balanced cost is at
+    least one (`budget_geometric`), so the native cascade has the deterministic
+    cap `K/(1-q)^2` (`native_cap`);
+  - `native_cap_add` needs no such condition and adds `16384 (e+a) N^2`;
+  - `false_no`, `false_yes` and `cost_geometric` are the cascade hypotheses of
+    the sampler ledger.
+- `detector_scale_le` is `eq:threshold` for a thinned instance: with
+  `b' ≤ c b B`, `k' ≤ c k/B` and `k' + W' ≤ c (k+W)/B`, the balanced cost is at
+  most `c A A_W B^{-α} R^{-δ/2}`.
+- On Jones continuation nodes:
+  - `thin` thins a node by a fresh mask; its sources are exactly the selected
+    sources (`thin_sources`), and its outgoing volume averages to `U_t/B`
+    (`thin_outVolume_average`).
+  - `jonesStage` runs, after each mask, the cascade of the dyadic detectors of
+    the thinned node. It has a deterministic native cap after every mask
+    (`jonesStage_native_cap`) and the native outcome law
+    (`jonesStage_native_law`).
+  - On every word it obeys `eq:premature` and the late-YES bound
+    (`jonesStage_prob_none_le`, `jonesStage_prob_some_le`).
+
+`DetectorChecks` checks the one-bit existence problem: its exact dual has load
+one, every input satisfies the promise, and the extracted detector has budget at
+most `65536` and error `1/16`. It also checks that thinning at block size one
+keeps every source.
+
 ## Constructed level-zero physical finder
 
 `MonoidProduct/Jones/BaseFinder.lean` constructs first/last eligible-active
@@ -850,10 +899,11 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    Its probability and budget ledger is proved for supplied detectors and
    finders (see "Source-sampler probability and budget ledger"), as is the
    finite volume and continuation geometry it uses (see "Outgoing volumes and
-   the Jones continuation"). Still to do: build the threshold detectors from
-   the lower exact duals, the capped eligible finder (`lem:cappedfinder`) and
-   the label validity duals, and assemble the one preparation with both final
-   load bounds.
+   the Jones continuation"). Its threshold detectors are built from a supplied
+   lower dual (see "Threshold detectors from a lower dual"). Still to do: the
+   capped eligible finder (`lem:cappedfinder`), the label validity duals, and
+   the one assembled preparation with both final load bounds. The lower dual
+   itself comes from item 2.
 2. Construct the eligible-event dual, lower-link-pattern action, rank-layer
    reconstruction, concrete quotient-product oracles and quotient ladder, and
    final native query theorem. Derivative-record recovery (`lem:records`) is
@@ -874,6 +924,13 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-16 for the threshold detectors: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,
+and `Jones/ThresholdDetector`, `SourceDetector` and `DetectorChecks` build
+without warnings. They add 25 exact axiom guards to `MonoidProductChecks.lean`
+(21 theorems of the two production modules and 4 regression theorems), each
+depending on exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 Verified on 2026-11-16 for the source-sampler ledger: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,

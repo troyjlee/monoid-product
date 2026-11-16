@@ -19,6 +19,7 @@ import MonoidProduct.Jones.EventsChecks
 import MonoidProduct.Jones.RecordsChecks
 import MonoidProduct.Jones.ContinuationChecks
 import MonoidProduct.Jones.SamplerChecks
+import MonoidProduct.Jones.DetectorChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
@@ -15064,6 +15065,108 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.SamplerChecks.native_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SamplerChecks.native_yes
+
+/-! ## Threshold detectors from a lower dual -/
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.SourceDual.load_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.SourceDual.load_nonneg
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.promise_hasDualOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.promise_hasDualOn
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.exists_promiseTrial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.exists_promiseTrial
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.exists_thresholdTrial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.exists_thresholdTrial
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.exists_dyadicDetectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.exists_dyadicDetectors
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.budget_geometric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.budget_geometric
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.native_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.native_cap
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.native_cap_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.native_cap_add
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.false_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.false_no
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.false_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.false_yes
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.cost_geometric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.DyadicDetectors.cost_geometric
+
+/-- info: 'MonoidProduct.Jones.ThresholdDetector.detector_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdDetector.detector_scale_le
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.thin_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.thin_sources
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.thin_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.thin_valid
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.sources_start_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.sources_start_mem
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.sources_start_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.sources_start_inj
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.thin_outVolume_average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.thin_outVolume_average
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.jonesStage_native_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.jonesStage_native_law
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.jonesStage_native_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.jonesStage_native_cap
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.jonesStage_prob_none_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.jonesStage_prob_none_le
+
+/-- info: 'MonoidProduct.Jones.SourceDetector.jonesStage_prob_some_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceDetector.jonesStage_prob_some_le
+
+/-- info: 'MonoidProduct.Jones.SamplerDetectorChecks.bitDual_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerDetectorChecks.bitDual_load
+
+/-- info: 'MonoidProduct.Jones.SamplerDetectorChecks.bit_promise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerDetectorChecks.bit_promise
+
+/-- info: 'MonoidProduct.Jones.SamplerDetectorChecks.bit_detector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerDetectorChecks.bit_detector
+
+/-- info: 'MonoidProduct.Jones.SamplerDetectorChecks.thin_one_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerDetectorChecks.thin_one_sources
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

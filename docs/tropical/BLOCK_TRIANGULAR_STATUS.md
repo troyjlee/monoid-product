@@ -830,7 +830,8 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
      geometry (`lem:volumes`, `lem:overlap`) in `Jones/Continuation.lean`, and the
      probability and budget ledger of the sampler (`lem:sampler`, for supplied
      detectors and finders) in `Jones/ScaleEstimation.lean` and
-     `Jones/SamplerBudget.lean`;
+     `Jones/SamplerBudget.lean`, with its threshold detectors built from a supplied
+     lower dual in `Jones/SourceDetector.lean`;
    - `AuingerGeneration`: Auinger's theorem (`jg:auinger`). With the formalized
      Krohn–Rhodes theorem it is equivalent to `ResetCascadeJones`: every cascade of
      two-state resets divides a finite direct product of Jones monoids (proved for one

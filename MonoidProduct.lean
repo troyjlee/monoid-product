@@ -372,6 +372,7 @@ import MonoidProduct.Jones.ReesQuotientBridge
 import MonoidProduct.Jones.SamplerBudget
 import MonoidProduct.Jones.SamplerPurification
 import MonoidProduct.Jones.ScaleEstimation
+import MonoidProduct.Jones.SourceDetector
 import MonoidProduct.Jones.SourceIsolation
 import MonoidProduct.Jones.SplitCounts
 import MonoidProduct.Jones.StackAssociativity
@@ -379,6 +380,7 @@ import MonoidProduct.Jones.StackMatching
 import MonoidProduct.Jones.StackPlanarity
 import MonoidProduct.Jones.Stacking
 import MonoidProduct.Jones.ThresholdCascade
+import MonoidProduct.Jones.ThresholdDetector
 import MonoidProduct.Jones.Volumes
 import MonoidProduct.KrohnRhodes.Base
 import MonoidProduct.KrohnRhodes.Cascade
