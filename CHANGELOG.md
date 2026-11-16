@@ -244,7 +244,8 @@ Earlier entries below describe intermediate milestones before this closure.
 - Proved the probability and budget ledger of the Jones source sampler `lem:sampler`
   for supplied detectors and finders (`Jones/ThresholdCascade.lean`, `MaskChernoff.lean`,
   `ScaleEstimation.lean`, `SamplerBudget.lean`): the descending threshold cascade (exact
-  NO law, geometric work bound, false NO `2^a η/(u+1)^a`), a Chernoff tail for the
+  NO law, geometric work bound, false NO `2^a η/(u+1)^a`, and deterministic caps for
+  native detectors), a Chernoff tail for the
   public block mask and the premature-stop bound, fresh-mask stages and the scale
   estimator with EMPTY and FAIL, and the exponent and dyadic-sum estimates through the
   final load ratios. The detectors, the capped finder and the validity duals are not

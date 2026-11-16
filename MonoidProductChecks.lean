@@ -14801,9 +14801,9 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_split
 
-/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_cap
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_uniform
 
 /-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_geometric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -14820,6 +14820,22 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_false_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.ThresholdCascade.cascade_false_yes
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.nativeCascade_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.nativeCascade_queries
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.nativeCascade_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.nativeCascade_cap
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_ofTrial_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_ofTrial_prob
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_ofTrial_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_ofTrial_cost_le
 
 /-- info: 'MonoidProduct.Jones.MaskChernoff.stratified_exp_moment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -14849,9 +14865,9 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.ScaleEstimation.selectedSources_one
 
-/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_cost_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_cost_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MonoidProduct.Jones.ScaleEstimation.stage_cost_cap
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_cost_uniform
 
 /-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_prob_none_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -14884,6 +14900,18 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.ScaleEstimation.scaleEstimator_good_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.ScaleEstimation.scaleEstimator_good_range
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.nativeBranch_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.nativeBranch_cap
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_ofTrial_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_ofTrial_prob
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_ofTrial_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_ofTrial_cost_le
 
 /-- info: 'MonoidProduct.Jones.SamplerBudget.one_le_ellog' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -15028,6 +15056,14 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.SamplerChecks.two_guesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SamplerChecks.two_guesses
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.native_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.native_budget
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.native_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.native_yes
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

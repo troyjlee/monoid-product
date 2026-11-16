@@ -29,11 +29,21 @@ all of them. The manuscript's positive inputs have selected count `u ≥ 1`; the
 
 On a negative input the probability of YES is at most the sum of the detector errors
 (`cascade_false_yes`).
+
+`Preparation.cost` is an expected load, not a worst-case query count, so bounds on it
+(`cascade_cost_le`, `cascade_cost_uniform`, `cascade_cost_geometric`) are expected-work
+bounds. Deterministic caps are stated for native detectors, actual capped quantum algorithms
+`T h : OTrial I S Unit` with fixed query budgets. `nativeCascade N T` is the native
+first-success circuit. Its budget is the sum of the detector budgets (`nativeCascade_queries`)
+and is at most `K / (1 - q) ^ 2` for detector budgets `K (h + 1) q ^ h` (`nativeCascade_cap`).
+This bounds every execution on every input. The retained-history cascade of the native
+detectors has exactly the native outcome law (`cascade_ofTrial_prob`), and its expected work
+is at most that budget (`cascade_ofTrial_cost_le`).
 -/
 
 namespace MonoidProduct.Jones.ThresholdCascade
 
-open MonoidProduct.Infix.CappedQueryStopped MonoidProduct.M2
+open QuantumQueryComplexity MonoidProduct.Infix.CappedQueryStopped MonoidProduct.M2
 open scoped BigOperators
 
 variable {I S : Type} [Fintype I] [DecidableEq I] [Fintype S] [DecidableEq S]
@@ -187,9 +197,11 @@ theorem cascade_cost_split (N : ℕ) (D : ℕ → Preparation I S (Option Unit))
       (prod_le_factor (fun k => (D k).prob x none) (fun k => (D k).prob_nonneg x none)
         (fun k => (D k).prob_le_one x none) _ hjm) ((D h).cost_nonneg x)
 
-/-- With amplified dyadic caps `K (h + 1) q ^ h` the cascade has the deterministic cap
-`K / (1 - q) ^ 2`, whatever the number of thresholds. -/
-theorem cascade_cost_cap (N : ℕ) (D : ℕ → Preparation I S (Option Unit)) (x : I → S)
+/-- Uniform expected-work bound: if the detectors' expected costs at this input are at most
+`K (h + 1) q ^ h`, the cascade's expected work is at most `K / (1 - q) ^ 2`, whatever the
+number of thresholds. This bounds `Preparation.cost`, not every execution; the deterministic
+cap of native detectors is `nativeCascade_cap`. -/
+theorem cascade_cost_uniform (N : ℕ) (D : ℕ → Preparation I S (Option Unit)) (x : I → S)
     {K q : ℝ} (hK : 0 ≤ K) (hq : 0 ≤ q) (hq1 : q < 1)
     (hcap : ∀ h < N, (D h).cost x ≤ K * ((h : ℝ) + 1) * q ^ h) :
     (cascade N D).cost x ≤ K / (1 - q) ^ 2 := by
@@ -282,5 +294,80 @@ theorem cascade_false_yes (N : ℕ) (D : ℕ → Preparation I S (Option Unit)) 
     _ = η * ∑ h ∈ Finset.range N, ((1 : ℝ) / 2) ^ h := by rw [Finset.mul_sum]
     _ ≤ η * 2 := mul_le_mul_of_nonneg_left (sum_geometric_two_le N) hη
     _ = 2 * η := by ring
+
+/-! ### Native detectors and deterministic caps -/
+
+/-- Native detector trials in the cascade's order: `T (N - 1), …, T 0`. -/
+noncomputable def cascadeTrials (T : ℕ → OTrial I S Unit) : ℕ → List (OTrial I S Unit)
+  | 0 => []
+  | N + 1 => T N :: cascadeTrials T N
+
+/-- The native cascade: an actual capped quantum algorithm that runs the native detectors at
+descending thresholds and stops at the first YES (`some ()`). -/
+noncomputable def nativeCascade (N : ℕ) (T : ℕ → OTrial I S Unit) : OTrial I S Unit :=
+  OTrial.firstOf (cascadeTrials T N)
+
+/-- The native cascade's query budget, which bounds every execution, is the sum of the
+detector budgets. -/
+theorem nativeCascade_queries (N : ℕ) (T : ℕ → OTrial I S Unit) :
+    (nativeCascade N T).q = ∑ h ∈ Finset.range N, (T h).q := by
+  induction N with
+  | zero => rfl
+  | succ N ih =>
+    change (T N).q + (nativeCascade N T).q = _
+    rw [ih, Finset.sum_range_succ]
+    omega
+
+/-- Deterministic cap: with detector budgets at most `K (h + 1) q ^ h`, every execution of the
+native cascade on every input makes at most `K / (1 - q) ^ 2` queries. -/
+theorem nativeCascade_cap (N : ℕ) (T : ℕ → OTrial I S Unit) {K q : ℝ} (hK : 0 ≤ K)
+    (hq : 0 ≤ q) (hq1 : q < 1) (hT : ∀ h < N, ((T h).q : ℝ) ≤ K * ((h : ℝ) + 1) * q ^ h) :
+    ((nativeCascade N T).q : ℝ) ≤ K / (1 - q) ^ 2 := by
+  rw [nativeCascade_queries]
+  push_cast
+  calc ∑ h ∈ Finset.range N, ((T h).q : ℝ)
+      ≤ ∑ h ∈ Finset.range N, K * (((h : ℝ) + 1) * q ^ h) := by
+        apply Finset.sum_le_sum
+        intro h hh
+        rw [← mul_assoc]
+        exact hT h (Finset.mem_range.1 hh)
+    _ = K * ∑ h ∈ Finset.range N, ((h : ℝ) + 1) * q ^ h := by rw [Finset.mul_sum]
+    _ ≤ K * (1 / (1 - q) ^ 2) :=
+      mul_le_mul_of_nonneg_left (threshold_arithmetic_geometric_sum_le q hq hq1 N) hK
+    _ = K / (1 - q) ^ 2 := by ring
+
+/-- The native cascade answers NO exactly when every native detector does. -/
+private theorem nativeCascade_pr_none (N : ℕ) (T : ℕ → OTrial I S Unit) (x : I → S) :
+    (nativeCascade N T).pr x none = ∏ h ∈ Finset.range N, (T h).pr x none := by
+  induction N with
+  | zero => exact OTrial.pr_never_none x
+  | succ N ih =>
+    change ((T N).orElse (nativeCascade N T)).pr x none = _
+    rw [OTrial.pr_orElse_none, ih, Finset.prod_range_succ, mul_comm]
+
+/-- The retained-history cascade of the native detectors has exactly the native cascade's
+outcome law. -/
+theorem cascade_ofTrial_prob (N : ℕ) (T : ℕ → OTrial I S Unit) (x : I → S) (o : Option Unit) :
+    (cascade N (fun h => Preparation.ofTrial (T h))).prob x o = (nativeCascade N T).pr x o := by
+  have hnone : (cascade N (fun h => Preparation.ofTrial (T h))).prob x none =
+      (nativeCascade N T).pr x none := by
+    rw [cascade_prob_none, nativeCascade_pr_none]
+    exact Finset.prod_congr rfl (fun h _ => Preparation.ofTrial_prob (T h) x none)
+  rcases o with _ | ⟨⟨⟩⟩
+  · exact hnone
+  · have h1 := (cascade N (fun h => Preparation.ofTrial (T h))).sum_prob x
+    have h2 := (nativeCascade N T).sum_pr x
+    rw [Fintype.sum_option] at h1 h2
+    simp only [Finset.univ_unique, Finset.sum_singleton] at h1 h2
+    change _ + _ = (1 : ℝ) at h1 h2
+    linarith
+
+/-- The expected work of the retained-history cascade never exceeds the native budget. -/
+theorem cascade_ofTrial_cost_le (N : ℕ) (T : ℕ → OTrial I S Unit) (x : I → S) :
+    (cascade N (fun h => Preparation.ofTrial (T h))).cost x ≤ (nativeCascade N T).q := by
+  calc (cascade N (fun h => Preparation.ofTrial (T h))).cost x
+      ≤ ∑ h ∈ Finset.range N, (Preparation.ofTrial (T h)).cost x := cascade_cost_le N _ x
+    _ = ∑ h ∈ Finset.range N, ((T h).q : ℝ) := rfl
+    _ = (nativeCascade N T).q := by rw [nativeCascade_queries]; push_cast; rfl
 
 end MonoidProduct.Jones.ThresholdCascade

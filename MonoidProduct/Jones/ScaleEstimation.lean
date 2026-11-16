@@ -15,13 +15,21 @@ empty, and otherwise runs a descending threshold cascade on the thinned instance
 detectors are supplied per mask; their promise behaviour enters only through per-input
 hypotheses, stated with the actual selected source count of each mask.
 
-* `stage_cost_cap`: deterministic cap.
+* `stage_cost_uniform`: a uniform bound on the expected work.
 * `stage_prob_none_le`: `eq:premature`, `P[NO] ≤ exp (-μ / 8) + 4 ^ a η / μ ^ a`,
   `μ = s / B`, on every input, with no volume promise.
 * `stage_prob_some_le`: a late stage says YES with probability at most
   `s / B + V / (B W) + 2 η` (union bound, Markov on the selected volume, false YES).
-* `stage_cost_le`: expected work is the cap times the Chernoff tail plus the cascade bound at a
-  common threshold `2 ^ j ≤ μ / 2`.
+* `stage_cost_le`: expected work is the uniform bound times the Chernoff tail plus the cascade
+  bound at a common threshold `2 ^ j ≤ μ / 2`.
+
+These bound `Preparation.cost`, an expected load. For native detectors `T σ h`, actual capped
+quantum algorithms, `nativeBranch` is the native procedure run after mask `σ`: a query-free NO
+on an empty selected base, otherwise the native cascade. `nativeBranch_cap` bounds its budget
+by `K / (1 - q) ^ 2` for every mask, which bounds every execution of the stage, since
+sampling the mask makes no queries. The stage of the native detectors has, after each mask,
+exactly the native outcome law (`stage_ofTrial_prob`), and its expected work is at most the
+average native budget (`stage_ofTrial_cost_le`).
 
 The scale estimator runs stages at `B = 2 ^ i`, `i < M`, with fresh masks and stops at the first
 NO. Label `0` (a NO at `B = 1`, where every source is selected) is EMPTY; label `i` with
@@ -31,7 +39,7 @@ NO. Label `0` (a NO at `B = 1`, where every source is selected) is EMPTY; label 
 namespace MonoidProduct.Jones.ScaleEstimation
 
 open Finset MonoidProduct.M2 MonoidProduct.FixedHeight.CarrierThinning
-open MonoidProduct.Infix.CappedQueryStopped
+open QuantumQueryComplexity MonoidProduct.Infix.CappedQueryStopped
 open MonoidProduct.Jones.SourceIsolation MonoidProduct.Jones.ThresholdCascade
 open MonoidProduct.Jones.MaskChernoff
 open scoped BigOperators
@@ -67,7 +75,7 @@ private theorem guarded_eq_cascade (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : 
     guardedFinder P hB none (fun σ => cascade N (D σ)) σ = cascade N (D σ) := by
   rw [guardedFinder, ite_eq_right he]
 
-/-- Per mask, the guarded cascade obeys the deterministic cascade cap. -/
+/-- Per mask, the guarded cascade obeys the uniform expected-work bound. -/
 private theorem guarded_cost_le (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
     (D : Mask P B → ℕ → Preparation I S (Option Unit)) (x : I → S) (σ : Mask P B)
     {K q : ℝ} (hK : 0 ≤ K) (hq : 0 ≤ q) (hq1 : q < 1)
@@ -78,10 +86,12 @@ private theorem guarded_cost_le (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ
     have : 0 < 1 - q := by linarith
     positivity
   · rw [guarded_eq_cascade P hB N D σ he]
-    exact cascade_cost_cap N (D σ) x hK hq hq1 hcap
+    exact cascade_cost_uniform N (D σ) x hK hq hq1 hcap
 
-/-- Deterministic stage cap. -/
-theorem stage_cost_cap (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
+/-- Uniform expected-work bound for a stage: if every detector's expected cost at this input is
+at most `K (h + 1) q ^ h`, the stage's expected work is at most `K / (1 - q) ^ 2`. This bounds
+`Preparation.cost`; the deterministic cap of native detectors is `nativeBranch_cap`. -/
+theorem stage_cost_uniform (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
     (D : Mask P B → ℕ → Preparation I S (Option Unit)) (x : I → S)
     {K q : ℝ} (hK : 0 ≤ K) (hq : 0 ≤ q) (hq1 : q < 1)
     (hcap : ∀ σ, ∀ h < N, (D σ h).cost x ≤ K * ((h : ℝ) + 1) * q ^ h) :
@@ -170,7 +180,8 @@ theorem stage_prob_some_le (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
     _ ≤ _ := by linarith
 
 /-- Expected stage work on an input with `μ = s / B ≥ 2 ^ (j + 1)`: masks selecting fewer than
-`μ / 2` sources are charged the cap, the others the cascade bound at threshold `2 ^ j`. -/
+`μ / 2` sources are charged the uniform bound, the others the cascade bound at threshold
+`2 ^ j`. -/
 theorem stage_cost_le (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
     (D : Mask P B → ℕ → Preparation I S (Option Unit)) (x : I → S)
     (R : Finset Hull) (hRP : ∀ e ∈ R, e.start ∈ P)
@@ -324,5 +335,59 @@ theorem scaleEstimator_good_range (P : Finset ℕ) (M N : ℕ)
       prepEventMass (scaleEstimator P M N D) x (fun i => t ≤ i.val) ≤
     prepEventMass (scaleEstimator P M N D) x (fun i => r ≤ i.val ∧ i.val < t) :=
   firstNoPreparation_range_ge r t M hr ht _ x
+
+/-! ### Native detectors and deterministic stage caps -/
+
+/-- The native procedure after mask `σ`: a query-free NO on an empty selected base, otherwise
+the native cascade of the detectors supplied for `σ`. -/
+noncomputable def nativeBranch (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
+    (T : Mask P B → ℕ → OTrial I S Unit) (σ : Mask P B) : OTrial I S Unit :=
+  if selectedCarrier P hB σ = ∅ then OTrial.never else nativeCascade N (T σ)
+
+/-- Deterministic stage cap: with native detector budgets at most `K (h + 1) q ^ h`, every
+execution after every mask makes at most `K / (1 - q) ^ 2` queries. Sampling the mask makes
+none. -/
+theorem nativeBranch_cap (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
+    (T : Mask P B → ℕ → OTrial I S Unit) {K q : ℝ} (hK : 0 ≤ K) (hq : 0 ≤ q) (hq1 : q < 1)
+    (hT : ∀ σ, ∀ h < N, ((T σ h).q : ℝ) ≤ K * ((h : ℝ) + 1) * q ^ h) (σ : Mask P B) :
+    ((nativeBranch P hB N T σ).q : ℝ) ≤ K / (1 - q) ^ 2 := by
+  unfold nativeBranch
+  split_ifs
+  · change ((0 : ℕ) : ℝ) ≤ _
+    have : 0 < 1 - q := by linarith
+    push_cast
+    positivity
+  · exact nativeCascade_cap N (T σ) hK hq hq1 (hT σ)
+
+/-- After each mask, the stage of the native detectors has exactly the native outcome law. -/
+theorem stage_ofTrial_prob (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
+    (T : Mask P B → ℕ → OTrial I S Unit) (x : I → S) (o : Option Unit) :
+    (stage P hB N (fun σ h => Preparation.ofTrial (T σ h))).prob x o =
+      stratifiedAverage (fun σ => (nativeBranch P hB N T σ).pr x o) := by
+  rw [stage, afterMask_prob]
+  congr 1
+  funext σ
+  unfold guardedFinder nativeBranch
+  split_ifs
+  · rw [Preparation.pure_prob]
+    rcases o with _ | ⟨⟨⟩⟩
+    · simp [OTrial.pr_never_none]
+    · simp [OTrial.pr_never_some]
+  · exact cascade_ofTrial_prob N (T σ) x o
+
+/-- The expected work of the stage of the native detectors is at most the average native
+budget over the masks. -/
+theorem stage_ofTrial_cost_le (P : Finset ℕ) {B : ℕ} (hB : 0 < B) (N : ℕ)
+    (T : Mask P B → ℕ → OTrial I S Unit) (x : I → S) :
+    (stage P hB N (fun σ h => Preparation.ofTrial (T σ h))).cost x ≤
+      stratifiedAverage (fun σ => ((nativeBranch P hB N T σ).q : ℝ)) := by
+  rw [stage, afterMask_cost]
+  apply stratifiedAverage_mono
+  intro σ
+  unfold guardedFinder nativeBranch
+  split_ifs
+  · change (0 : ℝ) ≤ _
+    positivity
+  · exact cascade_ofTrial_cost_le N (T σ) x
 
 end MonoidProduct.Jones.ScaleEstimation

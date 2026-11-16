@@ -563,9 +563,18 @@ preparations with per-input hypotheses; they are not constructed here.
   - Its NO probability is the exact product of the detectors' NO probabilities
     (`cascade_prob_none`).
   - The thresholds at or above a promised `2^j` are paid once each, and smaller
-    thresholds only after a NO at `2^j` (`cascade_cost_split`). With amplified
-    caps `K(h+1)q^h` this gives the cap `K/(1-q)^2` and expected work
-    `K((j+1)q^j + ε)/(1-q)^2` (`cascade_cost_cap`, `cascade_cost_geometric`).
+    thresholds only after a NO at `2^j` (`cascade_cost_split`). With detector
+    costs `K(h+1)q^h` this gives the uniform bound `K/(1-q)^2` and expected work
+    `K((j+1)q^j + ε)/(1-q)^2` (`cascade_cost_uniform`, `cascade_cost_geometric`).
+    These bound `Preparation.cost`, an expected load, not every execution.
+  - Deterministic caps are proved for native detectors, actual capped quantum
+    algorithms (`OTrial`).
+    - `nativeCascade` is the native first-success circuit. Its query budget is the
+      sum of the detector budgets (`nativeCascade_queries`), hence at most
+      `K/(1-q)^2` for budgets `K(h+1)q^h` (`nativeCascade_cap`).
+    - The retained-history cascade of these detectors has exactly the native
+      outcome law, and its expected work is at most the native budget
+      (`cascade_ofTrial_prob`, `cascade_ofTrial_cost_le`).
   - False NO at selected count `1 ≤ u < 2^N` is at most `2^a η/(u+1)^a`, and
     false YES on a negative input is at most `2η` (`cascade_false_no`,
     `cascade_false_yes`).
@@ -578,7 +587,13 @@ preparations with per-input hypotheses; they are not constructed here.
 - `stage` binds a fresh mask, an empty-base guard that answers NO without
   queries, and a cascade.
   - `stage_prob_none_le` is `eq:premature` for one stage, and
-    `stage_prob_some_le` bounds a late YES by `s/B + V/(BW) + 2η`.
+    `stage_prob_some_le` bounds a late YES by `s/B + V/(BW) + 2η`;
+    `stage_cost_uniform` is the uniform expected-work bound.
+  - For native detectors, `nativeBranch` is the procedure run after a mask: a
+    query-free NO on an empty base, otherwise the native cascade.
+    `nativeBranch_cap` is the deterministic cap after every mask (sampling the
+    mask makes no queries). `stage_ofTrial_prob` and `stage_ofTrial_cost_le`
+    connect it to the stage.
   - `stage_cost_le` charges masks with fewer than `μ/2` selected sources the
     cap and the others the cascade bound at a common threshold `2^j ≤ μ/2`.
   - `scaleEstimator` runs stages at `B = 2^i`, `i < M`, stopping at the first
@@ -610,7 +625,9 @@ preparations with per-input hypotheses; they are not constructed here.
 
 `SamplerChecks` checks the descending order, the product law for two fair-coin
 detectors (NO with probability `1/4`), a top-threshold YES, full selection at
-block size one, and the exponents and guess weights at small parameters.
+block size one, and the exponents and guess weights at small parameters. It also
+builds a native cascade of three one-query read detectors: its budget is `3`, and
+it says YES with probability one on input `true`.
 
 ## Constructed level-zero physical finder
 
@@ -861,8 +878,8 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 Verified on 2026-11-16 for the source-sampler ledger: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,
 and `Jones/ThresholdCascade`, `MaskChernoff`, `ScaleEstimation`, `SamplerBudget`
-and `SamplerChecks` build without warnings. They add 62 exact axiom guards to
-`MonoidProductChecks.lean` (54 theorems of the four production modules and 8
+and `SamplerChecks` build without warnings. They add 71 exact axiom guards to
+`MonoidProductChecks.lean` (61 theorems of the four production modules and 10
 regression theorems). Each depends on exactly `propext`, `Classical.choice` and
 `Quot.sound`, except the regression `SamplerChecks.stage_order`, which depends
 only on `propext`.
