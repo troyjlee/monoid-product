@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Forty-nine foundation modules are proved and exported, including the actual
+Fifty-three foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -10,7 +10,8 @@ contraction, both local derivative branches, the two-factor formula, the
 general inflation-product law, the arbitrary nonempty-word factorization,
 distant-hook commutation, hook generation with fixed-length hook words, and
 aperiodicity of every Jones monoid are also proved, as is the finite
-outgoing-volume and weighted continuation geometry of the actual Jones events.
+outgoing-volume and weighted continuation geometry of the actual Jones events,
+and the probability and budget ledger of the source sampler.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -544,9 +545,72 @@ isolation. Hull interiors may overlap and several starts may occupy one block.
 
 The higher-level Jones finder, its conditional correctness and cap, and its
 total validity factors remain open. For outgoing-volume weights the average
-is also `volume_average` in `Jones/Volumes`. So do the central subset size, adequate scale
-selection, and volume-mixture budgets needed for constant useful mass and
-the final two simultaneous load bounds. There is no claimed full sampler.
+is also `volume_average` in `Jones/Volumes`. The central isolation mass, scale
+selection and volume-mixture budgets are proved in the next section; the final
+two simultaneous load bounds of the assembled sampler are not. There is no
+claimed full sampler.
+
+## Source-sampler probability and budget ledger
+
+`MonoidProduct/Jones/ThresholdCascade.lean`, `MaskChernoff.lean`,
+`ScaleEstimation.lean` and `SamplerBudget.lean` prove the probabilistic and
+arithmetic steps of the proof of `lem:sampler`. The threshold detectors, the
+capped eligible finder and the label validity duals enter only as supplied
+preparations with per-input hypotheses; they are not constructed here.
+
+- `cascade N D` runs supplied detectors `D h` (threshold `2^h`) for
+  `h = N-1, …, 0`, stops at the first YES, and retains every history.
+  - Its NO probability is the exact product of the detectors' NO probabilities
+    (`cascade_prob_none`).
+  - The thresholds at or above a promised `2^j` are paid once each, and smaller
+    thresholds only after a NO at `2^j` (`cascade_cost_split`). With amplified
+    caps `K(h+1)q^h` this gives the cap `K/(1-q)^2` and expected work
+    `K((j+1)q^j + ε)/(1-q)^2` (`cascade_cost_cap`, `cascade_cost_geometric`).
+  - False NO at selected count `1 ≤ u < 2^N` is at most `2^a η/(u+1)^a`, and
+    false YES on a negative input is at most `2η` (`cascade_false_no`,
+    `cascade_false_yes`).
+- `stratified_chernoff` proves `P[count < μ/2] ≤ exp(-μ/8)` for the
+  independent block mask, through the factorized exponential moment
+  (`stratified_exp_moment`). For physical source hulls this is
+  `selectedSources_chernoff`; `premature_no_le` is `eq:premature`,
+  `P[NO] ≤ exp(-μ/8) + 4^a η/μ^a` with `μ = s/B`, on every input and with no
+  volume promise.
+- `stage` binds a fresh mask, an empty-base guard that answers NO without
+  queries, and a cascade.
+  - `stage_prob_none_le` is `eq:premature` for one stage, and
+    `stage_prob_some_le` bounds a late YES by `s/B + V/(BW) + 2η`.
+  - `stage_cost_le` charges masks with fewer than `μ/2` selected sources the
+    cap and the others the cascade bound at a common threshold `2^j ≤ μ/2`.
+  - `scaleEstimator` runs stages at `B = 2^i`, `i < M`, stopping at the first
+    NO; label `0` is EMPTY and label `M` is FAIL.
+    - `scaleEstimator_empty_le` bounds EMPTY by `2^a η/(s+1)^a` for `s ≥ 1`,
+      because every source is selected at `B = 1`.
+    - `scaleEstimator_early_le` and `scaleEstimator_late_le` give the early
+      union bound and geometric late survival.
+    - `scaleEstimator_good_range` combines them.
+- `SamplerBudget` proves the real-number estimates with `α = 1/4 - θ/2`,
+  `β = 1/2 - α`, `γ = min(α, δ/2)`, `ellog x = 1 + log(x+2)`,
+  `h(s) = ellog s^d/(s+1)^γ` and `A_W = b^β (k(k+W))^{1/4}`:
+  - `threshold_cost_eq` (`eq:threshold`) and `isolated_cap_le`
+    (`eq:isolatedcap`);
+  - `stage_density_bound` and `scale_work_sum_le` (`eq:oneguesswork`: total
+    stage work at most `K A_W ellog b^c h(s)`);
+  - `premature_sum_le` (premature stops cost at most
+    `K ellog b^c ellog s^c (s+1)^{-α}`);
+  - `guessWeight`, `first_adequate_guess` and `guess_cost_le` (the guesses
+    `W_j = 2^j k` with weights `∝ 2^{-j/4}`: the first adequate guess has
+    probability at least `c(k/(k+U))^{1/4}`, and the mixed cost is at most
+    `2^{1/4} J b^β √k`);
+  - `dense_branch_le`, `dense_empty_eq`, `empty_charge_le`,
+    `central_isolation_mass` and `volume_loss_le`;
+  - `ratio_negative` and `ratio_positive` (`eq:ratio-negative` and
+    `eq:ratio-positive` from `eq:rawsimultaneous`).
+  Every existential constant depends only on the fixed exponents and logarithm
+  powers.
+
+`SamplerChecks` checks the descending order, the product law for two fair-coin
+detectors (NO with probability `1/4`), a top-threshold YES, full selection at
+block size one, and the exponents and guess weights at small parameters.
 
 ## Constructed level-zero physical finder
 
@@ -766,8 +830,13 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
 1. Construct the actual source sampler and its total validity witnesses;
    prove useful-mass and both all-input raw load bounds (`lem:sampler`).
-   The finite volume and continuation geometry it uses is proved (see
-   "Outgoing volumes and the Jones continuation").
+   Its probability and budget ledger is proved for supplied detectors and
+   finders (see "Source-sampler probability and budget ledger"), as is the
+   finite volume and continuation geometry it uses (see "Outgoing volumes and
+   the Jones continuation"). Still to do: build the threshold detectors from
+   the lower exact duals, the capped eligible finder (`lem:cappedfinder`) and
+   the label validity duals, and assemble the one preparation with both final
+   load bounds.
 2. Construct the eligible-event dual, lower-link-pattern action, rank-layer
    reconstruction, concrete quotient-product oracles and quotient ladder, and
    final native query theorem. Derivative-record recovery (`lem:records`) is
@@ -788,6 +857,15 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-16 for the source-sampler ledger: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,
+and `Jones/ThresholdCascade`, `MaskChernoff`, `ScaleEstimation`, `SamplerBudget`
+and `SamplerChecks` build without warnings. They add 62 exact axiom guards to
+`MonoidProductChecks.lean` (54 theorems of the four production modules and 8
+regression theorems). Each depends on exactly `propext`, `Classical.choice` and
+`Quot.sound`, except the regression `SamplerChecks.stage_order`, which depends
+only on `propext`.
 
 Verified on 2026-11-16 for the continuation modules: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,

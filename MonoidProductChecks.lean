@@ -18,6 +18,7 @@ import MonoidProduct.Jones.HookGenerationChecks
 import MonoidProduct.Jones.EventsChecks
 import MonoidProduct.Jones.RecordsChecks
 import MonoidProduct.Jones.ContinuationChecks
+import MonoidProduct.Jones.SamplerChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
@@ -14777,6 +14778,256 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.ContinuationChecks.end_same_interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.ContinuationChecks.end_same_interval
+
+/-! ## The source-sampler ledger -/
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_prob_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_prob_none
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_prob_none_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_prob_none_le
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_prob_some_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_prob_some_le
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_le
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_split
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_cap
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_cost_geometric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_cost_geometric
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.dyadic_error_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.dyadic_error_le
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_false_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_false_no
+
+/-- info: 'MonoidProduct.Jones.ThresholdCascade.cascade_false_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ThresholdCascade.cascade_false_yes
+
+/-- info: 'MonoidProduct.Jones.MaskChernoff.stratified_exp_moment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.MaskChernoff.stratified_exp_moment
+
+/-- info: 'MonoidProduct.Jones.MaskChernoff.stratified_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.MaskChernoff.stratified_chernoff
+
+/-- info: 'MonoidProduct.Jones.MaskChernoff.selectedSources_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.MaskChernoff.selectedSources_chernoff
+
+/-- info: 'MonoidProduct.Jones.MaskChernoff.selectedSources_positive_probability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.MaskChernoff.selectedSources_positive_probability
+
+/-- info: 'MonoidProduct.Jones.MaskChernoff.average_le_of_concentrated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.MaskChernoff.average_le_of_concentrated
+
+/-- info: 'MonoidProduct.Jones.MaskChernoff.premature_no_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.MaskChernoff.premature_no_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.selectedSources_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.selectedSources_one
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_cost_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_cost_cap
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_prob_none_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_prob_none_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_prob_some_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_prob_some_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.stage_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.stage_cost_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.scaleEstimator_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.scaleEstimator_cost_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.scaleEstimator_empty_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.scaleEstimator_empty_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.scaleEstimator_early_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.scaleEstimator_early_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.scaleEstimator_late_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.scaleEstimator_late_le
+
+/-- info: 'MonoidProduct.Jones.ScaleEstimation.scaleEstimator_good_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.ScaleEstimation.scaleEstimator_good_range
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.one_le_ellog' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.one_le_ellog
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.ellog_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.ellog_mono
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.ellog_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.ellog_mul_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.alpha_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.alpha_pos
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.beta_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.beta_eq
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.alpha_add_beta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.alpha_add_beta
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.gamma_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.gamma_pos
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.le_beta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.le_beta
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.alpha_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.alpha_le_quarter
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.threshold_cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.threshold_cost_eq
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.isolated_cap_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.isolated_cap_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.two_pow_log_floor_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.two_pow_log_floor_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.stage_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.stage_density_bound
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.scale_work_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.scale_work_sum_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.premature_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.premature_sum_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.guessWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.guessWeight_nonneg
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.sum_guessWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.sum_guessWeight
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.guessWeight_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.guessWeight_ge
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.guessWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.guessWeight_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.first_adequate_guess' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.first_adequate_guess
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.guess_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.guess_cost_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.dense_branch_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.dense_branch_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.dense_empty_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.dense_empty_eq
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.empty_charge_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.empty_charge_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.central_isolation_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.central_isolation_mass
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.volume_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.volume_loss_le
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.ratio_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.ratio_negative
+
+/-- info: 'MonoidProduct.Jones.SamplerBudget.ratio_positive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerBudget.ratio_positive
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.stage_order' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.stage_order
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.two_coins_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.two_coins_no
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.two_coins_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.two_coins_yes
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.top_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.top_yes
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.all_selected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.all_selected
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.exponents_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.exponents_zero
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.single_guess' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.single_guess
+
+/-- info: 'MonoidProduct.Jones.SamplerChecks.two_guesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SamplerChecks.two_guesses
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

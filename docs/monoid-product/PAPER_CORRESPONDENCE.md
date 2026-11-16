@@ -1071,6 +1071,25 @@ Regressions: `Jones/ContinuationChecks.lean` (a split of `h_0 h_2 h_4 h_0` in `J
 overlapping level-two events with a duplicated base address, the successor-end span,
 volumes, a span shortened by restriction, an END that keeps its interval).
 
+## The source-sampler ledger
+
+`Jones/ThresholdCascade`, `MaskChernoff`, `ScaleEstimation`, `SamplerBudget` prove the
+probabilistic and arithmetic steps of `lem:sampler` of `jones.tex`, with the threshold
+detectors, the capped finder and the validity duals supplied as preparations with per-input
+hypotheses. Namespaces `MonoidProduct.Jones.ThresholdCascade`, `.MaskChernoff`,
+`.ScaleEstimation`, `.SamplerBudget`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Descending dyadic thresholds, accept on the first YES | `cascade`, `swapAnswer`, `stageExponent`, `cascade_prob_none`, `cascade_prob_none_le`, `cascade_prob_some_le`, `cascade_cost_le`, `cascade_cost_split`, `cascade_cost_cap`, `cascade_cost_geometric`, `dyadic_error_le`, `cascade_false_no`, `cascade_false_yes` | Exact product law for NO; cap `K/(1-q)^2` for caps `K(h+1)q^h`; expected work `K((j+1)q^j + ε)/(1-q)^2` when the detector at `2^j` has false NO `≤ ε`; false NO `2^a η/(u+1)^a`, false YES `2η`. |
+| Block-mask concentration and `eq:premature` | `stratified_exp_moment`, `stratified_chernoff`, `selectedSources_chernoff`, `selectedSources_positive_probability`, `average_le_of_concentrated`, `premature_no_le` | `P[count < μ/2] ≤ exp(-μ/8)`, `μ = s/B`; `P[NO] ≤ exp(-μ/8) + 4^a η/μ^a` on every input. |
+| Fresh-mask stages and scale estimation | `stage`, `selectedSources_one`, `stage_cost_cap`, `stage_prob_none_le`, `stage_prob_some_le`, `stage_cost_le`, `scaleEstimator`, `scaleEstimator_cost_le`, `scaleEstimator_empty_le`, `scaleEstimator_early_le`, `scaleEstimator_late_le`, `scaleEstimator_good_range` | Empty-base guard answering NO; late YES `≤ s/B + V/(BW) + 2η`; stage work through a common threshold `2^j ≤ μ/2`; EMPTY at `B = 1` with probability `≤ 2^a η/(s+1)^a`; early union bound, geometric late survival. |
+| Exponents and budgets | `ellog`, `alpha`, `beta`, `gamma`, `decay`, `allowanceCost`, `guessWeight`, `one_le_ellog`, `ellog_mono`, `ellog_mul_le`, `alpha_pos`, `beta_eq`, `alpha_add_beta`, `gamma_pos`, `le_beta`, `alpha_le_quarter`, `threshold_cost_eq`, `isolated_cap_le`, `two_pow_log_floor_le`, `stage_density_bound`, `scale_work_sum_le`, `premature_sum_le`, `guessWeight_nonneg`, `sum_guessWeight`, `guessWeight_ge`, `guessWeight_le`, `first_adequate_guess`, `guess_cost_le`, `dense_branch_le`, `dense_empty_eq`, `empty_charge_le`, `central_isolation_mass`, `volume_loss_le`, `ratio_negative`, `ratio_positive` | `eq:exponentdefinitions`, `eq:threshold`, `eq:isolatedcap`, `eq:oneguesswork`, the premature-stop sum, the volume mixture and first adequate guess, the dense branch, the EMPTY charge, and `eq:ratio-negative`/`eq:ratio-positive` from `eq:rawsimultaneous`; constants depend only on the fixed exponents. |
+
+Not covered: the threshold detectors (from the lower exact duals), the capped eligible
+finder `lem:cappedfinder`, the label validity duals, and the assembled sampler with its final
+simultaneous load bounds. Regressions: `Jones/SamplerChecks.lean`.
+
 
 
 ## Exponential-width tropical products: complete qualitative upper bound

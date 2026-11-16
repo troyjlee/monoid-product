@@ -352,6 +352,7 @@ import MonoidProduct.Jones.Flip
 import MonoidProduct.Jones.HookGeneration
 import MonoidProduct.Jones.InflationProduct
 import MonoidProduct.Jones.InitialQuotient
+import MonoidProduct.Jones.MaskChernoff
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
 import MonoidProduct.Jones.Overlap
@@ -368,13 +369,16 @@ import MonoidProduct.Jones.RankQuotientFinder
 import MonoidProduct.Jones.RankZero
 import MonoidProduct.Jones.RecordRecovery
 import MonoidProduct.Jones.ReesQuotientBridge
+import MonoidProduct.Jones.SamplerBudget
 import MonoidProduct.Jones.SamplerPurification
+import MonoidProduct.Jones.ScaleEstimation
 import MonoidProduct.Jones.SourceIsolation
 import MonoidProduct.Jones.SplitCounts
 import MonoidProduct.Jones.StackAssociativity
 import MonoidProduct.Jones.StackMatching
 import MonoidProduct.Jones.StackPlanarity
 import MonoidProduct.Jones.Stacking
+import MonoidProduct.Jones.ThresholdCascade
 import MonoidProduct.Jones.Volumes
 import MonoidProduct.KrohnRhodes.Base
 import MonoidProduct.KrohnRhodes.Cascade
