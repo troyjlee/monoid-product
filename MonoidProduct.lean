@@ -331,6 +331,9 @@ import MonoidProduct.Jones.AdjacentCups
 import MonoidProduct.Jones.Aperiodic
 import MonoidProduct.Jones.AlternatingMatching
 import MonoidProduct.Jones.BaseFinder
+import MonoidProduct.Jones.CertificateAssembly
+import MonoidProduct.Jones.CertificateInduction
+import MonoidProduct.Jones.CertificatePotential
 import MonoidProduct.Jones.ConnectivityElimination
 import MonoidProduct.Jones.Continuation
 import MonoidProduct.Jones.CupBlocks

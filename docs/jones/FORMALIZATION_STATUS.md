@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Fifty-five foundation modules are proved and exported, including the actual
+Fifty-eight foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -11,8 +11,9 @@ general inflation-product law, the arbitrary nonempty-word factorization,
 distant-hook commutation, hook generation with fixed-length hook words, and
 aperiodicity of every Jones monoid are also proved, as is the finite
 outgoing-volume and weighted continuation geometry of the actual Jones events,
-the probability and budget ledger of the source sampler, and its threshold
-detectors built from a supplied lower dual.
+the probability and budget ledger of the source sampler, its threshold
+detectors built from a supplied lower dual, and the exact-certificate assembly
+and induction that turn purified measured procedures into that dual.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -678,6 +679,51 @@ one, every input satisfies the promise, and the extracted detector has budget at
 most `65536` and error `1/16`. It also checks that thinning at block size one
 keeps every source.
 
+## Exact-certificate assembly and induction
+
+`MonoidProduct/Jones/CertificateAssembly.lean`, `CertificatePotential.lean` and
+`CertificateInduction.lean` formalize the construction that ends the proofs of
+`lem:base` and `prop:lift` ("From measured procedures to exact certificates").
+It produces one exact dual for the existence of a target from purified measured
+procedures. The procedures themselves enter as supplied node data.
+
+- `Step` is one node's purified preparation:
+  - oriented query vectors, purified label states, and the public children named
+    by each label;
+  - the Gram difference: on a positive and a negative input the filtered
+    preparation overlap is `1 - ∑_p ⟨σ_x^p, σ_y^p⟩`;
+  - terminal labels are never valid on both kinds of input.
+- `assemble` builds the parent's dual from the children's duals. Each label
+  state is tensored with the child vectors, scaled by `c_j` on negative inputs
+  and by `(r_j/r)/c_j` on positive inputs, and everything is orthogonally summed
+  on the original query coordinates. The filtered sum is exactly one because
+  target counts add exactly on valid continuations of positive inputs and every
+  child of a negative input is negative. `assemble_load` gives the load exactly.
+- `CertificatePotential` proves the real inequalities of the potential
+  calculation:
+  - `weighted_cs` (`eq:weightedcs`) and `positive_inequality`
+    (`eq:positiveinequality`, `q ≤ p^{1-ε} ≤ ε + (1-ε)p`);
+  - `negative_continuation`, `positive_continuation` (savings `B(κ-1)(s+1)^{-ε}`
+    on central continuations) and `node_balance`.
+- `exists_certificate` is the well-founded induction, over a `System` (targets
+  `r`, sources `s`, volume `U`, public mass `K`, child relation) and its `Node`s.
+  - Each node carries unit label states, exact conservation of targets, monotone
+    masses, volumes and sources, central useful continuations
+    `s_j + 1 ≤ ρ(s+1)`, and payment of its preparation load by the useful label
+    mass.
+  - Every node then gets one exact dual with loads at most
+    `Φ sqrt(K+U)(A - B(s+1)^{-ε})` on negatives and
+    `Φ' sqrt K (A' r^{-ε} - B'(s+1)^{-ε})` on positives, using the scales
+    `c_j = (K_j/K)^{1/4}`.
+- `certificate_constants` chooses `A, B, A', B'`. `exists_lowerDual` states the
+  result in the form of `eq:invariant`. `exists_dyadicDetectors_of_nodes` feeds
+  it to the threshold detectors.
+
+`lem:base` is the instance `ε = 1/2`, `K = k`, `U = V_0`. `prop:lift` is the
+weighted instance. Supplying their measured procedures (the level-one
+enumeration/median/successor preparation; the source sampler) is still open.
+`CertificateChecks` runs the induction on the one-bit terminal node.
+
 ## Constructed level-zero physical finder
 
 `MonoidProduct/Jones/BaseFinder.lean` constructs first/last eligible-active
@@ -904,7 +950,10 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    capped eligible finder (`lem:cappedfinder`), the label validity duals, and
    the one assembled preparation with both final load bounds. The lower dual
    itself comes from item 2.
-2. Construct the eligible-event dual, lower-link-pattern action, rank-layer
+2. Construct the eligible-event dual: supply the measured procedures of
+   `lem:base` and `prop:lift` as node data for the proved exact-certificate
+   induction (see "Exact-certificate assembly and induction"). Then the
+   lower-link-pattern action, rank-layer
    reconstruction, concrete quotient-product oracles and quotient ladder, and
    final native query theorem. Derivative-record recovery (`lem:records`) is
    proved from the families of the lower quotients (see "Derivative records
@@ -924,6 +973,14 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-16 for the exact-certificate induction: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/CertificateAssembly`, `CertificatePotential`,
+`CertificateInduction` and `CertificateChecks` build without warnings. They add
+12 exact axiom guards to `MonoidProductChecks.lean` (10 theorems of the three
+production modules and 2 regression theorems), each depending on exactly
+`propext`, `Classical.choice` and `Quot.sound`.
 
 Verified on 2026-11-16 for the threshold detectors: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,

@@ -241,6 +241,14 @@ Earlier entries below describe intermediate milestones before this closure.
   and five permanent axiom guards. The exponential-width quantum theorem
   was still open at that milestone; the constructions are completed above.
 
+- Proved the exact-certificate assembly and induction of `lem:base` and `prop:lift`
+  (`Jones/CertificateAssembly.lean`, `CertificatePotential.lean`,
+  `CertificateInduction.lean`): purified measured procedures at the nodes of a well-founded
+  recursion give one exact dual for the existence of a target. Its loads obey the
+  potentials `Φ sqrt(K+U)(A - B(s+1)^{-ε})` and `Φ' sqrt K (A' r^{-ε} - B'(s+1)^{-ε})`, in
+  the form of `eq:invariant`, and it feeds the threshold detectors. The measured
+  procedures are not yet supplied.
+
 - Built the threshold detectors of the Jones source sampler from a supplied lower exact
   dual (`Jones/ThresholdDetector.lean`, `SourceDetector.lean`): restriction to the detector
   promise and global balancing (`eq:threshold`), extraction and amplification into actual

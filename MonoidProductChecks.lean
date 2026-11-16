@@ -20,6 +20,7 @@ import MonoidProduct.Jones.RecordsChecks
 import MonoidProduct.Jones.ContinuationChecks
 import MonoidProduct.Jones.SamplerChecks
 import MonoidProduct.Jones.DetectorChecks
+import MonoidProduct.Jones.CertificateChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
@@ -15167,6 +15168,56 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.SamplerDetectorChecks.thin_one_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SamplerDetectorChecks.thin_one_sources
+
+/-! ## Exact-certificate assembly and induction -/
+
+/-- info: 'MonoidProduct.Jones.CertificateAssembly.assemble_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateAssembly.assemble_load
+
+/-- info: 'MonoidProduct.Jones.CertificatePotential.weighted_cs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificatePotential.weighted_cs
+
+/-- info: 'MonoidProduct.Jones.CertificatePotential.positive_inequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificatePotential.positive_inequality
+
+/-- info: 'MonoidProduct.Jones.CertificatePotential.negative_continuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificatePotential.negative_continuation
+
+/-- info: 'MonoidProduct.Jones.CertificatePotential.positive_continuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificatePotential.positive_continuation
+
+/-- info: 'MonoidProduct.Jones.CertificatePotential.node_balance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificatePotential.node_balance
+
+/-- info: 'MonoidProduct.Jones.CertificateInduction.exists_certificate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateInduction.exists_certificate
+
+/-- info: 'MonoidProduct.Jones.CertificateInduction.certificate_constants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateInduction.certificate_constants
+
+/-- info: 'MonoidProduct.Jones.CertificateInduction.exists_lowerDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateInduction.exists_lowerDual
+
+/-- info: 'MonoidProduct.Jones.CertificateInduction.exists_dyadicDetectors_of_nodes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateInduction.exists_dyadicDetectors_of_nodes
+
+/-- info: 'MonoidProduct.Jones.CertificateChecks.bit_assemble_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateChecks.bit_assemble_load
+
+/-- info: 'MonoidProduct.Jones.CertificateChecks.bit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateChecks.bit_certificate
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

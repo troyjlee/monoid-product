@@ -1108,6 +1108,22 @@ assembled sampler with its final simultaneous load bounds. Regressions:
 Not covered: the lower exact dual itself (`lem:base`, `prop:lift`). Regressions:
 `Jones/DetectorChecks.lean`.
 
+## The exact-certificate assembly and induction
+
+`Jones/CertificateAssembly`, `CertificatePotential`, `CertificateInduction` formalize the
+construction ending `lem:base` and `prop:lift`: purified measured procedures at the nodes of a
+well-founded recursion give one exact dual with the potential loads. Namespaces
+`MonoidProduct.Jones.CertificateAssembly`, `.CertificatePotential`, `.CertificateInduction`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Tensor the purified label states with the children's duals; filtered sum exactly one (`eq:dual`) | `Step`, `Step.pload`, `weight`, `assemble`, `assemble_load` | Scales `c_j` on negatives and `(r_j/r)/c_j` on positives; exact target addition and negative children; exact load. |
+| The potential calculation | `weighted_cs`, `positive_inequality`, `negative_continuation`, `positive_continuation`, `node_balance` | `eq:weightedcs`; `eq:positiveinequality`; savings `B(κ-1)(s+1)^{-ε}` on central continuations; the useful mass pays the preparation. |
+| Induction over the recursion | `System`, `Node`, `exists_certificate`, `certificate_constants`, `exists_lowerDual`, `exists_dyadicDetectors_of_nodes` | Loads `Φ sqrt(K+U)(A - B(s+1)^{-ε})` and `Φ' sqrt K (A' r^{-ε} - B'(s+1)^{-ε})`, scales `(K_j/K)^{1/4}`; the `eq:invariant` form; detectors from the result. |
+
+Not covered: the measured procedures of `lem:base` and `prop:lift` as node data. Regressions:
+`Jones/CertificateChecks.lean`.
+
 
 
 ## Exponential-width tropical products: complete qualitative upper bound
