@@ -1117,9 +1117,9 @@ well-founded recursion give one exact dual with the potential loads. Namespaces
 
 | Manuscript step | Lean declarations | Exact scope |
 | --- | --- | --- |
-| Tensor the purified label states with the children's duals; filtered sum exactly one (`eq:dual`) | `Step`, `Step.pload`, `weight`, `assemble`, `assemble_load` | Scales `c_j` on negatives and `(r_j/r)/c_j` on positives; exact target addition and negative children; exact load. |
+| Tensor the purified label states with the children's duals; filtered sum exactly one (`eq:dual`) | `PromiseDual`, `PromiseDual.load`, `PromiseDual.toSourceDual`, `PromiseDual.toSourceDual_load`, `Step`, `Step.pload`, `weight`, `assemble`, `assemble_load` | Duals on node promises (`eq:admissible`); scales `c_j` on negatives and `(r_j/r)/c_j` on positives; exact target addition, negative children, valid labels keep children's promises; exact load. |
 | The potential calculation | `weighted_cs`, `positive_inequality`, `negative_continuation`, `positive_continuation`, `node_balance` | `eq:weightedcs`; `eq:positiveinequality`; savings `B(κ-1)(s+1)^{-ε}` on central continuations; the useful mass pays the preparation. |
-| Induction over the recursion | `System`, `Node`, `exists_certificate`, `certificate_constants`, `exists_lowerDual`, `exists_dyadicDetectors_of_nodes` | Loads `Φ sqrt(K+U)(A - B(s+1)^{-ε})` and `Φ' sqrt K (A' r^{-ε} - B'(s+1)^{-ε})`, scales `(K_j/K)^{1/4}`; the `eq:invariant` form; detectors from the result. |
+| Induction over the recursion | `System`, `Node`, `exists_certificate`, `certificate_constants`, `exists_lowerDual`, `exists_rootDual`, `exists_dyadicDetectors_of_nodes` | Loads on each node's promise `Φ sqrt(K+U)(A - B(s+1)^{-ε})` and `Φ' sqrt K (A' r^{-ε} - B'(s+1)^{-ε})`, scales `(K_j/K)^{1/4}`, `0 < ε < 1`; the `eq:invariant` form; a `SourceDual` and detectors at roots. |
 
 Not covered: the measured procedures of `lem:base` and `prop:lift` as node data. Regressions:
 `Jones/CertificateChecks.lean`.

@@ -15171,6 +15171,10 @@ end TropicalExponentialExamples
 
 /-! ## Exact-certificate assembly and induction -/
 
+/-- info: 'MonoidProduct.Jones.CertificateAssembly.PromiseDual.toSourceDual_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateAssembly.PromiseDual.toSourceDual_load
+
 /-- info: 'MonoidProduct.Jones.CertificateAssembly.assemble_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.CertificateAssembly.assemble_load
@@ -15207,6 +15211,10 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.CertificateInduction.exists_lowerDual
 
+/-- info: 'MonoidProduct.Jones.CertificateInduction.exists_rootDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateInduction.exists_rootDual
+
 /-- info: 'MonoidProduct.Jones.CertificateInduction.exists_dyadicDetectors_of_nodes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.CertificateInduction.exists_dyadicDetectors_of_nodes
@@ -15218,6 +15226,14 @@ end TropicalExponentialExamples
 /-- info: 'MonoidProduct.Jones.CertificateChecks.bit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.CertificateChecks.bit_certificate
+
+/-- info: 'MonoidProduct.Jones.CertificateChecks.tri_child_promise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateChecks.tri_child_promise
+
+/-- info: 'MonoidProduct.Jones.CertificateChecks.tri_root_dual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.CertificateChecks.tri_root_dual
 
 /-! ## Fixed dyadic access geometry and exact-history profiles -/
 

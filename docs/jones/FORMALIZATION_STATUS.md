@@ -687,18 +687,24 @@ keeps every source.
 It produces one exact dual for the existence of a target from purified measured
 procedures. The procedures themselves enter as supplied node data.
 
-- `Step` is one node's purified preparation:
+Every node works on a promise domain, such as the weighted domain
+`eq:admissible` of `prop:lift`. Its dual is a `PromiseDual`, feasible between
+positive and negative inputs of the promise. Only a root, a node whose promise
+is every input (depth zero), yields a `SourceDual`.
+
+- `Step` is one node's purified preparation on its promise:
   - oriented query vectors, purified label states, and the public children named
     by each label;
-  - the Gram difference: on a positive and a negative input the filtered
-    preparation overlap is `1 - ∑_p ⟨σ_x^p, σ_y^p⟩`;
+  - the Gram difference: on a positive and a negative input of the promise the
+    filtered preparation overlap is `1 - ∑_p ⟨σ_x^p, σ_y^p⟩`;
   - terminal labels are never valid on both kinds of input.
 - `assemble` builds the parent's dual from the children's duals. Each label
   state is tensored with the child vectors, scaled by `c_j` on negative inputs
   and by `(r_j/r)/c_j` on positive inputs, and everything is orthogonally summed
-  on the original query coordinates. The filtered sum is exactly one because
-  target counts add exactly on valid continuations of positive inputs and every
-  child of a negative input is negative. `assemble_load` gives the load exactly.
+  on the original query coordinates. On the promise the filtered sum is exactly
+  one because target counts add exactly on valid continuations of positive
+  inputs, every child of a negative input is negative, and a valid label keeps
+  the input in every child's promise. `assemble_load` gives the load exactly.
 - `CertificatePotential` proves the real inequalities of the potential
   calculation:
   - `weighted_cs` (`eq:weightedcs`) and `positive_inequality`
@@ -706,23 +712,28 @@ procedures. The procedures themselves enter as supplied node data.
   - `negative_continuation`, `positive_continuation` (savings `B(κ-1)(s+1)^{-ε}`
     on central continuations) and `node_balance`.
 - `exists_certificate` is the well-founded induction, over a `System` (targets
-  `r`, sources `s`, volume `U`, public mass `K`, child relation) and its `Node`s.
-  - Each node carries unit label states, exact conservation of targets, monotone
-    masses, volumes and sources, central useful continuations
-    `s_j + 1 ≤ ρ(s+1)`, and payment of its preparation load by the useful label
-    mass.
-  - Every node then gets one exact dual with loads at most
+  `r`, sources `s`, volume `U`, public mass `K`, child relation, promise
+  domains) and its `Node`s.
+  - On its promise each node carries unit label states, exact conservation of
+    targets, monotone masses, volumes and sources, central useful continuations
+    `s_j + 1 ≤ ρ(s+1)`, membership of the input in every child's promise on a
+    valid label, and payment of its preparation load by the useful label mass.
+  - Every node then gets one exact promise dual with loads on its promise at
+    most
     `Φ sqrt(K+U)(A - B(s+1)^{-ε})` on negatives and
     `Φ' sqrt K (A' r^{-ε} - B'(s+1)^{-ε})` on positives, using the scales
     `c_j = (K_j/K)^{1/4}`.
-- `certificate_constants` chooses `A, B, A', B'`. `exists_lowerDual` states the
-  result in the form of `eq:invariant`. `exists_dyadicDetectors_of_nodes` feeds
-  it to the threshold detectors.
+- `certificate_constants` chooses `A, B, A', B'` (`0 < ε < 1`).
+  `exists_lowerDual` states the result in the form of `eq:invariant`.
+  `exists_rootDual` gives the `SourceDual` at a root, and
+  `exists_dyadicDetectors_of_nodes` feeds it to the threshold detectors.
 
-`lem:base` is the instance `ε = 1/2`, `K = k`, `U = V_0`. `prop:lift` is the
-weighted instance. Supplying their measured procedures (the level-one
-enumeration/median/successor preparation; the source sampler) is still open.
-`CertificateChecks` runs the induction on the one-bit terminal node.
+`lem:base` fits with `ε = 1/2`, `K = k`, `U = V_0` and promises equal to every
+input. `prop:lift` fits on the weighted promise domains `eq:admissible`, with
+roots at depth zero. Neither instantiation is done: their measured procedures
+(the level-one enumeration/median/successor preparation; the source sampler)
+must still be supplied as node data. `CertificateChecks` runs the induction on
+the one-bit terminal node and on a root whose child has a proper promise.
 
 ## Constructed level-zero physical finder
 
@@ -978,8 +989,8 @@ Verified on 2026-11-16 for the exact-certificate induction: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
 --check-only` pass, and `Jones/CertificateAssembly`, `CertificatePotential`,
 `CertificateInduction` and `CertificateChecks` build without warnings. They add
-12 exact axiom guards to `MonoidProductChecks.lean` (10 theorems of the three
-production modules and 2 regression theorems), each depending on exactly
+16 exact axiom guards to `MonoidProductChecks.lean` (12 theorems of the three
+production modules and 4 regression theorems), each depending on exactly
 `propext`, `Classical.choice` and `Quot.sound`.
 
 Verified on 2026-11-16 for the threshold detectors: `lake build MonoidProduct
