@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Constructed Auinger's labelled Jones monoids (`Jones/Labelled/`): labels in a monoid
+  with involution, products read along non-backtracking walks of the stack
+  (`mul_label_eq_of_walk`), associativity by contraction (`mul_assoc'`), and the
+  surjective frame homomorphism.
 - Defined the rotation involution of the Jones monoids (`Diagram.rotate`,
   `rotate_mul`, `rotateMulEquiv : Diagram n ≃* (Diagram n)ᵐᵒᵖ`), the left- and
   right-action reset wreath products with their opposite equivalence and coefficient

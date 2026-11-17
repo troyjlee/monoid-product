@@ -356,6 +356,10 @@ import MonoidProduct.Jones.Flip
 import MonoidProduct.Jones.HookGeneration
 import MonoidProduct.Jones.InflationProduct
 import MonoidProduct.Jones.InitialQuotient
+import MonoidProduct.Jones.Labelled.Basic
+import MonoidProduct.Jones.Labelled.Monoid
+import MonoidProduct.Jones.Labelled.Stack
+import MonoidProduct.Jones.Labelled.Walk
 import MonoidProduct.Jones.MaskChernoff
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing

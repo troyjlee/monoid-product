@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Sixty foundation modules are proved and exported, including the actual
+Sixty-four foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -14,8 +14,9 @@ outgoing-volume and weighted continuation geometry of the actual Jones events,
 the probability and budget ledger of the source sampler, its threshold
 detectors built from a supplied lower dual, and the exact-certificate assembly
 and induction that turn purified measured procedures into that dual. The
-rotation involution of every Jones monoid and the cascade induction of
-Auinger's generation theorem, conditional on its wreath step, are proved too.
+rotation involution of every Jones monoid, Auinger's labelled Jones monoids,
+and the cascade induction of Auinger's generation theorem, conditional on its
+wreath step, are proved too.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -334,6 +335,22 @@ condition is invariant under cyclic shifts (`noncrossing_iff_not_interlaced`,
 `StarMul` monoid isomorphic to its opposite (`rotateMulEquiv`). It is not the
 top-to-bottom reflection `Diagram.flip`: rotation exchanges the two adjacent hooks
 of `J_3`, while reflection fixes each of them (`Jones/RotationChecks.lean`).
+
+`Jones/Labelled/` constructs Auinger's labelled products. A `LabelledJones S m`
+labels every string of a diagram by an element of a monoid `S` with involution,
+read from an endpoint toward its partner, so that the partner reads the involuted
+label. `Labelled/Walk.lean` proves the general facts about labelled alternating
+walks in a graph of strings and gluings: walks are deterministic, exist from every
+external vertex of a finite graph, end at a different external vertex, reverse to
+the involuted word, transport along embeddings, and survive contraction of one
+part of a split gluing. The product label of a stacked string is the word of its
+walk, which never backtracks, so no relation `a * star a = 1` is needed
+(`mul_label_eq_of_walk`). The walk ends at the stacked partner
+(`walk_outer_target`), its reverse gives the label at the other end, and both
+bracketings of a triple product contract the same walk of the three-factor stack
+(`mul_assoc'`). `LabelledJones S m` is therefore a monoid, and `frame` is a
+surjective homomorphism onto `J_m`. `Labelled/Checks.lean` evaluates the two
+label expressions of Auinger's Figure 6 in an arbitrary monoid with involution.
 
 ## The event lemma
 
@@ -993,14 +1010,22 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). The cascade
    induction of Auinger's proof is formalized in `Jones/Auinger/Cascade.lean`,
    conditional on the wreath step `RightWreathStep` (Corollary 4.2(1) of Auinger's
-   paper for Jones monoids); its proof needs labelled products, the marker embedding
-   (Theorem 3.3(2)) and the reset submonoid (Lemma 4.1(1)), none of which is formalized
-   yet. Together with the square-root family on the
+   paper for Jones monoids). Its proof needs labelled products (formalized in
+   `Jones/Labelled/`), the marker embedding (Theorem 3.3(2)) and the reset
+   submonoid (Lemma 4.1(1)); the last two are not formalized yet. Together with the square-root family on the
    hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
    items 1–2) it gives the upper bound of `cor:aperiodic` and the block triangular
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-17 for the labelled Jones monoids: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,
+and `Jones/Labelled/Walk`, `Basic`, `Stack`, `Monoid` and `Checks` build without
+warnings. They add 52 exact axiom guards to `MonoidProductChecks.lean` (36
+theorems and 3 definitions of the four production modules, and 13 regression
+theorems). All of them use only axioms among `propext`, `Classical.choice` and
+`Quot.sound`; fourteen use none.
 
 Verified on 2026-11-17 for the rotation and the cascade induction of Auinger's
 theorem: `lake build MonoidProduct MonoidProductChecks` and `python3

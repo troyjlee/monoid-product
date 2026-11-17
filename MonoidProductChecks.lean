@@ -7,6 +7,7 @@ import MonoidProduct
 import MonoidProduct.Jones.Auinger.CascadeChecks
 import MonoidProduct.Jones.CupDerivativeChecks
 import MonoidProduct.Jones.CupStructureChecks
+import MonoidProduct.Jones.Labelled.Checks
 import MonoidProduct.Jones.LastValidityChecks
 import MonoidProduct.Jones.QuotientFinderChecks
 import MonoidProduct.Jones.RankChecks
@@ -24787,3 +24788,213 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.Auinger.CascadeChecks.resetCascade_one_op' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.Auinger.CascadeChecks.resetCascade_one_op
+
+/-! Labelled Jones diagrams: alternating walks, stacking, and the labelled monoid. -/
+
+/-- info: 'MonoidProduct.Jones.Labelled.productLabel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.productLabel
+
+/-- info: 'MonoidProduct.Jones.Labelled.frame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.frame
+
+/-- info: 'MonoidProduct.Jones.Labelled.labelledProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.labelledProduct
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.last' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.last
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.cons' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.cons
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.target_fixed' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.target_fixed
+
+/-- info: 'MonoidProduct.Jones.Labelled.walk_iff' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.walk_iff
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.unique' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.unique
+
+/-- info: 'MonoidProduct.Jones.Labelled.exists_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.exists_walk
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.ne
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.reverse' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.reverse
+
+/-- info: 'MonoidProduct.Jones.Labelled.Path.rel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Path.rel
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.map' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.map
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.contract' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.contract
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.word_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.word_eq
+
+/-- info: 'MonoidProduct.Jones.Labelled.LabelledJones.rowLabel_rowMate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.LabelledJones.rowLabel_rowMate
+
+/-- info: 'MonoidProduct.Jones.Labelled.LabelledJones.ofDiagram_diagram' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.LabelledJones.ofDiagram_diagram
+
+/-- info: 'MonoidProduct.Jones.Labelled.LabelledJones.ofDiagram_label' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.LabelledJones.ofDiagram_label
+
+/-- info: 'MonoidProduct.Jones.Labelled.strings_involutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.strings_involutive
+
+/-- info: 'MonoidProduct.Jones.Labelled.strings_no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.strings_no_fixed
+
+/-- info: 'MonoidProduct.Jones.Labelled.glue_involutive' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.glue_involutive
+
+/-- info: 'MonoidProduct.Jones.Labelled.glue_eq_self_iff' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.glue_eq_self_iff
+
+/-- info: 'MonoidProduct.Jones.Labelled.outer_injective' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.outer_injective
+
+/-- info: 'MonoidProduct.Jones.Labelled.edgeLabel_strings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.edgeLabel_strings
+
+/-- info: 'MonoidProduct.Jones.Labelled.rowMate_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.rowMate_mul
+
+/-- info: 'MonoidProduct.Jones.Labelled.walk_outer_target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.walk_outer_target
+
+/-- info: 'MonoidProduct.Jones.Labelled.exists_walk_outer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.exists_walk_outer
+
+/-- info: 'MonoidProduct.Jones.Labelled.walk_productLabel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.walk_productLabel
+
+/-- info: 'MonoidProduct.Jones.Labelled.mul_diagram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mul_diagram
+
+/-- info: 'MonoidProduct.Jones.Labelled.mul_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mul_label
+
+/-- info: 'MonoidProduct.Jones.Labelled.one_diagram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.one_diagram
+
+/-- info: 'MonoidProduct.Jones.Labelled.one_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.one_label
+
+/-- info: 'MonoidProduct.Jones.Labelled.mul_label_eq_of_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mul_label_eq_of_walk
+
+/-- info: 'MonoidProduct.Jones.Labelled.one_mul'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.one_mul'
+
+/-- info: 'MonoidProduct.Jones.Labelled.mul_one'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mul_one'
+
+/-- info: 'MonoidProduct.Jones.Labelled.mul_assoc'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mul_assoc'
+
+/-- info: 'MonoidProduct.Jones.Labelled.frame_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.frame_apply
+
+/-- info: 'MonoidProduct.Jones.Labelled.frame_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.frame_surjective
+
+/-- info: 'MonoidProduct.Jones.Labelled.mem_labelledProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mem_labelledProduct
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.walk_step' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.walk_step
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.walk_last' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.walk_last
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.strings_inl_of_paired' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.strings_inl_of_paired
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.strings_inr_of_paired' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.strings_inr_of_paired
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.cup_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.cup_label
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.cup_label_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.cup_label_reverse
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.cup_label_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.cup_label_lower
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.through_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.through_label
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.through_label_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.through_label_reverse
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.through_label_cups' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.through_label_cups
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.loop_discarded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.loop_discarded
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.frame_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.frame_mul
+
+/-- info: 'MonoidProduct.Jones.Labelled.Checks.idLab_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Checks.idLab_one
