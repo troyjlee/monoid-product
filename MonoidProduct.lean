@@ -330,6 +330,7 @@ import MonoidProduct.Infix.VerifiedSearchIndexed
 import MonoidProduct.Jones.AdjacentCups
 import MonoidProduct.Jones.Aperiodic
 import MonoidProduct.Jones.AlternatingMatching
+import MonoidProduct.Jones.Auinger.Cascade
 import MonoidProduct.Jones.BaseFinder
 import MonoidProduct.Jones.CertificateAssembly
 import MonoidProduct.Jones.CertificateInduction
@@ -372,6 +373,7 @@ import MonoidProduct.Jones.RankQuotientFinder
 import MonoidProduct.Jones.RankZero
 import MonoidProduct.Jones.RecordRecovery
 import MonoidProduct.Jones.ReesQuotientBridge
+import MonoidProduct.Jones.Rotation
 import MonoidProduct.Jones.SamplerBudget
 import MonoidProduct.Jones.SamplerPurification
 import MonoidProduct.Jones.ScaleEstimation
@@ -390,6 +392,7 @@ import MonoidProduct.KrohnRhodes.Cascade
 import MonoidProduct.KrohnRhodes.Cover
 import MonoidProduct.KrohnRhodes.Decomposition
 import MonoidProduct.KrohnRhodes.Main
+import MonoidProduct.KrohnRhodes.ResetWreath
 import MonoidProduct.KrohnRhodes.Wreath
 import MonoidProduct.Layer.Lower
 import MonoidProduct.Matroid

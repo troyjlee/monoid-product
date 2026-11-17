@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Fifty-eight foundation modules are proved and exported, including the actual
+Sixty foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -13,7 +13,9 @@ aperiodicity of every Jones monoid are also proved, as is the finite
 outgoing-volume and weighted continuation geometry of the actual Jones events,
 the probability and budget ledger of the source sampler, its threshold
 detectors built from a supplied lower dual, and the exact-certificate assembly
-and induction that turn purified measured procedures into that dual.
+and induction that turn purified measured procedures into that dual. The
+rotation involution of every Jones monoid and the cascade induction of
+Auinger's generation theorem, conditional on its wreath step, are proved too.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -322,6 +324,16 @@ monoid is aperiodic.
 The reduction of `cor:aperiodic` to `thm:jones` on hook–identity letters and
 `thm:auinger`, through these results and the division closure, is in
 `Tropical/Block/RootJones.lean`; both inputs remain unproved there.
+
+`Jones/Rotation.lean` adds the rotation involution used by Auinger's labelled
+products: `Diagram.rotate` turns a diagram by a half turn of the cyclic boundary
+(`upper i ↦ lower (rev i)`). Planarity is preserved because the no-interlacing
+condition is invariant under cyclic shifts (`noncrossing_iff_not_interlaced`,
+`interlaced_halfTurn_iff`). Rotation is an involution and reverses products
+(`rotate_mul`), by relabelling the three-row stack, so it makes `Diagram n` a
+`StarMul` monoid isomorphic to its opposite (`rotateMulEquiv`). It is not the
+top-to-bottom reflection `Diagram.flip`: rotation exchanges the two adjacent hooks
+of `J_3`, while reflection fixes each of them (`Jones/RotationChecks.lean`).
 
 ## The event lemma
 
@@ -978,12 +990,27 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    for finite aperiodic monoids is formalized (`KrohnRhodes/Main.lean`), so it is
    equivalent to `ResetCascadeJones`: every cascade of two-state resets
    `resetCascade n` divides a finite direct product of Jones monoids
-   (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). Together with the square-root family on the
+   (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). The cascade
+   induction of Auinger's proof is formalized in `Jones/Auinger/Cascade.lean`,
+   conditional on the wreath step `RightWreathStep` (Corollary 4.2(1) of Auinger's
+   paper for Jones monoids); its proof needs labelled products, the marker embedding
+   (Theorem 3.3(2)) and the reset submonoid (Lemma 4.1(1)), none of which is formalized
+   yet. Together with the square-root family on the
    hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
    items 1–2) it gives the upper bound of `cor:aperiodic` and the block triangular
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-17 for the rotation and the cascade induction of Auinger's
+theorem: `lake build MonoidProduct MonoidProductChecks` and `python3
+scripts/export-monoid.py --check-only` pass, and `Jones/Rotation`,
+`KrohnRhodes/ResetWreath`, `Jones/Auinger/Cascade` and their regression modules
+`Jones/RotationChecks`, `KrohnRhodes/ResetWreathChecks` and
+`Jones/Auinger/CascadeChecks` build without warnings. They add 80 exact axiom
+guards to `MonoidProductChecks.lean` (60 theorems and 4 definitions of the three
+production modules, and 16 regression theorems). All of them use only axioms
+among `propext`, `Classical.choice` and `Quot.sound`; ten use none.
 
 Verified on 2026-11-16 for the exact-certificate induction: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

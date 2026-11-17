@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Defined the rotation involution of the Jones monoids (`Diagram.rotate`,
+  `rotate_mul`, `rotateMulEquiv : Diagram n ≃* (Diagram n)ᵐᵒᵖ`), the left- and
+  right-action reset wreath products with their opposite equivalence and coefficient
+  functoriality, and the lowest-bit split `resetCascade (k+1) ≃* ResetWreath
+  (resetCascade k)`. Proved Auinger's generation theorem conditional on the wreath step
+  of his Corollary 4.2(1) (`auingerGeneration_of_rightWreathStep`,
+  `Jones/Auinger/Cascade.lean`).
 - Completed the unconditional qualitative `O(C^k sqrt(n))` query upper bound
   for full arbitrary unitriangular tropical matrix products, at every dimension
   and length, on every finite alphabet and finite original-input promise.

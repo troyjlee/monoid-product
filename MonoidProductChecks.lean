@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
 import MonoidProduct
+import MonoidProduct.Jones.Auinger.CascadeChecks
 import MonoidProduct.Jones.CupDerivativeChecks
 import MonoidProduct.Jones.CupStructureChecks
 import MonoidProduct.Jones.LastValidityChecks
 import MonoidProduct.Jones.QuotientFinderChecks
 import MonoidProduct.Jones.RankChecks
 import MonoidProduct.Jones.RankExactChecks
+import MonoidProduct.Jones.RotationChecks
 import MonoidProduct.Jones.StackingChecks
 import MonoidProduct.Jones.StackMatchingChecks
 import MonoidProduct.Jones.StackPlanarityChecks
@@ -22,6 +24,7 @@ import MonoidProduct.Jones.SamplerChecks
 import MonoidProduct.Jones.DetectorChecks
 import MonoidProduct.Jones.CertificateChecks
 import MonoidProduct.KrohnRhodes.Checks
+import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
 import MonoidProduct.Tropical.Block.GreenChecks
 import MonoidProduct.Tropical.Block.StreamChecks
@@ -24461,3 +24464,326 @@ end TropicalExponentialExamples
  Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Tropical.CappedProduct.canonicalFullTable_valid
+
+/-! Rotation of Jones diagrams, reset wreath products, and the cascade induction of
+Auinger's generation theorem from its wreath step. -/
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotateMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotateMulEquiv
+
+/-- info: 'MonoidProduct.KrohnRhodes.rightResetWreathEquiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.rightResetWreathEquiv
+
+/-- info: 'MonoidProduct.KrohnRhodes.resetCascadeSuccEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.resetCascadeSuccEquiv
+
+/-- info: 'MonoidProduct.Jones.Diagram.halfTurn_val' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.halfTurn_val
+
+/-- info: 'MonoidProduct.Jones.Diagram.halfTurn_halfTurn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.halfTurn_halfTurn
+
+/-- info: 'MonoidProduct.Jones.Diagram.halfTurn_upper' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.halfTurn_upper
+
+/-- info: 'MonoidProduct.Jones.Diagram.halfTurn_lower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.halfTurn_lower
+
+/-- info: 'MonoidProduct.Jones.Diagram.noncrossing_iff_not_interlaced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.noncrossing_iff_not_interlaced
+
+/-- info: 'MonoidProduct.Jones.Diagram.interlaced_halfTurn_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.interlaced_halfTurn_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate_mate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate_mate
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate_rotate
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate_one
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotateRow_rotateRow' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotateRow_rotateRow
+
+/-- info: 'MonoidProduct.Jones.Diagram.boundary_rotateRow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.boundary_rotateRow
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate_paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate_paired_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate_mul
+
+/-- info: 'MonoidProduct.Jones.Diagram.star_eq_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.star_eq_rotate
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotateMulEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotateMulEquiv_apply
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.keep_mul' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.keep_mul
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.reset0_mul' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.reset0_mul
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.reset1_mul' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.reset1_mul
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.one_eq_keep' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.one_eq_keep
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.act_mul' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.act_mul
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.act_one' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.act_one
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.act_injective' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.act_injective
+
+/-- info: 'MonoidProduct.KrohnRhodes.Reset.card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.Reset.card_eq
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.mul_coeff' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.mul_coeff
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.mul_reset' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.mul_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.one_coeff' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.one_coeff
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.one_reset' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.one_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.map_coeff' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.map_coeff
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.map_reset' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.map_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.map_injective' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.map_injective
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.map_surjective' depends on axioms: [Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.map_surjective
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.realize_apply' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.realize_apply
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreath.mrange_realize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreath.mrange_realize
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.mul_coeff' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.mul_coeff
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.mul_reset' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.mul_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.one_coeff' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.one_coeff
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.one_reset' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.one_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.map_coeff' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.map_coeff
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.map_reset' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.map_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.map_injective' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.map_injective
+
+/-- info: 'MonoidProduct.KrohnRhodes.RightResetWreath.map_surjective' depends on axioms: [Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.RightResetWreath.map_surjective
+
+/-- info: 'MonoidProduct.KrohnRhodes.rightResetWreathEquiv_apply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.rightResetWreathEquiv_apply
+
+/-- info: 'MonoidProduct.KrohnRhodes.resetCascadeSuccEquiv_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.resetCascadeSuccEquiv_spec
+
+/-- info: 'MonoidProduct.KrohnRhodes.card_resetCascade_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.card_resetCascade_succ
+
+/-- info: 'MonoidProduct.KrohnRhodes.card_resetCascade_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.card_resetCascade_zero
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.of_mulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.of_mulEquiv
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.op' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.op
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.unop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.unop
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.resetWreath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.resetWreath
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.rightResetWreath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.rightResetWreath
+
+/-- info: 'MonoidProduct.BlockTriangular.Divides.jones_op' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.Divides.jones_op
+
+/-- info: 'MonoidProduct.Jones.Auinger.wreathStep_of_rightWreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.wreathStep_of_rightWreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.width_pos' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.width_pos
+
+/-- info: 'MonoidProduct.Jones.Auinger.width_succ_succ' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.width_succ_succ
+
+/-- info: 'MonoidProduct.Jones.Auinger.divides_resetCascade_width' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.divides_resetCascade_width
+
+/-- info: 'MonoidProduct.Jones.Auinger.exists_divides_jones_of_wreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.exists_divides_jones_of_wreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetCascadeJones_of_wreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetCascadeJones_of_wreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.auingerGeneration_of_wreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.auingerGeneration_of_wreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.auingerGeneration_of_rightWreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.auingerGeneration_of_rightWreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.auingerGeneration_of_cascadeStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.auingerGeneration_of_cascadeStep
+
+/-- info: 'MonoidProduct.Jones.RotationChecks.rotate_oneCup_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RotationChecks.rotate_oneCup_zero
+
+/-- info: 'MonoidProduct.Jones.RotationChecks.flip_oneCup_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RotationChecks.flip_oneCup_zero
+
+/-- info: 'MonoidProduct.Jones.RotationChecks.rotate_ne_flip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RotationChecks.rotate_ne_flip
+
+/-- info: 'MonoidProduct.Jones.RotationChecks.oneCup_mul_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RotationChecks.oneCup_mul_ne
+
+/-- info: 'MonoidProduct.Jones.RotationChecks.rotate_mul_oneCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RotationChecks.rotate_mul_oneCup
+
+/-- info: 'MonoidProduct.Jones.RotationChecks.rotate_mul_ne_mul_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RotationChecks.rotate_mul_ne_mul_rotate
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.card_resetCascade_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.card_resetCascade_one
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.card_resetCascade_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.card_resetCascade_two
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_mem
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_not_idempotent' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_not_idempotent
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_reset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_reset
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_coeff_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_coeff_false
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_coeff_true' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.twoBitMap_coeff_true
+
+/-- info: 'MonoidProduct.KrohnRhodes.ResetWreathChecks.resetWreath_mul_reset_ne' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.KrohnRhodes.ResetWreathChecks.resetWreath_mul_reset_ne
+
+/-- info: 'MonoidProduct.Jones.Auinger.CascadeChecks.width_values' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.CascadeChecks.width_values
+
+/-- info: 'MonoidProduct.Jones.Auinger.CascadeChecks.resetCascade_one_op' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.CascadeChecks.resetCascade_one_op
