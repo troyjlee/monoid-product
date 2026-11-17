@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Sixty-four foundation modules are proved and exported, including the actual
+Sixty-six foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -15,8 +15,8 @@ the probability and budget ledger of the source sampler, its threshold
 detectors built from a supplied lower dual, and the exact-certificate assembly
 and induction that turn purified measured procedures into that dual. The
 rotation involution of every Jones monoid, Auinger's labelled Jones monoids,
-and the cascade induction of Auinger's generation theorem, conditional on its
-wreath step, are proved too.
+his reset gadget, and the cascade induction of Auinger's generation theorem,
+conditional on his marker embedding, are proved too.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -351,6 +351,25 @@ bracketings of a triple product contract the same walk of the three-factor stack
 (`mul_assoc'`). `LabelledJones S m` is therefore a monoid, and `frame` is a
 surjective homomorphism onto `J_m`. `Labelled/Checks.lean` evaluates the two
 label expressions of Auinger's Figure 6 in an arbitrary monoid with involution.
+
+`Jones/Auinger/ResetGadget.lean` proves Lemma 4.1(1) of Auinger's paper: for a
+monoid `T` with involution, the reset wreath product `RightResetWreath T`
+divides the labelled product `T Ⓛ U₂(J₅)`, where `U₂(J₅)` is the submonoid of
+`J₅` formed by the identity and the two reset frames `resetFrameA` and
+`resetFrameB`. The three labelled forms of Figure 12 (`formI`, `formA`, `formB`)
+multiply by nine explicit rules in every monoid with involution, without
+commutativity or `a * star a = 1`. Each rule is proved by exhibiting the walk of
+the stack from every endpoint (`mul_eq_of_stackedString`). Their parameters
+(`GadgetData T`) are recovered from the labelled diagram, so they form a monoid
+embedded in `T Ⓛ J₅`. The decoder of Figure 14 (`gadgetDecode`) is a surjective
+homomorphism onto `RightResetWreath T`; it ignores the fourth parameter of the
+reset forms, which multiplication still changes
+(`divides_rightResetWreath_resetFrames`, `divides_rightResetWreath_labelled`).
+`Jones/Auinger/WreathStep.lean` composes this with coefficient functoriality, so
+that the wreath step, and hence Auinger's generation theorem, follows from the
+marker embedding of Theorem 3.3(2) at frame width 5 (`CablingStep`:
+`J_n Ⓛ J₅` embeds in `J_((n+2)·5)` for `n > 0`), which is not formalized yet
+(`rightWreathStep_of_cablingStep`, `auingerGeneration_of_cablingStep`).
 
 ## The event lemma
 
@@ -1011,13 +1030,24 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    induction of Auinger's proof is formalized in `Jones/Auinger/Cascade.lean`,
    conditional on the wreath step `RightWreathStep` (Corollary 4.2(1) of Auinger's
    paper for Jones monoids). Its proof needs labelled products (formalized in
-   `Jones/Labelled/`), the marker embedding (Theorem 3.3(2)) and the reset
-   submonoid (Lemma 4.1(1)); the last two are not formalized yet. Together with the square-root family on the
+   `Jones/Labelled/`), the reset submonoid (Lemma 4.1(1), formalized in
+   `Jones/Auinger/ResetGadget.lean`) and the marker embedding (Theorem 3.3(2)),
+   which is not formalized yet: `auingerGeneration_of_cablingStep` derives
+   `AuingerGeneration` from its width-5 case `CablingStep`. Together with the
+   square-root family on the
    hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
    items 1–2) it gives the upper bound of `cor:aperiodic` and the block triangular
    theorem for every configuration (`productSqrtBound_of_auinger_jones`).
 
 ## Verification
+
+Verified on 2026-11-18 for Auinger's reset gadget and the wreath step: `lake
+build MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/Auinger/ResetGadget`, `WreathStep` and
+`ResetGadgetChecks` build without warnings. They add 62 exact axiom guards to
+`MonoidProductChecks.lean` (41 theorems and 6 definitions of the two production
+modules, and 15 regression theorems). All of them use only axioms among
+`propext`, `Classical.choice` and `Quot.sound`; three use none.
 
 Verified on 2026-11-17 for the labelled Jones monoids: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass,

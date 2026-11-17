@@ -1659,9 +1659,11 @@ Mathematicum 26 (2014), 1–24, [DOI 10.1515/form.2011.146](https://doi.org/10.1
 Names in `MonoidProduct.Jones.Diagram`, `MonoidProduct.Jones.Labelled`,
 `MonoidProduct.KrohnRhodes`, `MonoidProduct.BlockTriangular.Divides` and
 `MonoidProduct.Jones.Auinger`. The wreath
-step of Corollary 4.2(1) is not formalized. It appears as the named propositions
-`RightWreathStep` (Auinger's right-action form) and `WreathStep` (the left-action
-form), so `AuingerGeneration` and `ResetCascadeJones` remain unproved.
+step of Corollary 4.2(1) appears as the named propositions `RightWreathStep`
+(Auinger's right-action form) and `WreathStep` (the left-action form). It is
+proved from Lemma 4.1(1) and the marker embedding of Theorem 3.3(2) at frame
+width 5. The embedding is not formalized; it is the named proposition
+`CablingStep`, so `AuingerGeneration` and `ResetCascadeJones` remain unproved.
 
 | Paper component | Lean declarations | Exact scope |
 | --- | --- | --- |
@@ -1670,9 +1672,15 @@ form), so `AuingerGeneration` and `ResetCascadeJones` remain unproved.
 | Section 3, labelled products `T Ⓛ J_m` and their multiplication along unique paths | `Path`, `Walk`, `walk_iff`, `Walk.unique`, `exists_walk`, `Walk.ne`, `Walk.reverse`, `Path.rel`, `Walk.map`, `Walk.contract`, `Walk.word`, `LabelledJones`, `rowLabel`, `ofDiagram`, `strings`, `glue`, `outer`, `edgeLabel`, `walk_outer_target`, `exists_walk_outer`, `productLabel`, `mul_label_eq_of_walk`, `rowMate_mul`, `mul_assoc'`, `one_mul'`, `mul_one'`, `frame`, `frame_surjective`, `labelledProduct` | Labels in a monoid with involution, stored at both endpoints of each string (`label (mate v) = star (label v)`) instead of choosing a standard orientation. A product label is the ordered word of the non-backtracking walk that forms the string in the stack, with backward strings read as involuted labels; closed internal components are discarded. Associativity holds because both bracketings contract the same walk of the three-factor stack. `frame` is a surjective homomorphism onto `J_m`, and `labelledProduct U = U.comap frame`. |
 | Cascades as iterated reset wreath products (proof of Theorem 4.3) | `resetCascadeSuccEquiv`, `resetCascadeSuccEquiv_spec`, `card_resetCascade_succ`, `card_resetCascade_zero` | `resetCascade (k+1) ≃* ResetWreath (resetCascade k)`, splitting off the lowest bit. |
 | Division adapters | `Divides.of_mulEquiv`, `Divides.op`, `Divides.unop`, `Divides.resetWreath`, `Divides.rightResetWreath`, `Divides.jones_op` | Division passes to opposites and to reset wreath products. A divisor of `J_n` has its opposite dividing `J_n`. |
+| Lemma 4.1(1) and its proof, Figures 12–14 | `resetFrameA`, `resetFrameB`, `formI`, `formA`, `formB`, `formI_one`, `formI_mul_formI`, `formI_mul_formA`, `formI_mul_formB`, `formA_mul_formI`, `formA_mul_formA`, `formA_mul_formB`, `formB_mul_formI`, `formB_mul_formA`, `formB_mul_formB`, `Walk.stackDown`, `Walk.stackUp`, `Walk.stackTop`, `Walk.stackBottom`, `StackedString`, `mul_eq_of_stackedString`, `GadgetData`, `gadget`, `ungadget`, `gadget_injective`, `gadget_mul`, `gadgetHom`, `resetGadget`, `decode`, `gadgetDecode`, `gadgetDecode_surjective`, `resetGadgetDecode`, `resetGadgetDecode_surjective`, `resetFrames`, `resetGadget_le_labelledProduct`, `divides_rightResetWreath_resetFrames`, `divides_rightResetWreath_labelled` | The paper's left column is the upper row `U0, …, U4` and its right column the lower row `D0, …, D4`. The nine products of the three labelled forms hold in every monoid with involution, without commutativity or `a * star a = 1`; Figure 13 is `formA_mul_formB`. The parameters of the forms are recovered from the labelled diagram, so they form a monoid embedded in `T Ⓛ J₅` whose frames are `U₂(J₅) = {1, A, B}`. The decoder of Figure 14 is a surjective homomorphism onto `RightResetWreath T` that ignores the fourth parameter of the reset forms. Hence `RightResetWreath T` divides `T Ⓛ U₂(J₅)` and `T Ⓛ J₅`. |
+| Theorem 3.3(2) at frame width 5 (statement) and Corollary 4.2(1) | `CablingStep`, `rightWreathStep_of_cablingStep`, `exists_divides_jones_of_cablingStep`, `resetCascadeJones_of_cablingStep`, `auingerGeneration_of_cablingStep` | `CablingStep` says that `J_n Ⓛ J₅`, with rotation as the involution of `J_n`, embeds in `J_((n+2)·5)` for `n > 0`. A statement, not a theorem. With coefficient functoriality and Lemma 4.1(1) it gives `RightWreathStep`, hence `AuingerGeneration`. |
 | Corollary 4.2(1) for Jones monoids (statement) and Theorem 4.3(2) | `RightWreathStep`, `WreathStep`, `wreathStep_of_rightWreathStep`, `width`, `width_pos`, `divides_resetCascade_width`, `exists_divides_jones_of_wreathStep`, `resetCascadeJones_of_wreathStep`, `auingerGeneration_of_wreathStep`, `auingerGeneration_of_rightWreathStep`, `auingerGeneration_of_cascadeStep` | Conditional on the wreath step: every `resetCascade k` divides `J_(width k)`, with widths `1, 3, 25, 135, 685, …`. Every finite aperiodic monoid divides a single Jones monoid, which gives `AuingerGeneration`. The right-action step implies the left-action one without assuming `S ≃* Sᵐᵒᵖ`. |
 
-Regressions: `Jones/Labelled/Checks.lean` (the two label expressions of Figure 6, `a x b*` and
+Regressions: `Jones/Auinger/ResetGadgetChecks.lean` (Figure 13 and its image under the
+decoder of Figure 14; the arrowed strings of Figure 12; the fourth parameter is changed by
+multiplication but ignored by the decoder; the reset frames are distinct; the one-bit cascade's
+right reset wreath product divides `J₃ Ⓛ J₅`, and under `CablingStep` the two-bit cascade
+divides `J₂₅`), `Jones/Labelled/Checks.lean` (the two label expressions of Figure 6, `a x b*` and
 `c y* e z`, in an arbitrary monoid with involution, and a discarded internal loop),
 `Jones/RotationChecks.lean` (rotation exchanges the two adjacent hooks of
 `J_3`, while reflection fixes them), `KrohnRhodes/ResetWreathChecks.lean` (the one-bit

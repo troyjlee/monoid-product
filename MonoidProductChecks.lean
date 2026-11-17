@@ -5,6 +5,7 @@ Authors: Troy Lee
 -/
 import MonoidProduct
 import MonoidProduct.Jones.Auinger.CascadeChecks
+import MonoidProduct.Jones.Auinger.ResetGadgetChecks
 import MonoidProduct.Jones.CupDerivativeChecks
 import MonoidProduct.Jones.CupStructureChecks
 import MonoidProduct.Jones.Labelled.Checks
@@ -24998,3 +24999,253 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.Labelled.Checks.idLab_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.Labelled.Checks.idLab_one
+
+/-! Auinger's reset gadget (Lemma 4.1(1)) and the wreath step from the marker embedding. -/
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.stackDown' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.stackDown
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.stackUp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.stackUp
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.stackTop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.stackTop
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.stackBottom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.stackBottom
+
+/-- info: 'MonoidProduct.Jones.Labelled.mul_eq_of_stackedString' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mul_eq_of_stackedString
+
+/-- info: 'MonoidProduct.Jones.Auinger.formI_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formI_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.formI_mul_formI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formI_mul_formI
+
+/-- info: 'MonoidProduct.Jones.Auinger.formI_mul_formA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formI_mul_formA
+
+/-- info: 'MonoidProduct.Jones.Auinger.formI_mul_formB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formI_mul_formB
+
+/-- info: 'MonoidProduct.Jones.Auinger.formA_mul_formI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formA_mul_formI
+
+/-- info: 'MonoidProduct.Jones.Auinger.formA_mul_formA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formA_mul_formA
+
+/-- info: 'MonoidProduct.Jones.Auinger.formA_mul_formB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formA_mul_formB
+
+/-- info: 'MonoidProduct.Jones.Auinger.formB_mul_formI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formB_mul_formI
+
+/-- info: 'MonoidProduct.Jones.Auinger.formB_mul_formA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formB_mul_formA
+
+/-- info: 'MonoidProduct.Jones.Auinger.formB_mul_formB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.formB_mul_formB
+
+/-- info: 'MonoidProduct.Jones.Auinger.ungadget_gadget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ungadget_gadget
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadget_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadget_injective
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadget_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadget_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadget_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadget_mul
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadget_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadget_pow
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadgetHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadgetHom_apply
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadgetHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadgetHom_injective
+
+/-- info: 'MonoidProduct.Jones.Auinger.bitPair_false' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.bitPair_false
+
+/-- info: 'MonoidProduct.Jones.Auinger.bitPair_true' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.bitPair_true
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadgetDecode_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadgetDecode_apply
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadgetDecode_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadgetDecode_surjective
+
+/-- info: 'MonoidProduct.Jones.Auinger.mem_resetGadget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.mem_resetGadget
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetGadgetDecode_gadget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetGadgetDecode_gadget
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetGadgetDecode_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetGadgetDecode_surjective
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetFrameA_mul_resetFrameA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetFrameA_mul_resetFrameA
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetFrameA_mul_resetFrameB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetFrameA_mul_resetFrameB
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetFrameB_mul_resetFrameA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetFrameB_mul_resetFrameA
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetFrameB_mul_resetFrameB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetFrameB_mul_resetFrameB
+
+/-- info: 'MonoidProduct.Jones.Auinger.mem_resetFrames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.mem_resetFrames
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetGadget_le_labelledProduct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetGadget_le_labelledProduct
+
+/-- info: 'MonoidProduct.Jones.Auinger.divides_rightResetWreath_resetFrames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.divides_rightResetWreath_resetFrames
+
+/-- info: 'MonoidProduct.Jones.Auinger.divides_rightResetWreath_labelled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.divides_rightResetWreath_labelled
+
+/-- info: 'MonoidProduct.Jones.Auinger.rightWreathStep_of_cablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.rightWreathStep_of_cablingStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.exists_divides_jones_of_cablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.exists_divides_jones_of_cablingStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetCascadeJones_of_cablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetCascadeJones_of_cablingStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.auingerGeneration_of_cablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.auingerGeneration_of_cablingStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.figure13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.figure13
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.figure14_product' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.figure14_product
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.figure14_product_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.figure14_product_eq
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.formA_label_b' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.formA_label_b
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.formA_label_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.formA_label_x
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.formB_label_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.formB_label_x
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.formA_mul_formI_label_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.formA_mul_formI_label_x
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.formB_mul_formI_label_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.formB_mul_formI_label_x
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.decode_ignores_x' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.decode_ignores_x
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.gadget_ne_of_x_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.gadget_ne_of_x_ne
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.resetFrameA_ne_resetFrameB' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.resetFrameA_ne_resetFrameB
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.resetFrameA_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.resetFrameA_ne_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.resetFrameB_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.resetFrameB_ne_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.divides_rightResetWreath_resetCascade_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.divides_rightResetWreath_resetCascade_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.ResetGadgetChecks.divides_resetCascade_two_of_cablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.ResetGadgetChecks.divides_resetCascade_two_of_cablingStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadgetHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadgetHom
+
+/-- info: 'MonoidProduct.Jones.Auinger.gadgetDecode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.gadgetDecode
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetGadget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetGadget
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetGadgetDecode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetGadgetDecode
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetFrames' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetFrames
+
+/-- info: 'MonoidProduct.Jones.Auinger.CablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.CablingStep

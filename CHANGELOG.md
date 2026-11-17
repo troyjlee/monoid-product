@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Proved Lemma 4.1(1) of Auinger's paper (`Jones/Auinger/ResetGadget.lean`): the
+  nine products of the labelled forms of his Figure 12, and the surjection of their
+  monoid onto `RightResetWreath T` (`divides_rightResetWreath_resetFrames`). Proved
+  Auinger's generation theorem conditional only on the marker embedding of his
+  Theorem 3.3(2) at frame width 5 (`auingerGeneration_of_cablingStep`,
+  `Jones/Auinger/WreathStep.lean`).
 - Constructed Auinger's labelled Jones monoids (`Jones/Labelled/`): labels in a monoid
   with involution, products read along non-backtracking walks of the stack
   (`mul_label_eq_of_walk`), associativity by contraction (`mul_assoc'`), and the

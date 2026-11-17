@@ -331,6 +331,8 @@ import MonoidProduct.Jones.AdjacentCups
 import MonoidProduct.Jones.Aperiodic
 import MonoidProduct.Jones.AlternatingMatching
 import MonoidProduct.Jones.Auinger.Cascade
+import MonoidProduct.Jones.Auinger.ResetGadget
+import MonoidProduct.Jones.Auinger.WreathStep
 import MonoidProduct.Jones.BaseFinder
 import MonoidProduct.Jones.CertificateAssembly
 import MonoidProduct.Jones.CertificateInduction
