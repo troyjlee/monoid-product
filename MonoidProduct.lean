@@ -335,9 +335,11 @@ import MonoidProduct.Jones.Auinger.Generation
 import MonoidProduct.Jones.Auinger.ResetGadget
 import MonoidProduct.Jones.Auinger.WreathStep
 import MonoidProduct.Jones.BaseFinder
+import MonoidProduct.Jones.BoundedCount
 import MonoidProduct.Jones.CertificateAssembly
 import MonoidProduct.Jones.CertificateInduction
 import MonoidProduct.Jones.CertificatePotential
+import MonoidProduct.Jones.CollectSearch
 import MonoidProduct.Jones.ConnectivityElimination
 import MonoidProduct.Jones.Continuation
 import MonoidProduct.Jones.CrossingReconstruction
@@ -372,10 +374,12 @@ import MonoidProduct.Jones.Labelled.Walk
 import MonoidProduct.Jones.LinkPatterns
 import MonoidProduct.Jones.LowerAction
 import MonoidProduct.Jones.MaskChernoff
+import MonoidProduct.Jones.MinimalCollect
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
 import MonoidProduct.Jones.Overlap
 import MonoidProduct.Jones.PatternTransport
+import MonoidProduct.Jones.PieceAssembly
 import MonoidProduct.Jones.QuotientExactValidity
 import MonoidProduct.Jones.QuotientFinder
 import MonoidProduct.Jones.QuotientLastFinder

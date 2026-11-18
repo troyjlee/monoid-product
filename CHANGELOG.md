@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Proved `jt:bounded-count` (`Jones/BoundedCount.lean`): from a verified product family
+  for `M / I`, a root-cost procedure that decides whether a word has fewer than `m₀`
+  minimal ideal intervals and in that case returns its complete product in `M`
+  (`boundedCount_correct`, `boundedCount_cost`, `boundedCountFamily`), with exact duals
+  for the output and for validity of a proposed label. It repeats the first-interval
+  search from just after each start found (`collectSpec_eq`) and multiplies the lifted
+  quotient products of the pieces between the starts (`assemble`).
+
 - Proved the partial-constant Jones action (`jt:action`, `Jones/LowerAction.lean`):
   `lowerActionHom : Diagram n →* PT (LowerPattern n p)` on the lower link patterns of
   rank `p`, well defined because, for each fixed right factor, the lower pattern of a

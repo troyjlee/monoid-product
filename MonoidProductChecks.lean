@@ -28,6 +28,7 @@ import MonoidProduct.Jones.DetectorChecks
 import MonoidProduct.Jones.CertificateChecks
 import MonoidProduct.Jones.RankLadderChecks
 import MonoidProduct.Jones.LowerActionChecks
+import MonoidProduct.Jones.BoundedCountChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -25915,3 +25916,145 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.Diagram.lowerActionHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.Diagram.lowerActionHom
+
+/-! A bounded number of ideal events (`jt:bounded-count`). -/
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.Minimal.eq_of_start' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.Minimal.eq_of_start
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.mem_minimalSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.mem_minimalSet
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.minimalSet_of_firstSpec_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.minimalSet_of_firstSpec_some
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.minimalSet_of_firstSpec_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.minimalSet_of_firstSpec_none
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.collectSpec_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.collectSpec_eq
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.product_ne_zero_of_avoids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.product_ne_zero_of_avoids
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.collect_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.collect_correct
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.collect_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.collect_cost
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.assemble_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.assemble_correct
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.assemble_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.assemble_cost
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCount_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCount_correct
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCount_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCount_cost
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCount_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCount_hasDual
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCountValid_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCountValid_hasDual
+
+/-- info: 'MonoidProduct.Jones.RankFinder.boundedCountTarget_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankFinder.boundedCountTarget_rank
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_minimalSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_minimalSet
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_minimalSet_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_minimalSet_one
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_minimalSet_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_minimalSet_two
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_collectSpec_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_collectSpec_three
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_collectSpec_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_collectSpec_two
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_target_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_target_three
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlap_target_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlap_target_two
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.minimalSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.minimalSet
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.collectSpec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.collectSpec
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.collect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.collect
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.piece' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.piece
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.assemble' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.assemble
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.splitStarts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.splitStarts
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCountTarget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCountTarget
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCount
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCountCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCountCoefficient
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.boundedCountFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.boundedCountFamily
+
+/-- info: 'MonoidProduct.Jones.RankFinder.rankBoundedCountFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankFinder.rankBoundedCountFamily
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlapLetter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlapLetter
+
+/-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlapWord' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.BoundedCountChecks.overlapWord

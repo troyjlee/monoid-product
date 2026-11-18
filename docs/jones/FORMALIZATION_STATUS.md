@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-The foundation modules (79 Jones modules in the library root, with their
+The foundation modules (83 Jones modules in the library root, with their
 regression modules in the checks root) are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
@@ -22,7 +22,8 @@ link patterns, the reconstruction of the rank layers (`jt:recover-layer`, and
 `jt:rectangular-lift` for the minimum-rank ideal) and the rank ladder of
 `jt:jones`, which reduces the
 hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`), and
-the partial-constant action of `J_r` on lower link patterns (`jt:action`).
+the partial-constant action of `J_r` on lower link patterns (`jt:action`), and
+the bounded number of ideal events (`jt:bounded-count`).
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1138,6 +1139,46 @@ rank-loss predicate at each level is the one named input.
   `d = flip (g * x) * g`). The manuscript assumes `0 < p < r`; only the parity
   of `p` is used.
 
+## A bounded number of ideal events
+
+`Jones/MinimalCollect`, `CollectSearch`, `PieceAssembly` and `BoundedCount`
+prove `jt:bounded-count` in `square-root-products-and-optimization.tex`, for a
+finite monoid `M`, a quotient `φ : M →* Q` onto a finite monoid with zero with a
+lift of nonzero values, and a verified product family for `M / I` on the
+physical letters.
+
+- **Exact search.** `minimalSet letter x lo` holds the minimal zero intervals
+  starting at `lo` or later. After the first minimal interval `[a, b)` of
+  `[lo, n)`, the minimal intervals starting at `lo` or later are `[a, b)` and
+  those starting after `a`, overlapping ones included
+  (`minimalSet_of_firstSpec_some`; two minimal intervals with the same start
+  coincide, `Minimal.eq_of_start`). `collectSpec_eq`: at most `k` searches,
+  each restarted just after the last start, return all minimal intervals when
+  there are fewer than `k`, and report "at least `k`" otherwise.
+- **The procedure.** `collect` runs these searches with the constructed finder
+  (`collect_correct`, error `k · 5 (1/8)^(depth+3)`; `collect_cost`,
+  `k · 33 C (depth + 16) √N`). After an absence, `assemble` splits the word at
+  the starts found and multiplies, in physical order, the lifted quotient
+  products of the pieces and the split letters (`assemble_correct`,
+  `assemble_cost`). No piece contains a minimal interval, so its quotient
+  product is nonzero (`product_ne_zero_of_avoids`).
+- **`jt:bounded-count`.** `boundedCountTarget φ letter m₀ x` is the complete
+  product in `M` when the word has fewer than `m₀` minimal zero intervals, and
+  `none` otherwise. `boundedCount_correct`: error at most `(1/8)^(depth+1)` on
+  every input; `boundedCount_cost`: expected cost at most
+  `35 (m₀ + 1)(m₀ + 18)(C + 1)(depth + 1) √N` on every input, every erroneous
+  branch included; `boundedCountFamily` packages both. `boundedCount_hasDual`
+  and `boundedCountValid_hasDual` give total exact duals of root cost for the
+  output and for comparing it with any proposed label. For the Jones rank
+  quotients the count is that of the rank-minimal intervals
+  (`RankFinder.boundedCountTarget_rank`, `rankBoundedCountFamily`).
+- **Departures, same statement.** The word is split only at the starts of the
+  minimal intervals; the manuscript also splits at their last positions, but a
+  window avoiding every start already contains no minimal interval. Each piece
+  is charged `C (depth + 1) √N` instead of applying Cauchy–Schwarz to the piece
+  lengths, so the coefficient is quadratic in `m₀` rather than of order
+  `√m₀`; the bound is still `O_{M, m₀}(√N)`.
+
 ## Still open
 
 1. Construct the actual source sampler and its total validity witnesses;
@@ -1167,8 +1208,9 @@ rank-loss predicate at each level is the one named input.
    the rank ladder"). What remains of this item is that input: at level `0`
    the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
    `t ≥ 1` `jt:transfer` and `jt:sampler-transfer`, with the level-`t`
-   eligible-event dual they use; the action `jt:action` is proved (see "The
-   partial-constant Jones action").
+   eligible-event dual they use; the action `jt:action` and the bounded count
+   `jt:bounded-count` are proved (see "The partial-constant Jones action" and "A
+   bounded number of ideal events").
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
@@ -1178,6 +1220,15 @@ configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-18 for the bounded number of ideal events: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/MinimalCollect`, `CollectSearch`, `PieceAssembly`,
+`BoundedCount` and `BoundedCountChecks` build without warnings. They add 35 exact
+axiom guards to `MonoidProductChecks.lean` (15 theorems and 11 definitions of the
+four production modules, and 7 regression theorems and 2 regression
+definitions). All of them use only axioms among `propext`, `Classical.choice`
+and `Quot.sound`.
 
 Verified on 2026-11-18 for the partial-constant Jones action: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

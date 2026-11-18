@@ -1146,8 +1146,8 @@ proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamili
 | The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above). |
 | `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
 
-Not covered: `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer` (`jt:action` is in the
-next section).
+Not covered: `jt:transfer`, `jt:sampler-transfer` (`jt:action` and `jt:bounded-count` are in the
+next sections).
 Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
 does not determine a diagram; overlapping crossings must be glued, not multiplied;
 `J_2` from the ladder).
@@ -1170,6 +1170,24 @@ definition of `φ_p` and Lemma `jt:action`. `Jones/PatternTransport`, `RankReach
 
 Regressions: `Jones/LowerActionChecks.lean` (a rank-2 diagram of `J_4` acting as a proper
 partial constant; the parity hypothesis is needed: `J_4` has no rank-1 diagram).
+
+## A bounded number of ideal events `jt:bounded-count`
+
+Source: `square-root-products-and-optimization.tex`, Lemma `jt:bounded-count`.
+`Jones/MinimalCollect`, `CollectSearch`, `PieceAssembly`, `BoundedCount`. Namespaces
+`MonoidProduct.Jones.QuotientSearch` and `.RankFinder`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| "Search again on the suffix starting at `a+1`"; the suffix retains exactly the later minimal intervals | `minimalSet`, `mem_minimalSet`, `Minimal.eq_of_start`, `minimalSet_of_firstSpec_some`, `minimalSet_of_firstSpec_none`, `collectSpec`, `collectSpec_eq` | Exact; overlapping minimal intervals included. |
+| "Stop after `m₀` events or a genuine absence answer" | `collect`, `collect_correct`, `collect_cost` | Error `k · 5 (1/8)^(depth+3)`, cost `k · 33 C (depth + 16) √N`. |
+| Pieces with nonzero quotient products, lifted and multiplied with the queried letters in physical order | `product_ne_zero_of_avoids`, `piece`, `assemble`, `assemble_correct`, `assemble_cost` | Split at the starts of the minimal intervals (departure: the manuscript also uses their last positions). |
+| `jt:bounded-count` | `splitStarts`, `boundedCountTarget`, `boundedCount`, `boundedCountCoefficient`, `boundedCount_correct`, `boundedCount_cost`, `boundedCountFamily` | Error `(1/8)^(depth+1)`, cost `35 (m₀+1)(m₀+18)(C+1)(depth+1)√N` on every input (departure: no Cauchy–Schwarz). |
+| "A total bounded-error validity test at the same root cost" | `boundedCount_hasDual`, `boundedCountValid_hasDual` | Exact duals of cost `80 c √N` and `16 c √N`, `c` the coefficient. |
+| The Jones rank quotients | `RankFinder.boundedCountTarget_rank`, `RankFinder.rankBoundedCountFamily` | Counts rank-minimal intervals. |
+
+Regressions: `Jones/BoundedCountChecks.lean` (two overlapping minimal intervals in
+`ZMod 2 × ZMod 2`; restarting after the end of the first would miss the second).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 
