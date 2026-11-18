@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Seventy-seven foundation modules are proved and exported, including the actual
+Eighty-one foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -20,7 +20,8 @@ his reset gadget, his marker embedding, and hence Auinger's generation theorem
 link patterns, the reconstruction of the rank layers (`jt:recover-layer`, and
 `jt:rectangular-lift` for the minimum-rank ideal) and the rank ladder of
 `jt:jones`, which reduces the
-hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`).
+hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`), and
+the partial-constant action of `J_r` on lower link patterns (`jt:action`).
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1046,8 +1047,8 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 and `RankLadder` prove `jt:recover-layer`, the instance of
 `jt:rectangular-lift` for the minimum-rank ideal of `J_r` (the manuscript states
 it for any nonempty proper rectangular-band ideal), and the ladder in the proof
-of `jt:jones`, in `square-root-products-and-optimization.tex`. `jt:action` is not
-proved. The transfer that computes the
+of `jt:jones`, in `square-root-products-and-optimization.tex`. `jt:action` is
+proved in the next section. The transfer that computes the
 rank-loss predicate at each level is the one named input.
 
 - **Link patterns.** `upperPattern` and `lowerPattern` read, from the concrete
@@ -1088,7 +1089,8 @@ rank-loss predicate at each level is the one named input.
   of `R_0, …, R_t` (a `Ladder k t`) give total duals of cost `A √N` for the
   predicate `rank < k - 2t` on the hook--identity alphabet. In the manuscript
   this is `ja:initial-quotient` at level `0` and `jt:sampler-transfer`,
-  `jt:transfer` and `jt:action` at the levels `t ≥ 1`; it is not proved.
+  `jt:transfer` and `jt:action` at the levels `t ≥ 1`; it is not proved
+  (`jt:action` itself is, see the next section).
   `nonempty_ladder` climbs to every admissible level from the constructed
   `R_0` (`initialFamily`), `nonempty_productFamily` lifts the top level, and
   `jonesSqrtBound_of_jonesRankLoss` proves `JonesSqrtBound` from
@@ -1096,6 +1098,44 @@ rank-loss predicate at each level is the one named input.
   `productSqrtBound_of_jonesRankLoss` gives the block theorem for every
   configuration. For `k ≤ 1` the ladder has no step, so
   `hasRootFamily_jones_three` holds with no hypothesis.
+
+## The partial-constant Jones action
+
+`Jones/PatternTransport`, `RankReach` and `LowerAction` prove `jt:action` in
+`square-root-products-and-optimization.tex`, Section `jt:actions-section`.
+
+- **Well-definedness.** `lowerPattern_mul_congr`: if `d` and `e` have the same
+  lower pattern, so have `d * y` and `e * y`, for every `y` (the manuscript's
+  "the middle connectivity depends only on the original lower pattern and
+  `x`"). The proof transports the walk from a lower endpoint of the stack
+  (`Labelled.Path.transport`): it uses the strings of `y`, the lower cups of the
+  upper factor, and at most one through string of the upper factor, which ends
+  it at the top in both stacks. Hence `rank_mul_congr`.
+- **The action.** `LowerPattern n p` is the finite set `Q_p` of lower patterns
+  of rank-`p` diagrams, and `PT Q` the monoid of partial transformations under
+  chronological composition. `lowerAction p x` sends the lower pattern of a
+  rank-`p` diagram `d` to the lower pattern of `d * x` when that product keeps
+  rank `p`; `lowerAction_apply` shows that every representative `d` gives the
+  same value. `lowerAction_one`, `lowerAction_mul` and `lowerActionHom` make it
+  a homomorphism `J_n →* PT (Q_p)`.
+- **`jt:action`.** Diagrams of rank below `p` act as the empty map
+  (`lowerAction_eq_none_of_rank_lt`); a rank-`p` diagram sends every pattern
+  where it is defined to its own lower pattern
+  (`lowerAction_eq_some_of_rank_eq`) and is defined somewhere
+  (`exists_lowerAction_eq_some`), so every member of `I_p` acts with image size
+  at most one (`lowerAction_image_subsingleton`); for `p ≡ n (mod 2)` the action
+  is empty exactly when the rank is below `p` (`lowerAction_eq_none_iff`).
+  `RankLayers.rankLoss_eq_decide_lowerAction` identifies the rank-loss predicate
+  of the ladder with the emptiness of the action of the product.
+- **Departure.** The manuscript proves nonemptiness for `rank x ≥ p` by an
+  explicit lower pattern built from the upper cup pattern of `x`. Here
+  `exists_rank_mul_rank_eq` obtains a rank-`p` diagram `d` with
+  `rank (d * x) = p` from hook generation (a hook lowers the rank by at most two,
+  `rank_le_hookLetter_mul`; so every rank between the minimum and `rank x` of
+  the right parity is some `rank (g * x)`, `exists_rank_mul_eq`) and reflection
+  (`rank (flip z * z) = rank z`, `rank_flip_mul_self`; take
+  `d = flip (g * x) * g`). The manuscript assumes `0 < p < r`; only the parity
+  of `p` is used.
 
 ## Still open
 
@@ -1112,8 +1152,8 @@ rank-loss predicate at each level is the one named input.
 2. Construct the eligible-event dual: supply the measured procedures of
    `lem:base` and `prop:lift` as node data for the proved exact-certificate
    induction (see "Exact-certificate assembly and induction"). Then the
-   lower-link-pattern action (`jt:action`), the transfer (`jt:transfer`,
-   `jt:sampler-transfer`), and the final native query theorem. Derivative-record
+   transfer (`jt:transfer`, `jt:sampler-transfer`) through the proved
+   lower-link-pattern action, and the final native query theorem. Derivative-record
    recovery (`lem:records`) is
    proved from the families of the lower quotients (see "Derivative records
    and record recovery"). Conditional minimal-interval search
@@ -1123,9 +1163,10 @@ rank-loss predicate at each level is the one named input.
    constructed (`initialFamily`); the families of the higher quotients follow
    from the rank-layer reconstruction and the ladder, which are proved
    conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
-   the rank ladder"). What remains of this item is that input, i.e. `jt:action`,
+   the rank ladder"). What remains of this item is that input, i.e.
    `jt:transfer` and `jt:sampler-transfer`, with the level-`t` eligible-event
-   dual they use.
+   dual they use; the action `jt:action` is proved (see "The partial-constant
+   Jones action").
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
@@ -1135,6 +1176,16 @@ configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-18 for the partial-constant Jones action: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/PatternTransport`, `RankReach`, `LowerAction` and
+`LowerActionChecks` build without warnings. They add 40 exact axiom guards to
+`MonoidProductChecks.lean` (26 theorems and 6 definitions of the production
+modules, including the two pattern-reading lemmas of `LinkPatterns` that are now
+public, and 8 regression theorems). All of them use only axioms among
+`propext`, `Classical.choice` and `Quot.sound`; two use none. `eq_of_patterns`
+now follows from `eq_of_cups_subset`; its statement and guard are unchanged.
 
 Verified on 2026-11-18 for link patterns and the rank ladder: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

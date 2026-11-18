@@ -27,6 +27,7 @@ import MonoidProduct.Jones.SamplerChecks
 import MonoidProduct.Jones.DetectorChecks
 import MonoidProduct.Jones.CertificateChecks
 import MonoidProduct.Jones.RankLadderChecks
+import MonoidProduct.Jones.LowerActionChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -25752,3 +25753,165 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.RankLadderChecks.hookCup' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.RankLadderChecks.hookCup
+
+/-! The partial-constant Jones action (`jt:action`). -/
+
+/-- info: 'MonoidProduct.Jones.Labelled.Path.transport' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Path.transport
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerPattern_mul_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerPattern_mul_congr
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_eq_of_lowerPattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rank_eq_of_lowerPattern
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_mul_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rank_mul_congr
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_flip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rank_flip
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_flip_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rank_flip_mul_self
+
+/-- info: 'MonoidProduct.Jones.Diagram.rank_le_hookLetter_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rank_le_hookLetter_mul
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_rank_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_rank_mul_eq
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_rank_mul_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_rank_mul_rank_eq
+
+/-- info: 'MonoidProduct.Jones.PT.mul_apply' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.PT.mul_apply
+
+/-- info: 'MonoidProduct.Jones.PT.one_apply' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.PT.one_apply
+
+/-- info: 'MonoidProduct.Jones.Diagram.LowerPattern.rank_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.LowerPattern.rank_rep
+
+/-- info: 'MonoidProduct.Jones.Diagram.LowerPattern.lowerPattern_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.LowerPattern.lowerPattern_rep
+
+/-- info: 'MonoidProduct.Jones.Diagram.toLowerPattern_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.toLowerPattern_rep
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_apply
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_one
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_mul
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_eq_none_of_rank_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_eq_none_of_rank_lt
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_eq_some_of_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_eq_some_of_rank_eq
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_lowerAction_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_lowerAction_eq_some
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_image_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_image_subsingleton
+
+/-- info: 'MonoidProduct.Jones.Diagram.exists_lowerAction_isSome' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.exists_lowerAction_isSome
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction_eq_none_iff
+
+/-- info: 'MonoidProduct.Jones.RankLayers.rankLoss_eq_decide_lowerAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.rankLoss_eq_decide_lowerAction
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.rank_hookCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.rank_hookCup
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.rank_hookCup_mul_crossCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.rank_hookCup_mul_crossCup
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.rank_crossCup_mul_self_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.rank_crossCup_mul_self_ne
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.lowerAction_crossCup_hookCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.lowerAction_crossCup_hookCup
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.lowerAction_crossCup_crossCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.lowerAction_crossCup_crossCup
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.isEmpty_lowerPattern_four_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.isEmpty_lowerPattern_four_one
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.lowerAction_one_four_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.lowerAction_one_four_one
+
+/-- info: 'MonoidProduct.Jones.LowerActionChecks.rank_one_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LowerActionChecks.rank_one_four
+
+/-- info: 'MonoidProduct.Jones.Diagram.upperPattern_eq_some_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.upperPattern_eq_some_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerPattern_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerPattern_eq_some_iff
+
+/-- info: 'MonoidProduct.Jones.PT' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.PT
+
+/-- info: 'MonoidProduct.Jones.Diagram.LowerPattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.LowerPattern
+
+/-- info: 'MonoidProduct.Jones.Diagram.toLowerPattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.toLowerPattern
+
+/-- info: 'MonoidProduct.Jones.Diagram.LowerPattern.rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.LowerPattern.rep
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerAction
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerActionHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerActionHom

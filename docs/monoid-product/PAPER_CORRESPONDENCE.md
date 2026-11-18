@@ -1146,10 +1146,30 @@ proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamili
 | The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above). |
 | `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
 
-Not covered: `jt:action`, `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer`.
+Not covered: `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer` (`jt:action` is in the
+next section).
 Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
 does not determine a diagram; overlapping crossings must be glued, not multiplied;
 `J_2` from the ladder).
+
+## The partial-constant Jones action `jt:action`
+
+Source: `square-root-products-and-optimization.tex`, Section `jt:actions-section`: the
+definition of `φ_p` and Lemma `jt:action`. `Jones/PatternTransport`, `RankReach`,
+`LowerAction`. Namespaces `MonoidProduct.Jones.Labelled`, `.Diagram`, `.RankLayers`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| "The middle connectivity depends only on the original lower pattern and `x`" | `Labelled.Path.transport`, `lowerPattern_mul_congr`, `rank_eq_of_lowerPattern`, `rank_mul_congr` | For every diagram `y` and all `d`, `e` with the same lower pattern. |
+| `Q_p`, `PT(Q_p)` with chronological composition, `φ_p` | `LowerPattern`, `toLowerPattern`, `LowerPattern.rep`, `PT`, `PT.mul_apply`, `lowerAction`, `lowerAction_apply` | `lowerAction_apply`: any rank-`p` representative computes the action. |
+| `φ_p` is a homomorphism | `lowerAction_one`, `lowerAction_mul`, `lowerActionHom` | Into the monoid `PT (LowerPattern n p)`. |
+| Rank below `p` acts as the empty map | `lowerAction_eq_none_of_rank_lt` | Every `p`. |
+| A rank-`p` diagram acts as a nonempty partial constant | `lowerAction_eq_some_of_rank_eq`, `exists_lowerAction_eq_some`, `lowerAction_image_subsingleton` | Value: its own lower pattern; image size at most one on all of `I_p`. |
+| Nonemptiness for `rank x ≥ p`; empty exactly below `p` | `rank_flip`, `rank_flip_mul_self`, `rank_le_hookLetter_mul`, `exists_rank_mul_eq`, `exists_rank_mul_rank_eq`, `exists_lowerAction_isSome`, `lowerAction_eq_none_iff` | For `p ≡ n (mod 2)`. Departure: the representative comes from hook generation and reflection, not from the manuscript's explicit lower pattern. |
+| The action decides rank loss | `RankLayers.rankLoss_eq_decide_lowerAction` | The predicate of the rank ladder. |
+
+Regressions: `Jones/LowerActionChecks.lean` (a rank-2 diagram of `J_4` acting as a proper
+partial constant; the parity hypothesis is needed: `J_4` has no rank-1 diagram).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 

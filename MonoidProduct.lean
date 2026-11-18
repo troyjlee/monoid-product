@@ -370,10 +370,12 @@ import MonoidProduct.Jones.Labelled.Pad
 import MonoidProduct.Jones.Labelled.Stack
 import MonoidProduct.Jones.Labelled.Walk
 import MonoidProduct.Jones.LinkPatterns
+import MonoidProduct.Jones.LowerAction
 import MonoidProduct.Jones.MaskChernoff
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
 import MonoidProduct.Jones.Overlap
+import MonoidProduct.Jones.PatternTransport
 import MonoidProduct.Jones.QuotientExactValidity
 import MonoidProduct.Jones.QuotientFinder
 import MonoidProduct.Jones.QuotientLastFinder
@@ -386,6 +388,7 @@ import MonoidProduct.Jones.RankLadder
 import MonoidProduct.Jones.RankLayers
 import MonoidProduct.Jones.RankParity
 import MonoidProduct.Jones.RankQuotientFinder
+import MonoidProduct.Jones.RankReach
 import MonoidProduct.Jones.RankZero
 import MonoidProduct.Jones.RecordRecovery
 import MonoidProduct.Jones.ReesQuotientBridge

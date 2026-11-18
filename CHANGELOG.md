@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Proved the partial-constant Jones action (`jt:action`, `Jones/LowerAction.lean`):
+  `lowerActionHom : Diagram n →* PT (LowerPattern n p)` on the lower link patterns of
+  rank `p`, well defined because the lower pattern of a product depends only on the lower
+  pattern of its left factor (`lowerPattern_mul_congr`, `Jones/PatternTransport.lean`).
+  Diagrams of rank below `p` act as the empty map, rank-`p` diagrams as nonempty partial
+  constants, and for `p` of the parity of `n` the action is empty exactly below rank `p`
+  (`lowerAction_eq_none_iff`, using `exists_rank_mul_rank_eq` in `Jones/RankReach.lean`).
+
 - Proved the rank ladder of the Jones product theorem (`Jones/LinkPatterns`,
   `CrossingReconstruction`, `DualFamilies`, `RankLayers`, `RankLadder`): link patterns
   determine a planar diagram and persist under rank-preserving products; the
