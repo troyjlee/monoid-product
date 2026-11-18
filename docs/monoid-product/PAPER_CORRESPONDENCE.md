@@ -1638,8 +1638,8 @@ aperiodic; words of length zero).
 Source: `square-root-products-and-optimization.tex`, `jg:auinger` (cited there from
 Auinger, whose proof combines the Krohn–Rhodes theorem with a Jones-specific
 construction). Names in `MonoidProduct.KrohnRhodes` and `MonoidProduct.BlockTriangular`.
-The Jones-specific step is not formalized and appears as the named proposition
-`ResetCascadeJones`.
+The Jones-specific step appears as the named proposition `ResetCascadeJones`; it is
+proved as `Jones.Auinger.resetCascadeJones` in the Auinger section below.
 
 | Component | Lean declarations | Exact scope |
 | --- | --- | --- |

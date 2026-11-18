@@ -18,13 +18,14 @@ a finite direct product of such monoids: for example commutative diagonal blocks
 diagonal entries `0` or `-∞`, unitriangular Boolean blocks and partial-translation
 blocks, as well as scalar diagonal blocks, i.e. max-plus upper unitriangular
 products (`productSqrtBound_scalar`). For a general finite aperiodic diagonal
-monoid the family is proved only conditionally, on two named statements that are
-not formalized: the square-root bound for Jones monoids on the hook–identity
-alphabet (`JonesSqrtBound`) and Auinger's generation theorem
-(`AuingerGeneration`). Under both, `productSqrtBound_of_auinger_jones` gives the
-theorem for every configuration. Through a formalized Krohn–Rhodes theorem for finite
-aperiodic monoids, Auinger's theorem is equivalent to `ResetCascadeJones`: every
-cascade of two-state resets divides a finite direct product of Jones monoids. The
+monoid the family is proved conditionally on one named statement that is not
+formalized, the square-root bound for Jones monoids on the hook–identity alphabet
+(`JonesSqrtBound`): Auinger's generation theorem (`AuingerGeneration`) is proved
+(`auingerGeneration`), and `productSqrtBound_of_jonesSqrtBound` gives the theorem
+for every configuration from `JonesSqrtBound` alone. Through a formalized
+Krohn–Rhodes theorem for finite aperiodic monoids, Auinger's theorem is equivalent
+to `ResetCascadeJones`: every cascade of two-state resets divides a finite direct
+product of Jones monoids, which is proved too (`resetCascadeJones`). The
 algebraic layer, the finite local stream reduction, the factor and source
 contracts, their closure under fixed neighbourhoods (mass inflation), the
 hidden neighbour OR, fixed-arity optimization on hidden atoms, hidden
@@ -759,7 +760,8 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   aperiodic monoid divides a finite direct product of the concrete Jones monoids.
   The easy inclusion is proved (`isAperiodicMonoid_of_divides_jones`), so the
   statement is equivalent to the Jones monoids generating the pseudovariety of
-  finite aperiodic monoids (`auingerGeneration_iff`).
+  finite aperiodic monoids (`auingerGeneration_iff`). It is proved in
+  `Jones/Auinger/Generation.lean` (`auingerGeneration`).
 - **The general theorem from its two inputs.** `hasRootFamily_of_auinger` (Auinger's
   theorem and families for all Jones monoids give one for every finite aperiodic
   monoid), `hasRootFamily_of_auinger_jones`, and
@@ -773,8 +775,9 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   identity inflates to a hook, and a hook of the smaller strip inflates to a product
   of two one-cup diagrams by the separated bridge formula. The manuscript uses the
   aperiodicity of `J_n` implicitly (in `jg:auinger`); it is proved here. The two
-  unformalized inputs are named propositions in the statements, not fields of a
-  structure.
+  inputs are named propositions in the statements, not fields of a structure.
+  `AuingerGeneration` is now proved (`auingerGeneration`); `JonesSqrtBound` is not
+  formalized.
 
 ## Proved: the aperiodic Krohn–Rhodes theorem and the reset-cascade form of Auinger's theorem
 
@@ -800,8 +803,9 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   covered by the wreath product of the action monoids of `V` and `T`
   (`covers_wreath`, `cascadeCovered_actionMonoid`). Hence every finite aperiodic
   monoid divides some `resetCascade n` (`krohnRhodes_aperiodic`).
-- **Auinger's theorem.** `ResetCascadeJones` (a statement): every `resetCascade n`
-  divides a finite direct product of Jones monoids.
+- **Auinger's theorem.** `ResetCascadeJones`: every `resetCascade n` divides a finite
+  direct product of Jones monoids (proved as `resetCascadeJones`, from the marker
+  embedding below).
   `auingerGeneration_iff_resetCascadeJones : AuingerGeneration ↔ ResetCascadeJones`.
   The case `n = 1` is proved (`divides_resetCascade_one_jones`: the three resets of one
   bit are the identity, `h_0` and `D_{1,0}` in `J_3`).
@@ -811,9 +815,10 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   The regressions are in `KrohnRhodes/Checks.lean` and
   `Tropical/Block/RootAuingerChecks.lean` (among them, `J_4` divides a cascade).
 - **Departures.** The manuscript cites Auinger's theorem; Auinger proves it with the
-  Krohn–Rhodes theorem and a construction specific to the Jones monoids. Only the
-  Krohn–Rhodes part is formalized. Transformation semigroups act on the left, and the
-  decomposition uses right ideals accordingly.
+  Krohn–Rhodes theorem and a construction specific to the Jones monoids. Both parts are
+  formalized: the Krohn–Rhodes part here, the Jones-specific construction in
+  `Jones/Labelled/` and `Jones/Auinger/` (below). Transformation semigroups act on the
+  left, and the decomposition uses right ideals accordingly.
 
 ## Proved: rotation, reset wreath products and the cascade induction of Auinger's theorem
 
@@ -832,8 +837,8 @@ generated by Brauer type monoids*, Forum Math. 26 (2014), Sections 2 and 4.
   transformation realization `mrange (realize S) = wreath S resetMonoid`.
   `resetCascadeSuccEquiv : resetCascade (k+1) ≃* ResetWreath (resetCascade k)` splits off
   the lowest bit.
-- **The cascade induction, conditional on the wreath step.** `RightWreathStep` (a
-  statement) is Corollary 4.2(1) for Jones monoids: a finite divisor `S` of `J_n`, `n > 0`,
+- **The cascade induction, conditional on the wreath step.** `RightWreathStep` (proved
+  below as `rightWreathStep`) is Corollary 4.2(1) for Jones monoids: a finite divisor `S` of `J_n`, `n > 0`,
   has `RightResetWreath S` dividing `J_(5(n+2))`. It implies the left-action form
   `WreathStep`, through `Sᵐᵒᵖ` and rotation. Under `WreathStep`, `resetCascade k` divides
   `J_(width k)` (`width = 1, 3, 25, 135, 685, …`), every finite aperiodic monoid divides

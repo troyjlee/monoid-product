@@ -131,7 +131,9 @@ theorem hasRootFamily_of_auinger (hA : AuingerGeneration)
   obtain ⟨ι, _, r, hd⟩ := hA M
   exact HasRootFamily.of_divides_pi (fun i => hJ (r i)) hd
 
-/-- **`jt:aperiodic`, upper bound, conditional on its two unformalized inputs.** -/
+/-- **`jt:aperiodic`, upper bound, from its two inputs.** `AuingerGeneration` is proved
+(`Jones.Auinger.auingerGeneration`), so `hasRootFamily_of_jonesSqrtBound` needs only
+`JonesSqrtBound`. -/
 theorem hasRootFamily_of_auinger_jones (hA : AuingerGeneration) (hJ : JonesSqrtBound)
     (M : Type) [Monoid M] [Finite M] [IsAperiodicMonoid M] : HasRootFamily M := by
   exact hasRootFamily_of_auinger hA (fun n => (hasRootFamily_jones_iff n).2 (hJ n)) M
