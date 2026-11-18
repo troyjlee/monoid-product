@@ -2,7 +2,8 @@
 
 ## Scope and source
 
-Eighty-one foundation modules are proved and exported, including the actual
+The foundation modules (79 Jones modules in the library root, with their
+regression modules in the checks root) are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -1105,9 +1106,9 @@ rank-loss predicate at each level is the one named input.
 `square-root-products-and-optimization.tex`, Section `jt:actions-section`.
 
 - **Well-definedness.** `lowerPattern_mul_congr`: if `d` and `e` have the same
-  lower pattern, so have `d * y` and `e * y`, for every `y` (the manuscript's
-  "the middle connectivity depends only on the original lower pattern and
-  `x`"). The proof transports the walk from a lower endpoint of the stack
+  lower pattern, so have `d * y` and `e * y`, for each fixed right factor `y`
+  (the manuscript's "the middle connectivity depends only on the original lower
+  pattern and `x`"). The proof transports the walk from a lower endpoint of the stack
   (`Labelled.Path.transport`): it uses the strings of `y`, the lower cups of the
   upper factor, and at most one through string of the upper factor, which ends
   it at the top in both stacks. Hence `rank_mul_congr`.
@@ -1163,10 +1164,11 @@ rank-loss predicate at each level is the one named input.
    constructed (`initialFamily`); the families of the higher quotients follow
    from the rank-layer reconstruction and the ladder, which are proved
    conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
-   the rank ladder"). What remains of this item is that input, i.e.
-   `jt:transfer` and `jt:sampler-transfer`, with the level-`t` eligible-event
-   dual they use; the action `jt:action` is proved (see "The partial-constant
-   Jones action").
+   the rank ladder"). What remains of this item is that input: at level `0`
+   the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
+   `t ≥ 1` `jt:transfer` and `jt:sampler-transfer`, with the level-`t`
+   eligible-event dual they use; the action `jt:action` is proved (see "The
+   partial-constant Jones action").
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the

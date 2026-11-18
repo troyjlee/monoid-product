@@ -1160,7 +1160,7 @@ definition of `φ_p` and Lemma `jt:action`. `Jones/PatternTransport`, `RankReach
 
 | Manuscript step | Lean declarations | Exact scope |
 | --- | --- | --- |
-| "The middle connectivity depends only on the original lower pattern and `x`" | `Labelled.Path.transport`, `lowerPattern_mul_congr`, `rank_eq_of_lowerPattern`, `rank_mul_congr` | For every diagram `y` and all `d`, `e` with the same lower pattern. |
+| "The middle connectivity depends only on the original lower pattern and `x`" | `Labelled.Path.transport`, `lowerPattern_mul_congr`, `rank_eq_of_lowerPattern`, `rank_mul_congr` | For each fixed right factor `y` and all `d`, `e` with the same lower pattern. |
 | `Q_p`, `PT(Q_p)` with chronological composition, `φ_p` | `LowerPattern`, `toLowerPattern`, `LowerPattern.rep`, `PT`, `PT.mul_apply`, `lowerAction`, `lowerAction_apply` | `lowerAction_apply`: any rank-`p` representative computes the action. |
 | `φ_p` is a homomorphism | `lowerAction_one`, `lowerAction_mul`, `lowerActionHom` | Into the monoid `PT (LowerPattern n p)`. |
 | Rank below `p` acts as the empty map | `lowerAction_eq_none_of_rank_lt` | Every `p`. |
