@@ -1166,8 +1166,11 @@ physical letters.
   product in `M` when the word has fewer than `m₀` minimal zero intervals, and
   `none` otherwise. `boundedCount_correct`: error at most `(1/8)^(depth+1)` on
   every input; `boundedCount_cost`: expected cost at most
-  `35 (m₀ + 1)(m₀ + 18)(C + 1)(depth + 1) √N` on every input, every erroneous
-  branch included; `boundedCountFamily` packages both. `boundedCount_hasDual`
+  `35 (m₀ + 1)(m₀ + 18)(C + 1)(depth + 1) √N` on every input, the contributions
+  of erroneous branches included. This is an expected-cost bound, not a cap on
+  individual executions; a fixed query cap comes from extracting an algorithm
+  from the exact dual `boundedCount_hasDual`. `boundedCountFamily` packages
+  both. `boundedCount_hasDual`
   and `boundedCountValid_hasDual` give total exact duals of root cost for the
   output and for comparing it with any proposed label. For the Jones rank
   quotients the count is that of the rank-minimal intervals
@@ -1176,8 +1179,15 @@ physical letters.
   minimal intervals; the manuscript also splits at their last positions, but a
   window avoiding every start already contains no minimal interval. Each piece
   is charged `C (depth + 1) √N` instead of applying Cauchy–Schwarz to the piece
-  lengths, so the coefficient is quadratic in `m₀` rather than of order
-  `√m₀`; the bound is still `O_{M, m₀}(√N)`.
+  lengths. (The manuscript's Cauchy–Schwarz bound concerns the assembly only;
+  the repeated searches over up to `m₀` overlapping suffixes and the internal
+  depth `depth + m₀ + 2` contribute to the coefficient in both versions, which
+  is quadratic in `m₀` here.) The manuscript states `O_{M, m₀}(√N)` for the
+  whole procedure, as proved here. Finally, the manuscript rejects
+  inconsistent outcomes; here a zero reported for a piece that should be
+  event-free is passed through the lift without a check. Such a history is an
+  error and is counted in the error allowance `(1/8)^(depth+1)`, so the
+  correctness and cost bounds are unaffected.
 
 ## Still open
 
