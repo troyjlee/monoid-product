@@ -331,6 +331,7 @@ import MonoidProduct.Jones.AdjacentCups
 import MonoidProduct.Jones.Aperiodic
 import MonoidProduct.Jones.AlternatingMatching
 import MonoidProduct.Jones.Auinger.Cascade
+import MonoidProduct.Jones.Auinger.Generation
 import MonoidProduct.Jones.Auinger.ResetGadget
 import MonoidProduct.Jones.Auinger.WreathStep
 import MonoidProduct.Jones.BaseFinder
@@ -359,7 +360,11 @@ import MonoidProduct.Jones.HookGeneration
 import MonoidProduct.Jones.InflationProduct
 import MonoidProduct.Jones.InitialQuotient
 import MonoidProduct.Jones.Labelled.Basic
+import MonoidProduct.Jones.Labelled.Cable
+import MonoidProduct.Jones.Labelled.CableProduct
+import MonoidProduct.Jones.Labelled.CableWalk
 import MonoidProduct.Jones.Labelled.Monoid
+import MonoidProduct.Jones.Labelled.Pad
 import MonoidProduct.Jones.Labelled.Stack
 import MonoidProduct.Jones.Labelled.Walk
 import MonoidProduct.Jones.MaskChernoff

@@ -14,13 +14,15 @@ set_option linter.style.header false
 finite aperiodic monoid (`jt:aperiodic`) from three inputs: the Jones product theorem
 (`jt:jones`), Auinger's generation theorem (`jg:auinger`), and the division closure
 (`jg:division-closure`, proved in `RootClosure.lean`).  This file proves every step of that
-reduction except the two inputs that are not formalized, which appear as named propositions:
+reduction except the two inputs, which appear as named propositions:
 
 * `JonesSqrtBound`: for every strand count `n`, a square-root family on the hook–identity
   alphabet of `J_n` (`JonesHookRootFamily n A`).  This is the part of `jt:jones` proved in the
   manuscript by the event hierarchy, the sampler and the quotient ladder.
 * `AuingerGeneration`: every finite aperiodic monoid divides a finite direct product of the
-  library's concrete Jones monoids `Diagram (r i)`.
+  library's concrete Jones monoids `Diagram (r i)`.  It is proved in
+  `Jones/Auinger/Generation.lean` (`Jones.Auinger.auingerGeneration`); `JonesSqrtBound` is not
+  formalized.
 
 The arbitrary-letter step of `jt:jones` is proved: by `jt:jones-generators`
 (`Diagram.exists_hookWord`) every diagram is a hook–identity word of one fixed length, so a
@@ -34,7 +36,8 @@ the statement that the Jones monoids generate the pseudovariety of finite aperio
 (`auingerGeneration_iff`).
 
 `productSqrtBound_of_auinger_jones`: the two named inputs give the block theorem
-`ProductSqrtBound cfg` for every configuration.  It is conditional on both.
+`ProductSqrtBound cfg` for every configuration.  With Auinger's theorem it needs only
+`JonesSqrtBound` (`productSqrtBound_of_jonesSqrtBound`, `Jones/Auinger/Generation.lean`).
 -/
 
 namespace MonoidProduct.BlockTriangular
@@ -95,7 +98,7 @@ not formalized.  A statement, not a theorem. -/
 def JonesSqrtBound : Prop := ∀ n : ℕ, ∃ A : ℝ, JonesHookRootFamily n A
 
 /-- **Auinger's generation theorem** (`jg:auinger`), division form, for the library's concrete
-Jones monoids.  A statement, not a theorem. -/
+Jones monoids.  Proved as `Jones.Auinger.auingerGeneration` in `Jones/Auinger/Generation.lean`. -/
 def AuingerGeneration : Prop :=
   ∀ (M : Type) [Monoid M] [Finite M] [IsAperiodicMonoid M],
     ∃ (ι : Type) (_ : Finite ι) (r : ι → ℕ), Divides M (∀ i, Diagram (r i))

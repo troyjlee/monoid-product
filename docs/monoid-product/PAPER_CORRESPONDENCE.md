@@ -1595,7 +1595,8 @@ word; two alphabets with one coefficient; width three unconditionally).
 Source: `square-root-products-and-optimization.tex`, `jg:division-closure`, and the
 diagonal prerequisite of `main:block-product` for particular diagonal monoids.
 Names in `MonoidProduct.BlockTriangular`. The general case (`jt:aperiodic`, through
-`jt:jones` and `jg:auinger`) is reduced in the next section to two unformalized inputs.
+`jt:jones` and `jg:auinger`) is reduced in the next section to two inputs; `jg:auinger` is
+proved in the Auinger section below, so only `JonesSqrtBound` remains.
 
 | Manuscript component | Lean declarations | Exact scope |
 | --- | --- | --- |
@@ -1615,16 +1616,17 @@ unitriangular block).
 
 Source: `square-root-products-and-optimization.tex`, the last paragraph of the proof
 of `jt:jones`, `jg:auinger`, and `jt:aperiodic`. Names in
-`MonoidProduct.BlockTriangular`. Two inputs are not formalized and appear as named
-propositions: `JonesSqrtBound` (a square-root family on the hook–identity alphabet
-of every Jones monoid, the quantum part of `jt:jones`) and `AuingerGeneration`
-(`jg:auinger`). The algebra used is in the previous Jones section.
+`MonoidProduct.BlockTriangular`. Two inputs appear as named propositions:
+`JonesSqrtBound` (a square-root family on the hook–identity alphabet of every Jones
+monoid, the quantum part of `jt:jones`), which is not formalized, and
+`AuingerGeneration` (`jg:auinger`), proved as `Jones.Auinger.auingerGeneration` in the
+Auinger section below. The algebra used is in the previous Jones section.
 
 | Manuscript component | Lean declarations | Exact scope |
 | --- | --- | --- |
 | Arbitrary letters by fixed-length words (proof of `jt:jones`) | `RootFamilyOn`, `DiagonalRootFamily.rootFamilyOn`, `DiagonalRootFamily.of_words`, `HasRootFamily.of_words` | A family on one fixed alphabet gives the diagonal family, coefficient `2 A √c` for words of length `c`; each virtual position reads one original record. |
 | `jt:jones`, arbitrary letters from hook–identity letters | `JonesHookRootFamily`, `exists_diagonalRootFamily_jones_of_hook`, `hasRootFamily_jones_iff`, `hasRootFamily_jones_of_le_two` | Coefficient `2 A √c`, `c` the common hook-word length; unconditional for `n ≤ 2`. |
-| `jg:auinger` | `AuingerGeneration`, `isAperiodicMonoid_of_divides_jones`, `auingerGeneration_iff` | Division form for the concrete Jones monoids. A statement, not a theorem; the easy inclusion (divisors of finite products of Jones monoids are aperiodic) is proved. |
+| `jg:auinger` | `AuingerGeneration`, `isAperiodicMonoid_of_divides_jones`, `auingerGeneration_iff` | Division form for the concrete Jones monoids. The easy inclusion (divisors of finite products of Jones monoids are aperiodic) is proved here; the statement itself is `auingerGeneration` (Auinger section below). |
 | `jt:aperiodic` (upper bound) and the block theorem | `JonesSqrtBound`, `hasRootFamily_of_auinger`, `hasRootFamily_of_auinger_jones`, `productSqrtBound_of_auinger_jones` | Conditional on `AuingerGeneration` and `JonesSqrtBound`: every finite aperiodic monoid has a diagonal family, and `ProductSqrtBound cfg` holds for every configuration. |
 
 Regressions: `Tropical/Block/RootJonesChecks.lean` (`J_0`, `J_1`, `J_2`; the
@@ -1645,14 +1647,14 @@ The Jones-specific step is not formalized and appears as the named proposition
 | Iterated wreath products of the reset monoid `U₂` | `IsCascadeMap`, `cascade`, `resetCascade`, `finite_cascade`, `isAperiodicMonoid_cascade`, `CascadeCovered`, `cascadeCovered_iff`, `CascadeCovered.of_covers`, `wreath`, `CascadeCovered.wreath` | Each bit kept or reset according to the old bits below it. |
 | Decomposition of a finite aperiodic semigroup | `exists_decomposition` | Right simple, monogenic, or a proper right ideal union a proper subsemigroup. |
 | Krohn–Rhodes theorem, aperiodic case | `actionMonoid`, `rightZero_of_rightSimple`, `cascadeCovered_rightZero`, `cascadeCovered_monogenic`, `covers_wreath`, `cascadeCovered_actionMonoid`, `krohnRhodes_aperiodic` | Every finite aperiodic monoid divides some `resetCascade n`. |
-| `jg:auinger` | `ResetCascadeJones`, `auingerGeneration_iff_resetCascadeJones`, `resetCascade_one_cases`, `divides_resetCascade_one_jones`, `productSqrtBound_of_resetCascadeJones` | `AuingerGeneration ↔ ResetCascadeJones`; the one-bit cascade divides `J_3`. `ResetCascadeJones` is a statement, not a theorem. |
+| `jg:auinger` | `ResetCascadeJones`, `auingerGeneration_iff_resetCascadeJones`, `resetCascade_one_cases`, `divides_resetCascade_one_jones`, `productSqrtBound_of_resetCascadeJones` | `AuingerGeneration ↔ ResetCascadeJones`; the one-bit cascade divides `J_3`. `ResetCascadeJones` is proved as `resetCascadeJones` (Auinger section below). |
 
 Regressions: `KrohnRhodes/Checks.lean` (the empty cascade, a cascade's explicit
 stabilisation exponent, a two-element right-zero semigroup, `UT_3(𝔹)`) and
 `Tropical/Block/RootAuingerChecks.lean` (the one-bit cascade has three elements; `J_4`
 divides a cascade).
 
-## Auinger's theorem: rotation, reset wreath products and the cascade induction
+## Auinger's theorem: rotation, reset wreath products, the marker embedding and the cascade induction
 
 Source: K. Auinger, *Pseudovarieties generated by Brauer type monoids*, Forum
 Mathematicum 26 (2014), 1–24, [DOI 10.1515/form.2011.146](https://doi.org/10.1515/form.2011.146).
@@ -1662,8 +1664,8 @@ Names in `MonoidProduct.Jones.Diagram`, `MonoidProduct.Jones.Labelled`,
 step of Corollary 4.2(1) appears as the named propositions `RightWreathStep`
 (Auinger's right-action form) and `WreathStep` (the left-action form). It is
 proved from Lemma 4.1(1) and the marker embedding of Theorem 3.3(2) at frame
-width 5. The embedding is not formalized; it is the named proposition
-`CablingStep`, so `AuingerGeneration` and `ResetCascadeJones` remain unproved.
+width 5 (the named proposition `CablingStep`). The marker embedding is proved,
+so `CablingStep`, `AuingerGeneration` and `ResetCascadeJones` are theorems.
 
 | Paper component | Lean declarations | Exact scope |
 | --- | --- | --- |
@@ -1673,14 +1675,23 @@ width 5. The embedding is not formalized; it is the named proposition
 | Cascades as iterated reset wreath products (proof of Theorem 4.3) | `resetCascadeSuccEquiv`, `resetCascadeSuccEquiv_spec`, `card_resetCascade_succ`, `card_resetCascade_zero` | `resetCascade (k+1) ≃* ResetWreath (resetCascade k)`, splitting off the lowest bit. |
 | Division adapters | `Divides.of_mulEquiv`, `Divides.op`, `Divides.unop`, `Divides.resetWreath`, `Divides.rightResetWreath`, `Divides.jones_op` | Division passes to opposites and to reset wreath products. A divisor of `J_n` has its opposite dividing `J_n`. |
 | Lemma 4.1(1) and its proof, Figures 12–14 | `resetFrameA`, `resetFrameB`, `formI`, `formA`, `formB`, `formI_one`, `formI_mul_formI`, `formI_mul_formA`, `formI_mul_formB`, `formA_mul_formI`, `formA_mul_formA`, `formA_mul_formB`, `formB_mul_formI`, `formB_mul_formA`, `formB_mul_formB`, `Walk.stackDown`, `Walk.stackUp`, `Walk.stackTop`, `Walk.stackBottom`, `StackedString`, `mul_eq_of_stackedString`, `GadgetData`, `gadget`, `ungadget`, `gadget_injective`, `gadget_mul`, `gadgetHom`, `resetGadget`, `decode`, `gadgetDecode`, `gadgetDecode_surjective`, `resetGadgetDecode`, `resetGadgetDecode_surjective`, `resetFrames`, `resetGadget_le_labelledProduct`, `divides_rightResetWreath_resetFrames`, `divides_rightResetWreath_labelled` | The paper's left column is the upper row `U0, …, U4` and its right column the lower row `D0, …, D4`. The nine products of the three labelled forms hold in every monoid with involution, without commutativity or `a * star a = 1`; Figure 13 is `formA_mul_formB`. The parameters of the forms are recovered from the labelled diagram, so they form a monoid embedded in `T Ⓛ J₅` whose frames are `U₂(J₅) = {1, A, B}`. The decoder of Figure 14 is a surjective homomorphism onto `RightResetWreath T` that ignores the fourth parameter of the reset forms. Hence `RightResetWreath T` divides `T Ⓛ U₂(J₅)` and `T Ⓛ J₅`. |
-| Theorem 3.3(2) at frame width 5 (statement) and Corollary 4.2(1) | `CablingStep`, `rightWreathStep_of_cablingStep`, `exists_divides_jones_of_cablingStep`, `resetCascadeJones_of_cablingStep`, `auingerGeneration_of_cablingStep` | `CablingStep` says that `J_n Ⓛ J₅`, with rotation as the involution of `J_n`, embeds in `J_((n+2)·5)` for `n > 0`. A statement, not a theorem. With coefficient functoriality and Lemma 4.1(1) it gives `RightWreathStep`, hence `AuingerGeneration`. |
-| Corollary 4.2(1) for Jones monoids (statement) and Theorem 4.3(2) | `RightWreathStep`, `WreathStep`, `wreathStep_of_rightWreathStep`, `width`, `width_pos`, `divides_resetCascade_width`, `exists_divides_jones_of_wreathStep`, `resetCascadeJones_of_wreathStep`, `auingerGeneration_of_wreathStep`, `auingerGeneration_of_rightWreathStep`, `auingerGeneration_of_cascadeStep` | Conditional on the wreath step: every `resetCascade k` divides `J_(width k)`, with widths `1, 3, 25, 135, 685, …`. Every finite aperiodic monoid divides a single Jones monoid, which gives `AuingerGeneration`. The right-action step implies the left-action one without assuming `S ≃* Sᵐᵒᵖ`. |
+| Theorem 3.3(2) at frame width 5 (statement) and Corollary 4.2(1) | `CablingStep`, `rightWreathStep_of_cablingStep`, `exists_divides_jones_of_cablingStep`, `resetCascadeJones_of_cablingStep`, `auingerGeneration_of_cablingStep` | `CablingStep` says that `J_n Ⓛ J₅`, with rotation as the involution of `J_n`, embeds in `J_((n+2)·5)` for `n > 0`. With coefficient functoriality and Lemma 4.1(1) it gives `RightWreathStep`, hence `AuingerGeneration`. It is proved below (`cablingStep`). |
+| Section 3, p. 11: the marker strings of `J'ₙ ≤ J_(n+2)` | `padCol`, `padRow`, `padFin`, `padMate`, `pad`, `pad_mate_padFin`, `pad_mate_upper_zero`, `pad_mate_upper_last`, `pad_rowMate_padRow`, `pad_rowMate_inl_zero`, `pad_rowMate_inl_last`, `pad_rotate`, `pad_one`, `pad_mul`, `pad_injective`, `padHom` | `pad d` shifts the columns of `d` by one and adds vertical strings in the first and last columns. It is an injective homomorphism `J_n →* J_(n+2)` commuting with rotation. |
+| Section 3, p. 11, Figures 7–8: the expansion `Φ`, for labels in any `J_w` | `blockEquiv`, `blockEquiv_lt_iff`, `cport`, `cport_injective`, `cableMate`, `cableMate_involutive`, `cableMate_ne`, `cableMate_noncrossing`, `cable`, `cable_mate_blockEquiv`, `fineCol`, `fineEndpoint`, `boundary_fineEndpoint`, `fineEndpoint_bijective`, `cable_rowMate` | Boundary vertex `v` of the frame becomes the block of vertices `v·w + j`, `j < w`. The partner of vertex `j` of block `v` is the mate of the upper endpoint `j` in the label of the string at `v`: an upper position `q` stays in block `v`, a lower position goes to vertex `q - w` of block `mate v`. Planarity is proved from the planarity of the frame and of the labels. No markers are added at this level. |
+| Proposition 3.2 and its proof, (3.2)–(3.4), Figures 9–10 | `Path.append`, `Path.expand`, `Path.mapLabel`, `Walk.mapLabel`, `Diagram.rotate_rowMate`, `port`, `port_rotateRow`, `Path.cable`, `cable_one`, `cable_mul`, `cableHom` | The cable lemma `Path.cable`: a walk of a coarse graph whose strings carry labels in `J_w`, with `P (s a) = (P a).rotate`, reading the word `W`, expands vertex by vertex into fine paths from `port a c u` to `port a c (W.rowMate u)`. Middle blocks are read in reverse by the second factor, and the partner block reads the rotated label, which covers backward traversal and the reversed final factor of the cup case (p. 15). The expansion of a walk needs no injectivity, replacing the paper's isomorphism `Δ ≅ Γ'`. Applied to the stack of the frames, it gives `cable (D * E) = cable D * cable E` by uniqueness of walks. |
+| Lemma 3.1 and Theorem 3.3(2) | `LabelledJones.mapLabels`, `mapLabels_mul`, `labelMap`, `labelMap_injective`, `jonesCabling`, `jonesCabling_mate`, `jonesCabling_mate_marker`, `jonesCabling_injective` | `jonesCabling n m = cableHom ∘ labelMap padHom : J_n Ⓛ J_m →* J_((n+2)·m)` is Auinger's `Φ`. Vertex `0` of block `v` is joined to the last vertex of block `mate v` for every labelled diagram, so the frame is recovered even when every label has rank zero; the restrictions to the blocks of a string then recover its padded label. The embedding is injective for all `n` and `m`; the paper's hypotheses `n, m > 0` are not needed. |
+| Theorem 4.3(2) and its consequences | `cablingStep`, `rightWreathStep`, `wreathStep`, `divides_resetCascade_jones`, `exists_divides_jones`, `resetCascadeJones`, `auingerGeneration`, `hasRootFamily_of_jonesSqrtBound`, `productSqrtBound_of_jonesSqrtBound` | Every finite aperiodic monoid divides a single Jones monoid, and the `k`-bit reset cascade divides `J_(width k)`. `AuingerGeneration` holds, so the block theorem for every configuration needs only `JonesSqrtBound`. |
+| Corollary 4.2(1) for Jones monoids (statement) and the cascade induction of Theorem 4.3(2) | `RightWreathStep`, `WreathStep`, `wreathStep_of_rightWreathStep`, `width`, `width_pos`, `divides_resetCascade_width`, `exists_divides_jones_of_wreathStep`, `resetCascadeJones_of_wreathStep`, `auingerGeneration_of_wreathStep`, `auingerGeneration_of_rightWreathStep`, `auingerGeneration_of_cascadeStep` | Conditional on the wreath step: every `resetCascade k` divides `J_(width k)`, with widths `1, 3, 25, 135, 685, …`. Every finite aperiodic monoid divides a single Jones monoid, which gives `AuingerGeneration`. The right-action step implies the left-action one without assuming `S ≃* Sᵐᵒᵖ`. |
 
 Regressions: `Jones/Auinger/ResetGadgetChecks.lean` (Figure 13 and its image under the
 decoder of Figure 14; the arrowed strings of Figure 12; the fourth parameter is changed by
 multiplication but ignored by the decoder; the reset frames are distinct; the one-bit cascade's
 right reset wreath product divides `J₃ Ⓛ J₅`, and under `CablingStep` the two-bit cascade
-divides `J₂₅`), `Jones/Labelled/Checks.lean` (the two label expressions of Figure 6, `a x b*` and
+divides `J₂₅`), `Jones/Auinger/GenerationChecks.lean` (the cabling without markers identifies
+two rank-zero labellings of different frames of `J₂`, which the marker embedding separates; the
+second marker; the block restriction read from the partner block is the rotated padded label;
+the two- and three-bit cascades divide `J₂₅` and `J₁₃₅` unconditionally),
+`Jones/Labelled/Checks.lean` (the two label expressions of Figure 6, `a x b*` and
 `c y* e z`, in an arbitrary monoid with involution, and a discarded internal loop),
 `Jones/RotationChecks.lean` (rotation exchanges the two adjacent hooks of
 `J_3`, while reflection fixes them), `KrohnRhodes/ResetWreathChecks.lean` (the one-bit

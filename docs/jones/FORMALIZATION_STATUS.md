@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Sixty-six foundation modules are proved and exported, including the actual
+Seventy-one foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -15,8 +15,8 @@ the probability and budget ledger of the source sampler, its threshold
 detectors built from a supplied lower dual, and the exact-certificate assembly
 and induction that turn purified measured procedures into that dual. The
 rotation involution of every Jones monoid, Auinger's labelled Jones monoids,
-his reset gadget, and the cascade induction of Auinger's generation theorem,
-conditional on his marker embedding, are proved too.
+his reset gadget, his marker embedding, and hence Auinger's generation theorem
+(every finite aperiodic monoid divides a Jones monoid) are proved too.
 No complete Jones quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -324,7 +324,8 @@ monoid is aperiodic.
 
 The reduction of `cor:aperiodic` to `thm:jones` on hook–identity letters and
 `thm:auinger`, through these results and the division closure, is in
-`Tropical/Block/RootJones.lean`; both inputs remain unproved there.
+`Tropical/Block/RootJones.lean`. Auinger's theorem is now proved (below), so the
+only remaining input is `thm:jones` on hook–identity letters.
 
 `Jones/Rotation.lean` adds the rotation involution used by Auinger's labelled
 products: `Diagram.rotate` turns a diagram by a half turn of the cyclic boundary
@@ -368,8 +369,40 @@ reset forms, which multiplication still changes
 `Jones/Auinger/WreathStep.lean` composes this with coefficient functoriality, so
 that the wreath step, and hence Auinger's generation theorem, follows from the
 marker embedding of Theorem 3.3(2) at frame width 5 (`CablingStep`:
-`J_n Ⓛ J₅` embeds in `J_((n+2)·5)` for `n > 0`), which is not formalized yet
-(`rightWreathStep_of_cablingStep`, `auingerGeneration_of_cablingStep`).
+`J_n Ⓛ J₅` embeds in `J_((n+2)·5)` for `n > 0`;
+`rightWreathStep_of_cablingStep`, `auingerGeneration_of_cablingStep`).
+
+The marker embedding is proved in `Jones/Labelled/Pad`, `CableWalk`, `Cable` and
+`CableProduct`. `pad : J_n →* J_(n+2)` shifts the columns and adds vertical
+marker strings in the first and last columns; it is an injective homomorphism
+commuting with rotation (Auinger's `J'ₙ`). For labels in any Jones monoid `J_w`,
+`cable D ∈ J_(w·m)` replaces boundary vertex `v` of the frame by the block of
+vertices `v·w, …, v·w + w - 1` and places each label between the blocks of its
+string: an upper endpoint of the label stays in its own block, a lower endpoint
+goes to the partner block, read in reverse. Planarity is proved directly from
+the planarity of the frame and of the labels. Proposition 3.2 (`cable_one`,
+`cable_mul`) rests on a generic cable lemma (`Path.cable`): a walk of the stack
+of the frames reading the label word `W` expands, vertex by vertex of its block,
+into walks of the stack of the cablings that end where `W` sends them. At a
+middle block the two factors read the block in opposite orders, and from the
+partner block a label is read rotated, which accounts for backward traversal
+and the reversed final factor of Auinger's cup case. The expansion needs no
+injectivity, so no simplicity of the frame walk has to be proved.
+`jonesCabling n m = cable ∘ (labels padded)` is Auinger's `Φ`. Vertex `0` of
+block `v` is always joined to the last vertex of block `mate v`
+(`jonesCabling_mate_marker`, Lemma 3.1), so the frame is recovered even when
+every label has rank zero; the block restrictions then recover the padded
+labels, and `jonesCabling_injective` is Theorem 3.3(2), for all `n` and `m`
+(the paper's positivity hypotheses are not needed). `Jones/Auinger/Generation.lean`
+proves `CablingStep` and Auinger's generation theorem
+`auingerGeneration : AuingerGeneration` (Theorem 4.3(2)), with
+`exists_divides_jones` (a single Jones factor suffices) and
+`divides_resetCascade_jones` (the `k`-bit reset cascade divides
+`J_(width k)`, widths `1, 3, 25, 135, …`). `Jones/Auinger/GenerationChecks.lean`
+checks that the cabling without markers sends two rank-zero labellings of
+different frames of `J₂` to the same diagram, while the marker embedding
+separates them, and divides the two- and three-bit cascades into `J₂₅` and
+`J₁₃₅` unconditionally.
 
 ## The event lemma
 
@@ -1021,25 +1054,26 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    exact-output duals and exact total product-label validity. The concrete
    Jones quotient/lift connection is proved, but its product family has not
    been constructed.
-3. Prove Auinger's generation theorem `thm:auinger`. It is the named statement
-   `AuingerGeneration` in `Tropical/Block/RootJones.lean`. The Krohn–Rhodes theorem
-   for finite aperiodic monoids is formalized (`KrohnRhodes/Main.lean`), so it is
-   equivalent to `ResetCascadeJones`: every cascade of two-state resets
-   `resetCascade n` divides a finite direct product of Jones monoids
-   (`Tropical/Block/RootAuinger.lean`; the case `n = 1` is proved). The cascade
-   induction of Auinger's proof is formalized in `Jones/Auinger/Cascade.lean`,
-   conditional on the wreath step `RightWreathStep` (Corollary 4.2(1) of Auinger's
-   paper for Jones monoids). Its proof needs labelled products (formalized in
-   `Jones/Labelled/`), the reset submonoid (Lemma 4.1(1), formalized in
-   `Jones/Auinger/ResetGadget.lean`) and the marker embedding (Theorem 3.3(2)),
-   which is not formalized yet: `auingerGeneration_of_cablingStep` derives
-   `AuingerGeneration` from its width-5 case `CablingStep`. Together with the
-   square-root family on the
-   hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the output of
-   items 1–2) it gives the upper bound of `cor:aperiodic` and the block triangular
-   theorem for every configuration (`productSqrtBound_of_auinger_jones`).
+Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
+(`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
+family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
+output of items 1–2) it gives the upper bound of `cor:aperiodic`
+(`hasRootFamily_of_jonesSqrtBound`) and the block triangular theorem for every
+configuration (`productSqrtBound_of_jonesSqrtBound`).
 
 ## Verification
+
+Verified on 2026-11-18 for the marker embedding and Auinger's generation theorem:
+`lake build MonoidProduct MonoidProductChecks` and `python3
+scripts/export-monoid.py --check-only` pass, and `Jones/Labelled/Pad`,
+`CableWalk`, `Cable`, `CableProduct`, `Jones/Auinger/Generation` and
+`GenerationChecks` build without warnings. They add 69 exact axiom guards to
+`MonoidProductChecks.lean` (51 theorems and 6 definitions of the five production
+modules, and 11 regression theorems and 1 regression definition). All of them use
+only axioms among `propext`, `Classical.choice` and `Quot.sound`; six use none.
+In particular `auingerGeneration` and `productSqrtBound_of_jonesSqrtBound` use
+exactly these three axioms and no hypothesis besides `JonesSqrtBound` for the
+latter.
 
 Verified on 2026-11-18 for Auinger's reset gadget and the wreath step: `lake
 build MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

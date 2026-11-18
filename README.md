@@ -109,13 +109,14 @@ division and finite direct products and holds for commutative aperiodic, Rees,
 Boolean unitriangular and partial-translation monoids, so the theorem is also
 unconditional for diagonal blocks dividing finite products of these
 (`productSqrtBound_of_blocks`). For a general finite aperiodic diagonal monoid
-the theorem is proved conditional on two unformalized inputs, the square-root
-bound for Jones monoids on the hook–identity alphabet and Auinger's generation
-theorem (`productSqrtBound_of_auinger_jones`); the Jones algebra it uses (the
+the theorem is proved conditional on one unformalized input, the square-root
+bound for Jones monoids on the hook–identity alphabet
+(`productSqrtBound_of_jonesSqrtBound`); the Jones algebra it uses (the
 inflation product law, hook generation and aperiodicity) is formalized in `Jones/`.
-With the Krohn–Rhodes theorem for finite aperiodic monoids (`KrohnRhodes/`),
-Auinger's theorem is reduced to the statement that every cascade of two-state resets
-divides a finite product of Jones monoids.
+Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
+monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
+theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones
+monoids (`Jones/Labelled/`), his reset gadget and his marker embedding.
 Its algebraic layer is formalized in `Tropical/Block/`: the block monoid,
 block paths, Green-class endpoint products, and the finite local stream
 reduction as an exact identity on visible macroletters. The diagonal

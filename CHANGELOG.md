@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Proved Auinger's generation theorem (`auingerGeneration : AuingerGeneration`,
+  `Jones/Auinger/Generation.lean`): every finite aperiodic monoid divides a Jones
+  monoid. The last input is his marker embedding, Theorem 3.3(2): the injective
+  homomorphism `jonesCabling n m : J_n Ⓛ J_m →* J_((n+2)·m)` (`Jones/Labelled/Pad`,
+  `CableWalk`, `Cable`, `CableProduct`), built from the cabling of labels in any `J_w`
+  and the marker strings. The block theorem for every configuration now depends only
+  on `JonesSqrtBound` (`productSqrtBound_of_jonesSqrtBound`).
 - Proved Lemma 4.1(1) of Auinger's paper (`Jones/Auinger/ResetGadget.lean`): the
   nine products of the labelled forms of his Figure 12, and the surjection of their
   monoid onto `RightResetWreath T` (`divides_rightResetWreath_resetFrames`). Proved

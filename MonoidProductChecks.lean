@@ -5,6 +5,7 @@ Authors: Troy Lee
 -/
 import MonoidProduct
 import MonoidProduct.Jones.Auinger.CascadeChecks
+import MonoidProduct.Jones.Auinger.GenerationChecks
 import MonoidProduct.Jones.Auinger.ResetGadgetChecks
 import MonoidProduct.Jones.CupDerivativeChecks
 import MonoidProduct.Jones.CupStructureChecks
@@ -25249,3 +25250,281 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.Auinger.CablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.Auinger.CablingStep
+
+/-! Auinger's marker embedding (Theorem 3.3(2)) and his generation theorem. -/
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_mate_padFin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_mate_padFin
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_mate_upper_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_mate_upper_zero
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_mate_upper_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_mate_upper_last
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_rowMate_padRow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_rowMate_padRow
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_rowMate_inl_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_rowMate_inl_zero
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_rowMate_inl_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_rowMate_inl_last
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_rotate
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_one
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_mul
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad_injective
+
+/-- info: 'MonoidProduct.Jones.Diagram.padHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.padHom_apply
+
+/-- info: 'MonoidProduct.Jones.Diagram.padHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.padHom_injective
+
+/-- info: 'MonoidProduct.Jones.Diagram.rotate_rowMate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.rotate_rowMate
+
+/-- info: 'MonoidProduct.Jones.Labelled.Path.append' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Path.append
+
+/-- info: 'MonoidProduct.Jones.Labelled.Path.expand' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Path.expand
+
+/-- info: 'MonoidProduct.Jones.Labelled.Path.mapLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Path.mapLabel
+
+/-- info: 'MonoidProduct.Jones.Labelled.Walk.mapLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Walk.mapLabel
+
+/-- info: 'MonoidProduct.Jones.Labelled.port_inl' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.port_inl
+
+/-- info: 'MonoidProduct.Jones.Labelled.port_inr' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.port_inr
+
+/-- info: 'MonoidProduct.Jones.Labelled.port_rotateRow' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.port_rotateRow
+
+/-- info: 'MonoidProduct.Jones.Labelled.Path.cable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.Path.cable
+
+/-- info: 'MonoidProduct.Jones.Labelled.blockEquiv_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.blockEquiv_val
+
+/-- info: 'MonoidProduct.Jones.Labelled.blockEquiv_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.blockEquiv_lt_iff
+
+/-- info: 'MonoidProduct.Jones.Labelled.cport_injective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cport_injective
+
+/-- info: 'MonoidProduct.Jones.Labelled.cableMate_involutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cableMate_involutive
+
+/-- info: 'MonoidProduct.Jones.Labelled.cableMate_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cableMate_ne
+
+/-- info: 'MonoidProduct.Jones.Labelled.cableMate_noncrossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cableMate_noncrossing
+
+/-- info: 'MonoidProduct.Jones.Labelled.cable_mate_blockEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cable_mate_blockEquiv
+
+/-- info: 'MonoidProduct.Jones.Labelled.fineCol_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.fineCol_val
+
+/-- info: 'MonoidProduct.Jones.Labelled.boundary_fineEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.boundary_fineEndpoint
+
+/-- info: 'MonoidProduct.Jones.Labelled.fineEndpoint_bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.fineEndpoint_bijective
+
+/-- info: 'MonoidProduct.Jones.Labelled.cable_rowMate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cable_rowMate
+
+/-- info: 'MonoidProduct.Jones.Labelled.cable_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cable_one
+
+/-- info: 'MonoidProduct.Jones.Labelled.cable_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cable_mul
+
+/-- info: 'MonoidProduct.Jones.Labelled.cableHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cableHom_apply
+
+/-- info: 'MonoidProduct.Jones.Labelled.mapLabels_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.mapLabels_mul
+
+/-- info: 'MonoidProduct.Jones.Labelled.labelMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.labelMap_apply
+
+/-- info: 'MonoidProduct.Jones.Labelled.labelMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.labelMap_injective
+
+/-- info: 'MonoidProduct.Jones.Labelled.jonesCabling_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.jonesCabling_apply
+
+/-- info: 'MonoidProduct.Jones.Labelled.jonesCabling_mate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.jonesCabling_mate
+
+/-- info: 'MonoidProduct.Jones.Labelled.jonesCabling_mate_marker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.jonesCabling_mate_marker
+
+/-- info: 'MonoidProduct.Jones.Labelled.jonesCabling_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.jonesCabling_injective
+
+/-- info: 'MonoidProduct.Jones.Auinger.cablingStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.cablingStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.rightWreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.rightWreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.wreathStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.wreathStep
+
+/-- info: 'MonoidProduct.Jones.Auinger.divides_resetCascade_jones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.divides_resetCascade_jones
+
+/-- info: 'MonoidProduct.Jones.Auinger.exists_divides_jones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.exists_divides_jones
+
+/-- info: 'MonoidProduct.Jones.Auinger.resetCascadeJones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.resetCascadeJones
+
+/-- info: 'MonoidProduct.Jones.Auinger.auingerGeneration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.auingerGeneration
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily_of_jonesSqrtBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily_of_jonesSqrtBound
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound_of_jonesSqrtBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound_of_jonesSqrtBound
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.cupCup_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.cupCup_ne_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.rotate_cupCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.rotate_cupCup
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.rank_cupCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.rank_cupCup
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.zeroIdentity_ne_zeroCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.zeroIdentity_ne_zeroCup
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.cable_zeroIdentity_eq_zeroCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.cable_zeroIdentity_eq_zeroCup
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_zeroIdentity_ne_zeroCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_zeroIdentity_ne_zeroCup
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_mate_marker_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_mate_marker_last
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_mate_partner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_mate_partner
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.jonesCabling_one
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.divides_resetCascade_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.divides_resetCascade_two
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.divides_resetCascade_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.divides_resetCascade_three
+
+/-- info: 'MonoidProduct.Jones.Diagram.pad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.pad
+
+/-- info: 'MonoidProduct.Jones.Diagram.padHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.padHom
+
+/-- info: 'MonoidProduct.Jones.Labelled.cable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cable
+
+/-- info: 'MonoidProduct.Jones.Labelled.cableHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.cableHom
+
+/-- info: 'MonoidProduct.Jones.Labelled.labelMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.labelMap
+
+/-- info: 'MonoidProduct.Jones.Labelled.jonesCabling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Labelled.jonesCabling
+
+/-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.cupCup' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Auinger.GenerationChecks.cupCup

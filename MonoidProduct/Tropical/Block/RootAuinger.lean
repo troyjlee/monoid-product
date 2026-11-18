@@ -11,7 +11,8 @@ Auinger's generation theorem `AuingerGeneration` (`jg:auinger`) is equivalent to
 statement about the Jones monoids:
 
 * `ResetCascadeJones`: every cascade of two-state resets `resetCascade n` divides a finite
-  direct product of Jones monoids.  A statement, not a theorem.
+  direct product of Jones monoids.  Proved as `Jones.Auinger.resetCascadeJones` in
+  `Jones/Auinger/Generation.lean`.
 * `auingerGeneration_iff_resetCascadeJones`: `AuingerGeneration ↔ ResetCascadeJones`.  Forward,
   each cascade is finite and aperiodic; backward, every finite aperiodic monoid divides some
   cascade, and division is transitive.
@@ -28,8 +29,8 @@ namespace MonoidProduct.BlockTriangular
 
 open MonoidProduct.Jones MonoidProduct.KrohnRhodes
 
-/-- **Every cascade of resets divides a finite product of Jones monoids.**  A statement, not a
-theorem. -/
+/-- **Every cascade of resets divides a finite product of Jones monoids.**  Proved as
+`Jones.Auinger.resetCascadeJones` in `Jones/Auinger/Generation.lean`. -/
 def ResetCascadeJones : Prop :=
   ∀ n : ℕ, ∃ (ι : Type) (_ : Finite ι) (r : ι → ℕ), Divides (resetCascade n) (∀ i, Diagram (r i))
 

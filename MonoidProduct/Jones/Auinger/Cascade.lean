@@ -79,13 +79,14 @@ namespace MonoidProduct.Jones.Auinger
 open MonoidProduct.BlockTriangular MonoidProduct.KrohnRhodes
 
 /-- **Corollary 4.2(1) of Auinger, for Jones monoids, right-action form**: a finite divisor
-of `J_n` (`n > 0`) has its right reset wreath product dividing `J_(5(n+2))`. A statement, not a
-theorem. -/
+of `J_n` (`n > 0`) has its right reset wreath product dividing `J_(5(n+2))`. Proved as
+`rightWreathStep` in `Jones/Auinger/Generation.lean`. -/
 def RightWreathStep : Prop :=
   ∀ (S : Type) [Monoid S] [Finite S] (n : ℕ), 0 < n → Divides S (Diagram n) →
     Divides (RightResetWreath S) (Diagram (5 * (n + 2)))
 
-/-- The left-action form of `RightWreathStep`. A statement, not a theorem. -/
+/-- The left-action form of `RightWreathStep`. Proved as `wreathStep` in
+`Jones/Auinger/Generation.lean`. -/
 def WreathStep : Prop :=
   ∀ (S : Type) [Monoid S] [Finite S] (n : ℕ), 0 < n → Divides S (Diagram n) →
     Divides (ResetWreath S) (Diagram (5 * (n + 2)))
