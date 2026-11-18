@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-Seventy-one foundation modules are proved and exported, including the actual
+Seventy-seven foundation modules are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
 quotients with canonical zero for nonempty ideals. Concrete cup insertion,
@@ -16,8 +16,12 @@ detectors built from a supplied lower dual, and the exact-certificate assembly
 and induction that turn purified measured procedures into that dual. The
 rotation involution of every Jones monoid, Auinger's labelled Jones monoids,
 his reset gadget, his marker embedding, and hence Auinger's generation theorem
-(every finite aperiodic monoid divides a Jones monoid) are proved too.
-No complete Jones quantum query algorithm or upper bound is claimed.
+(every finite aperiodic monoid divides a Jones monoid) are proved too. So are
+link patterns, the reconstruction of the rank layers (`jt:recover-layer`,
+`jt:rectangular-lift`) and the rank ladder of `jt:jones`, which reduces the
+hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`).
+Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
+quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
 
 Current Jones manuscript `jones.tex` checked on 2026-11-08:
@@ -1030,6 +1034,61 @@ preparations. Derivative-record recovery, event-hierarchy identification,
 higher capped eligible finding, and the quotient ladder remain open.
 See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
+## Link patterns and the rank ladder
+
+`Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamilies`, `RankLayers`
+and `RankLadder` prove Section `jt:actions-section` except `jt:action`, and the
+ladder in the proof of `jt:jones`, in
+`square-root-products-and-optimization.tex`. The transfer that computes the
+rank-loss predicate at each level is the one named input.
+
+- **Link patterns.** `upperPattern` and `lowerPattern` read, from the concrete
+  partner map, the partner of every endpoint in its own row, or a through
+  string. `eq_of_patterns`: the two patterns determine the diagram, because
+  through strings preserve order. `upperPattern_mul_of_rank_eq` and
+  `lowerPattern_mul_of_rank_eq`: a product that keeps the rank of its left
+  (right) factor keeps that factor's upper (lower) pattern.
+  `patternGlue_of_factors`: if `x = a y = z b` and `a`, `b` have the rank of
+  `x`, then `x` is the diagram `patternGlue a b` with the upper pattern of `a`
+  and the lower pattern of `b`. The two factors may overlap in `x`; the
+  regression `crossCup_mul_self_ne` shows that multiplying them instead is
+  wrong.
+- **Crossing reconstruction** (generic finite monoid, quotient with a nonzero
+  lift, target homomorphism `f`). `OutputFamily` is a verified preparation
+  family for any function of words (expected cost `C (depth+1) √n`, error
+  `(1/8)^(depth+1)` on every input); `PredFamily` is the Boolean case.
+  `reconstruct` computes the quotient product (a nonzero value lifts), then a
+  predicate (if true, a prescribed value), then the first zero prefix and the
+  latest zero suffix by cached bisection, recovers their actual products from
+  the adjacent nonzero quotient products and one boundary letter
+  (`recoverProduct`, `recoverSuffix`), and returns a supplied combination of
+  the two. `reconstruct_correct` and `reconstruct_cost`: error at most
+  `(1/8)^(depth+1)` and expected cost at most `(521 C_F + 3 C_G + 2)(depth+1)√n`
+  on every input, including every erroneous branch.
+- **Duals and preparations.** `PredFamily.ofHasDual`: total duals of cost
+  `A √n` for a Boolean property of words give a verified predicate family
+  (adversary tightness, then the majority of `4 (depth+1)` runs; coefficient
+  `4 U (1 + A)`). `rootFamilyOn_of_outputFamily`: a verified product family on
+  a fixed alphabet gives a square-root dual family with coefficient `80 C`.
+- **`jt:recover-layer`** (`recoverLayer`): a product family of `J_w / I_p` and
+  a rank-loss family at `p ≡ w (mod 2)` give a product family of
+  `J_w / I_{p-2}`. **`jt:rectangular-lift`** for `J_w` (`minRankLift`): a
+  product family of the quotient by the minimum-rank ideal gives one of `J_w`.
+  Both work on any physical alphabet.
+- **The ladder.** `RankLossInput k` is the named statement: at every level `t`
+  of `J_{k+2}` whose successor threshold is a possible rank, product families
+  of `R_0, …, R_t` (a `Ladder k t`) give total duals of cost `A √N` for the
+  predicate `rank < k - 2t` on the hook--identity alphabet. In the manuscript
+  this is `ja:initial-quotient` at level `0` and `jt:sampler-transfer`,
+  `jt:transfer` and `jt:action` at the levels `t ≥ 1`; it is not proved.
+  `nonempty_ladder` climbs to every admissible level from the constructed
+  `R_0` (`initialFamily`), `nonempty_productFamily` lifts the top level, and
+  `jonesSqrtBound_of_jonesRankLoss` proves `JonesSqrtBound` from
+  `JonesRankLoss = ∀ k, RankLossInput k`; with Auinger's theorem,
+  `productSqrtBound_of_jonesRankLoss` gives the block theorem for every
+  configuration. For `k ≤ 1` the ladder has no step, so
+  `hasRootFamily_jones_three` holds with no hypothesis.
+
 ## Still open
 
 1. Construct the actual source sampler and its total validity witnesses;
@@ -1053,15 +1112,30 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
    from a supplied quotient oracle is now proved in both directions, with
    exact-output duals and exact total product-label validity. The concrete
    Jones quotient/lift connection is proved, but its product family has not
-   been constructed.
+   been constructed. The rank-layer reconstruction and the ladder are proved
+   (see "Link patterns and the rank ladder"): what remains of this item is the
+   rank-loss input `JonesRankLoss`, i.e. `jt:action`, `jt:transfer` and
+   `jt:sampler-transfer`, with the level-`t` eligible-event dual they use.
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
 output of items 1–2) it gives the upper bound of `cor:aperiodic`
 (`hasRootFamily_of_jonesSqrtBound`) and the block triangular theorem for every
-configuration (`productSqrtBound_of_jonesSqrtBound`).
+configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
+follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-18 for link patterns and the rank ladder: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/LinkPatterns`, `CrossingReconstruction`,
+`DualFamilies`, `RankLayers`, `RankLadder` and `RankLadderChecks` build without
+warnings. They add 55 exact axiom guards to `MonoidProductChecks.lean` (25
+theorems and 18 definitions of the five production modules, and 10 regression
+theorems and 2 regression definitions). All of them use only axioms among
+`propext`, `Classical.choice` and `Quot.sound`. In particular
+`hasRootFamily_jones_three` and `jonesSqrtBound_of_jonesRankLoss` use exactly
+these three axioms, the latter with no hypothesis besides `JonesRankLoss`.
 
 Verified on 2026-11-18 for the marker embedding and Auinger's generation theorem:
 `lake build MonoidProduct MonoidProductChecks` and `python3

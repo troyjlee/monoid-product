@@ -113,6 +113,9 @@ the theorem is proved conditional on one unformalized input, the square-root
 bound for Jones monoids on the hook–identity alphabet
 (`productSqrtBound_of_jonesSqrtBound`); the Jones algebra it uses (the
 inflation product law, hook generation and aperiodicity) is formalized in `Jones/`.
+The rank ladder of the Jones theorem is proved too (`Jones/RankLadder.lean`), so that
+input reduces to the rank-loss predicate at each level of the ladder
+(`jonesSqrtBound_of_jonesRankLoss`); `J_3` has a square-root family unconditionally.
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones

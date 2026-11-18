@@ -1126,6 +1126,31 @@ Not covered: the measured procedures of `lem:base` and `prop:lift` as node data.
 
 
 
+## Link patterns and the rank ladder of `jt:jones`
+
+Source: `square-root-products-and-optimization.tex`, Section `jt:actions-section`
+(`jt:recover-layer`, `jt:rectangular-lift`, the minimum-rank ideal of `J_r`) and the
+proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamilies`,
+`RankLayers`, `RankLadder`. Namespaces `MonoidProduct.Jones.Diagram`,
+`.QuotientSearch`, `.RankLayers`, `.RankLadder`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Upper and lower link patterns; two rank-`p` patterns determine a planar diagram | `upperPattern`, `lowerPattern`, `upperPattern_eq_none_iff`, `lowerPattern_eq_none_iff`, `eq_of_patterns` | Patterns read from the concrete partner map; through strings preserve order. |
+| "Right multiplication preserving rank `p` cannot change the upper link pattern"; dually | `upperPattern_mul_of_rank_eq`, `lowerPattern_mul_of_rank_eq` | For every diagram and every rank. |
+| Combining the boundary patterns of the two crossing intervals | `patternGlue`, `patternGlue_eq`, `patternGlue_of_factors`, `RankLayers.patternGlue_prefix_suffix` | `x = a y = z b` with `rank a = rank b = rank x` gives `x = patternGlue a b`; overlapping crossings allowed. |
+| Cached quotient bisection from both sides, recovery of the crossing products from adjacent nonzero quotient values and one boundary letter | `OutputFamily`, `PredFamily`, `recoverSuffix`, `recoverSuffix_correct`, `recoverSuffix_cost`, `reconstruct`, `reconstruct_correct`, `reconstruct_cost`, `reconstructFamily` | Generic finite monoid and quotient with nonzero lift; error `(1/8)^(depth+1)`, expected cost `(521 C_F + 3 C_G + 2)(depth+1)√N` on every input. |
+| "General-adversary tightness supplies the bounded-error algorithm"; the final dual | `PredFamily.ofHasDual`, `rootFamilyOn_of_outputFamily` | Coefficients `4 U (1 + A)` and `80 C`. |
+| `jt:recover-layer` | `rankLoss`, `recoverLayer`, `recoverLayer_coefficient` | `J_w / I_p` and `rank < p` give `J_w / I_{p-2}`, `p ≡ w (mod 2)`, any physical alphabet. |
+| `jt:rectangular-lift` for `J_r` | `minRankLift`, `minRankLift_coefficient` | From the quotient by the minimum-rank ideal `I_{r mod 2}`. Proved by the pattern reconstruction, not through a general rectangular band. |
+| The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above). |
+| `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
+
+Not covered: `jt:action`, `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer`.
+Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
+does not determine a diagram; overlapping crossings must be glued, not multiplied;
+`J_2` from the ladder).
+
 ## Exponential-width tropical products: complete qualitative upper bound
 
 The qualitative `O(C^k sqrt(n))` full-matrix quantum query upper bound from
@@ -1618,14 +1643,15 @@ Source: `square-root-products-and-optimization.tex`, the last paragraph of the p
 of `jt:jones`, `jg:auinger`, and `jt:aperiodic`. Names in
 `MonoidProduct.BlockTriangular`. Two inputs appear as named propositions:
 `JonesSqrtBound` (a square-root family on the hook–identity alphabet of every Jones
-monoid, the quantum part of `jt:jones`), which is not formalized, and
+monoid, the quantum part of `jt:jones`), which is reduced to the rank-loss input
+`JonesRankLoss` (see "Link patterns and the rank ladder of `jt:jones`"), and
 `AuingerGeneration` (`jg:auinger`), proved as `Jones.Auinger.auingerGeneration` in the
 Auinger section below. The algebra used is in the previous Jones section.
 
 | Manuscript component | Lean declarations | Exact scope |
 | --- | --- | --- |
 | Arbitrary letters by fixed-length words (proof of `jt:jones`) | `RootFamilyOn`, `DiagonalRootFamily.rootFamilyOn`, `DiagonalRootFamily.of_words`, `HasRootFamily.of_words` | A family on one fixed alphabet gives the diagonal family, coefficient `2 A √c` for words of length `c`; each virtual position reads one original record. |
-| `jt:jones`, arbitrary letters from hook–identity letters | `JonesHookRootFamily`, `exists_diagonalRootFamily_jones_of_hook`, `hasRootFamily_jones_iff`, `hasRootFamily_jones_of_le_two` | Coefficient `2 A √c`, `c` the common hook-word length; unconditional for `n ≤ 2`. |
+| `jt:jones`, arbitrary letters from hook–identity letters | `JonesHookRootFamily`, `exists_diagonalRootFamily_jones_of_hook`, `hasRootFamily_jones_iff`, `hasRootFamily_jones_of_le_two` | Coefficient `2 A √c`, `c` the common hook-word length; unconditional for `n ≤ 2` (and for `n = 3` by `RankLadder.hasRootFamily_jones_three`, see "Link patterns and the rank ladder"). |
 | `jg:auinger` | `AuingerGeneration`, `isAperiodicMonoid_of_divides_jones`, `auingerGeneration_iff` | Division form for the concrete Jones monoids. The easy inclusion (divisors of finite products of Jones monoids are aperiodic) is proved here; the statement itself is `auingerGeneration` (Auinger section below). |
 | `jt:aperiodic` (upper bound) and the block theorem | `JonesSqrtBound`, `hasRootFamily_of_auinger`, `hasRootFamily_of_auinger_jones`, `productSqrtBound_of_auinger_jones` | Conditional on `AuingerGeneration` and `JonesSqrtBound`: every finite aperiodic monoid has a diagonal family, and `ProductSqrtBound cfg` holds for every configuration. |
 

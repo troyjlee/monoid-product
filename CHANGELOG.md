@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Proved the rank ladder of the Jones product theorem (`Jones/LinkPatterns`,
+  `CrossingReconstruction`, `DualFamilies`, `RankLayers`, `RankLadder`): link patterns
+  determine a planar diagram and persist under rank-preserving products; the
+  reconstruction of the next rank layer from the first and the latest crossing
+  (`recoverLayer`, `jt:recover-layer`) and the lift from the minimum-rank quotient
+  (`minRankLift`, `jt:rectangular-lift`), both at the level of verified preparation
+  families. `JonesSqrtBound` now follows from one named input, the rank-loss predicate
+  at each level of the ladder (`jonesSqrtBound_of_jonesRankLoss`), and `J_3` has a
+  square-root family with no hypothesis (`hasRootFamily_jones_three`).
+
 - Proved Auinger's generation theorem (`auingerGeneration : AuingerGeneration`,
   `Jones/Auinger/Generation.lean`): every finite aperiodic monoid divides a Jones
   monoid. The last input is his marker embedding, Theorem 3.3(2): the injective

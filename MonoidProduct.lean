@@ -340,6 +340,7 @@ import MonoidProduct.Jones.CertificateInduction
 import MonoidProduct.Jones.CertificatePotential
 import MonoidProduct.Jones.ConnectivityElimination
 import MonoidProduct.Jones.Continuation
+import MonoidProduct.Jones.CrossingReconstruction
 import MonoidProduct.Jones.CupBlocks
 import MonoidProduct.Jones.CupBridge
 import MonoidProduct.Jones.CupBridgeSeparated
@@ -349,6 +350,7 @@ import MonoidProduct.Jones.CupInflation
 import MonoidProduct.Jones.CupInsertion
 import MonoidProduct.Jones.CupRemoval
 import MonoidProduct.Jones.Diagram
+import MonoidProduct.Jones.DualFamilies
 import MonoidProduct.Jones.EventHierarchy
 import MonoidProduct.Jones.EventRecords
 import MonoidProduct.Jones.EventRecordsHook
@@ -367,6 +369,7 @@ import MonoidProduct.Jones.Labelled.Monoid
 import MonoidProduct.Jones.Labelled.Pad
 import MonoidProduct.Jones.Labelled.Stack
 import MonoidProduct.Jones.Labelled.Walk
+import MonoidProduct.Jones.LinkPatterns
 import MonoidProduct.Jones.MaskChernoff
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
@@ -379,6 +382,8 @@ import MonoidProduct.Jones.QuotientSearch
 import MonoidProduct.Jones.QuotientValidity
 import MonoidProduct.Jones.Rank
 import MonoidProduct.Jones.RankIdeals
+import MonoidProduct.Jones.RankLadder
+import MonoidProduct.Jones.RankLayers
 import MonoidProduct.Jones.RankParity
 import MonoidProduct.Jones.RankQuotientFinder
 import MonoidProduct.Jones.RankZero

@@ -26,6 +26,7 @@ import MonoidProduct.Jones.ContinuationChecks
 import MonoidProduct.Jones.SamplerChecks
 import MonoidProduct.Jones.DetectorChecks
 import MonoidProduct.Jones.CertificateChecks
+import MonoidProduct.Jones.RankLadderChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -25528,3 +25529,226 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.Auinger.GenerationChecks.cupCup' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.Auinger.GenerationChecks.cupCup
+
+/-! Link patterns, the reconstruction of the rank layers (`jt:recover-layer`,
+`jt:rectangular-lift`) and the rank ladder of `jt:jones`. -/
+
+/-- info: 'MonoidProduct.Jones.Diagram.upperPattern_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.upperPattern_eq_none_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerPattern_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerPattern_eq_none_iff
+
+/-- info: 'MonoidProduct.Jones.Diagram.eq_of_patterns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.eq_of_patterns
+
+/-- info: 'MonoidProduct.Jones.Diagram.upperPattern_mul_of_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.upperPattern_mul_of_rank_eq
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerPattern_mul_of_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerPattern_mul_of_rank_eq
+
+/-- info: 'MonoidProduct.Jones.Diagram.patternGlue_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.patternGlue_eq
+
+/-- info: 'MonoidProduct.Jones.Diagram.patternGlue_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.patternGlue_of_factors
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.map_wordProd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.map_wordProd
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.recoverSuffix_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.recoverSuffix_correct
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.recoverSuffix_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.recoverSuffix_cost
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.reconstruct_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.reconstruct_correct
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.reconstruct_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.reconstruct_cost
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.reconstructFamily_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.reconstructFamily_coefficient
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.PredFamily.ofHasDual_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.PredFamily.ofHasDual_coefficient
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.rootFamilyOn_of_outputFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.rootFamilyOn_of_outputFamily
+
+/-- info: 'MonoidProduct.Jones.RankLayers.patternGlue_prefix_suffix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.patternGlue_prefix_suffix
+
+/-- info: 'MonoidProduct.Jones.RankLayers.recoverLayer_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.recoverLayer_coefficient
+
+/-- info: 'MonoidProduct.Jones.RankLayers.minRankLift_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.minRankLift_coefficient
+
+/-- info: 'MonoidProduct.Jones.RankLadder.nonempty_ladder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.nonempty_ladder
+
+/-- info: 'MonoidProduct.Jones.RankLadder.nonempty_productFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.nonempty_productFamily
+
+/-- info: 'MonoidProduct.Jones.RankLadder.exists_jonesHookRootFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.exists_jonesHookRootFamily
+
+/-- info: 'MonoidProduct.Jones.RankLadder.rankLossInput_of_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.rankLossInput_of_le_one
+
+/-- info: 'MonoidProduct.Jones.RankLadder.hasRootFamily_jones_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.hasRootFamily_jones_three
+
+/-- info: 'MonoidProduct.Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss
+
+/-- info: 'MonoidProduct.Jones.RankLadder.productSqrtBound_of_jonesRankLoss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.productSqrtBound_of_jonesRankLoss
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.rank_crossCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.rank_crossCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.upperPattern_crossCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.upperPattern_crossCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.lowerPattern_crossCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.lowerPattern_crossCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.upperPattern_hookCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.upperPattern_hookCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.hookCup_ne_crossCup' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.hookCup_ne_crossCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.crossCup_mul_self_paired' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.crossCup_mul_self_paired
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.crossCup_mul_self_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.crossCup_mul_self_ne
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.patternGlue_crossCup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.patternGlue_crossCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.hasRootFamily_jones_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.hasRootFamily_jones_two
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.rankLossInput_two_level_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.rankLossInput_two_level_zero
+
+/-- info: 'MonoidProduct.Jones.Diagram.upperPattern' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.upperPattern
+
+/-- info: 'MonoidProduct.Jones.Diagram.lowerPattern' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.lowerPattern
+
+/-- info: 'MonoidProduct.Jones.Diagram.patternGlue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Diagram.patternGlue
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.OutputFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.OutputFamily
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.OutputFamily.congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.OutputFamily.congr
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.OutputFamily.toWordFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.OutputFamily.toWordFamily
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.PredFamily.never' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.PredFamily.never
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.recoverSuffix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.recoverSuffix
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.reconstruct
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.reconstructFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.reconstructFamily
+
+/-- info: 'MonoidProduct.Jones.QuotientSearch.PredFamily.ofHasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.QuotientSearch.PredFamily.ofHasDual
+
+/-- info: 'MonoidProduct.Jones.RankLayers.rankLoss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.rankLoss
+
+/-- info: 'MonoidProduct.Jones.RankLayers.recoverLayer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.recoverLayer
+
+/-- info: 'MonoidProduct.Jones.RankLayers.minRankLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLayers.minRankLift
+
+/-- info: 'MonoidProduct.Jones.RankLadder.levelLoss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.levelLoss
+
+/-- info: 'MonoidProduct.Jones.RankLadder.RankLossInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.RankLossInput
+
+/-- info: 'MonoidProduct.Jones.RankLadder.JonesRankLoss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.JonesRankLoss
+
+/-- info: 'MonoidProduct.Jones.RankLadder.extendLadder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.extendLadder
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.crossCup' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.crossCup
+
+/-- info: 'MonoidProduct.Jones.RankLadderChecks.hookCup' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadderChecks.hookCup

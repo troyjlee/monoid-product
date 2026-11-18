@@ -21,8 +21,9 @@ reduction except the two inputs, which appear as named propositions:
   manuscript by the event hierarchy, the sampler and the quotient ladder.
 * `AuingerGeneration`: every finite aperiodic monoid divides a finite direct product of the
   library's concrete Jones monoids `Diagram (r i)`.  It is proved in
-  `Jones/Auinger/Generation.lean` (`Jones.Auinger.auingerGeneration`); `JonesSqrtBound` is not
-  formalized.
+  `Jones/Auinger/Generation.lean` (`Jones.Auinger.auingerGeneration`).  `JonesSqrtBound` is not
+  formalized; it follows from the rank-loss input of the Jones rank ladder
+  (`Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss`, `Jones/RankLadder.lean`).
 
 The arbitrary-letter step of `jt:jones` is proved: by `jt:jones-generators`
 (`Diagram.exists_hookWord`) every diagram is a hook–identity word of one fixed length, so a
@@ -94,7 +95,8 @@ theorem hasRootFamily_jones_of_le_two {n : ℕ} (hn : n ≤ 2) : HasRootFamily (
     exact hasRootFamily_comm (Diagram 2)
 
 /-- **The hook–identity Jones bound for every strand count**: the part of `jt:jones` that is
-not formalized.  A statement, not a theorem. -/
+not formalized.  A statement, not a theorem; `Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss`
+derives it from the rank-loss input of the rank ladder. -/
 def JonesSqrtBound : Prop := ∀ n : ℕ, ∃ A : ℝ, JonesHookRootFamily n A
 
 /-- **Auinger's generation theorem** (`jg:auinger`), division form, for the library's concrete
