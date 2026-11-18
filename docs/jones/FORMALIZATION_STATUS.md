@@ -17,8 +17,9 @@ and induction that turn purified measured procedures into that dual. The
 rotation involution of every Jones monoid, Auinger's labelled Jones monoids,
 his reset gadget, his marker embedding, and hence Auinger's generation theorem
 (every finite aperiodic monoid divides a Jones monoid) are proved too. So are
-link patterns, the reconstruction of the rank layers (`jt:recover-layer`,
-`jt:rectangular-lift`) and the rank ladder of `jt:jones`, which reduces the
+link patterns, the reconstruction of the rank layers (`jt:recover-layer`, and
+`jt:rectangular-lift` for the minimum-rank ideal) and the rank ladder of
+`jt:jones`, which reduces the
 hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`).
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
@@ -480,8 +481,9 @@ the levels `1, …, q` (the same interface as `RankProductFamily` below).
 
 The actual product does not determine the record: `RecordsChecks` has
 `h_0 h_3 = h_3 h_0` in `J_5` with records `D_{1,0}` and `D_{0,1}`, so the two
-labels are verified separately. The families for `R_1, …, R_q` remain
-hypotheses; their construction is the quotient ladder.
+labels are verified separately. The families for `R_1, …, R_q` are hypotheses
+here; the quotient ladder (see "Link patterns and the rank ladder") constructs
+them from the rank-loss input `JonesRankLoss`.
 
 ## Weighted continuation geometry
 
@@ -939,8 +941,9 @@ There is no fixed worst-case native-circuit bound here. The following
 modules now supply the symmetric last finder and total bounded-error
 verification of minimal hulls and actual product labels. The final modules
 below also derive exact validity duals and instantiate the concrete rank
-quotient. Its product oracle and composition into the eligible-event finder
-and quotient ladder remain open.
+quotient. Its product oracle comes from the quotient ladder (see "Link patterns
+and the rank ladder"), proved conditionally on the rank-loss input
+`JonesRankLoss`; the composition into the eligible-event finder remains open.
 
 ## Last minimal intervals and total product-label verification
 
@@ -1030,16 +1033,21 @@ Jones stacking monoid and `RankQuotient w p`, under explicit conditions
 No inhabitant of `RankProductFamily` is constructed or asserted. The duals
 remain conditional on that supplied family; they do not prove an unconditional
 Jones product algorithm or a native worst-case compiler for arbitrary adaptive
-preparations. Derivative-record recovery, event-hierarchy identification,
-higher capped eligible finding, and the quotient ladder remain open.
+preparations. Derivative-record recovery and event-hierarchy identification are
+proved above. The level-zero family is constructed (`initialFamily`), and the
+quotient ladder above it is proved conditionally on the rank-loss input
+`JonesRankLoss` (see "Link patterns and the rank ladder"). Higher capped
+eligible finding remains open.
 See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 
 ## Link patterns and the rank ladder
 
 `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamilies`, `RankLayers`
-and `RankLadder` prove Section `jt:actions-section` except `jt:action`, and the
-ladder in the proof of `jt:jones`, in
-`square-root-products-and-optimization.tex`. The transfer that computes the
+and `RankLadder` prove `jt:recover-layer`, the instance of
+`jt:rectangular-lift` for the minimum-rank ideal of `J_r` (the manuscript states
+it for any nonempty proper rectangular-band ideal), and the ladder in the proof
+of `jt:jones`, in `square-root-products-and-optimization.tex`. `jt:action` is not
+proved. The transfer that computes the
 rank-loss predicate at each level is the one named input.
 
 - **Link patterns.** `upperPattern` and `lowerPattern` read, from the concrete
@@ -1104,18 +1112,20 @@ rank-loss predicate at each level is the one named input.
 2. Construct the eligible-event dual: supply the measured procedures of
    `lem:base` and `prop:lift` as node data for the proved exact-certificate
    induction (see "Exact-certificate assembly and induction"). Then the
-   lower-link-pattern action, rank-layer
-   reconstruction, concrete quotient-product oracles and quotient ladder, and
-   final native query theorem. Derivative-record recovery (`lem:records`) is
+   lower-link-pattern action (`jt:action`), the transfer (`jt:transfer`,
+   `jt:sampler-transfer`), and the final native query theorem. Derivative-record
+   recovery (`lem:records`) is
    proved from the families of the lower quotients (see "Derivative records
    and record recovery"). Conditional minimal-interval search
    from a supplied quotient oracle is now proved in both directions, with
    exact-output duals and exact total product-label validity. The concrete
-   Jones quotient/lift connection is proved, but its product family has not
-   been constructed. The rank-layer reconstruction and the ladder are proved
-   (see "Link patterns and the rank ladder"): what remains of this item is the
-   rank-loss input `JonesRankLoss`, i.e. `jt:action`, `jt:transfer` and
-   `jt:sampler-transfer`, with the level-`t` eligible-event dual they use.
+   Jones quotient/lift connection is proved. The level-zero product family is
+   constructed (`initialFamily`); the families of the higher quotients follow
+   from the rank-layer reconstruction and the ladder, which are proved
+   conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
+   the rank ladder"). What remains of this item is that input, i.e. `jt:action`,
+   `jt:transfer` and `jt:sampler-transfer`, with the level-`t` eligible-event
+   dual they use.
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the

@@ -767,9 +767,9 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   of the ladder of `J_{k+2}` the rank-loss predicate `rank < k - 2t` has root-cost
   duals given the quotient families below it (in the manuscript:
   `ja:initial-quotient`, `jt:sampler-transfer`, `jt:transfer`, `jt:action`). The
-  rank-layer reconstruction `jt:recover-layer`, the lift `jt:rectangular-lift` and
-  the ladder itself are proved; see "Link patterns and the rank ladder" in
-  `docs/jones/FORMALIZATION_STATUS.md`. With Auinger's theorem,
+  rank-layer reconstruction `jt:recover-layer`, the lift `jt:rectangular-lift` for
+  the minimum-rank ideal of `J_r` and the ladder itself are proved; see "Link
+  patterns and the rank ladder" in `docs/jones/FORMALIZATION_STATUS.md`. With Auinger's theorem,
   `productSqrtBound_of_jonesRankLoss` gives the block theorem for every
   configuration.
 - **Auinger's theorem.** `AuingerGeneration` is the statement that every finite
