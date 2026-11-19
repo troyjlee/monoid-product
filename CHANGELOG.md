@@ -10,8 +10,10 @@
   searches of `R_q` at candidate starts, and the eligible active search at level `0`;
   correctness with geometric error allocation (`procs_correct`) and the cap
   `K (e + 1)^p B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c` (`procs_cost`). Hence
-  `jt:sampler-transfer`, the rank-loss input and `JonesSqrtBound` from the level duals
-  (`exists_transferSampler_of_nodeDuals`, `rankLossInput_of_nodeDuals`,
+  `jt:sampler-transfer` from the quotient ladder and the level duals at `1 ≤ q ≤ t`
+  (`exists_transferSampler_of_nodeDuals`), and the rank-loss input and `JonesSqrtBound`
+  from the level-`0` step (`ja:initial-quotient`, a separate hypothesis) together with
+  those level duals at every level `t ≥ 1` (`rankLossInput_of_nodeDuals`,
   `jonesSqrtBound_of_nodeDuals`).
 
 - Proved `jt:sampler-transfer` (`Jones/SamplerTransfer.lean`) from the product families of

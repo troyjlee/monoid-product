@@ -1414,8 +1414,9 @@ that input of `jt:sampler-transfer`.
   at most `B` letters the events at all eligible starts (`leaf`); otherwise the
   detector of the near half, a recursion there on YES, and on NO the crossing list,
   its extreme member if nonempty, else a recursion on the far half. The accuracy
-  offset `e` gives `e + 4` rounds and search depth, and grows by one in every
-  recursion into a half.
+  offset `e` gives `e + 4` rounds and search depth. Bisection into a half at the
+  same level increments `e`; the lower-level crossing list and last finder called
+  by a crossing list keep `e`, which the level-dependent error constant absorbs.
 - **Correctness and cap.** `procs_correct`: on the promise `U_q ≤ W` the crossing
   list and the finder are canonical with error `K 2^{-e}`. `procs_cost`: for
   `W ≥ k ≥ 1`, on every input, expected cost at most

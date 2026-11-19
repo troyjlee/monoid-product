@@ -124,10 +124,10 @@ section Host
 variable {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) (w : Fin N → Option (Fin (k + 1)))
 
 /-- An eligible event starts at an eligible start of the host. -/
-private theorem start_mem (q lo hi : ℕ) (hhi : hi < N) (E : Finset ℕ) {p : Fin N × Fin N}
+private theorem start_mem (q lo hi : ℕ) (E : Finset ℕ) {p : Fin N × Fin N}
     (hp : p ∈ sourcePairs w q (subHost hB σ lo hi E)) :
     p.1.val ∈ E ∧ lo ≤ p.1.val ∧ p.1.val ≤ hi := by
-  rw [sourcePairs_eq_biUnion hB σ w q lo hi hhi E] at hp
+  rw [sourcePairs_eq_biUnion hB σ w q lo hi E] at hp
   obtain ⟨a, ha, hpa⟩ := mem_biUnion.mp hp
   rw [Option.mem_toFinset, Option.mem_def, eventAtPair_eq_some_iff] at hpa
   simp only [mem_filter, mem_univ, true_and] at ha
@@ -186,7 +186,7 @@ private theorem leaf_correct (L : Ladder k t) (W : ℝ) (q : ℕ) (hq1 : 1 ≤ q
       pick last ((startsIn (N := N) lo hi E).biUnion
         fun a => (eventAtPair w q lo hi a.val).toFinset) := by
     unfold extremePair
-    rw [sourcePairs_eq_biUnion hB σ w q lo hi hhi E]
+    rw [sourcePairs_eq_biUnion hB σ w q lo hi E]
     rfl
   rw [hkey]
   unfold leaf
@@ -244,9 +244,9 @@ private theorem cross_succ_correct (D : NodeDuals k t) (L : Ladder k t) (W : ℝ
     intro a ha
     rcases mem_union.mp ha with ha | ha
     · obtain ⟨p, hp, rfl⟩ := mem_image.mp ha
-      exact start_mem hB σ w q lo hi hhi E (mem_filter.mp hp).1
+      exact start_mem hB σ w q lo hi E (mem_filter.mp hp).1
     · obtain ⟨p, hp, rfl⟩ := mem_image.mp ha
-      have h := start_mem hB σ w q lo m (by omega) (leftElig E lo m) (pick_mem hp)
+      have h := start_mem hB σ w q lo m (leftElig E lo m) (pick_mem hp)
       simp only [leftElig, mem_filter] at h
       exact ⟨h.1.1, h.2.1, by omega⟩
   have hε : (0 : ℝ) ≤ 5 * (1 / 8 : ℝ) ^ (rounds e + 3) := by positivity
@@ -264,7 +264,7 @@ private theorem cross_succ_correct (D : NodeDuals k t) (L : Ladder k t) (W : ℝ
   have hkey : (S.biUnion fun a => (eventAtPair w (q + 1) lo hi a.val).toFinset).filter
       (fun p => p.1.val ∈ E ∧ p.1.val ≤ m ∧ m < p.2.val) =
         crossingPairs w (q + 1) (subHost hB σ lo hi E) m :=
-    (crossing_succ hB σ w q hlm hmh hhi E).symm
+    (crossing_succ hB σ w q hmh hhi E).symm
   have h5 : (q + 1 : ℝ) * (5 * (1 / 8 : ℝ) ^ (rounds e + 3)) ≤ (q + 1) * (1 / 2 : ℝ) ^ e :=
     mul_le_mul_of_nonneg_left
       (small_le 7 e (by norm_num) (by norm_num) (by norm_num)) (by positivity)
@@ -340,7 +340,7 @@ private theorem findRec_correct (D : NodeDuals k t) (L : Ladder k t) (W : ℝ) (
       have hlm : lo ≤ m := by omega
       have hmh : m < hi := by omega
       have hpow : hi + 1 - lo ≤ 2 * 2 ^ f := by rw [pow_succ] at hlen; omega
-      rw [extremePair_split_last hB σ w q hlm hmh hhi E]
+      rw [extremePair_split_last hB σ w q hlm hmh E]
       have hRE : rightElig E m hi ⊆ E := filter_subset _ _
       have hLE : leftElig E lo m ⊆ E := filter_subset _ _
       have hvolR := (sourceVolume_subHost_le hB σ w q (by omega : lo ≤ m + 1) le_rfl hRE).trans hvol
@@ -383,7 +383,7 @@ private theorem findRec_correct (D : NodeDuals k t) (L : Ladder k t) (W : ℝ) (
       have hlm : lo ≤ m := by omega
       have hmh : m < hi := by omega
       have hpow : hi + 1 - lo ≤ 2 * 2 ^ f := by rw [pow_succ] at hlen; omega
-      rw [extremePair_split_first hB σ w q hlm hmh hhi E]
+      rw [extremePair_split_first hB σ w q hlm hmh E]
       have hRE : rightElig E m hi ⊆ E := filter_subset _ _
       have hLE : leftElig E lo m ⊆ E := filter_subset _ _
       have hvolR := (sourceVolume_subHost_le hB σ w q (by omega : lo ≤ m + 1) le_rfl hRE).trans hvol
@@ -454,7 +454,7 @@ private theorem procs_correct_aux (D : NodeDuals k t) (L : Ladder k t) (q : ℕ)
       linarith
     · intro last fuel lo hi E e _ hhi _ _ _
       change _ ≤ (baseSearch last lo hi E (rounds e)).prob w _
-      have h := baseSearch_correct hB σ last lo hi E (rounds e) w hhi
+      have h := baseSearch_correct hB σ last lo hi E (rounds e) w
       have h6 : (1 / 6561 : ℝ) ^ (rounds e + 1) ≤ (1 / 2 : ℝ) ^ e := by
         have := small_le (c := 1) (a := 1 / 6561) 5 e (by norm_num) (by norm_num) (by norm_num)
         simpa [rounds] using this

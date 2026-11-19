@@ -38,8 +38,10 @@ chosen fixed small error when `U_t ≤ W`."
     the events at all eligible starts (`leaf`); otherwise the detector of the near half (left for
     first, right for last), a recursion there on YES, and on NO the crossing list, its extreme
     member if nonempty, else a recursion on the far half.
-  The offset `e` sets the accuracy: detectors run `e + 4` rounds and searches have depth `e + 4`,
-  and every recursion into a half increments `e`, so errors sum geometrically.
+  The offset `e` sets the accuracy: detectors run `e + 4` rounds and searches have depth `e + 4`.
+  Bisection into a half at the same level increments `e`, so the errors along one level sum
+  geometrically; the lower-level crossing list and last finder called by a crossing list keep
+  `e`, which the level-dependent error constant absorbs.
 
 Correctness is `FinderCorrect.procs_correct`, cost `FinderCost.procs_cost`, and the assembled
 finder `FinderAssembly.eligibleFinder_of_nodeDuals`.
@@ -408,11 +410,11 @@ noncomputable def baseSearch (last : Bool) (lo hi : ℕ) (E : Finset ℕ) (r : �
 
 /-- The level-zero search is correct. -/
 theorem baseSearch_correct {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) (last : Bool)
-    (lo hi : ℕ) (E : Finset ℕ) (r : ℕ) (w : Fin N → Option (Fin (k + 1))) (hhi : hi < N) :
+    (lo hi : ℕ) (E : Finset ℕ) (r : ℕ) (w : Fin N → Option (Fin (k + 1))) :
     1 - (1 / 6561 : ℝ) ^ (r + 1) ≤
       (baseSearch (N := N) (k := k) last lo hi E r).prob w
         (extremePair last w 0 (subHost hB σ lo hi E)) := by
-  rw [extremePair_zero hB σ w last lo hi hhi E]
+  rw [extremePair_zero hB σ w last lo hi E]
   exact le_relabel_prob _ _ w _ _ rfl (BaseFinder.eligibleFinder_correct _ last _ r w)
 
 /-- The cost of the level-zero search. -/

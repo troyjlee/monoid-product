@@ -292,7 +292,7 @@ theorem sourcePairs_inj (w : Fin N → Option (Fin (k + 1))) (q : ℕ) (x : Node
   simp only [Hull.mk.injEq] at he
   exact Prod.ext h (Fin.ext he.2)
 
-/-- A host inside the word has as many source pairs as sources. -/
+/-- A host inside the word has a source pair exactly when it has a source. -/
 theorem sourcePairs_nonempty_iff (w : Fin N → Option (Fin (k + 1))) (q : ℕ) (x : Node)
     (hx : x.hi < N) : (sourcePairs w q x).Nonempty ↔ 0 < sourceCount q x w := by
   rw [sourceCount, card_pos]
@@ -389,14 +389,13 @@ private theorem mem_right {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
 /-- **Bisection for the first eligible event.** -/
 theorem extremePair_split_first {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
     (w : Fin N → Option (Fin (k + 1))) (q : ℕ) {lo m hi : ℕ} (hlm : lo ≤ m) (hmh : m < hi)
-    (hhi : hi < N) (E : Finset ℕ) :
+    (E : Finset ℕ) :
     extremePair false w q (subHost hB σ lo hi E) =
       if (sourcePairs w q (subHost hB σ lo m (leftElig E lo m))).Nonempty then
         extremePair false w q (subHost hB σ lo m (leftElig E lo m))
       else if (crossingPairs w q (subHost hB σ lo hi E) m).Nonempty then
         pick false (crossingPairs w q (subHost hB σ lo hi E) m)
       else extremePair false w q (subHost hB σ (m + 1) hi (rightElig E m hi)) := by
-  have _ := hhi  -- `hi < N` is not needed: the three parts split the pairs of any host
   have hinj := sourcePairs_inj w q (subHost hB σ lo hi E)
   have hL := mem_left hB σ w q (lo := lo) hmh.le E
   have hR := mem_right hB σ w q (hi := hi) hlm E
@@ -436,14 +435,13 @@ theorem extremePair_split_first {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) 
 /-- **Bisection for the last eligible event.** -/
 theorem extremePair_split_last {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
     (w : Fin N → Option (Fin (k + 1))) (q : ℕ) {lo m hi : ℕ} (hlm : lo ≤ m) (hmh : m < hi)
-    (hhi : hi < N) (E : Finset ℕ) :
+    (E : Finset ℕ) :
     extremePair true w q (subHost hB σ lo hi E) =
       if (sourcePairs w q (subHost hB σ (m + 1) hi (rightElig E m hi))).Nonempty then
         extremePair true w q (subHost hB σ (m + 1) hi (rightElig E m hi))
       else if (crossingPairs w q (subHost hB σ lo hi E) m).Nonempty then
         pick true (crossingPairs w q (subHost hB σ lo hi E) m)
       else extremePair true w q (subHost hB σ lo m (leftElig E lo m)) := by
-  have _ := hhi  -- `hi < N` is not needed: the three parts split the pairs of any host
   have hinj := sourcePairs_inj w q (subHost hB σ lo hi E)
   have hL := mem_left hB σ w q (lo := lo) hmh.le E
   have hR := mem_right hB σ w q (hi := hi) hlm E
@@ -546,14 +544,13 @@ private theorem eventAtPair_some_iff (w : Fin N → Option (Fin (k + 1))) (q lo 
 level-`(q+1)` events, at the starts of the crossing eligible level-`q` events and of the last
 eligible level-`q` event of `[lo, m]`, that are eligible and cross the cut. -/
 theorem crossing_succ {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
-    (w : Fin N → Option (Fin (k + 1))) (q : ℕ) {lo m hi : ℕ} (hlm : lo ≤ m) (hmh : m < hi)
-    (hhi : hi < N) (E : Finset ℕ) :
+    (w : Fin N → Option (Fin (k + 1))) (q : ℕ) {lo m hi : ℕ} (hmh : m < hi) (hhi : hi < N)
+    (E : Finset ℕ) :
     crossingPairs w (q + 1) (subHost hB σ lo hi E) m =
       (((crossingPairs w q (subHost hB σ lo hi E) m).image Prod.fst ∪
           ((extremePair true w q (subHost hB σ lo m (leftElig E lo m))).toFinset.image
             Prod.fst)).biUnion fun a => (eventAtPair w (q + 1) lo hi a.val).toFinset).filter
         fun p => p.1.val ∈ E ∧ p.1.val ≤ m ∧ m < p.2.val := by
-  have _ := hlm  -- `lo ≤ m` is not needed for this identity
   have hL := mem_left hB σ w q (lo := lo) hmh.le E
   ext p
   constructor
@@ -632,11 +629,10 @@ theorem eventAtPair_eq_none_iff (w : Fin N → Option (Fin (k + 1))) (q lo hi a 
 
 /-- **The eligible events are the events at the eligible starts.** -/
 theorem sourcePairs_eq_biUnion {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
-    (w : Fin N → Option (Fin (k + 1))) (q lo hi : ℕ) (hhi : hi < N) (E : Finset ℕ) :
+    (w : Fin N → Option (Fin (k + 1))) (q lo hi : ℕ) (E : Finset ℕ) :
     sourcePairs w q (subHost hB σ lo hi E) =
       (univ.filter fun a : Fin N => a.val ∈ E ∧ lo ≤ a.val ∧ a.val ≤ hi).biUnion
         fun a => (eventAtPair w q lo hi a.val).toFinset := by
-  have _ := hhi  -- `hi < N` is not needed: pairs only name positions of the word
   ext p
   rw [mem_sourcePairs_subHost, mem_biUnion]
   simp only [mem_filter, mem_univ, true_and, Option.mem_toFinset, Option.mem_def,
@@ -651,12 +647,10 @@ theorem sourcePairs_eq_biUnion {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B
 
 /-- **Level zero**: the first or last eligible event is the first or last eligible hook. -/
 theorem extremePair_zero {B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
-    (w : Fin N → Option (Fin (k + 1))) (last : Bool) (lo hi : ℕ) (hhi : hi < N)
-    (E : Finset ℕ) :
+    (w : Fin N → Option (Fin (k + 1))) (last : Bool) (lo hi : ℕ) (E : Finset ℕ) :
     extremePair last w 0 (subHost hB σ lo hi E) =
       (BaseFinder.eligibleCanonical (univ.filter fun a : Fin N => a.val ∈ E ∧ lo ≤ a.val ∧
         a.val ≤ hi) last (fun s => s.isSome) w).map fun i => (i, i) := by
-  have _ := hhi  -- `hi < N` is not needed: level-`0` events are letters of the word
   set F := univ.filter fun a : Fin N => a.val ∈ E ∧ lo ≤ a.val ∧ a.val ≤ hi with hF
   have hmem : ∀ p : Fin N × Fin N, p ∈ sourcePairs w 0 (subHost hB σ lo hi E) ↔
       p.1 = p.2 ∧ p.1 ∈ F ∧ (w p.1).isSome = true := by

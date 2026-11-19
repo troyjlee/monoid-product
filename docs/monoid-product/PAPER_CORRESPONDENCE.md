@@ -1251,7 +1251,7 @@ Source: `square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder`,
 | The leaf at length at most `b` and level zero | `leaf`, `sourcePairs_eq_biUnion`, `baseSearch`, `extremePair_zero` | At most three eligible starts per leaf. |
 | Guarded spans, `U_t ≤ W` | `eventAt`, `eventAtPair_guard`, `sourceVolume_le_succ`, `sourceVolume_subHost_le` | Guard `[a, min(hi, a + ⌊W⌋)]`. |
 | Error allocation and `jf:finder-cap` | `procs_correct`, `procs_cost`, `finderCap` | Error `K 2^{-e}`; expected cost `K (e+1)^p B^{θ/2} (ℓ W)^{1/4} (1 + log(B+2))^c` for `W ≥ k ≥ 1`. |
-| `jf:eligible-finder` (first event) and its use in `jt:sampler-transfer` | `eligibleFinder_of_nodeDuals`, `levelDualOf`, `exists_transferSampler_of_nodeDuals`, `rankLossInput_of_nodeDuals`, `jonesSqrtBound_of_nodeDuals` | The appended successor and final validity labels are not formalized (unused). |
+| `jf:eligible-finder` (first event) and its use in `jt:sampler-transfer` | `eligibleFinder_of_nodeDuals`, `levelDualOf`, `exists_transferSampler_of_nodeDuals`, `rankLossInput_of_nodeDuals`, `jonesSqrtBound_of_nodeDuals` | The appended successor and final validity labels are not formalized (unused). The rank-loss input and `JonesSqrtBound` also take the level-`0` step `ja:initial-quotient` as a separate hypothesis. |
 
 Regressions: `Jones/FinderChecks.lean` (on `h_0 h_2 h_4` the last level-one event of `[0, 2]`
 crosses the cut and lies in neither half; level-zero crossing lists are empty; events at given
