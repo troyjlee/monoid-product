@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Proved `jf:eligible-finder` on the thinned dense hosts (`Jones/FinderAssembly.lean`): from
-  the level duals of the invariant at every level `q ≤ t` on the sub-hosts of the thinned
+  the level duals of the invariant at every level `1 ≤ q ≤ t` on the sub-hosts of the thinned
   dense hosts (`NodeDuals`) and the product families of `R_0, …, R_t`, the capped eligible
   finder `DenseHost.EligibleFinder` (`eligibleFinder_of_nodeDuals`): bisection with node
   detectors and crossing lists recursively over the levels, guarded first-minimal-interval
