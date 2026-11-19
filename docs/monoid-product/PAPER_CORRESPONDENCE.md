@@ -1143,11 +1143,11 @@ proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamili
 | "General-adversary tightness supplies the bounded-error algorithm"; the final dual | `PredFamily.ofHasDual`, `rootFamilyOn_of_outputFamily` | Coefficients `4 U (1 + A)` and `80 C`. |
 | `jt:recover-layer` | `rankLoss`, `recoverLayer`, `recoverLayer_coefficient` | `J_w / I_p` and `rank < p` give `J_w / I_{p-2}`, `p ≡ w (mod 2)`, any physical alphabet. |
 | `jt:rectangular-lift` for `J_r` | `minRankLift`, `minRankLift_coefficient` | From the quotient by the minimum-rank ideal `I_{r mod 2}`. Proved by the pattern reconstruction, not through a general rectangular band. |
-| The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above; the last two are proved, see the next sections). |
+| The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above; the last three are proved, the sampler from the level-`t` dual and the capped eligible finder; see the next sections). |
 | `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
 
-Not covered: `jt:sampler-transfer` (`jt:action`, `jt:bounded-count` and `jt:transfer` are in the
-next sections).
+`jt:action`, `jt:bounded-count`, `jt:transfer` and `jt:sampler-transfer` are in the next
+sections.
 Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
 does not determine a diagram; overlapping crossings must be glued, not multiplied;
 `J_2` from the ladder).
@@ -1210,6 +1210,30 @@ and `.RankLadder`.
 Regressions: `Jones/TransferChecks.lean` (the contextual identity fails for a map of image
 size two; an overlapping event disappears from a child; `K(2)`; a sampler on the trivial
 monoid satisfies every hypothesis).
+
+## The Jones sampler supplies the transfer `jt:sampler-transfer`
+
+Source: `square-root-products-and-optimization.tex`, Lemma `jt:sampler-transfer`, whose proof
+applies `js:one-guess` on the dense base, with `jg:event-geometry`, `jg:outgoing` and
+`jf:quotient-bisection`. `Jones/DenseHost`, `DenseSampler`, `DenseSamplerLoad`,
+`DenseSamplerMass`, `DenseSamplerLedger`, `SamplerTransfer`. Namespaces
+`MonoidProduct.Jones.DenseHost`, `.DenseSampler` and `.SamplerTransfer`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| "Assume the level-`t` invariant and the quotient algorithms through `R_t`" | `RecordRecovery.Ladder`, `DenseHost.LevelDual`, `DenseHost.EligibleFinder` | The level-`t` dual (`js:profile`, loads `js:invariant`) and the finder (`jf:eligible-finder`) are hypotheses, stated only on the host `[0, N-1]` with its dense base thinned at block size `B` (scale `B`) and eligibility equal to that base. Neither is constructed. |
+| "Positive-level events do not start at `B`, so their eligible source count is exactly the number `m` of minimal `I_{p_t}` intervals" | `denseNode`, `denseNode_sources`, `sourceCount_dense`, `eventRank_dense`, `denseSource_rankMinimal` | Exact, at every level `t ≥ 1`. |
+| "The overlap bound ... gives an adequate volume allowance `W = C_t L`" | `denseVolume_le`, `hull_length_le_volume` | `2 U_t ≤ t (t+1) L`; an eligible level-`t` hull is at most `U_t`. |
+| The one-allowance construction `js:one-guess` at `b = 1` | `scale`, `detectors`, `isoBranch`, `isolation`, `pivotOf`, `Guard`, `sampler`, `densePrep` | Count-scale estimation, fresh isolation at `128 · 2^i`, the finder at error `1/4`, the span guard, `recoverProduct`; the successor is not appended (departure). |
+| "On a reported EMPTY, compute the complete quotient product in `R_t`. If it is nonzero, lift it uniquely" | `emptyBranch`, `valid`, `valid_sound`, `valid_hasDual` | Terminal validity tests the claimed nonzero quotient value; pivot validity is `productLabelValid`. |
+| `js:one-guess-load` and the EMPTY charge | `densePrep_load` (`load_bound`) | Load `≤ C √N (1 + log(m+2))^d / (m+1)^{ζ_t}` on every input. |
+| Constant valid mass; central and bounded-count sources | `densePrep_valid_mass`, `densePrep_central_mass`, `densePrep_pivot_mass` | Centrality ranks `[m/8, 7m/8]` for `m ≥ 4`; any valid pivot for `m ≥ 1`. |
+| `jt:sampler-transfer` with `jt:transfer-profile` and `jt:summability` | `exists_transferSampler` | Profile exactly `C (1 + log(m+2))^d / (m+1)^{ζ_t}`, `ζ_t = min(1/4 - θ_t/2, δ_t/2)`; majorant `C' (m+1)^{-ζ_t/2}`. A singleton host is not read directly (departure). |
+| Step 2 of `jt:jones` at the levels `t ≥ 1` | `rankLossInput_of_samplerInputs`, `jonesSqrtBound_of_samplerInputs` | Conditional on the level-`0` step and, at every level `t ≥ 1`, the level-`t` dual and the finder. |
+
+Regressions: `Jones/SamplerTransferChecks.lean` (the three hooks `h_0 h_2 h_4`: two overlapping
+level-one events are the dense sources; the dense base excludes the last letter; the span
+guard; `ζ_t = 4^{-t}` at the manuscript's exponents).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 

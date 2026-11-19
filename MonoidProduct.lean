@@ -351,6 +351,11 @@ import MonoidProduct.Jones.CupDerivative
 import MonoidProduct.Jones.CupInflation
 import MonoidProduct.Jones.CupInsertion
 import MonoidProduct.Jones.CupRemoval
+import MonoidProduct.Jones.DenseHost
+import MonoidProduct.Jones.DenseSampler
+import MonoidProduct.Jones.DenseSamplerLedger
+import MonoidProduct.Jones.DenseSamplerLoad
+import MonoidProduct.Jones.DenseSamplerMass
 import MonoidProduct.Jones.Diagram
 import MonoidProduct.Jones.DualFamilies
 import MonoidProduct.Jones.EventHierarchy
@@ -400,6 +405,7 @@ import MonoidProduct.Jones.ReesQuotientBridge
 import MonoidProduct.Jones.Rotation
 import MonoidProduct.Jones.SamplerBudget
 import MonoidProduct.Jones.SamplerPurification
+import MonoidProduct.Jones.SamplerTransfer
 import MonoidProduct.Jones.ScaleEstimation
 import MonoidProduct.Jones.SourceDetector
 import MonoidProduct.Jones.SourceIsolation

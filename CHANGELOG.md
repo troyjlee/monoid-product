@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Proved `jt:sampler-transfer` (`Jones/SamplerTransfer.lean`) from the product families of
+  `R_0, …, R_t`, the level-`t` eligible-event dual (`DenseHost.LevelDual`) and the capped
+  eligible finder (`DenseHost.EligibleFinder`), both stated on the thinned dense hosts:
+  the one-allowance sampler on the dense base (`DenseSampler.sampler`: count-scale
+  estimation with threshold-detector cascades, fresh isolation with the finder and a
+  public span guard, and an empty-source branch returning the lifted complete quotient
+  product) is a `TransferSampler` for the minimal `I_{p_t}` intervals with load profile
+  `(1 + log(m + 2))^d / (m + 1)^{ζ_t}`, `ζ_t = min (1/4 - θ_t/2, δ_t/2)`
+  (`exists_transferSampler`; load, valid-mass and centrality bounds in
+  `Jones/DenseSamplerLoad.lean` and `Jones/DenseSamplerMass.lean`).
+  `rankLossInput_of_samplerInputs` reduces the rank-loss input of the Jones ladder to the
+  level-`0` step and these two inputs at every level `t ≥ 1`.
+
 - Proved `jt:transfer` (`Jones/Transfer.lean`): for an ideal `I` of a finite monoid and an
   action `φ : M →* PT Q` in which every member of `I` has image size at most one, a
   sampler of minimal `I` intervals with the load, valid-mass and centrality properties of

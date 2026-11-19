@@ -117,8 +117,11 @@ The rank ladder of the Jones theorem is proved too (`Jones/RankLadder.lean`), so
 input reduces to the rank-loss predicate at each level of the ladder
 (`jonesSqrtBound_of_jonesRankLoss`); `J_3` has a square-root family unconditionally.
 The transfer through a rank-one ideal action is proved for a supplied event sampler
-(`transfer_hasDual`, `Jones/Transfer.lean`), and reduces the rank-loss input to the
-level-zero step and those samplers (`rankLossInput_of_transfer`).
+(`transfer_hasDual`, `Jones/Transfer.lean`), and the sampler is constructed from the
+eligible-event dual and the capped eligible finder at its level
+(`exists_transferSampler`, `Jones/SamplerTransfer.lean`); so the rank-loss input reduces to
+the level-zero step and those two inputs at each positive level
+(`rankLossInput_of_samplerInputs`).
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones

@@ -329,7 +329,7 @@ private theorem count_dyadic_le {s : ℝ} (hs : 1 ≤ s) (J : ℕ) :
         gcongr
 
 /-- `ellog t ^ c` grows more slowly than any power of `t`. -/
-private theorem ellog_pow_le_rpow {α : ℝ} (hα : 0 < α) (c : ℕ) :
+theorem ellog_pow_le_rpow {α : ℝ} (hα : 0 < α) (c : ℕ) :
     ∃ M : ℝ, 0 < M ∧ ∀ t : ℝ, 1 ≤ t → ellog t ^ c ≤ M * t ^ α := by
   set ε : ℝ := α / (c + 1) with hε
   have hε0 : 0 < ε := by positivity
@@ -366,7 +366,7 @@ private theorem rpow_neg_le_two_rpow_div {s γ : ℝ} (hs : 1 ≤ s) (hγ : 0 �
   exact Real.rpow_le_rpow (by linarith) (by linarith) hγ
 
 /-- The Chernoff factor `exp (-(μ / 8))` is at most `a! 8 ^ a / μ ^ a`. -/
-private theorem exp_neg_div_eight_le {μ : ℝ} (hμ : 0 < μ) (a : ℕ) :
+theorem exp_neg_div_eight_le {μ : ℝ} (hμ : 0 < μ) (a : ℕ) :
     Real.exp (-(μ / 8)) ≤ (a.factorial : ℝ) * 8 ^ a / μ ^ a := by
   have h := Real.pow_div_factorial_le_exp (μ / 8) (by positivity) a
   calc Real.exp (-(μ / 8)) = (Real.exp (μ / 8))⁻¹ := Real.exp_neg _

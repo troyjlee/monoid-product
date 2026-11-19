@@ -23,8 +23,10 @@ link patterns, the reconstruction of the rank layers (`jt:recover-layer`, and
 `jt:jones`, which reduces the
 hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`), and
 the partial-constant action of `J_r` on lower link patterns (`jt:action`),
-the bounded number of ideal events (`jt:bounded-count`), and the transfer
-through a rank-one ideal action (`jt:transfer`) for a supplied event sampler.
+the bounded number of ideal events (`jt:bounded-count`), the transfer
+through a rank-one ideal action (`jt:transfer`) for a supplied event sampler,
+and that sampler (`jt:sampler-transfer`) from the level-`t` eligible-event dual
+and the capped eligible finder.
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1272,14 +1274,99 @@ image size at most one.
   `lowerActionHom` on `Q_{p_t}`, of image size at most one on `I_{p_t}`
   (`lowerAction_rank_one`, from `jt:action`), and the rank loss is the
   emptiness of the action of the product. `jonesSqrtBound_of_transfer` gives
-  `JonesSqrtBound` from these inputs at every strand count. The samplers
-  (`jt:sampler-transfer`) and the level-`0` step are not constructed.
+  `JonesSqrtBound` from these inputs at every strand count. The level-`0` step
+  is not constructed; the samplers are constructed from the level-`t` dual and
+  the capped eligible finder (see "The Jones sampler supplies the transfer").
 - **Checks.** `TransferChecks`: for the identity map of a two-element state set
   no value makes the contextual identity hold; on the word `a b a` of
   `ZMod 2 × ZMod 2` the suffix child of the pivot `[0, 2)` has no event,
   although `m - j = 1`; `K(2) = A + B(H(1)/2 + H(2)/3)`; and a constant
   sampler on the trivial monoid satisfies all hypotheses, so
   `transfer_hasDual` applies to it.
+
+## The Jones sampler supplies the transfer
+
+`Jones/DenseHost`, `DenseSampler`, `DenseSamplerLoad`, `DenseSamplerMass`,
+`DenseSamplerLedger` and `SamplerTransfer` prove `jt:sampler-transfer` in
+`square-root-products-and-optimization.tex` from three inputs, and connect it
+to the rank ladder. The setting is `J_{k+2}` on the hook–identity alphabet, a
+level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
+`I_{p_t}` of diagrams of rank at most `p_t = k - 2t` (the zero set of
+`Diagram.rankProjection (k - 2t)`).
+
+- **Inputs.** The product families of `R_0, …, R_t` (`Ladder k t`); the
+  level-`t` one-dual statement of the invariant `js:profile`
+  (`DenseHost.LevelDual k t`); and the capped eligible finder of
+  `jf:eligible-finder` (`DenseHost.EligibleFinder k t θ`). The last two are
+  stated only on the hosts the proof uses: the host `[0, N - 1]`, its dense
+  base `[0, N - 1)` thinned by a fresh public mask at block size `B` (a base of
+  scale `B` with `k = |P|` addresses) and eligibility equal to that base. The
+  dual has the loads of `js:invariant`, `C B^θ (1 + log(B + 2))^c √(k + U_t)`
+  without an eligible event and `C (1 + log(B + 2))^c √(B k) / r_t^δ` with
+  `r_t > 0` eligible events. The finder, for every error `ε > 0` and allowance
+  `W ≥ k ≥ 1`, has expected cost at most
+  `A_ε B^{θ/2} (L W)^{1/4} (1 + log(B + 2))^d` on every input (`L = N - 1`) and
+  returns the first eligible level-`t` event with probability at least
+  `1 - ε` whenever `U_t ≤ W`. Neither is constructed here.
+- **The dense host** (`jg:event-geometry`, `jg:outgoing`). `denseNode N`:
+  base and eligibility `[0, N - 1)`. At a level `t ≥ 1` its sources are all
+  level-`t` events (`denseNode_sources`): no such event starts at the last
+  letter. So their number is the number of minimal `I_{p_t}` intervals of the
+  word (`sourceCount_dense`), and the event rank of a source's start is its
+  rank among the sources (`eventRank_dense`). `denseVolume_le`:
+  `2 U_t ≤ t (t + 1) L`, so `W = C_t L` is an adequate allowance on every
+  input. `hull_length_le_volume`: an eligible level-`t` event is no longer than
+  `U_t`, being the outgoing span of the level-`(t - 1)` event at its start.
+- **The sampler** (`js:one-guess` at scale `1`, `k = L`, `W = C_t L`).
+  `DenseSampler.sampler`: count-scale estimation at block sizes `2^i`,
+  `i < ⌊log₂ N⌋ + 14` (`scaleEstimator`; each stage a fresh mask and the
+  descending cascade of native threshold detectors built from the level-`t`
+  dual of the thinned host, negative allowance `W_i = C_F (k + W) / 2^i`,
+  `C_F = 2^22`), stopping at the first NO. A NO at block size `1` is EMPTY: the
+  complete `R_t` product is computed, and a nonzero value lifts uniquely to a
+  complete-product terminal (zero gives FAIL). A stop at `2^i`, `0 < i`, is
+  followed by fresh isolation at `B = 128 · 2^i` with allowance
+  `W' = C_F (k + W) / B`: if the thinned base has between `1` and `W'`
+  addresses the finder runs (error `1/4`), and a returned hull `[a, b]` with
+  `a < b` and `b - a ≤ W'` (the public span guard) has its actual product
+  recovered from `R_t` and becomes the pivot `[a, b + 1)`; everything else is
+  FAIL. Validity: a pivot is valid when `[a, b + 1)` is a minimal `I_{p_t}`
+  interval with the claimed actual product (`productLabelValid`), a terminal
+  when its claimed quotient value is nonzero and equals the complete quotient
+  product, which by the unique lift means the word has no ideal event and the
+  claimed product; FAIL is never valid. The validity duals come from the `R_t`
+  family, of cost `(64 C + 8) √(b + 1 - a)` and `16 C √N` (`vcost`).
+  `densePrep` is the resulting `Transfer.TransferPrep`.
+- **The ledger.** `densePrep_load`: raw preparation-plus-validity load at most
+  `C √N (1 + log(m + 2))^d / (m + 1)^{ζ_t}`, `ζ_t = min (1/4 - θ_t/2, δ_t/2)`,
+  on every input (`m` the number of minimal `I_{p_t}` intervals).
+  `densePrep_valid_mass`: valid mass at least a fixed `p₀ > 0`.
+  `densePrep_central_mass`: for `m ≥ 4`, raw mass at least `g₀ > 0` of valid
+  pivots of event rank in `[m/8, 7m/8]`, whether or not the next-level bridge
+  is a target. `densePrep_pivot_mass`: for `m ≥ 1`, raw mass at least `g₀` of
+  valid pivots.
+- **`jt:sampler-transfer`.** `SamplerTransfer.exists_transferSampler`: a
+  `TransferSampler` for the minimal `I_{p_t}` intervals whose load profile is
+  exactly `h_t(m) = C (1 + log(m + 2))^d / (m + 1)^{ζ_t}`
+  (`jt:transfer-profile`), with centrality `ε = 1/8` from `m₁ = 4` on and the
+  nonincreasing majorant `H(m) = C' (m + 1)^{-ζ_t/2}`, whose `∑ H(j)/(j + 1)`
+  converges (`jt:summability`). `rankLossInput_of_samplerInputs` and
+  `jonesSqrtBound_of_samplerInputs`: with `jt:transfer` and `jt:action`
+  (`rankLossInput_of_transfer`), the level-`0` step and, at every level
+  `t ≥ 1` with the ladder through `R_t`, the level-`t` dual and the finder give
+  the rank-loss input, hence `JonesSqrtBound`.
+- **Departures, same statement.** A singleton host is not read directly: its
+  base is empty, every stage answers NO without queries, and EMPTY computes
+  the complete product. The successor of the isolated source is not appended:
+  the transfer label needs only the pivot and its actual product. The finder
+  is called only when the thinned base has between `1` and `W'` addresses (a
+  public test); otherwise the branch is FAIL.
+- **Checks.** `SamplerTransferChecks`: the three hooks `h_0 h_2 h_4` on six
+  strands have the two overlapping level-one events `[0, 1]`, `[1, 2]` as the
+  sources of the dense host, hence two minimal `I_2` intervals, with level-zero
+  outgoing volume `2`; the dense base of three letters is `{0, 1}`; the span
+  guard; and `ζ_t = 4^{-t}` at the manuscript's exponents
+  `θ_t = 1/2 - 2^{-t}`, `δ_t = 2^{1 - 2t}`.
 
 ## Still open
 
@@ -1289,10 +1376,14 @@ image size at most one.
    finders (see "Source-sampler probability and budget ledger"), as is the
    finite volume and continuation geometry it uses (see "Outgoing volumes and
    the Jones continuation"). Its threshold detectors are built from a supplied
-   lower dual (see "Threshold detectors from a lower dual"). Still to do: the
-   capped eligible finder (`lem:cappedfinder`), the label validity duals, and
-   the one assembled preparation with both final load bounds. The lower dual
-   itself comes from item 2.
+   lower dual (see "Threshold detectors from a lower dual"). The
+   one-allowance construction (`js:one-guess`) is assembled on the dense base
+   for the transfer, with its label validity duals and load and mass bounds
+   (see "The Jones sampler supplies the transfer"), from a supplied capped
+   eligible finder. Still to do: the capped eligible finder itself
+   (`jf:eligible-finder`, `lem:cappedfinder`), and the sampler with all
+   allowances and both simultaneous bounds used by the lifting (`js:sampler`).
+   The lower dual itself comes from item 2.
 2. Construct the eligible-event dual: supply the measured procedures of
    `lem:base` and `prop:lift` as node data for the proved exact-certificate
    induction (see "Exact-certificate assembly and induction"). Then the
@@ -1309,12 +1400,13 @@ image size at most one.
    conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
    the rank ladder"). What remains of this item is that input: at level `0`
    the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
-   `t ≥ 1` the transfer samplers `jt:sampler-transfer`, with the level-`t`
-   eligible-event dual they use. The action `jt:action`, the bounded count
-   `jt:bounded-count` and the transfer `jt:transfer` itself are proved, and the
-   samplers give the rank-loss input (`rankLossInput_of_transfer`; see "The
-   partial-constant Jones action", "A bounded number of ideal events" and
-   "Transfer through a rank-one ideal action").
+   `t ≥ 1` the level-`t` eligible-event dual and the capped eligible finder on
+   the thinned dense hosts. The action `jt:action`, the bounded count
+   `jt:bounded-count`, the transfer `jt:transfer` and the transfer sampler
+   `jt:sampler-transfer` are proved from these, and give the rank-loss input
+   (`rankLossInput_of_samplerInputs`; see "The partial-constant Jones action",
+   "A bounded number of ideal events", "Transfer through a rank-one ideal
+   action" and "The Jones sampler supplies the transfer").
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
@@ -1324,6 +1416,20 @@ configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-19 for the Jones sampler of the transfer: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/DenseHost`, `DenseSampler`, `DenseSamplerLoad`,
+`DenseSamplerMass`, `DenseSamplerLedger`, `SamplerTransfer` and
+`SamplerTransferChecks` build without warnings. They add 91 exact axiom guards
+to `MonoidProductChecks.lean` (40 theorems and 41 definitions of the six
+production modules, and 9 regression theorems and 1 regression definition),
+and two for `SamplerBudget.ellog_pow_le_rpow` and `exp_neg_div_eight_le`, now
+public so that the new modules reuse them. All of them use only axioms among
+`propext`, `Classical.choice` and `Quot.sound`; seven use none. In particular `exists_transferSampler`,
+`densePrep_load`, `densePrep_valid_mass`, `densePrep_central_mass`,
+`densePrep_pivot_mass` and `rankLossInput_of_samplerInputs` use exactly these
+three axioms.
 
 Verified on 2026-11-19 for the transfer through a rank-one ideal action: `lake
 build MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
