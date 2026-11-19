@@ -769,10 +769,10 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   `ja:initial-quotient`, `jt:sampler-transfer`, `jt:transfer`, `jt:action`; the
   action `jt:action` is proved in `Jones/LowerAction.lean`, `jt:bounded-count`
   in `Jones/BoundedCount.lean`, `jt:transfer` for a supplied sampler in
-  `Jones/Transfer.lean`, and `jt:sampler-transfer` in `Jones/SamplerTransfer.lean`
-  from the level-`t` eligible-event dual and the capped eligible finder, with
-  `rankLossInput_of_samplerInputs` reducing the input to the level-`0` step and those
-  two inputs at every level `t ≥ 1`). The
+  `Jones/Transfer.lean`, `jt:sampler-transfer` in `Jones/SamplerTransfer.lean` and
+  `jf:eligible-finder` in `Jones/FinderAssembly.lean`, with
+  `rankLossInput_of_nodeDuals` reducing the input to the level-`0` step and the level
+  duals of the invariant at every level `t ≥ 1`). The
   rank-layer reconstruction `jt:recover-layer`, the lift `jt:rectangular-lift` for
   the minimum-rank ideal of `J_r` and the ladder itself are proved; see "Link
   patterns and the rank ladder" in `docs/jones/FORMALIZATION_STATUS.md`. With Auinger's theorem,

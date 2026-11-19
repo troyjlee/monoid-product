@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Proved `jf:eligible-finder` on the thinned dense hosts (`Jones/FinderAssembly.lean`): from
+  the level duals of the invariant at every level `q ≤ t` on the sub-hosts of the thinned
+  dense hosts (`NodeDuals`) and the product families of `R_0, …, R_t`, the capped eligible
+  finder `DenseHost.EligibleFinder` (`eligibleFinder_of_nodeDuals`): bisection with node
+  detectors and crossing lists recursively over the levels, guarded first-minimal-interval
+  searches of `R_q` at candidate starts, and the eligible active search at level `0`;
+  correctness with geometric error allocation (`procs_correct`) and the cap
+  `K (e + 1)^p B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c` (`procs_cost`). Hence
+  `jt:sampler-transfer`, the rank-loss input and `JonesSqrtBound` from the level duals
+  (`exists_transferSampler_of_nodeDuals`, `rankLossInput_of_nodeDuals`,
+  `jonesSqrtBound_of_nodeDuals`).
+
 - Proved `jt:sampler-transfer` (`Jones/SamplerTransfer.lean`) from the product families of
   `R_0, …, R_t`, the level-`t` eligible-event dual (`DenseHost.LevelDual`) and the capped
   eligible finder (`DenseHost.EligibleFinder`), both stated on the thinned dense hosts:

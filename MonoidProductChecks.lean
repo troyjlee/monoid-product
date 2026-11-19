@@ -31,6 +31,8 @@ import MonoidProduct.Jones.LowerActionChecks
 import MonoidProduct.Jones.BoundedCountChecks
 import MonoidProduct.Jones.TransferChecks
 import MonoidProduct.Jones.SamplerTransferChecks
+import MonoidProduct.Jones.FinderAssembly
+import MonoidProduct.Jones.FinderChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -26728,3 +26730,309 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.SamplerTransferChecks.threeHooks' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SamplerTransferChecks.threeHooks
+
+/-! The capped eligible finder (`jf:eligible-finder`). -/
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.subHost_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.subHost_top
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pieceBase_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pieceBase_subset
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pieceBase_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pieceBase_card_le
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.base_window_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.base_window_card_le
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pick_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pick_eq_some
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pick_eq_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pick_eq_none
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sourcePairs_inj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sourcePairs_inj
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sourcePairs_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sourcePairs_nonempty_iff
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.firstPair_eq_extremePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.firstPair_eq_extremePair
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sources_filter_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sources_filter_lt
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.extremePair_split_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.extremePair_split_first
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.extremePair_split_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.extremePair_split_last
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.crossing_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.crossing_zero
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.crossingPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.crossingPairs_card_le
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.crossing_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.crossing_succ
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAtPair_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAtPair_eq_some_iff
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAtPair_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAtPair_eq_none_iff
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sourcePairs_eq_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sourcePairs_eq_biUnion
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.extremePair_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.extremePair_zero
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sourceVolume_le_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sourceVolume_le_succ
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sourceVolume_subHost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sourceVolume_subHost_le
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAtPair_guard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAtPair_guard
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.collect_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.collect_correct
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.collect_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.collect_cost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.detector_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.detector_exists
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.detector_false_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.detector_false_no
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.detector_false_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.detector_false_yes
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.detector_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.detector_cost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAt_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAt_correct
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAt_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAt_cost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.baseSearch_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.baseSearch_correct
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.baseSearch_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.baseSearch_cost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.procs_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.procs_correct
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.procs_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.procs_cost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pieceBase_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pieceBase_top
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.load_transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.load_transport
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.offset_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.offset_spec
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.two_le_of_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.two_le_of_card
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.exists_transferSampler_of_nodeDuals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.exists_transferSampler_of_nodeDuals
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.rankLossInput_of_nodeDuals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.rankLossInput_of_nodeDuals
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.jonesSqrtBound_of_nodeDuals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.jonesSqrtBound_of_nodeDuals
+
+/-- info: 'MonoidProduct.Jones.FinderChecks.sources_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.FinderChecks.sources_one
+
+/-- info: 'MonoidProduct.Jones.FinderChecks.crossing_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.FinderChecks.crossing_one
+
+/-- info: 'MonoidProduct.Jones.FinderChecks.crossing_zero_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.FinderChecks.crossing_zero_three
+
+/-- info: 'MonoidProduct.Jones.FinderChecks.eventAt_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.FinderChecks.eventAt_two
+
+/-- info: 'MonoidProduct.Jones.FinderChecks.eventAt_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.FinderChecks.eventAt_none
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pieceBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pieceBase
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.subHost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.subHost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pointHost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pointHost
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.leftElig' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.leftElig
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.rightElig' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.rightElig
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.sourcePairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.sourcePairs
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.pick' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.pick
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.extremePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.extremePair
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.crossingPairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.crossingPairs
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAtPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAtPair
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.NodeDuals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.NodeDuals
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.collect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.collect
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.posLoad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.posLoad
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.negLoad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.negLoad
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.detBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.detBound
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.detector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.detector
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eventAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eventAt
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.baseSearch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.baseSearch
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.Procs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.Procs
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.rounds' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.rounds
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.topFuel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.topFuel
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.startsIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.startsIn
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.leaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.leaf
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.findRec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.findRec
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.procs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.procs
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.finderCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.finderCap
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.levelDualOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.levelDualOf
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.offset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.offset
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.eligibleFinder_of_nodeDuals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.eligibleFinder_of_nodeDuals
+
+/-- info: 'MonoidProduct.Jones.FinderChecks.host' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.FinderChecks.host

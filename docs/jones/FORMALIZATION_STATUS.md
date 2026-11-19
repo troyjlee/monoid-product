@@ -25,8 +25,9 @@ hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`), and
 the partial-constant action of `J_r` on lower link patterns (`jt:action`),
 the bounded number of ideal events (`jt:bounded-count`), the transfer
 through a rank-one ideal action (`jt:transfer`) for a supplied event sampler,
-and that sampler (`jt:sampler-transfer`) from the level-`t` eligible-event dual
-and the capped eligible finder.
+that sampler (`jt:sampler-transfer`) from the level-`t` eligible-event dual
+and the capped eligible finder, and that finder (`jf:eligible-finder`) from the
+level duals of the invariant on the sub-hosts.
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1354,7 +1355,8 @@ level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
   `jonesSqrtBound_of_samplerInputs`: with `jt:transfer` and `jt:action`
   (`rankLossInput_of_transfer`), the level-`0` step and, at every level
   `t ≥ 1` with the ladder through `R_t`, the level-`t` dual and the finder give
-  the rank-loss input, hence `JonesSqrtBound`.
+  the rank-loss input, hence `JonesSqrtBound`. The finder is constructed from
+  the level duals (see "The capped eligible finder").
 - **Departures, same statement.** A singleton host is not read directly: its
   base is empty, every stage answers NO without queries, and EMPTY computes
   the complete product. The successor of the isolated source is not appended:
@@ -1368,6 +1370,76 @@ level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
   guard; and `ζ_t = 4^{-t}` at the manuscript's exponents
   `θ_t = 1/2 - 2^{-t}`, `δ_t = 2^{1 - 2t}`.
 
+## The capped eligible finder
+
+`Jones/FinderGeometry`, `FinderSteps`, `FinderCorrect`, `FinderCost` and
+`FinderAssembly` prove `jf:eligible-finder` in
+`square-root-products-and-optimization.tex` on the thinned dense hosts, in the
+form used by the transfer sampler (`DenseHost.EligibleFinder`), and so remove
+that input of `jt:sampler-transfer`.
+
+- **Inputs.** The product families of `R_0, …, R_t` (`Ladder k t`) and the level
+  duals of the invariant `𝓘_t` (`NodeDuals k t`): at every level `1 ≤ q ≤ t`, on
+  every sub-host `[lo, hi]` of the word whose public base is the dense base thinned
+  at block size `B` restricted to `[lo, hi)` (`pieceBase`, scale `B`), and for every
+  eligible subset `E` of that base, one exact dual for `r_q > 0` with the loads of
+  `js:invariant`. The constants `θ`, `δ`, `C`, `c` are common to the levels.
+- **Event geometry** (`FinderGeometry`). Answers are position pairs; the canonical
+  first or last eligible event is `extremePair`, the eligible events crossing a cut
+  `crossingPairs`, the level-`q` event at a start `eventAtPair`.
+  `extremePair_split_first`/`_last`: an event of `[lo, hi]` is wholly left of the cut,
+  crossing it, or wholly right, in this order. `crossing_succ`: a crossing eligible
+  level-`(q+1)` event is the hull of a consecutive level-`q` pair whose first member
+  crosses the cut or is the last eligible level-`q` event wholly left of it, so the
+  crossing level-`(q+1)` events are the events at these candidate starts that are
+  eligible and cross (`crossing_zero` at level `0`). `sourcePairs_eq_biUnion`: the
+  eligible events are the events at the eligible starts. `extremePair_zero`: level
+  `0` is the first or last eligible hook. `eventAtPair_guard`: an eligible event at a
+  level `q ≥ 1` is no longer than `U_q`; `U_q` is monotone in `q` and under
+  restriction. A window of length `ℓ` holds at most `ℓ / B + 2` addresses of the
+  thinned base, and at most `q` level-`q` events cross a cut.
+- **Steps** (`FinderSteps`). `detector`: the node detector `jf:node-detector`, the
+  level dual of a half restricted to the promise and balanced
+  (`exists_promiseTrial`), with error `(1/4)^r` after `r` rounds and cost at most
+  `16384 r (1 + √(posLoad · negLoad))`. `eventAt`: one first-minimal-interval search
+  of `R_q` (`jf:quotient-bisection`) on the guarded window `[a, min(hi, a + ⌊W⌋)]`,
+  kept when it starts at `a`; on the promise the guard keeps the event at an
+  eligible start. `baseSearch`: the first or last eligible hook
+  (`BaseFinder.eligibleFinder`). `collect`: searches at the starts of a public list.
+- **Procedures.** `procs q`, by recursion on the level. The crossing list `cross` is
+  empty at level `0`; at level `q + 1` it takes the crossing list of level `q`, the
+  last eligible level-`q` event of `[lo, m]`, and the level-`(q+1)` events at their
+  starts (at most `q + 1` searches), kept when eligible and crossing. The finder
+  `find` is `baseSearch` at level `0`; at a level `q ≥ 1` it bisects (`findRec`): on
+  at most `B` letters the events at all eligible starts (`leaf`); otherwise the
+  detector of the near half, a recursion there on YES, and on NO the crossing list,
+  its extreme member if nonempty, else a recursion on the far half. The accuracy
+  offset `e` gives `e + 4` rounds and search depth, and grows by one in every
+  recursion into a half.
+- **Correctness and cap.** `procs_correct`: on the promise `U_q ≤ W` the crossing
+  list and the finder are canonical with error `K 2^{-e}`. `procs_cost`: for
+  `W ≥ k ≥ 1`, on every input, expected cost at most
+  `K (e + 1)^p B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c` (`finderCap`, `jf:finder-cap`).
+- **Assembly.** `eligibleFinder_of_nodeDuals`: `NodeDuals k t` and `Ladder k t` give
+  `DenseHost.EligibleFinder k t θ` (offset `e` with `K 2^{-e} ≤ ε`; `N ≤ 2L`).
+  `levelDualOf`: the node dual of the whole host is the input `DenseHost.LevelDual`.
+  `exists_transferSampler_of_nodeDuals`: `jt:sampler-transfer` from the level duals
+  and the quotient families alone. `rankLossInput_of_nodeDuals` and
+  `jonesSqrtBound_of_nodeDuals`: the rank-loss input, hence `JonesSqrtBound`, from
+  the level-`0` step and, at every level `t ≥ 1` with the ladder through `R_t`, the
+  level duals of `𝓘_t`.
+- **Departure, same statement.** Successor searches and bridge tests are a single
+  first-minimal-interval search of `R_q` at each candidate start (the next-level
+  event at that start), instead of a successor search of `R_{q-1}`, record recovery
+  and the cup-bridge rule; derivative records are not used. Leaves use the same
+  search at every eligible start. Not formalized: the appended successor and the
+  final event/pair/END validity labels of the finder, which the transfer does not
+  use.
+- **Checks.** `FinderChecks`: on `h_0 h_2 h_4` the last eligible level-one event of
+  `[0, 2]` crosses the cut `1` and lies in neither half; the level-zero crossing list
+  is empty; the level-two event `[0, 2]` is the event at its start, and there is no
+  level-one event at the start `2`.
+
 ## Still open
 
 1. Construct the actual source sampler and its total validity witnesses;
@@ -1378,12 +1450,13 @@ level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
    the Jones continuation"). Its threshold detectors are built from a supplied
    lower dual (see "Threshold detectors from a lower dual"). The
    one-allowance construction (`js:one-guess`) is assembled on the dense base
-   for the transfer, with its label validity duals and load and mass bounds
-   (see "The Jones sampler supplies the transfer"), from a supplied capped
-   eligible finder. Still to do: the capped eligible finder itself
-   (`jf:eligible-finder`, `lem:cappedfinder`), and the sampler with all
-   allowances and both simultaneous bounds used by the lifting (`js:sampler`).
-   The lower dual itself comes from item 2.
+   for the transfer, with its label validity duals and load and mass bounds,
+   and the capped eligible finder (`jf:eligible-finder`, `lem:cappedfinder`) on
+   the thinned dense hosts from the level duals (see "The Jones sampler supplies
+   the transfer" and "The capped eligible finder"). Still to do: the sampler
+   with all allowances and both simultaneous bounds used by the lifting
+   (`js:sampler`), on general bases. The lower duals themselves come from
+   item 2.
 2. Construct the eligible-event dual: supply the measured procedures of
    `lem:base` and `prop:lift` as node data for the proved exact-certificate
    induction (see "Exact-certificate assembly and induction"). Then the
@@ -1400,13 +1473,15 @@ level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
    conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
    the rank ladder"). What remains of this item is that input: at level `0`
    the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
-   `t ≥ 1` the level-`t` eligible-event dual and the capped eligible finder on
-   the thinned dense hosts. The action `jt:action`, the bounded count
-   `jt:bounded-count`, the transfer `jt:transfer` and the transfer sampler
-   `jt:sampler-transfer` are proved from these, and give the rank-loss input
-   (`rankLossInput_of_samplerInputs`; see "The partial-constant Jones action",
+   `t ≥ 1` the level duals of `𝓘_t` on the sub-hosts of the thinned dense hosts
+   (`NodeDuals`), which the lifting `jl:lifting` produces. The action
+   `jt:action`, the bounded count `jt:bounded-count`, the transfer `jt:transfer`,
+   the transfer sampler `jt:sampler-transfer` and the capped eligible finder
+   `jf:eligible-finder` are proved from these, and give the rank-loss input
+   (`rankLossInput_of_nodeDuals`; see "The partial-constant Jones action",
    "A bounded number of ideal events", "Transfer through a rank-one ideal
-   action" and "The Jones sampler supplies the transfer").
+   action", "The Jones sampler supplies the transfer" and "The capped eligible
+   finder").
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
@@ -1416,6 +1491,17 @@ configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-19 for the capped eligible finder: `lake build
+MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/FinderGeometry`, `FinderSteps`, `FinderCorrect`,
+`FinderCost`, `FinderAssembly` and `FinderChecks` build without warnings. They
+add 76 exact axiom guards to `MonoidProductChecks.lean` (41 theorems and 29
+definitions of the five production modules, and 5 regression theorems and 1
+regression definition). All of them use only axioms among `propext`,
+`Classical.choice` and `Quot.sound`; two use none. In particular
+`procs_correct`, `procs_cost`, `exists_transferSampler_of_nodeDuals` and
+`rankLossInput_of_nodeDuals` use exactly these three axioms.
 
 Verified on 2026-11-19 for the Jones sampler of the transfer: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

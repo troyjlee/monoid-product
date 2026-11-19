@@ -119,9 +119,10 @@ input reduces to the rank-loss predicate at each level of the ladder
 The transfer through a rank-one ideal action is proved for a supplied event sampler
 (`transfer_hasDual`, `Jones/Transfer.lean`), and the sampler is constructed from the
 eligible-event dual and the capped eligible finder at its level
-(`exists_transferSampler`, `Jones/SamplerTransfer.lean`); so the rank-loss input reduces to
-the level-zero step and those two inputs at each positive level
-(`rankLossInput_of_samplerInputs`).
+(`exists_transferSampler`, `Jones/SamplerTransfer.lean`), with the finder constructed from
+the level duals of the invariant (`eligibleFinder_of_nodeDuals`, `Jones/FinderAssembly.lean`);
+so the rank-loss input reduces to the level-zero step and those level duals at each positive
+level (`rankLossInput_of_nodeDuals`).
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones

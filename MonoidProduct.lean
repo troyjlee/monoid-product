@@ -364,6 +364,11 @@ import MonoidProduct.Jones.EventRecordsHook
 import MonoidProduct.Jones.EventWord
 import MonoidProduct.Jones.Events
 import MonoidProduct.Jones.EventsHook
+import MonoidProduct.Jones.FinderAssembly
+import MonoidProduct.Jones.FinderCorrect
+import MonoidProduct.Jones.FinderCost
+import MonoidProduct.Jones.FinderGeometry
+import MonoidProduct.Jones.FinderSteps
 import MonoidProduct.Jones.Flip
 import MonoidProduct.Jones.HookGeneration
 import MonoidProduct.Jones.InflationProduct

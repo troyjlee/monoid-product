@@ -1146,8 +1146,8 @@ proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamili
 | The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above; the last three are proved, the sampler from the level-`t` dual and the capped eligible finder; see the next sections). |
 | `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
 
-`jt:action`, `jt:bounded-count`, `jt:transfer` and `jt:sampler-transfer` are in the next
-sections.
+`jt:action`, `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer` and `jf:eligible-finder`
+are in the next sections.
 Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
 does not determine a diagram; overlapping crossings must be glued, not multiplied;
 `J_2` from the ladder).
@@ -1234,6 +1234,28 @@ applies `js:one-guess` on the dense base, with `jg:event-geometry`, `jg:outgoing
 Regressions: `Jones/SamplerTransferChecks.lean` (the three hooks `h_0 h_2 h_4`: two overlapping
 level-one events are the dense sources; the dense base excludes the last letter; the span
 guard; `ζ_t = 4^{-t}` at the manuscript's exponents).
+
+## The capped eligible finder `jf:eligible-finder`
+
+Source: `square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder`, with
+`jf:quotient-bisection`, `jf:node-detector` and `jg:event-geometry`. `Jones/FinderGeometry`,
+`FinderSteps`, `FinderCorrect`, `FinderCost`, `FinderAssembly`. Namespace
+`MonoidProduct.Jones.EligibleFinding`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| "Assume `𝓘_t`" | `NodeDuals`, `RecordRecovery.Ladder` | Level duals at every level `1 ≤ q ≤ t` on every sub-host of the thinned dense hosts (base `pieceBase`, scale `B`) and every eligible subset; common constants. |
+| Restriction of the level dual and the node detector `jf:node-detector` | `detector`, `detector_exists`, `detector_false_no`, `detector_false_yes`, `detector_cost` | Error `(1/4)^r`; cost `16384 r (1 + √(posLoad · negLoad))`. |
+| Bisection: right half / crossing list / left half (and the reverse) | `extremePair_split_first`, `extremePair_split_last`, `findRec` | Exact, overlap allowed. |
+| The crossing list from the lower crossing list and the rightmost eligible wholly-left lower event | `crossing_zero`, `crossing_succ`, `crossingPairs_card_le`, `procs` | Bridge tests and successors by one `R_q` search at each candidate start (departure; no records). |
+| The leaf at length at most `b` and level zero | `leaf`, `sourcePairs_eq_biUnion`, `baseSearch`, `extremePair_zero` | At most three eligible starts per leaf. |
+| Guarded spans, `U_t ≤ W` | `eventAt`, `eventAtPair_guard`, `sourceVolume_le_succ`, `sourceVolume_subHost_le` | Guard `[a, min(hi, a + ⌊W⌋)]`. |
+| Error allocation and `jf:finder-cap` | `procs_correct`, `procs_cost`, `finderCap` | Error `K 2^{-e}`; expected cost `K (e+1)^p B^{θ/2} (ℓ W)^{1/4} (1 + log(B+2))^c` for `W ≥ k ≥ 1`. |
+| `jf:eligible-finder` (first event) and its use in `jt:sampler-transfer` | `eligibleFinder_of_nodeDuals`, `levelDualOf`, `exists_transferSampler_of_nodeDuals`, `rankLossInput_of_nodeDuals`, `jonesSqrtBound_of_nodeDuals` | The appended successor and final validity labels are not formalized (unused). |
+
+Regressions: `Jones/FinderChecks.lean` (on `h_0 h_2 h_4` the last level-one event of `[0, 2]`
+crosses the cut and lies in neither half; level-zero crossing lists are empty; events at given
+starts).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 
