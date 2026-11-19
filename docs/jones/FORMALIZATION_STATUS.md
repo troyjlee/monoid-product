@@ -1202,7 +1202,10 @@ zero (the Rees quotient); the events of a word are its minimal `I` intervals
 image size at most one.
 
 - **The sampler.** `TransferSampler letter ψ` gives, for every host length
-  `N ≥ 1`, a retained-history `Preparation (Fin N) S O` whose labels mean a
+  `N ≥ 1`, the Gram data of a finitely capped preparation (a retained-history
+  `Preparation (Fin N) S O`: finite states, query factors and inputwise load
+  bounds; a native stopping schedule or query cap is not part of it) whose
+  labels mean a
   pivot `[a, b)` with a claimed product or a full-product terminal, with a
   total exact validity dual for every label (`BoolDual (valid o)`, on both
   sides of the validity predicate) of input load at most `vload o x`, as in
@@ -1216,9 +1219,15 @@ image size at most one.
   (property 2); raw mass at least `g₀` of valid central pivots (event rank in
   `[ε m, (1 - ε) m]`) for `m ≥ m₁`, and of valid pivots for `0 < m < m₁`
   (property 3); `h ≤ H` with `H` nonincreasing and `∑ H(j)/(j+1)` summable
-  (`jt:summability`). Property 4 is contained in the valid-mass bound, since
-  at `m = 0` no pivot is valid. The quotient algorithm of the hypothesis
-  enters only through the supplied preparations and validity duals.
+  (`jt:summability`). Of property 4 the proof uses only what the valid-mass
+  bound gives: at `m = 0` no pivot is valid, so the valid labels there are
+  correct full-product terminals. That these terminals come **from the
+  quotient value** is not required and does not follow: for a general `ψ`,
+  two words with the same nonzero quotient value can have different products.
+  For a Rees quotient with a lift of nonzero values (`NonzeroLift ψ`) the
+  lifted quotient value is the correct terminal. The quotient algorithm of the
+  hypothesis enters only through the supplied preparations and validity
+  duals.
 - **`jt:transfer`.** `transfer_hasDual`: one constant `A` such that every
   `F_{s,T}(x) = [φ(x₁ ⋯ x_N)(s) defined and in T]` (`ctxPred`) has an exact dual
   of cost `A √N`, for all `s`, `T` and `N`. `transfer_action_hasDual`: the
@@ -1247,8 +1256,12 @@ image size at most one.
   `K` uniformly, and makes `H` nonnegative (`nonneg_of_antitone_summable`).
 - **Departures, same statement.** An empty child is kept as a length-zero host
   with the zero dual (its scale is `1`) instead of being omitted or turned into
-  a false terminal; the manuscript's case distinction for false empty children
-  becomes the public flag `labelOk`. Single-letter hosts are not read
+  a false terminal; a false empty child is then simply a false child of the
+  conjunction. The public flag `labelOk` of a pivot tests only whether its
+  product acts as a nonempty map. If the action of the product is empty, the
+  flag is false and forces a false answer, but both children are kept and a
+  false input may still charge one of them; `AndStep.cont_le` covers that
+  charge. Single-letter hosts are not read
   directly; they are hosts like any other. The saving at bounded positive
   counts is `B H(m)/(m₁ + 1)` from the potential itself, without enlarging
   initial values of `H`.

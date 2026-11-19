@@ -1198,7 +1198,7 @@ and `.RankLadder`.
 
 | Manuscript step | Lean declarations | Exact scope |
 | --- | --- | --- |
-| The hypotheses: valid labels, raw load `C √N h(m)`, valid mass `p₀`, central pivots, `jt:summability` | `TransferLabel`, `TransferLabel.Sound`, `TransferPrep`, `TransferPrep.pivotValid`, `TransferPrep.central`, `TransferSampler` | `I = ψ⁻¹(0)` for `ψ : M →* Z`; validity duals `BoolDual (valid o)` with input loads `vload o x`; property 4 is implied by the valid-mass bound. |
+| The hypotheses: valid labels, raw load `C √N h(m)`, valid mass `p₀`, central pivots, `jt:summability` | `TransferLabel`, `TransferLabel.Sound`, `TransferPrep`, `TransferPrep.pivotValid`, `TransferPrep.central`, `TransferSampler` | `I = ψ⁻¹(0)` for `ψ : M →* Z`; validity duals `BoolDual (valid o)` with input loads `vload o x`; of property 4 only the correct terminals at `m = 0` given by the valid-mass bound are used (that they come from the quotient value needs a lift of nonzero values). |
 | `jt:contextual-and` | `inCtx`, `ctxDom`, `ctxVal`, `inCtx_mul_mul`, `inCtx_mul_mul_none`, `wordProd_split`, `hand_label` | Exact; an empty `φ(p)` is a false terminal. |
 | "The left child contains at most `j-1` original events and the right child at most `m-j`" | `minimal_window`, `eventCount`, `eventRank`, `eventCount_window_le`, `eventCount_left_le`, `eventCount_right_le` | Exact. |
 | The continuation rule (`c_j = (N_j/N)^{1/4}`; one false child with `c_j⁻¹`) and `ja:bellman` | `BoolDual`, `BoolDual.pullback`, `AndStep`, `AndStep.sel`, `AndStep.weight`, `AndStep.assemble`, `AndStep.assemble_load`, `AndStep.cont_le` | Exact load; empty children are length-zero hosts with the zero dual (departure). |
