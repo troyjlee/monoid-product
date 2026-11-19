@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-The foundation modules (83 Jones modules in the library root, with their
+The foundation modules (88 Jones modules in the library root, with their
 regression modules in the checks root) are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
@@ -22,8 +22,9 @@ link patterns, the reconstruction of the rank layers (`jt:recover-layer`, and
 `jt:rectangular-lift` for the minimum-rank ideal) and the rank ladder of
 `jt:jones`, which reduces the
 hook--identity Jones bound to one named rank-loss input (`JonesRankLoss`), and
-the partial-constant action of `J_r` on lower link patterns (`jt:action`), and
-the bounded number of ideal events (`jt:bounded-count`).
+the partial-constant action of `J_r` on lower link patterns (`jt:action`),
+the bounded number of ideal events (`jt:bounded-count`), and the transfer
+through a rank-one ideal action (`jt:transfer`) for a supplied event sampler.
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1189,6 +1190,84 @@ physical letters.
   error and is counted in the error allowance `(1/8)^(depth+1)`, so the
   correctness and cost bounds are unaffected.
 
+## Transfer through a rank-one ideal action
+
+`Jones/TransferStep`, `TransferEvents`, `TransferPotential`, `Transfer` and
+`RankTransfer` prove `jt:transfer` in `square-root-products-and-optimization.tex`,
+for a supplied sampler of ideal events, and connect it to the rank ladder. The
+ideal `I` is the zero set of `ψ : M →* Z`, `Z` a finite nontrivial monoid with
+zero (the Rees quotient); the events of a word are its minimal `I` intervals
+(`QuotientSearch.Minimal (ψ ∘ letter)`), counted by `eventCount`. The action
+`φ : M →* PT Q` composes chronologically, and every member of `I` must act with
+image size at most one.
+
+- **The sampler.** `TransferSampler letter ψ` gives, for every host length
+  `N ≥ 1`, a retained-history `Preparation (Fin N) S O` whose labels mean a
+  pivot `[a, b)` with a claimed product or a full-product terminal, with a
+  total exact validity dual for every label (`BoolDual (valid o)`, on both
+  sides of the validity predicate) of input load at most `vload o x`, as in
+  `ja:purification`; every valid label is sound: a minimal `I` interval with
+  its actual complete product, or the actual complete product (property 1).
+  `BoolDual.exists_gram` turns such a dual into the PSD validity factor of the
+  purification, and `BoolDual.ofHasDual` makes one from a dual of uniform
+  cost. Its fields are the remaining
+  hypotheses of the proposition: raw preparation-plus-validity load
+  (`rawCharge`) at most `C √N h(m)` and valid mass at least `p₀ > 0`
+  (property 2); raw mass at least `g₀` of valid central pivots (event rank in
+  `[ε m, (1 - ε) m]`) for `m ≥ m₁`, and of valid pivots for `0 < m < m₁`
+  (property 3); `h ≤ H` with `H` nonincreasing and `∑ H(j)/(j+1)` summable
+  (`jt:summability`). Property 4 is contained in the valid-mass bound, since
+  at `m = 0` no pivot is valid. The quotient algorithm of the hypothesis
+  enters only through the supplied preparations and validity duals.
+- **`jt:transfer`.** `transfer_hasDual`: one constant `A` such that every
+  `F_{s,T}(x) = [φ(x₁ ⋯ x_N)(s) defined and in T]` (`ctxPred`) has an exact dual
+  of cost `A √N`, for all `s`, `T` and `N`. `transfer_action_hasDual`: the
+  complete partial transformation `φ(x₁ ⋯ x_N)`, read off the predicates
+  `F_{s,{q}}` (`readAction_ctxPred`), at cost `2 |Q|² A √N`.
+  `nonempty_transfer_predFamily`: the bounded-error algorithms, as a verified
+  predicate family (`PredFamily.ofHasDual`).
+- **The proof.** Each preparation is purified on its valid labels
+  (`SamplerPurification.exists_purified_vectors`). `inCtx_mul_mul` is
+  `jt:contextual-and`: for a partial constant `p` with value `q`,
+  `[(u p w)(s) ∈ T] = [u(s) ∈ dom p] ∧ [w(q) ∈ T]`; an empty `φ(p)` makes the
+  label a false terminal (`hand_label`). `AndStep.assemble` builds the
+  continuation of `ja:bellman`: a true input uses both child vectors with the
+  scale `c_j = (N_j/N)^{1/4}`, a false input one chosen false child with
+  `c_j⁻¹`; `AndStep.assemble_load` gives the load exactly and `AndStep.cont_le`
+  bounds the continuation by `√N K` when the children's loads are `√N_j K`.
+  `BoolDual.pullback` moves a child's dual from the shorter host to the
+  physical coordinates of the window, keeping its load. Strong induction on the
+  host length gives loads at most `√N K(m)` with the potential
+  `K(m) = A + B ∑_{j ≤ m} H(j)/(j+1)` (`potential`): a child of a pivot of
+  event rank `j` has at most `j - 1` (prefix) or `m - j` (suffix) events
+  (`eventCount_left_le`, `eventCount_right_le`); useful labels save
+  `B H(m)(m - m')/(m + 1)` (`potential_saving`), at least
+  `B min(ε/2, 1/(m₁+1)) H(m)`, which pays the raw load; at `m = 0` the
+  constant `A = C H(0)/p₀` pays it through the valid mass. Summability bounds
+  `K` uniformly, and makes `H` nonnegative (`nonneg_of_antitone_summable`).
+- **Departures, same statement.** An empty child is kept as a length-zero host
+  with the zero dual (its scale is `1`) instead of being omitted or turned into
+  a false terminal; the manuscript's case distinction for false empty children
+  becomes the public flag `labelOk`. Single-letter hosts are not read
+  directly; they are hosts like any other. The saving at bounded positive
+  counts is `B H(m)/(m₁ + 1)` from the potential itself, without enlarging
+  initial values of `H`.
+- **The rank ladder.** `RankLadder.rankLossInput_of_transfer`: the level-`0`
+  step (`ja:initial-quotient`) and, at every level `t ≥ 1` with the ladder
+  through `R_t`, a `TransferSampler` for `I_{p_t}` (rank at most `p_t`) give the
+  rank-loss input `RankLossInput k`. The action is the lower action
+  `lowerActionHom` on `Q_{p_t}`, of image size at most one on `I_{p_t}`
+  (`lowerAction_rank_one`, from `jt:action`), and the rank loss is the
+  emptiness of the action of the product. `jonesSqrtBound_of_transfer` gives
+  `JonesSqrtBound` from these inputs at every strand count. The samplers
+  (`jt:sampler-transfer`) and the level-`0` step are not constructed.
+- **Checks.** `TransferChecks`: for the identity map of a two-element state set
+  no value makes the contextual identity hold; on the word `a b a` of
+  `ZMod 2 × ZMod 2` the suffix child of the pivot `[0, 2)` has no event,
+  although `m - j = 1`; `K(2) = A + B(H(1)/2 + H(2)/3)`; and a constant
+  sampler on the trivial monoid satisfies all hypotheses, so
+  `transfer_hasDual` applies to it.
+
 ## Still open
 
 1. Construct the actual source sampler and its total validity witnesses;
@@ -1217,10 +1296,12 @@ physical letters.
    conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
    the rank ladder"). What remains of this item is that input: at level `0`
    the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
-   `t ≥ 1` `jt:transfer` and `jt:sampler-transfer`, with the level-`t`
-   eligible-event dual they use; the action `jt:action` and the bounded count
-   `jt:bounded-count` are proved (see "The partial-constant Jones action" and "A
-   bounded number of ideal events").
+   `t ≥ 1` the transfer samplers `jt:sampler-transfer`, with the level-`t`
+   eligible-event dual they use. The action `jt:action`, the bounded count
+   `jt:bounded-count` and the transfer `jt:transfer` itself are proved, and the
+   samplers give the rank-loss input (`rankLossInput_of_transfer`; see "The
+   partial-constant Jones action", "A bounded number of ideal events" and
+   "Transfer through a rank-one ideal action").
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
@@ -1230,6 +1311,18 @@ configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-19 for the transfer through a rank-one ideal action: `lake
+build MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py
+--check-only` pass, and `Jones/TransferStep`, `TransferEvents`,
+`TransferPotential`, `Transfer`, `RankTransfer` and `TransferChecks` build
+without warnings. They add 73 exact axiom guards to `MonoidProductChecks.lean`
+(44 theorems and 20 definitions of the five production modules, and 7
+regression theorems and 2 regression definitions). All of them use only axioms
+among `propext`, `Classical.choice` and `Quot.sound`; one uses none. In
+particular `transfer_hasDual`, `transfer_action_hasDual` and
+`rankLossInput_of_transfer` use exactly these three axioms. `LowerAction` gains
+`Fintype` and `DecidableEq` instances for `PT Q` over a finite state set.
 
 Verified on 2026-11-18 for the bounded number of ideal events: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

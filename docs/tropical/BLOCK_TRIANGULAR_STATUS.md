@@ -767,8 +767,10 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   of the ladder of `J_{k+2}` the rank-loss predicate `rank < k - 2t` has root-cost
   duals given the quotient families below it (in the manuscript:
   `ja:initial-quotient`, `jt:sampler-transfer`, `jt:transfer`, `jt:action`; the
-  action `jt:action` is proved in `Jones/LowerAction.lean`, and `jt:bounded-count`
-  in `Jones/BoundedCount.lean`). The
+  action `jt:action` is proved in `Jones/LowerAction.lean`, `jt:bounded-count`
+  in `Jones/BoundedCount.lean`, and `jt:transfer` for a supplied sampler in
+  `Jones/Transfer.lean`, with `rankLossInput_of_transfer` reducing the input to the
+  level-`0` step and the samplers of `jt:sampler-transfer`). The
   rank-layer reconstruction `jt:recover-layer`, the lift `jt:rectangular-lift` for
   the minimum-rank ideal of `J_r` and the ladder itself are proved; see "Link
   patterns and the rank ladder" in `docs/jones/FORMALIZATION_STATUS.md`. With Auinger's theorem,

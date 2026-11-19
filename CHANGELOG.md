@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Proved `jt:transfer` (`Jones/Transfer.lean`): for an ideal `I` of a finite monoid and an
+  action `φ : M →* PT Q` in which every member of `I` has image size at most one, a
+  sampler of minimal `I` intervals with the load, valid-mass and centrality properties of
+  the proposition (`TransferSampler`) gives exact duals of load `A √N` for every
+  predicate `[φ(x₁ ⋯ x_N)(s) ∈ T]` (`transfer_hasDual`) and for the complete partial
+  transformation (`transfer_action_hasDual`). The proof purifies the sampler, builds
+  the Bellman continuation of the contextual identity (`AndStep.assemble`,
+  `inCtx_mul_mul`) and inducts on host length with the potential
+  `K(m) = A + B ∑ H(j)/(j+1)`. `rankLossInput_of_transfer` reduces the rank-loss input
+  of the Jones ladder to the level-`0` step and transfer samplers for `I_{p_t}`.
+  `PT Q` now has `Fintype` and `DecidableEq` instances for a finite state set.
+
 - Proved `jt:bounded-count` (`Jones/BoundedCount.lean`): from a verified product family
   for `M / I`, a root-cost procedure that decides whether a word has fewer than `m₀`
   minimal ideal intervals and in that case returns its complete product in `M`

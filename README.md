@@ -116,6 +116,9 @@ inflation product law, hook generation and aperiodicity) is formalized in `Jones
 The rank ladder of the Jones theorem is proved too (`Jones/RankLadder.lean`), so that
 input reduces to the rank-loss predicate at each level of the ladder
 (`jonesSqrtBound_of_jonesRankLoss`); `J_3` has a square-root family unconditionally.
+The transfer through a rank-one ideal action is proved for a supplied event sampler
+(`transfer_hasDual`, `Jones/Transfer.lean`), and reduces the rank-loss input to the
+level-zero step and those samplers (`rankLossInput_of_transfer`).
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones

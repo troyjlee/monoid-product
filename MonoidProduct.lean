@@ -393,6 +393,7 @@ import MonoidProduct.Jones.RankLayers
 import MonoidProduct.Jones.RankParity
 import MonoidProduct.Jones.RankQuotientFinder
 import MonoidProduct.Jones.RankReach
+import MonoidProduct.Jones.RankTransfer
 import MonoidProduct.Jones.RankZero
 import MonoidProduct.Jones.RecordRecovery
 import MonoidProduct.Jones.ReesQuotientBridge
@@ -409,6 +410,10 @@ import MonoidProduct.Jones.StackPlanarity
 import MonoidProduct.Jones.Stacking
 import MonoidProduct.Jones.ThresholdCascade
 import MonoidProduct.Jones.ThresholdDetector
+import MonoidProduct.Jones.Transfer
+import MonoidProduct.Jones.TransferEvents
+import MonoidProduct.Jones.TransferPotential
+import MonoidProduct.Jones.TransferStep
 import MonoidProduct.Jones.Volumes
 import MonoidProduct.KrohnRhodes.Base
 import MonoidProduct.KrohnRhodes.Cascade

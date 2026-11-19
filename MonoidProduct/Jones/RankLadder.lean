@@ -55,7 +55,9 @@ duals of cost `A √N` for the rank-loss predicate at `p_t`.  In the manuscript 
 `ja:initial-quotient` at level `0`, and `jt:sampler-transfer`, `jt:transfer` and `jt:action` at
 the levels `t ≥ 1`.  A statement, not a theorem.  (`jt:action` itself is proved: the predicate
 is the emptiness of the action of the product, `RankLayers.rankLoss_eq_decide_lowerAction` in
-`Jones/LowerAction.lean`.) -/
+`Jones/LowerAction.lean`; and `jt:transfer` is proved for a supplied sampler, so that
+`rankLossInput_of_transfer` in `Jones/RankTransfer.lean` derives this input from the level-`0`
+step and the samplers of `jt:sampler-transfer`.) -/
 def RankLossInput (k : ℕ) : Prop :=
   ∀ t : ℕ, 2 * (t + 1) + k % 2 ≤ k → Nonempty (Ladder k t) →
     ∃ A : ℝ, 0 ≤ A ∧ ∀ n : ℕ, HasDual (levelLoss k t n) (A * Real.sqrt n)

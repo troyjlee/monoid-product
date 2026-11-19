@@ -17,7 +17,7 @@ the action of `x` sends `s` to the lower pattern of `d * x`, and otherwise it is
 result does not depend on the choice of `d` (`lowerPattern_mul_congr`, `lowerAction_apply`).
 
 * `PT Q`: partial transformations of `Q` under chronological composition,
-  `(f * g) q = (f q).bind g`.
+  `(f * g) q = (f q).bind g`; finite, with decidable equality, for a finite state set.
 * `lowerAction p x : LowerPattern n p → Option (LowerPattern n p)`, chronological
   (`lowerAction_one`, `lowerAction_mul`), and `lowerActionHom : Diagram n →* PT (LowerPattern n p)`.
 * **`jt:action`**: every diagram of rank below `p` acts as the empty map
@@ -53,6 +53,13 @@ instance : Monoid (PT Q) where
 theorem mul_apply (f g : PT Q) (q : Q) : (f * g) q = (f q).bind g := rfl
 
 theorem one_apply (q : Q) : (1 : PT Q) q = some q := rfl
+
+/-- A finite state set has finitely many partial transformations. -/
+instance [Fintype Q] [DecidableEq Q] : Fintype (PT Q) := inferInstanceAs (Fintype (Q → Option Q))
+
+/-- Equality of partial transformations of a finite state set is decidable. -/
+instance [Fintype Q] [DecidableEq Q] : DecidableEq (PT Q) :=
+  inferInstanceAs (DecidableEq (Q → Option Q))
 
 end PT
 

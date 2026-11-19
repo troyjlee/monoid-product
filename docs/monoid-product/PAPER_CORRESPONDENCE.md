@@ -1143,10 +1143,10 @@ proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamili
 | "General-adversary tightness supplies the bounded-error algorithm"; the final dual | `PredFamily.ofHasDual`, `rootFamilyOn_of_outputFamily` | Coefficients `4 U (1 + A)` and `80 C`. |
 | `jt:recover-layer` | `rankLoss`, `recoverLayer`, `recoverLayer_coefficient` | `J_w / I_p` and `rank < p` give `J_w / I_{p-2}`, `p ≡ w (mod 2)`, any physical alphabet. |
 | `jt:rectangular-lift` for `J_r` | `minRankLift`, `minRankLift_coefficient` | From the quotient by the minimum-rank ideal `I_{r mod 2}`. Proved by the pattern reconstruction, not through a general rectangular band. |
-| The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above). |
+| The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above; the last two are proved, see the next sections). |
 | `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
 
-Not covered: `jt:transfer`, `jt:sampler-transfer` (`jt:action` and `jt:bounded-count` are in the
+Not covered: `jt:sampler-transfer` (`jt:action`, `jt:bounded-count` and `jt:transfer` are in the
 next sections).
 Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
 does not determine a diagram; overlapping crossings must be glued, not multiplied;
@@ -1188,6 +1188,28 @@ Source: `square-root-products-and-optimization.tex`, Lemma `jt:bounded-count`.
 
 Regressions: `Jones/BoundedCountChecks.lean` (two overlapping minimal intervals in
 `ZMod 2 × ZMod 2`; restarting after the end of the first would miss the second).
+
+## Transfer through a rank-one ideal action `jt:transfer`
+
+Source: `square-root-products-and-optimization.tex`, Proposition `jt:transfer`, with
+`ja:purification` and `ja:bellman`. `Jones/TransferStep`, `TransferEvents`,
+`TransferPotential`, `Transfer`, `RankTransfer`. Namespaces `MonoidProduct.Jones.Transfer`
+and `.RankLadder`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| The hypotheses: valid labels, raw load `C √N h(m)`, valid mass `p₀`, central pivots, `jt:summability` | `TransferLabel`, `TransferLabel.Sound`, `TransferPrep`, `TransferPrep.pivotValid`, `TransferPrep.central`, `TransferSampler` | `I = ψ⁻¹(0)` for `ψ : M →* Z`; validity duals `BoolDual (valid o)` with input loads `vload o x`; property 4 is implied by the valid-mass bound. |
+| `jt:contextual-and` | `inCtx`, `ctxDom`, `ctxVal`, `inCtx_mul_mul`, `inCtx_mul_mul_none`, `wordProd_split`, `hand_label` | Exact; an empty `φ(p)` is a false terminal. |
+| "The left child contains at most `j-1` original events and the right child at most `m-j`" | `minimal_window`, `eventCount`, `eventRank`, `eventCount_window_le`, `eventCount_left_le`, `eventCount_right_le` | Exact. |
+| The continuation rule (`c_j = (N_j/N)^{1/4}`; one false child with `c_j⁻¹`) and `ja:bellman` | `BoolDual`, `BoolDual.pullback`, `AndStep`, `AndStep.sel`, `AndStep.weight`, `AndStep.assemble`, `AndStep.assemble_load`, `AndStep.cont_le` | Exact load; empty children are length-zero hosts with the zero dual (departure). |
+| `ja:purification` for the sampler | `BoolDual.exists_gram`, `SamplerPurification.exists_purified_vectors` | Input-dependent validity loads. |
+| The potential `jt:integrable-potential` and its saving | `potential`, `potential_mono`, `potential_le_top`, `potential_saving`, `nonneg_of_antitone_summable` | Saving `B H(m)(m - m')/(m+1)`; no enlargement of initial values (departure). |
+| `jt:transfer` | `transfer_hasDual`, `transfer_action_hasDual`, `readAction_ctxPred`, `nonempty_transfer_predFamily` | One constant for all `s`, `T`, `N`; the partial transformation at cost `2 |Q|² A √N`. |
+| Step 2 of `jt:jones` ("applied to `I_{p_t}` and `φ_{p_t}`") | `RankLadder.lowerAction_rank_one`, `RankLadder.rankLossInput_of_transfer`, `RankLadder.jonesSqrtBound_of_transfer` | Conditional on the level-`0` step and the samplers `jt:sampler-transfer`. |
+
+Regressions: `Jones/TransferChecks.lean` (the contextual identity fails for a map of image
+size two; an overlapping event disappears from a child; `K(2)`; a sampler on the trivial
+monoid satisfies every hypothesis).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 

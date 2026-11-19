@@ -29,6 +29,7 @@ import MonoidProduct.Jones.CertificateChecks
 import MonoidProduct.Jones.RankLadderChecks
 import MonoidProduct.Jones.LowerActionChecks
 import MonoidProduct.Jones.BoundedCountChecks
+import MonoidProduct.Jones.TransferChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -26058,3 +26059,297 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.BoundedCountChecks.overlapWord' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.BoundedCountChecks.overlapWord
+
+/-! Transfer through a rank-one ideal action (`jt:transfer`). -/
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.load_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.load_nonneg
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.hasDual
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.ofHasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.ofHasDual
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.exists_gram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.exists_gram
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.const_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.const_load
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.pullback_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.pullback_load
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.sel_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.sel_spec
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.sel_isSome' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.sel_isSome
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.assemble_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.assemble_load
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.cont_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.cont_le
+
+/-- info: 'MonoidProduct.Jones.Transfer.product_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.product_window
+
+/-- info: 'MonoidProduct.Jones.Transfer.minimal_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.minimal_window
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventCount_window_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventCount_window_le
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventCount_left_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventCount_left_le
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventCount_right_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventCount_right_le
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventCount_pos
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventRank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventRank_le
+
+/-- info: 'MonoidProduct.Jones.Transfer.inCtx_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.inCtx_one
+
+/-- info: 'MonoidProduct.Jones.Transfer.ctxVal_eq_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.ctxVal_eq_none
+
+/-- info: 'MonoidProduct.Jones.Transfer.eq_of_ctxVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eq_of_ctxVal
+
+/-- info: 'MonoidProduct.Jones.Transfer.inCtx_mul_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.inCtx_mul_mul
+
+/-- info: 'MonoidProduct.Jones.Transfer.inCtx_mul_mul_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.inCtx_mul_mul_none
+
+/-- info: 'MonoidProduct.Jones.Transfer.wordProd_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.wordProd_split
+
+/-- info: 'MonoidProduct.Jones.Transfer.nonneg_of_antitone_summable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.nonneg_of_antitone_summable
+
+/-- info: 'MonoidProduct.Jones.Transfer.potential_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.potential_zero
+
+/-- info: 'MonoidProduct.Jones.Transfer.potential_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.potential_mono
+
+/-- info: 'MonoidProduct.Jones.Transfer.potential_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.potential_nonneg
+
+/-- info: 'MonoidProduct.Jones.Transfer.potential_le_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.potential_le_top
+
+/-- info: 'MonoidProduct.Jones.Transfer.potential_saving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.potential_saving
+
+/-- info: 'MonoidProduct.Jones.Transfer.childScale_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.childScale_ne_zero
+
+/-- info: 'MonoidProduct.Jones.Transfer.childScale_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.childScale_sq
+
+/-- info: 'MonoidProduct.Jones.Transfer.hand_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.hand_label
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferSampler.saving_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferSampler.saving_pos
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferSampler.useful_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferSampler.useful_valid
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferSampler.useful_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferSampler.useful_mass
+
+/-- info: 'MonoidProduct.Jones.Transfer.rawCharge_nonneg'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.rawCharge_nonneg'
+
+/-- info: 'MonoidProduct.Jones.Transfer.transfer_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.transfer_hasDual
+
+/-- info: 'MonoidProduct.Jones.Transfer.inCtx_singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.inCtx_singleton
+
+/-- info: 'MonoidProduct.Jones.Transfer.readAction_ctxPred' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.readAction_ctxPred
+
+/-- info: 'MonoidProduct.Jones.Transfer.transfer_action_hasDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.transfer_action_hasDual
+
+/-- info: 'MonoidProduct.Jones.Transfer.nonempty_transfer_predFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.nonempty_transfer_predFamily
+
+/-- info: 'MonoidProduct.Jones.RankLadder.lowerAction_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.lowerAction_rank_one
+
+/-- info: 'MonoidProduct.Jones.RankLadder.rankLossInput_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.rankLossInput_of_transfer
+
+/-- info: 'MonoidProduct.Jones.RankLadder.jonesSqrtBound_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.RankLadder.jonesSqrtBound_of_transfer
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.identity_not_partialConstant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.identity_not_partialConstant
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.overlap_eventCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.overlap_eventCount
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.overlap_eventRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.overlap_eventRank
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.overlap_right_child' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.overlap_right_child
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.potential_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.potential_two
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.trivial_eventCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.trivial_eventCount
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.trivial_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.trivial_transfer
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.pullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.pullback
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.assemble' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.assemble
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.sel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.sel
+
+/-- info: 'MonoidProduct.Jones.Transfer.AndStep.weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.AndStep.weight
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventCount
+
+/-- info: 'MonoidProduct.Jones.Transfer.eventRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.eventRank
+
+/-- info: 'MonoidProduct.Jones.Transfer.inCtx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.inCtx
+
+/-- info: 'MonoidProduct.Jones.Transfer.ctxDom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.ctxDom
+
+/-- info: 'MonoidProduct.Jones.Transfer.ctxVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.ctxVal
+
+/-- info: 'MonoidProduct.Jones.Transfer.potential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.potential
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferLabel.Sound' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferLabel.Sound
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferPrep.pivotValid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferPrep.pivotValid
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferPrep.central' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferPrep.central
+
+/-- info: 'MonoidProduct.Jones.Transfer.ctxPred' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.ctxPred
+
+/-- info: 'MonoidProduct.Jones.Transfer.leftData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.leftData
+
+/-- info: 'MonoidProduct.Jones.Transfer.rightData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.rightData
+
+/-- info: 'MonoidProduct.Jones.Transfer.labelChild' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.labelChild
+
+/-- info: 'MonoidProduct.Jones.Transfer.childScale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.childScale
+
+/-- info: 'MonoidProduct.Jones.Transfer.TransferSampler.useful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.TransferSampler.useful
+
+/-- info: 'MonoidProduct.Jones.Transfer.readAction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.readAction
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.trivialPrep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.trivialPrep
+
+/-- info: 'MonoidProduct.Jones.TransferChecks.trivialSampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.TransferChecks.trivialSampler
