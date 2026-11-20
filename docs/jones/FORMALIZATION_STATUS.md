@@ -29,7 +29,9 @@ that sampler (`jt:sampler-transfer`) from the level-`t` eligible-event dual
 and the capped eligible finder, that finder (`jf:eligible-finder`) from the
 level duals of the invariant on the sub-hosts, and the lifting of those level
 duals to the next level (`jl:lifting`) from the source sampler `js:sampler`,
-which is a named hypothesis.
+and that sampler from the level duals and the quotient families. So the rank-loss input
+rests on the level-one duals (`ja:level-one`) and the level-`0` step
+(`ja:initial-quotient`).
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1448,7 +1450,8 @@ that input of `jt:sampler-transfer`.
 `Jones/LiftSampler`, `LiftGeometry`, `LiftNodes` and `Lifting` prove Proposition
 `jl:lifting` and Lemma `jl:exponents` of `square-root-products-and-optimization.tex`
 on the hosts of `NodeDuals` (the sub-hosts of the thinned dense hosts). Lemma
-`js:sampler`, which the proof cites, is a named hypothesis.
+`js:sampler`, which the proof cites, enters as the structure `SourceSampler`; it is
+constructed in "The source sampler with two simultaneous bounds".
 
 - **Input** (`LiftSampler`). `SourceSampler k t θ δ` is the conclusion of `js:sampler`
   at source level `t`. On every sub-host whose base (the thinned dense base on the
@@ -1532,60 +1535,119 @@ on the hosts of `NodeDuals` (the sub-hosts of the thinned dense hosts). Lemma
   - In `h_0 h_2 h_4` the pair is a target, and `[1, 2]` is an END of rank `s`.
   - The exponents at levels two and three are `1/4, 1/8` and `3/8, 1/32`.
 
+## The source sampler with two simultaneous bounds
+
+`Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
+`OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation` and `SourceSamplerBuild` prove Lemmas
+`js:one-guess` and `js:sampler` of `square-root-products-and-optimization.tex` on the hosts
+of `NodeDuals`: `sourceSampler_of_nodeDuals` constructs `SourceSampler k t θ_t δ_t` (the
+structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
+(`NodeDuals k t`, `t ≥ 1`) and the product families of `R_0, …, R_{t+1}`
+(`Ladder k (t + 1)`), with centrality fraction `1/8` and cutoff `m₁ = 4`.
+
+- **Thinning on the global grid** (`CompositeThinning`). A fresh mask of the whole thinned
+  base `P_B` at block size `B₀` is a mask of the dense base at block size `B B₀`
+  (`compMask`, `selectedCarrier_fullBase`), so a thinned sub-host is again a host of
+  `NodeDuals` (`pieceBase_compMask`, `thinHost`). Its sources are the selected sources
+  (`thinHost_sources`) and its outgoing volume averages to `U / B₀`
+  (`thinHost_volume_average`). At scale one the base of `[lo, hi]` is all of `[lo, hi)`
+  (`oneMask`, `pieceBase_one`), and a sub-host of length `L` has `L < B (κ + 2)`
+  (`length_lt_pieceBase`).
+- **The finder on a sub-host** (`SubFinder`). The first-event procedure of
+  `jf:eligible-finder` on `[lo, hi]` with eligible starts `E`: correct with probability
+  `1 - ε` when `U_t ≤ W` (`subFinder_correct`), and of expected cost
+  `A_ε B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c` when the base of `[lo, hi]` has at most `W`
+  addresses (`subFinder_cost`, from `procs_cost_piece`; `procs_cost` is now derived from it).
+- **Labels** (`SourceLabels`). FAIL, EMPTY, a pair with its claimed bridge, and END. A pair
+  `[a, a']`, `[c, c']` is valid when its endpoints are ordered inside the host with `a`
+  eligible, both windows are rank-minimal for `p_t`, the window `[a + 1, c')` has rank above
+  `p_t` (consecutivity), and the window `[a, c' + 1)` has rank at most `p_{t+1}` exactly when
+  the bridge is claimed. END is valid when its window is rank-minimal and `[a + 1, hi + 1)`
+  has rank above `p_t`; EMPTY when there is no eligible source. Valid labels are sound
+  (`svalid_sound`). The exact validity duals (`svalidDual`) are minimal-window and
+  first-window checks of the families of `R_t` and `R_{t+1}`, combined by
+  `Transfer.BoolDual.band` and `bnot`, with load `8544 C √span`; EMPTY uses the level-`t`
+  dual of the host itself.
+- **One allowance** (`OneGuess.oneGuess`, `js:one-guess`). Count-scale estimation at block
+  sizes `2^i`, `i < ⌊log₂ κ⌋ + 14`, with the descending detectors of the thinned sub-hosts
+  (negative allowance `C_F (κ + W) / 2^i`, `C_F = 2^24`, errors at most
+  `2^{-6} / (B (R + 1))`); EMPTY on a NO at block size one; after a stop at `2^i`, fresh
+  isolation at block size `128 · 2^i`, the finder on the thinned sub-host, the successor
+  (first minimal `I_{p_t}` window of the capped start-plus-one window) and the bridge.
+  - `scale_cost_le`, `isolation_charge`, `oneGuess_load` (`js:one-guess-load`): on every
+    input the raw load of the non-EMPTY labels is at most
+    `K B^β (κ (κ + W))^{1/4} (1 + log(B + 2))^c h(s)`.
+  - `oneGuess_empty_le`: EMPTY has probability at most `1 / (B (s + 1))` when `s ≥ 1`.
+  - When `U_{t+1} ≤ W`: EMPTY has probability at least `1/2` when `s = 0`
+    (`oneGuess_empty_mass`); the stopping scale lies in a window of twelve stages with
+    probability at least `1/2` (`scale_window_ge`); after such a stop a valid label
+    displaying a source of any designated set holding half of the sources has probability
+    at least a constant (`isolation_mass_ge`, `oneGuess_source_mass`).
+- **The sampler** (`OneGuess.sampler`, `SourceSamplerBuild`, `js:sampler`). With probability
+  `B^{-α}/2` the one-allowance sampler on the dense base of `[lo, hi]` (scale one, the same
+  eligible starts, allowance `((t + 1)(t + 2) + 1) L`); otherwise allowance `2^j κ`,
+  `j < ⌊log₂ B⌋ + ⌊log₂ ((t + 1)(t + 2))⌋ + 4`, with probability proportional to `2^{-j/4}`.
+  The raw load is at most `X B^β √κ (1 + log(B + 2))^c h(s)` plus, at `s = 0`, the useful
+  EMPTY mass times the load of the host dual; the useful mass is at least
+  `c (κ / (κ + U_{t+1}))^{1/4}` (the first adequate allowance) and, when `s ≥ 1`, at least
+  `c B^{-α}` (the dense branch). This gives both bounds of `SourceSampler`.
+- **The paired induction.** `nodeDuals_of_levelOne`: `NodeDuals k t` at every level `t ≥ 1`
+  whose successor rank is admissible, from `NodeDuals k 1` (`Lifting.nonempty_nodeDuals_succ`
+  with the sampler from the ladder through `R_{t+1}`). `rankLossInput_of_levelOne`,
+  `jonesSqrtBound_of_levelOne`: with the level-`0` step, the rank-loss input and
+  `JonesSqrtBound`.
+- **Departures, same statement.** The sampler thins by masks of the whole thinned base (a
+  global grid) instead of the sub-host's own base, so that thinned sub-hosts stay hosts of
+  the level duals. The bridge of a pair is decided and validated with the family of
+  `R_{t+1}` (the rank of `[a, c' + 1)`) instead of the derivative records and the cup-bridge
+  rule; `R_{t+1}` is available at this point of the paired induction, since the ladder
+  through `R_{t+1}` is built from `𝓘_t`. Labels carry no records or products, which the
+  lifting does not use.
+- **Checks** (`SourceSamplerChecks`). In `h_0 h_2 h_0 h_2` on `[0, 3]` the pair `[0, 1]`,
+  `[1, 2]` is a valid nontarget pair, the same pair claiming a target is invalid, `[2, 3]`
+  is a valid END and `[1, 2]` is not; in `h_0 h_2 h_4` the pair is a valid target; constants
+  at small values.
+
 ## Still open
 
-1. Construct the actual source sampler and its total validity witnesses;
-   prove useful-mass and both all-input raw load bounds (`lem:sampler`).
-   Its probability and budget ledger is proved for supplied detectors and
-   finders (see "Source-sampler probability and budget ledger"), as is the
-   finite volume and continuation geometry it uses (see "Outgoing volumes and
-   the Jones continuation"). Its threshold detectors are built from a supplied
-   lower dual (see "Threshold detectors from a lower dual"). The
-   one-allowance construction (`js:one-guess`) is assembled on the dense base
-   for the transfer, with its label validity duals and load and mass bounds,
-   and the capped eligible finder (`jf:eligible-finder`, `lem:cappedfinder`) on
-   the thinned dense hosts from the level duals (see "The Jones sampler supplies
-   the transfer" and "The capped eligible finder"). Still to do: the sampler
-   with all allowances and both simultaneous bounds used by the lifting
-   (`js:sampler`), in the form `SourceSampler` on the sub-hosts of the thinned
-   dense hosts (see "Lifting the eligible-event dual"), from the level duals of
-   `𝓘_t` and the quotient families through `R_t`.
-2. Construct the eligible-event dual: supply the measured procedures of
-   `lem:base` and `prop:lift` as node data for the proved exact-certificate
-   induction (see "Exact-certificate assembly and induction"). Then the
-   transfer (`jt:transfer`, `jt:sampler-transfer`) through the proved
-   lower-link-pattern action, and the final native query theorem. Derivative-record
-   recovery (`lem:records`) is
-   proved from the families of the lower quotients (see "Derivative records
-   and record recovery"). Conditional minimal-interval search
-   from a supplied quotient oracle is now proved in both directions, with
-   exact-output duals and exact total product-label validity. The concrete
-   Jones quotient/lift connection is proved. The level-zero product family is
-   constructed (`initialFamily`); the families of the higher quotients follow
-   from the rank-layer reconstruction and the ladder, which are proved
-   conditionally on the rank-loss input `JonesRankLoss` (see "Link patterns and
-   the rank ladder"). What remains of this item is that input: at level `0`
-   the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
-   `t ≥ 1` the level duals of `𝓘_t` on the sub-hosts of the thinned dense hosts
-   (`NodeDuals`). The lifting `jl:lifting` produces them level by level from
-   `NodeDuals k 1` (`ja:level-one`) and the source sampler of item 1
-   (`nodeDuals_of_samplers`, `rankLossInput_of_samplers`). The action
-   `jt:action`, the bounded count `jt:bounded-count`, the transfer `jt:transfer`,
-   the transfer sampler `jt:sampler-transfer` and the capped eligible finder
-   `jf:eligible-finder` are proved from these, and give the rank-loss input
-   (`rankLossInput_of_nodeDuals`; see "The partial-constant Jones action",
-   "A bounded number of ideal events", "Transfer through a rank-one ideal
-   action", "The Jones sampler supplies the transfer" and "The capped eligible
-   finder").
+The rank-loss input `JonesRankLoss` now rests on two inputs, both from the section
+`ja:base` of `square-root-products-and-optimization.tex`:
+
+1. The level-one duals `NodeDuals k 1` (`ja:level-one`): the eligible-event dual of `𝓘_1`
+   on the sub-hosts of the thinned dense hosts, every eligible subset. The exact-certificate
+   induction that turns measured procedures into such a dual is proved (see
+   "Exact-certificate assembly and induction"), as is the level-zero physical finder (see
+   "Constructed level-zero physical finder").
+2. The level-`0` step (`ja:initial-quotient`): root-cost duals of the level-`0` rank-loss
+   predicate, from the constructed level-zero product family (`initialFamily`).
+
+From these two inputs `rankLossInput_of_levelOne` gives `RankLossInput k`, and
+`jonesSqrtBound_of_levelOne` gives `JonesSqrtBound` (see "The source sampler with two
+simultaneous bounds"). Everything between is proved: the source sampler `js:sampler`, the
+lifting `jl:lifting`, the capped eligible finder `jf:eligible-finder`, the transfer sampler
+`jt:sampler-transfer`, the transfer `jt:transfer`, the bounded count `jt:bounded-count`, the
+action `jt:action`, derivative-record recovery `lem:records`, and the rank ladder of
+`jt:jones` with the rank-layer reconstruction (see the sections above).
 Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
 (`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
 family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
-output of items 1–2) it gives the upper bound of `cor:aperiodic`
+output of the rank ladder) it gives the upper bound of `cor:aperiodic`
 (`hasRootFamily_of_jonesSqrtBound`) and the block triangular theorem for every
 configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-20 for the source sampler: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and
+`Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
+`OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation`, `SourceSamplerBuild` and
+`SourceSamplerChecks` build without warnings. They add 123 exact axiom guards to
+`MonoidProductChecks.lean` (50 theorems, 61 definitions and 1 instance of the nine
+production modules and `EligibleFinding.procs_cost_piece`, and 11 regression theorems). All
+of them use only axioms among `propext`, `Classical.choice` and `Quot.sound`; 15 use none.
+In particular `sourceSampler_of_nodeDuals`, `nodeDuals_of_levelOne`,
+`rankLossInput_of_levelOne` and `jonesSqrtBound_of_levelOne` use exactly these three axioms.
 
 Verified on 2026-11-20 for the lifting: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and

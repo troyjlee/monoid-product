@@ -1266,7 +1266,7 @@ Source: `square-root-products-and-optimization.tex`, Proposition `jl:lifting` an
 
 | Manuscript step | Lean declarations | Exact scope |
 | --- | --- | --- |
-| "Assume `𝓘_t`"; Lemma `js:sampler` "supplies two estimates for the same raw preparation and validity factors" | `NodeDuals`, `SourceLabel`, `SourcePrep`, `SourcePrep.useful`, `SourceSampler` | `js:sampler` is a hypothesis (its conclusion), on the sub-hosts of the thinned dense hosts with a nonempty base and every eligible subset; not constructed. |
+| "Assume `𝓘_t`"; Lemma `js:sampler` "supplies two estimates for the same raw preparation and validity factors" | `NodeDuals`, `SourceLabel`, `SourcePrep`, `SourcePrep.useful`, `SourceSampler` | `js:sampler` enters as this structure (its conclusion), on the sub-hosts of the thinned dense hosts with a nonempty base and every eligible subset; constructed by `sourceSampler_of_nodeDuals` (next section). |
 | The weighted promise `Ω(P, E, d)` and the induction order of `jg:weighted-continuation` | `LNode`, `system`, `system_wf` | Nodes of a thinned dense host whose base is the thinned base on their interval; child relation "fewer eligible starts". |
 | "A valid nontarget pair or END specifies the common physical children"; `jl:child-identities` | `kids`, `kids_targets`, `kids_admissible`, `kids_mass`, `kids_volume`, `kids_sources`, `leftBase_pieceBase`, `rightBase_pieceBase` | Children with an empty base are omitted (they have neither sources nor targets). |
 | Useful continuations: central splits for large `s`, `s_j ≤ s - 1` for bounded `s` | `sourceRank`, `Central`, `leftChild_sources_card`, `rightChild_sources_card`, `sourceRank_of_isEnd`, `kids_central` | `ρ = max(1 - ε/2, m₁/(m₁+1), 1/2)`. |
@@ -1279,6 +1279,28 @@ Source: `square-root-products-and-optimization.tex`, Proposition `jl:lifting` an
 Regressions: `Jones/LiftingChecks.lean` (in `h_0 h_2 h_0 h_2` an overlapping nontarget split with
 children keeping `0` and `2` sources, and its omitted right child on a thinned base; in
 `h_0 h_2 h_4` a target pair and an END of rank `s`; the exponents at levels two and three).
+
+## The source sampler with two simultaneous bounds `js:sampler`
+
+Source: `square-root-products-and-optimization.tex`, Lemmas `js:one-guess` and `js:sampler`,
+with `jf:eligible-finder`, `js:profile`/`js:invariant` and `jg:outgoing`.
+`Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
+`OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation`, `SourceSamplerBuild`. Namespace
+`MonoidProduct.Jones.SourceSampling`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Source labels and their local validity; "EMPTY has validity `s = 0`; FAIL is never valid" | `SLabel`, `slabelKind`, `pairValid`, `endValid`, `svalid`, `svalid_sound`, `svalidDual`, `svalidDual_load`, `Transfer.BoolDual.band`, `Transfer.BoolDual.bnot` | Labels are hulls with a claimed bridge (no records or products); the bridge is checked with the family of `R_{t+1}` (departure). Load `8544 C √span`. |
+| "Divide the ordered public base into consecutive blocks of `B_0` slots …" (`js:thinning`) | `fullBase`, `compMask`, `selectedCarrier_fullBase`, `pieceBase_compMask`, `thinHost`, `thinHost_sources`, `thinHost_volume_average` | Blocks of the whole thinned base `P_B` (a global grid), so the thinned sub-host is a thinned dense host at block size `B B_0` (departure, same statement). |
+| The detectors at descending dyadic thresholds and count-scale estimation (`js:count-detector`, `js:early-stop`) | `detectors_exist`, `detectors`, `scale`, `scale_cost_le`, `scale_stop_le`, `scale_empty_le`, `scale_window_ge`, `scale_zero_ge`, `goodScale` | Errors at most `2^{-6}/(B (R+1))`, `C_F = 2^24`, stages `i < ⌊log₂ κ⌋ + 14`. |
+| "Fresh isolation and paid physical access" (`js:isolated-finder`, `js:isolation`) | `subFinder`, `subFinder_correct`, `subFinder_cost`, `EligibleFinding.procs_cost_piece`, `succSearch`, `bridgeTest`, `labelOf`, `isoBranch`, `isolation`, `isolation_charge`, `isolation_mass_ge` | Isolation at block size `128 · 2^i`; the successor is the first minimal `I_{p_t}` window of the capped start-plus-one window. |
+| Lemma `js:one-guess` | `oneGuess`, `oneGuess_load`, `oneGuess_empty_le`, `oneGuess_empty_mass`, `oneGuess_source_mass` | Load `K A_W (1+log(B+2))^c h(s)` on every input; masses when `U_{t+1} ≤ W`. |
+| Lemma `js:sampler` (mixture of allowances `W_j = 2^j k`, the dense branch with probability `c b^{-α}`) | `guessCount`, `denseAllow`, `denseWeight`, `branchWeight`, `branchSeed`, `sampler`, `sourcePrep`, `sourceSampler_of_nodeDuals` | `ε = 1/8`, `m₁ = 4`; from `NodeDuals k t` and `Ladder k (t + 1)`. |
+| The paired induction of `jt:jones` | `nodeDuals_of_levelOne`, `rankLossInput_of_levelOne`, `jonesSqrtBound_of_levelOne` | From the level-`0` step (`ja:initial-quotient`) and `NodeDuals k 1` (`ja:level-one`). |
+
+Regressions: `Jones/SourceSamplerChecks.lean` (in `h_0 h_2 h_0 h_2` a valid nontarget pair, the
+same pair invalid when claiming a target, a valid and an invalid END; in `h_0 h_2 h_4` a valid
+target pair; constants).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 

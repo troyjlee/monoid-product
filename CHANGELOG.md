@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Constructed the source sampler of `js:sampler` (`Jones/SourceSamplerBuild.lean`,
+  `sourceSampler_of_nodeDuals`) from the level duals of `𝓘_t` and the product families of
+  `R_0, …, R_{t+1}`, on the sub-hosts of the thinned dense hosts: the one-allowance sampler of
+  `js:one-guess` (`Jones/OneGuess.lean`: count-scale estimation with detectors from the level
+  duals of the thinned sub-hosts, EMPTY, fresh isolation with the capped eligible finder on the
+  thinned sub-host, the successor and the bridge; load `OneGuessLoad`, masses `OneGuessWindow`,
+  `OneGuessIsolation`), labels with exact validity duals (`Jones/SourceLabels.lean`), the
+  mixture over allowances and the dense branch. Thinning uses masks of the whole thinned base
+  (`Jones/CompositeThinning.lean`), so thinned sub-hosts are again hosts of the level duals;
+  the finder cap holds on sub-hosts (`EligibleFinding.procs_cost_piece`, `Jones/SubFinder.lean`).
+  Hence the level duals at every needed level from `NodeDuals k 1` (`nodeDuals_of_levelOne`),
+  and the rank-loss input and `JonesSqrtBound` from the level-`0` step and `NodeDuals k 1`
+  only (`rankLossInput_of_levelOne`, `jonesSqrtBound_of_levelOne`).
+
 - Proved `jl:lifting` and `jl:exponents` on the sub-hosts of the thinned dense hosts
   (`Jones/Lifting.lean`): from the source sampler of `js:sampler`, a named hypothesis
   (`SourceSampler`: total validity duals, positive useful mass and the two simultaneous raw

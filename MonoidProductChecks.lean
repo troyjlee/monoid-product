@@ -35,6 +35,7 @@ import MonoidProduct.Jones.FinderAssembly
 import MonoidProduct.Jones.FinderChecks
 import MonoidProduct.Jones.Lifting
 import MonoidProduct.Jones.LiftingChecks
+import MonoidProduct.Jones.SourceSamplerChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -27410,3 +27411,495 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.LiftingChecks.thin' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.LiftingChecks.thin
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.fullBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.fullBase
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.compMask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.compMask
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.selectedCarrier_fullBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.selectedCarrier_fullBase
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.pieceBase_compMask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.pieceBase_compMask
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.thinHost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.thinHost
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.thinHost_eligible_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.thinHost_eligible_subset
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.thinHost_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.thinHost_sources
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.thinHost_volume_average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.thinHost_volume_average
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.thinHost_one_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.thinHost_one_sources
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneMask' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneMask
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.pieceBase_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.pieceBase_one
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.pieceBase_subset_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.pieceBase_subset_one
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.length_lt_pieceBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.length_lt_pieceBase
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subHost_sources_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subHost_sources_eq
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subHost_volume_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subHost_volume_eq
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subFinder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subFinder
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subFinder_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subFinder_correct
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subFinderConst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subFinderConst
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subFinderConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subFinderConst_nonneg
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.subFinder_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.subFinder_cost
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.extremePair_of_sources_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.extremePair_of_sources_eq
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.bnot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.bnot
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.bnot_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.bnot_load
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.band
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.band_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.band_load
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.cast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.cast
+
+/-- info: 'MonoidProduct.Jones.Transfer.BoolDual.cast_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Transfer.BoolDual.cast_load
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.SLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.SLabel
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.instDecidableEqSLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.instDecidableEqSLabel
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.emptyLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.emptyLabel
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.pairHull'' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.pairHull'
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.slabelKind' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.slabelKind
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.slabelPivot' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.slabelPivot
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.pth' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.pth
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.PairGuard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.PairGuard
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.EndGuard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.EndGuard
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.win' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.win
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.RMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.RMin
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.pairValid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.pairValid
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.endValid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.endValid
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svalid
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svalid_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svalid_sound
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.validConst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.validConst
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svloadNE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svloadNE
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svloadNE_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svloadNE_nonneg
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.hostDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.hostDual
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svload' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svload
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svalidDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svalidDual
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.svalidDual_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.svalidDual_load
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.volFactor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.volFactor
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isoFactor' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isoFactor
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isoBlock_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isoBlock_pos
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.errExpAt' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.errExpAt
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.stagesAt' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.stagesAt
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.thresholdsAt' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.thresholdsAt
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.allowance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.allowance
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.stageAllow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.stageAllow
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isoAllow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isoAllow
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.stageAllow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.stageAllow_nonneg
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.errExpAt_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.errExpAt_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.searchDepth' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.searchDepth
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.finderErr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.finderErr
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.baseCard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.baseCard
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.kappa' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.kappa
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.negFactor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.negFactor
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.posFactor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.posFactor
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.saving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.saving
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.detectors_exist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.detectors_exist
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.detectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.detectors
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.sourceCount_thinHost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.sourceCount_thinHost
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.detectors_false_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.detectors_false_no
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.detectors_false_yes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.detectors_false_yes
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.scale
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.succSearch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.succSearch
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.bridgeTest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.bridgeTest
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.labelOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.labelOf
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isoBranch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isoBranch
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isolation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isolation
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.branch
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneGuess' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneGuess
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.guessCount' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.guessCount
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.guessCount_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.guessCount_pos
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.denseAllow' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.denseAllow
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.denseWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.denseWeight
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.branchWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.branchWeight
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.branchWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.branchWeight_nonneg
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.branchWeight_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.branchWeight_sum
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.branchSeed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.branchSeed
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.sampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.sampler
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.sourcePrep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.sourcePrep
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.stopBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.stopBound
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.scale_stop_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.scale_stop_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.scale_empty_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.scale_empty_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.scale_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.scale_cost_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isolation_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isolation_charge
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneGuess_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneGuess_load
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneGuess_empty_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneGuess_empty_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.goodScale' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.goodScale
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.goodScale_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.goodScale_lt
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.goodScale_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.goodScale_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.goodScale_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.goodScale_add_le
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.scale_window_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.scale_window_ge
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.scale_zero_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.scale_zero_ge
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneGuess_empty_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneGuess_empty_mass
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.showsIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.showsIn
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.isolation_mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.isolation_mass_ge
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneGuess_source_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneGuess_source_mass
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.sourceSampler_of_nodeDuals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.sourceSampler_of_nodeDuals
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.nodeDuals_of_levelOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.nodeDuals_of_levelOne
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.rankLossInput_of_levelOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.rankLossInput_of_levelOne
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.jonesSqrtBound_of_levelOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.jonesSqrtBound_of_levelOne
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.rank_le_iff_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.rank_le_iff_event
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.rmin_of_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.rmin_of_event
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.four_events_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.four_events_one
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.four_events_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.four_events_two
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.three_events_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.three_events_two
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.fourHooks_split_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.fourHooks_split_valid
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.fourHooks_target_invalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.fourHooks_target_invalid
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.fourHooks_end_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.fourHooks_end_valid
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.fourHooks_end_invalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.fourHooks_end_invalid
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.threeHooks_target_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.threeHooks_target_valid
+
+/-- info: 'MonoidProduct.Jones.SourceSamplerChecks.constants' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSamplerChecks.constants
+
+/-- info: 'MonoidProduct.Jones.EligibleFinding.procs_cost_piece' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.EligibleFinding.procs_cost_piece

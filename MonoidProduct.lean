@@ -340,6 +340,7 @@ import MonoidProduct.Jones.CertificateAssembly
 import MonoidProduct.Jones.CertificateInduction
 import MonoidProduct.Jones.CertificatePotential
 import MonoidProduct.Jones.CollectSearch
+import MonoidProduct.Jones.CompositeThinning
 import MonoidProduct.Jones.ConnectivityElimination
 import MonoidProduct.Jones.Continuation
 import MonoidProduct.Jones.CrossingReconstruction
@@ -391,6 +392,11 @@ import MonoidProduct.Jones.MaskChernoff
 import MonoidProduct.Jones.MinimalCollect
 import MonoidProduct.Jones.MinimalIdealIntervals
 import MonoidProduct.Jones.Noncrossing
+import MonoidProduct.Jones.OneGuess
+import MonoidProduct.Jones.OneGuessIsolation
+import MonoidProduct.Jones.OneGuessLoad
+import MonoidProduct.Jones.OneGuessScale
+import MonoidProduct.Jones.OneGuessWindow
 import MonoidProduct.Jones.Overlap
 import MonoidProduct.Jones.PatternTransport
 import MonoidProduct.Jones.PieceAssembly
@@ -418,11 +424,14 @@ import MonoidProduct.Jones.SamplerTransfer
 import MonoidProduct.Jones.ScaleEstimation
 import MonoidProduct.Jones.SourceDetector
 import MonoidProduct.Jones.SourceIsolation
+import MonoidProduct.Jones.SourceLabels
+import MonoidProduct.Jones.SourceSamplerBuild
 import MonoidProduct.Jones.SplitCounts
 import MonoidProduct.Jones.StackAssociativity
 import MonoidProduct.Jones.StackMatching
 import MonoidProduct.Jones.StackPlanarity
 import MonoidProduct.Jones.Stacking
+import MonoidProduct.Jones.SubFinder
 import MonoidProduct.Jones.ThresholdCascade
 import MonoidProduct.Jones.ThresholdDetector
 import MonoidProduct.Jones.Transfer

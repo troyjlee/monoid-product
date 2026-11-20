@@ -16,6 +16,8 @@ import MonoidProduct.Jones.FinderSteps
   sub-host `[lo, hi]` of `ℓ = hi + 1 - lo` letters with eligible starts in the thinned base, and
   every allowance `W ≥ k ≥ 1` (`k` the size of the thinned base), the crossing list and the finder
   cost at most `K (e + 1)^p finderCap D B ℓ W` in expectation at accuracy offset `e`.
+* `procs_cost_piece`: the same bound when only the base of the sub-host `[lo, hi]` has at most
+  `W` addresses (every host visited by the procedures lies in `[lo, hi]`); `procs_cost` follows.
 
 The proof is by induction on the level; the bounds hold on every input (no promise), since the
 step costs are input-independent caps.  Every factor of the cap is at least `1` once `ℓ, W ≥ 1`.
@@ -189,11 +191,26 @@ private theorem tailSum_le (P n e : ℕ) : tailSum P n e ≤ ((e : ℝ) + 1) ^ P
 
 /-! ### The steps -/
 
-/-- The eligible starts of a window: at most `ℓ / B + 2` of them, and at most the thinned base. -/
+/-- The base of a sub-host contains the base of every sub-host inside it. -/
+private theorem pieceBase_mono {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
+    {lo hi lo' hi' : ℕ} (hlo : lo ≤ lo') (hhi : hi' ≤ hi) :
+    pieceBase hB σ lo' hi' ⊆ pieceBase hB σ lo hi := by
+  intro z hz
+  obtain ⟨hzB, h1, h2⟩ := mem_filter.mp hz
+  exact mem_filter.mpr ⟨hzB, by omega, by omega⟩
+
+/-- The base bound passes to every sub-host inside the host. -/
+private theorem piece_card_le {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) {W : ℝ}
+    {lo hi lo' hi' : ℕ} (hbase : ((pieceBase hB σ lo hi).card : ℝ) ≤ W) (hlo : lo ≤ lo')
+    (hhi : hi' ≤ hi) : ((pieceBase hB σ lo' hi').card : ℝ) ≤ W :=
+  le_trans (by exact_mod_cast card_le_card (pieceBase_mono hB σ hlo hhi)) hbase
+
+/-- The eligible starts of a window: at most `ℓ / B + 2` of them, and at most the base of the
+window. -/
 private theorem startsIn_card_le {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
     {lo hi : ℕ} {E : Finset ℕ} (hE : E ⊆ (denseThin N hB σ).base) :
     (startsIn (N := N) lo hi E).card ≤ (hi + 1 - lo) / B + 2 ∧
-      (startsIn (N := N) lo hi E).card ≤ (denseThin N hB σ).base.card := by
+      (startsIn (N := N) lo hi E).card ≤ (pieceBase hB σ lo (hi + 1)).card := by
   have hmap : Set.MapsTo (fun a : Fin N => a.val) (startsIn (N := N) lo hi E : Set (Fin N))
       (((denseThin N hB σ).base.filter fun z => lo ≤ z ∧ z ≤ hi : Finset ℕ) : Set ℕ) := by
     intro a ha
@@ -201,7 +218,10 @@ private theorem startsIn_card_le {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase 
     simp only [coe_filter, Set.mem_ofPred_eq]
     exact ⟨hE ha.1, ha.2⟩
   have h1 := card_le_card_of_injOn _ hmap fun a _ b _ h => Fin.ext h
-  exact ⟨h1.trans (base_window_card_le hB σ lo hi), h1.trans (card_le_card (filter_subset _ _))⟩
+  have heq : ((denseThin N hB σ).base.filter fun z => lo ≤ z ∧ z ≤ hi) =
+      pieceBase hB σ lo (hi + 1) :=
+    filter_congr fun z _ => by omega
+  exact ⟨h1.trans (base_window_card_le hB σ lo hi), h1.trans_eq (congrArg card heq)⟩
 
 /-- The guarded event search costs at most its bound at the left end of the host. -/
 private theorem eventAt_cost_le {N : ℕ} (W : ℝ) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t)
@@ -321,9 +341,9 @@ private theorem detBound_le (D : NodeDuals k t) {B : ℕ} (hB : 0 < B) {κ ℓ :
 
 /-- The node detector on a half of a host of `ℓ > B` letters. -/
 private theorem detector_cost_cap (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
-    (σ : Mask (denseBase N) B) {W : ℝ} (hW : 1 ≤ W)
-    (hbase : ((denseThin N hB σ).base.card : ℝ) ≤ W) (q : ℕ) (hq1 : 1 ≤ q) (hqt : q ≤ t)
-    (lo' hi' : ℕ) (E' : Finset ℕ) (e : ℕ) (w : Fin N → Option (Fin (k + 1))) {ℓ : ℕ}
+    (σ : Mask (denseBase N) B) {W : ℝ} (hW : 1 ≤ W) (q : ℕ) (hq1 : 1 ≤ q) (hqt : q ≤ t)
+    (lo' hi' : ℕ) (hκ2 : ((pieceBase hB σ lo' hi').card : ℝ) ≤ W) (E' : Finset ℕ) (e : ℕ)
+    (w : Fin N → Option (Fin (k + 1))) {ℓ : ℕ}
     (hℓ : hi' - lo' ≤ ℓ) (hBℓ : B ≤ ℓ) {P : ℕ} (hP : 1 ≤ P) :
     (detector D hB σ W q hq1 hqt lo' hi' E' (rounds e)).cost w ≤
       65536 * (1 + 2 * max D.C 1) * ((e : ℝ) + 1) ^ P * finderCap D B ℓ W := by
@@ -334,8 +354,6 @@ private theorem detector_cost_cap (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
           Nat.mul_le_mul_left _ h
       _ = B * ((hi' - lo') / B) + 2 * B := by ring
       _ ≤ 3 * ℓ := by omega
-  have hκ2 : ((pieceBase hB σ lo' hi').card : ℝ) ≤ W :=
-    le_trans (by exact_mod_cast card_le_card (pieceBase_subset hB σ lo' hi')) hbase
   have hdet := detBound_le D hB hW hκ1 hκ2
   have hC' : 0 < max D.C 1 := lt_max_of_lt_right one_pos
   have hℓ1 : 1 ≤ ℓ := le_trans hB hBℓ
@@ -354,18 +372,19 @@ private theorem detector_cost_cap (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
         · nlinarith
     _ = _ := by ring
 
-/-- The cost bound of the procedures of one level, with constants `K` and `p`. -/
+/-- The cost bound of the procedures of one level, with constants `K` and `p`, on every host
+whose base has at most `W` addresses. -/
 private def LevelBound (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t) (K : ℝ)
     (p : ℕ) : Prop :=
   ∀ (N B : ℕ) (hB : 0 < B) (σ : Mask (denseBase N) B) (W : ℝ)
       (w : Fin N → Option (Fin (k + 1))), 1 ≤ W →
-      ((denseThin N hB σ).base.card : ℝ) ≤ W →
       (∀ (lo hi m : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ m → m < hi → hi < N →
-        E ⊆ (denseThin N hB σ).base →
+        E ⊆ (denseThin N hB σ).base → ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W →
           ((procs D hB σ W L q hqt).cross lo hi m E e).cost w ≤
             K * ((e : ℝ) + 1) ^ p * finderCap D B (hi + 1 - lo) W) ∧
       (∀ (last : Bool) (fuel lo hi : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ hi → hi < N →
         hi + 1 - lo ≤ 2 ^ fuel → E ⊆ (denseThin N hB σ).base →
+        ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W →
           ((procs D hB σ W L q hqt).find last fuel lo hi E e).cost w ≤
             K * ((e : ℝ) + 1) ^ p * finderCap D B (hi + 1 - lo) W)
 
@@ -373,8 +392,8 @@ private def LevelBound (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q �
 
 private theorem level_zero (D : NodeDuals k t) (L : Ladder k t) (h0 : 0 ≤ t) :
     LevelBound D L 0 h0 47185930 1 := by
-  intro N B hB σ W w hW hbase
-  refine ⟨fun lo hi m E e _ _ _ _ => ?_, fun last fuel lo hi E e hlh _ _ hE => ?_⟩
+  intro N B hB σ W w hW
+  refine ⟨fun lo hi m E e _ _ _ _ _ => ?_, fun last fuel lo hi E e hlh _ _ hE hbase => ?_⟩
   · exact mul_nonneg (by positivity) (cap_nonneg D B _ (by linarith))
   · change (baseSearch last lo hi E (rounds e)).cost w ≤ _
     refine (baseSearch_cost last lo hi E (rounds e) w).trans ?_
@@ -413,12 +432,12 @@ private noncomputable def crossConst (L : Ladder k t) (q : ℕ) (Kq : ℝ) : ℝ
 private theorem cross_succ_cost (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (h : q + 1 ≤ t)
     {Kq : ℝ} (hKq : 0 ≤ Kq) {pq : ℕ} (ih : LevelBound D L q (Nat.le_of_succ_le h) Kq pq)
     {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) {W : ℝ}
-    (w : Fin N → Option (Fin (k + 1))) (hW : 1 ≤ W)
-    (hbase : ((denseThin N hB σ).base.card : ℝ) ≤ W) (lo hi m : ℕ) (E : Finset ℕ) (e : ℕ)
-    (hlm : lo ≤ m) (hmh : m < hi) (hhi : hi < N) (hE : E ⊆ (denseThin N hB σ).base) :
+    (w : Fin N → Option (Fin (k + 1))) (hW : 1 ≤ W) (lo hi m : ℕ) (E : Finset ℕ) (e : ℕ)
+    (hlm : lo ≤ m) (hmh : m < hi) (hhi : hi < N) (hE : E ⊆ (denseThin N hB σ).base)
+    (hbase : ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W) :
     ((procs D hB σ W L (q + 1) h).cross lo hi m E e).cost w ≤
       crossConst L q Kq * ((e : ℝ) + 1) ^ (pq + 1) * finderCap D B (hi + 1 - lo) W := by
-  obtain ⟨hc, hf⟩ := ih N B hB σ W w hW hbase
+  obtain ⟨hc, hf⟩ := ih N B hB σ W w hW
   have hC := L.coefficient_nonneg
   have hcap := cap_nonneg D B (hi + 1 - lo) (by linarith : (0 : ℝ) ≤ W)
   have he1 : (1 : ℝ) ≤ e + 1 := by linarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)]
@@ -426,11 +445,11 @@ private theorem cross_succ_cost (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (
     pow_le_pow_right₀ he1 (Nat.le_succ _)
   have hpow1 : (e : ℝ) + 1 ≤ ((e : ℝ) + 1) ^ (pq + 1) := by
     simpa using pow_le_pow_right₀ he1 (Nat.succ_le_succ (Nat.zero_le pq))
-  have h1 := hc lo hi m E e hlm hmh hhi hE
+  have h1 := hc lo hi m E e hlm hmh hhi hE hbase
   have h2 : ((procs D hB σ W L q (Nat.le_of_succ_le h)).find true (topFuel N) lo m
       (leftElig E lo m) e).cost w ≤ Kq * ((e : ℝ) + 1) ^ pq * finderCap D B (hi + 1 - lo) W := by
     refine (hf true (topFuel N) lo m (leftElig E lo m) e hlm (by omega) ?_
-      ((filter_subset _ _).trans hE)).trans ?_
+      ((filter_subset _ _).trans hE) (piece_card_le hB σ hbase le_rfl (by omega))).trans ?_
     · have := Nat.lt_pow_succ_log_self (by norm_num : 1 < 2) N
       unfold topFuel
       omega
@@ -463,14 +482,14 @@ private theorem findRec_cost (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
     (σ : Mask (denseBase N) B) {W : ℝ} (L : Ladder k t) (q : ℕ) (hq1 : 1 ≤ q) (hqt : q ≤ t)
     (cross : ℕ → ℕ → ℕ → Finset ℕ → ℕ →
       Preparation (Fin N) (Option (Fin (k + 1))) (Finset (Fin N × Fin N)))
-    (w : Fin N → Option (Fin (k + 1))) (hW : 1 ≤ W)
-    (hbase : ((denseThin N hB σ).base.card : ℝ) ≤ W) {KX : ℝ} (hKX : 0 ≤ KX) {P : ℕ}
+    (w : Fin N → Option (Fin (k + 1))) (hW : 1 ≤ W) {KX : ℝ} (hKX : 0 ≤ KX) {P : ℕ}
     (hP : 1 ≤ P)
     (hcross : ∀ (lo hi m : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ m → m < hi → hi < N →
-      E ⊆ (denseThin N hB σ).base →
+      E ⊆ (denseThin N hB σ).base → ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W →
         (cross lo hi m E e).cost w ≤ KX * ((e : ℝ) + 1) ^ P * finderCap D B (hi + 1 - lo) W)
     (last : Bool) (fuel : ℕ) : ∀ (lo hi : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ hi → hi < N →
       hi + 1 - lo ≤ 2 ^ fuel → E ⊆ (denseThin N hB σ).base →
+      ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W →
         (findRec D hB σ W L q hq1 hqt cross last fuel lo hi E e).cost w ≤
           findConst D L KX * tailSum P (fuel + 1) e * finderCap D B (hi + 1 - lo) W := by
   have hC := L.coefficient_nonneg
@@ -491,20 +510,21 @@ private theorem findRec_cost (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
     exact mul_le_mul h3960 ((hpow e).trans (pow_le_tailSum P n e)) (by positivity) hKA
   induction fuel with
   | zero =>
-    intro lo hi E e hlh hhi hfuel hE
+    intro lo hi E e hlh hhi hfuel hE _
     exact hleaf 0 lo hi E e (by simp at hfuel; omega) hE
   | succ f ih =>
-    intro lo hi E e hlh hhi hfuel hE
+    intro lo hi E e hlh hhi hfuel hE hbase
     have hcap := cap_nonneg D B (hi + 1 - lo) hW0
     have hhalf : ∀ (lo' hi' : ℕ) (E' : Finset ℕ), lo' ≤ hi' → hi' < N →
-        hi' + 1 - lo' ≤ 2 ^ f → E' ⊆ (denseThin N hB σ).base →
+        hi' + 1 - lo' ≤ 2 ^ f → E' ⊆ (denseThin N hB σ).base → lo ≤ lo' → hi' ≤ hi →
         4 * (hi' + 1 - lo') ≤ 3 * (hi + 1 - lo) →
           (findRec D hB σ W L q hq1 hqt cross last f lo' hi' E' (e + 1)).cost w ≤
             findConst D L KX * tailSum P (f + 1) (e + 1) *
               (contraction * finderCap D B (hi + 1 - lo) W) := by
-      intro lo' hi' E' h1 h2 h3 h4 h5
-      exact (ih lo' hi' E' (e + 1) h1 h2 h3 h4).trans (mul_le_mul_of_nonneg_left
-        (cap_contract D B hW0 h5) (mul_nonneg hKA (tailSum_nonneg _ _ _)))
+      intro lo' hi' E' h1 h2 h3 h4 h6 h7 h5
+      exact (ih lo' hi' E' (e + 1) h1 h2 h3 h4 (piece_card_le hB σ hbase h6 (by omega))).trans
+        (mul_le_mul_of_nonneg_left (cap_contract D B hW0 h5)
+          (mul_nonneg hKA (tailSum_nonneg _ _ _)))
     have hR : 0 ≤ findConst D L KX * tailSum P (f + 1) (e + 1) *
         (contraction * finderCap D B (hi + 1 - lo) W) :=
       mul_nonneg (mul_nonneg hKA (tailSum_nonneg _ _ _)) (mul_nonneg contraction_nonneg hcap)
@@ -525,37 +545,40 @@ private theorem findRec_cost (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
     · exact hleaf (f + 1) lo hi E e hℓB hE
     · have hfuel' : hi + 1 - lo ≤ 2 * 2 ^ f := by rw [pow_succ] at hfuel; omega
       refine (ColoredInversion.bind_cost_le _ _ w
-        (detector_cost_cap D hB σ hW hbase q hq1 hqt ((lo + hi) / 2 + 1) hi _ e w
+        (detector_cost_cap D hB σ hW q hq1 hqt ((lo + hi) / 2 + 1) hi
+          (piece_card_le hB σ hbase (by omega) (by omega)) _ e w
           (ℓ := hi + 1 - lo) (by omega) (by omega) hP)
         (D := KX * ((e : ℝ) + 1) ^ P * finderCap D B (hi + 1 - lo) W +
           findConst D L KX * tailSum P (f + 1) (e + 1) *
             (contraction * finderCap D B (hi + 1 - lo) W)) fun d => ?_).trans ?_
       · rcases d with _ | u
         · refine ColoredInversion.bind_cost_le _ _ w
-            (hcross lo hi ((lo + hi) / 2) E e (by omega) (by omega) hhi hE) fun cs => ?_
+            (hcross lo hi ((lo + hi) / 2) E e (by omega) (by omega) hhi hE hbase) fun cs => ?_
           split_ifs
           · exact hR
           · exact hhalf _ _ _ (by omega) (by omega) (by omega)
-              ((filter_subset _ _).trans hE) (by omega)
+              ((filter_subset _ _).trans hE) le_rfl (by omega) (by omega)
         · exact (hhalf _ _ _ (by omega) hhi (by omega) ((filter_subset _ _).trans hE)
-            (by omega)).trans (le_add_of_nonneg_left hX)
+            (by omega) le_rfl (by omega)).trans (le_add_of_nonneg_left hX)
       · linarith
     · have hfuel' : hi + 1 - lo ≤ 2 * 2 ^ f := by rw [pow_succ] at hfuel; omega
       refine (ColoredInversion.bind_cost_le _ _ w
-        (detector_cost_cap D hB σ hW hbase q hq1 hqt lo ((lo + hi) / 2) _ e w
+        (detector_cost_cap D hB σ hW q hq1 hqt lo ((lo + hi) / 2)
+          (piece_card_le hB σ hbase le_rfl (by omega)) _ e w
           (ℓ := hi + 1 - lo) (by omega) (by omega) hP)
         (D := KX * ((e : ℝ) + 1) ^ P * finderCap D B (hi + 1 - lo) W +
           findConst D L KX * tailSum P (f + 1) (e + 1) *
             (contraction * finderCap D B (hi + 1 - lo) W)) fun d => ?_).trans ?_
       · rcases d with _ | u
         · refine ColoredInversion.bind_cost_le _ _ w
-            (hcross lo hi ((lo + hi) / 2) E e (by omega) (by omega) hhi hE) fun cs => ?_
+            (hcross lo hi ((lo + hi) / 2) E e (by omega) (by omega) hhi hE hbase) fun cs => ?_
           split_ifs
           · exact hR
           · exact hhalf _ _ _ (by omega) hhi (by omega) ((filter_subset _ _).trans hE)
-              (by omega)
+              (by omega) le_rfl (by omega)
         · exact (hhalf _ _ _ (by omega) (by omega) (by omega)
-            ((filter_subset _ _).trans hE) (by omega)).trans (le_add_of_nonneg_left hX)
+            ((filter_subset _ _).trans hE) le_rfl (by omega) (by omega)).trans
+            (le_add_of_nonneg_left hX)
       · linarith
 
 /-! ### The next level -/
@@ -564,7 +587,7 @@ private theorem level_succ (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (h : q
     {Kq : ℝ} (hKq : 0 ≤ Kq) {pq : ℕ} (ih : LevelBound D L q (Nat.le_of_succ_le h) Kq pq) :
     LevelBound D L (q + 1) h (crossConst L q Kq +
       findConst D L (crossConst L q Kq) * tailConst (pq + 1)) (pq + 1) := by
-  intro N B hB σ W w hW hbase
+  intro N B hB σ W w hW
   have hC := L.coefficient_nonneg
   have hKX : 0 ≤ crossConst L q Kq := by unfold crossConst; positivity
   have hKA : 0 ≤ findConst D L (crossConst L q Kq) := by
@@ -572,14 +595,15 @@ private theorem level_succ (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (h : q
     have : 0 < max D.C 1 := lt_max_of_lt_right one_pos
     positivity
   have hT := tailConst_nonneg (pq + 1)
-  have hcross := cross_succ_cost D L q h hKq ih hB σ w hW hbase
-  refine ⟨fun lo hi m E e hlm hmh hhi hE => (hcross lo hi m E e hlm hmh hhi hE).trans ?_,
-    fun last fuel lo hi E e hlh hhi hfuel hE => ?_⟩
+  have hcross := cross_succ_cost D L q h hKq ih hB σ w hW
+  refine ⟨fun lo hi m E e hlm hmh hhi hE hbase =>
+      (hcross lo hi m E e hlm hmh hhi hE hbase).trans ?_,
+    fun last fuel lo hi E e hlh hhi hfuel hE hbase => ?_⟩
   · refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (by positivity))
       (cap_nonneg D B _ (by linarith))
     linarith [mul_nonneg hKA hT]
-  · refine (findRec_cost D hB σ L (q + 1) (by omega) h _ w hW hbase hKX (by omega : 1 ≤ pq + 1)
-      hcross last fuel lo hi E e hlh hhi hfuel hE).trans ?_
+  · refine (findRec_cost D hB σ L (q + 1) (by omega) h _ w hW hKX (by omega : 1 ≤ pq + 1)
+      hcross last fuel lo hi E e hlh hhi hfuel hE hbase).trans ?_
     have hcap := cap_nonneg D B (hi + 1 - lo) (by linarith : (0 : ℝ) ≤ W)
     have hts := tailSum_le (pq + 1) (fuel + 1) e
     have h1 : findConst D L (crossConst L q Kq) * tailSum (pq + 1) (fuel + 1) e ≤
@@ -589,17 +613,19 @@ private theorem level_succ (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (h : q
     refine mul_le_mul_of_nonneg_right (h1.trans ?_) hcap
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hKX) (by positivity)
 
-/-- **The cap of the crossing lists and the finders.** -/
-theorem procs_cost (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t) :
+/-- **The finder cap on a sub-host**: the bound of `procs_cost` when only the base of the
+sub-host, `[lo, hi]` (the thinned base in `[lo, hi + 1)`), has at most `W` addresses; every host
+visited by the procedures lies in `[lo, hi]`. -/
+theorem procs_cost_piece (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t) :
     ∃ K : ℝ, 0 ≤ K ∧ ∃ p : ℕ, ∀ (N B : ℕ) (hB : 0 < B) (σ : Mask (denseBase N) B) (W : ℝ)
       (w : Fin N → Option (Fin (k + 1))), 1 ≤ W →
-      ((denseThin N hB σ).base.card : ℝ) ≤ W →
       (∀ (lo hi m : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ m → m < hi → hi < N →
-        E ⊆ (denseThin N hB σ).base →
+        E ⊆ (denseThin N hB σ).base → ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W →
           ((procs D hB σ W L q hqt).cross lo hi m E e).cost w ≤
             K * ((e : ℝ) + 1) ^ p * finderCap D B (hi + 1 - lo) W) ∧
       (∀ (last : Bool) (fuel lo hi : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ hi → hi < N →
         hi + 1 - lo ≤ 2 ^ fuel → E ⊆ (denseThin N hB σ).base →
+        ((pieceBase hB σ lo (hi + 1)).card : ℝ) ≤ W →
           ((procs D hB σ W L q hqt).find last fuel lo hi E e).cost w ≤
             K * ((e : ℝ) + 1) ^ p * finderCap D B (hi + 1 - lo) W) := by
   induction q with
@@ -614,5 +640,26 @@ theorem procs_cost (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t
       have : 0 < max D.C 1 := lt_max_of_lt_right one_pos
       positivity
     exact add_nonneg hKX (mul_nonneg hKA (tailConst_nonneg _))
+
+/-- **The cap of the crossing lists and the finders.** -/
+theorem procs_cost (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∃ p : ℕ, ∀ (N B : ℕ) (hB : 0 < B) (σ : Mask (denseBase N) B) (W : ℝ)
+      (w : Fin N → Option (Fin (k + 1))), 1 ≤ W →
+      ((denseThin N hB σ).base.card : ℝ) ≤ W →
+      (∀ (lo hi m : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ m → m < hi → hi < N →
+        E ⊆ (denseThin N hB σ).base →
+          ((procs D hB σ W L q hqt).cross lo hi m E e).cost w ≤
+            K * ((e : ℝ) + 1) ^ p * finderCap D B (hi + 1 - lo) W) ∧
+      (∀ (last : Bool) (fuel lo hi : ℕ) (E : Finset ℕ) (e : ℕ), lo ≤ hi → hi < N →
+        hi + 1 - lo ≤ 2 ^ fuel → E ⊆ (denseThin N hB σ).base →
+          ((procs D hB σ W L q hqt).find last fuel lo hi E e).cost w ≤
+            K * ((e : ℝ) + 1) ^ p * finderCap D B (hi + 1 - lo) W) := by
+  obtain ⟨K, hK, p, h⟩ := procs_cost_piece D L q hqt
+  refine ⟨K, hK, p, fun N B hB σ W w hW hbase => ?_⟩
+  have hp : ∀ lo hi : ℕ, ((pieceBase hB σ lo hi).card : ℝ) ≤ W := fun lo hi =>
+    le_trans (by exact_mod_cast card_le_card (pieceBase_subset hB σ lo hi)) hbase
+  obtain ⟨hc, hf⟩ := h N B hB σ W w hW
+  exact ⟨fun lo hi m E e h1 h2 h3 h4 => hc lo hi m E e h1 h2 h3 h4 (hp _ _),
+    fun last fuel lo hi E e h1 h2 h3 h4 => hf last fuel lo hi E e h1 h2 h3 h4 (hp _ _)⟩
 
 end MonoidProduct.Jones.EligibleFinding

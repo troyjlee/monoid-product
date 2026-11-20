@@ -773,9 +773,9 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   `jf:eligible-finder` in `Jones/FinderAssembly.lean`, with
   `rankLossInput_of_nodeDuals` reducing the input to the level-`0` step and the level
   duals of the invariant at every level `t ≥ 1`; `jl:lifting` in `Jones/Lifting.lean`
-  from the source sampler `js:sampler`, a named hypothesis, with
-  `rankLossInput_of_samplers` reducing it to the level-`0` step, the level duals at level
-  one and the samplers). The
+  from the source sampler `js:sampler`, which `Jones/SourceSamplerBuild.lean` constructs,
+  with `rankLossInput_of_levelOne` reducing the input to the level-`0` step and the level
+  duals at level one). The
   rank-layer reconstruction `jt:recover-layer`, the lift `jt:rectangular-lift` for
   the minimum-rank ideal of `J_r` and the ladder itself are proved; see "Link
   patterns and the rank ladder" in `docs/jones/FORMALIZATION_STATUS.md`. With Auinger's theorem,

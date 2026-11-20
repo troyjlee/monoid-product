@@ -123,10 +123,10 @@ eligible-event dual and the capped eligible finder at its level
 the level duals of the invariant (`eligibleFinder_of_nodeDuals`, `Jones/FinderAssembly.lean`);
 so the rank-loss input reduces to the level-zero step and those level duals at each positive
 level (`rankLossInput_of_nodeDuals`). The lifting of the level duals to the next level is proved
-from the source sampler of the manuscript, which is a named hypothesis
-(`nonempty_nodeDuals_succ`, `Jones/Lifting.lean`); so the rank-loss input reduces further to
-the level-zero step, the level duals at level one and those samplers
-(`rankLossInput_of_samplers`).
+from the source sampler of the manuscript (`nonempty_nodeDuals_succ`, `Jones/Lifting.lean`), and
+that sampler is constructed from the level duals and the quotient families
+(`sourceSampler_of_nodeDuals`, `Jones/SourceSamplerBuild.lean`); so the rank-loss input reduces
+to the level-zero step and the level duals at level one (`rankLossInput_of_levelOne`).
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones
