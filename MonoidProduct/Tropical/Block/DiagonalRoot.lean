@@ -20,7 +20,7 @@ supplied by `jt:aperiodic`).  In this file it is an explicit hypothesis.
   monoids, Rees matrix monoids over the trivial group, `UT_k(𝔹)` and the
   partial-translation monoids `Mₖ`; `RootClosure.lean` transfers them to
   divisors and finite direct products.  The general finite aperiodic case
-  (`jt:aperiodic`) is not proved.
+  (`jt:aperiodic`) is `BlockTriangular.hasRootFamily` (`Jones/LevelOne.lean`).
 
 The derived forms below call nothing but the family itself.  The family at the
 window's length is restricted to the promise and pulled back along the

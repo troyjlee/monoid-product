@@ -27,7 +27,8 @@ This file proves everything except the transfer, which appears as one named stat
 
 * `RankLossInput k`: at every level `t` with `p_{t+1}` admissible, given product families of
   `R_0, …, R_t` (`Ladder k t`), the rank-loss predicate at `p_t` has total duals of cost
-  `A √N`.  `JonesRankLoss` asks this for every `k`.  It is not proved here.
+  `A √N`.  `JonesRankLoss` asks this for every `k`.  It is proved in `Jones/LevelOne.lean`
+  (`LevelOne.rankLossInput`).
 * `nonempty_ladder`: the ladder through every admissible level (`jt:recover-layer` at each step,
   with the predicate family from `PredFamily.ofHasDual`); `nonempty_productFamily`: the product
   family of `J_{k+2}` itself (`jt:rectangular-lift` at the top).

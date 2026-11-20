@@ -591,7 +591,8 @@ most `1/3` by an algorithm making an attained number `q ≤ C·√n` of queries,
 each returning one complete record.  For `n ≥ 1` this is the paper's
 `⌈C√n⌉` query bound.  `C` may depend on the configuration only.
 
-This is a definition; no theorem of this file proves it. -/
+This is a definition; `BlockTriangular.productSqrtBound` (`Jones/LevelOne.lean`) proves it for
+every configuration. -/
 def ProductSqrtBound (cfg : BlockConfig) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : Type) [Fintype S] [DecidableEq S] (letter : S → BlockLetter cfg)
     (n : ℕ), ∃ q ∈ QueryCounts (id : (Fin n → S) → Fin n → S)

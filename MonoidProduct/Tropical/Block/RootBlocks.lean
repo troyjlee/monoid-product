@@ -24,8 +24,9 @@ gives the block theorem unconditionally for several classes of diagonal blocks:
   `productSqrtBound_of_embeds_dyck`: diagonal blocks embedding in some `Mₖ`;
   `dyckConfig`, `productSqrtBound_dyckConfig`: one block of partial translations (`M₁ = B₂¹`).
 
-The general case, every finite aperiodic diagonal monoid, is not proved here: it needs the
-Jones square-root theorem and Auinger's generation theorem.
+The general case, every finite aperiodic diagonal monoid, needs the Jones square-root theorem
+and Auinger's generation theorem; it is `BlockTriangular.productSqrtBound`
+(`Jones/LevelOne.lean`).
 -/
 
 namespace MonoidProduct.BlockTriangular

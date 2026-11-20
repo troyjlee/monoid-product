@@ -14,16 +14,17 @@ set_option linter.style.header false
 finite aperiodic monoid (`jt:aperiodic`) from three inputs: the Jones product theorem
 (`jt:jones`), Auinger's generation theorem (`jg:auinger`), and the division closure
 (`jg:division-closure`, proved in `RootClosure.lean`).  This file proves every step of that
-reduction except the two inputs, which appear as named propositions:
+reduction except the two inputs, which appear as named propositions (both are proved later):
 
 * `JonesSqrtBound`: for every strand count `n`, a square-root family on the hook–identity
   alphabet of `J_n` (`JonesHookRootFamily n A`).  This is the part of `jt:jones` proved in the
   manuscript by the event hierarchy, the sampler and the quotient ladder.
 * `AuingerGeneration`: every finite aperiodic monoid divides a finite direct product of the
   library's concrete Jones monoids `Diagram (r i)`.  It is proved in
-  `Jones/Auinger/Generation.lean` (`Jones.Auinger.auingerGeneration`).  `JonesSqrtBound` is not
-  formalized; it follows from the rank-loss input of the Jones rank ladder
-  (`Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss`, `Jones/RankLadder.lean`).
+  `Jones/Auinger/Generation.lean` (`Jones.Auinger.auingerGeneration`).  `JonesSqrtBound` follows
+  from the rank-loss input of the Jones rank ladder
+  (`Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss`, `Jones/RankLadder.lean`), and is proved
+  as `BlockTriangular.jonesSqrtBound` in `Jones/LevelOne.lean`.
 
 The arbitrary-letter step of `jt:jones` is proved: by `jt:jones-generators`
 (`Diagram.exists_hookWord`) every diagram is a hook–identity word of one fixed length, so a
@@ -38,7 +39,8 @@ the statement that the Jones monoids generate the pseudovariety of finite aperio
 
 `productSqrtBound_of_auinger_jones`: the two named inputs give the block theorem
 `ProductSqrtBound cfg` for every configuration.  With Auinger's theorem it needs only
-`JonesSqrtBound` (`productSqrtBound_of_jonesSqrtBound`, `Jones/Auinger/Generation.lean`).
+`JonesSqrtBound` (`productSqrtBound_of_jonesSqrtBound`, `Jones/Auinger/Generation.lean`); the
+unconditional theorem is `BlockTriangular.productSqrtBound` (`Jones/LevelOne.lean`).
 -/
 
 namespace MonoidProduct.BlockTriangular
@@ -94,9 +96,10 @@ theorem hasRootFamily_jones_of_le_two {n : ℕ} (hn : n ≤ 2) : HasRootFamily (
     have : IsAperiodicMonoid (Diagram 2) := Diagram.isAperiodicMonoid 2
     exact hasRootFamily_comm (Diagram 2)
 
-/-- **The hook–identity Jones bound for every strand count**: the part of `jt:jones` that is
-not formalized.  A statement, not a theorem; `Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss`
-derives it from the rank-loss input of the rank ladder. -/
+/-- **The hook–identity Jones bound for every strand count**, the part of `jt:jones` proved by
+the event hierarchy, the sampler and the quotient ladder.  A statement;
+`Jones.RankLadder.jonesSqrtBound_of_jonesRankLoss` derives it from the rank-loss input of the
+rank ladder, and `BlockTriangular.jonesSqrtBound` (`Jones/LevelOne.lean`) proves it. -/
 def JonesSqrtBound : Prop := ∀ n : ℕ, ∃ A : ℝ, JonesHookRootFamily n A
 
 /-- **Auinger's generation theorem** (`jg:auinger`), division form, for the library's concrete

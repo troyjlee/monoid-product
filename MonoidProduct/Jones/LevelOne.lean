@@ -21,9 +21,10 @@ import MonoidProduct.Jones.Auinger.Generation
   sampler into the level duals of `𝓘_1`, with `θ_1 = 1/4` and `δ_1 = 1/8`.  The manuscript proves
   `θ_1 = 0` and `δ_1 = 1/2` by the same Bellman recursion run directly; the weaker exponents are
   all `NodeDuals` needs.  No product family is used: the level-zero sampler queries letters only.
-* `levelZeroStep`, `initialQuotient` (`ja:initial-quotient`): the level-`0` rank-loss duals of cost
-  `A √n`, from the level-one dual on the dense host at scale one (`levelZero_of_levelDual`), and
-  the product family of `R_1 = J_{k+2} / I_{k-2}` (`Ladder k 1`, from the rank ladder).
+* `levelZeroStep`, `initialQuotient` (`ja:initial-quotient`, on `k + 2 ≥ 4` strands, i.e.
+  `2 + k % 2 ≤ k`): the level-`0` rank-loss duals of cost `A √n`, from the level-one dual on the
+  dense host at scale one (`levelZero_of_levelDual`), and the product family of
+  `R_1 = J_{k+2} / I_{k-2}` (`Ladder k 1`, from the rank ladder).
 * `rankLossInput`, `BlockTriangular.jonesSqrtBound`: the rank-loss input of every Jones monoid
   and the square-root family on the hook–identity alphabet, unconditionally.
 * `BlockTriangular.productSqrtBound`, `BlockTriangular.hasRootFamily`: the block triangular
@@ -177,7 +178,7 @@ theorem nodeDuals_levelOne : ∃ D : NodeDuals k 1, D.θ = 1 / 4 ∧ D.δ = 1 / 
     norm_num
 
 /-- **The level-`0` step** (`ja:initial-quotient`): total duals of cost `A √n` for level-`0` rank
-loss. -/
+loss, on `k + 2 ≥ 4` strands. -/
 theorem levelZeroStep (hk : 2 + k % 2 ≤ k) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ n : ℕ, HasDual (levelLoss k 0 n) (A * Real.sqrt n) :=
   levelZero_of_levelDual nodeDuals_levelOne.choose hk
@@ -187,7 +188,7 @@ theorem rankLossInput : RankLossInput k :=
   rankLossInput_of_levelDual fun _ => ⟨nodeDuals_levelOne.choose⟩
 
 /-- **The first nontrivial rank quotient** (`ja:initial-quotient`): product families of `R_0` and
-`R_1 = J_{k+2} / I_{k-2}` with root cost. -/
+`R_1 = J_{k+2} / I_{k-2}` with root cost, on `k + 2 ≥ 4` strands. -/
 theorem initialQuotient (hk : 2 + k % 2 ≤ k) : Nonempty (Ladder k 1) :=
   nonempty_ladder rankLossInput (by omega)
 

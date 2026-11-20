@@ -30,9 +30,10 @@ and the capped eligible finder, that finder (`jf:eligible-finder`) from the
 level duals of the invariant on the sub-hosts, and the lifting of those level
 duals to the next level (`jl:lifting`) from the source sampler `js:sampler`,
 and that sampler from the level duals and the quotient families, and finally the level-one
-duals (`ja:level-one`) from a source sampler at source level zero, which also give the level-`0`
-step (`ja:initial-quotient`). So the rank-loss input holds for every Jones monoid
-(`LevelOne.rankLossInput`), and the square-root bound on the hook–identity alphabet of every
+duals (`ja:level-one`, with the weaker exponents `θ_1 = 1/4`, `δ_1 = 1/8`, which suffice) from
+a source sampler at source level zero, which also give the level-`0` step
+(`ja:initial-quotient`, on `k + 2 ≥ 4` strands). So the rank-loss input holds for every Jones
+monoid (`LevelOne.rankLossInput`), and the square-root bound on the hook–identity alphabet of every
 Jones monoid is proved (`BlockTriangular.jonesSqrtBound`), with no hypothesis.
 The existing fixed-height partial-translation theorems are unchanged.
 
@@ -1633,8 +1634,10 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
 ## The first eligible-event dual
 
 `Jones/LevelZeroEvents`, `LevelZeroTools`, `LevelZeroSampler`, `LevelZeroLaws`,
-`LevelZeroAfter`, `LevelZeroBounds` and `LevelOne` prove Lemma `ja:level-one` and Corollary
-`ja:initial-quotient` of `square-root-products-and-optimization.tex` (section `ja:base`), with
+`LevelZeroAfter`, `LevelZeroBounds` and `LevelOne` prove the level-one bound the induction
+uses (Lemma `ja:level-one` with `θ_1 = 1/4`, `δ_1 = 1/8` in place of `θ_1 = 0`, `δ_1 = 1/2`;
+see the departures below) and Corollary `ja:initial-quotient` on its admissible range
+`k + 2 ≥ 4` of `square-root-products-and-optimization.tex` (section `ja:base`), with
 the search primitives of Lemma `ja:search`, on the hosts of `NodeDuals`. No product family is
 used: the level-one dual queries letters only.
 
@@ -1677,9 +1680,10 @@ used: the level-one dual queries letters only.
   1/4`, no logarithm; the second bound from `U_1 ≤ hi - lo < B (κ + 2)`), and the lifting at
   source level zero from the vacuous level duals of `𝓘_0` gives `nodeDuals_levelOne`:
   `NodeDuals k 1` with `θ_1 = 1/4`, `δ_1 = 1/8`.
-- **Consequences, unconditional.** `levelZeroStep` (`ja:initial-quotient`: the level-`0`
-  rank-loss duals of cost `A √n`, by `levelZero_of_levelDual`), `initialQuotient`
-  (`Ladder k 1`: product families of `R_0` and `R_1 = J_{k+2}/I_{k-2}`), `rankLossInput`,
+- **Consequences.** On `k + 2 ≥ 4` strands (hypothesis `2 + k % 2 ≤ k`, the admissible range
+  of `ja:initial-quotient`): `levelZeroStep` (the level-`0` rank-loss duals of cost `A √n`, by
+  `levelZero_of_levelDual`) and `initialQuotient` (`Ladder k 1`: product families of `R_0` and
+  `R_1 = J_{k+2}/I_{k-2}`). With no hypothesis: `rankLossInput`,
   `BlockTriangular.jonesSqrtBound`, the block triangular theorem for every configuration
   (`BlockTriangular.productSqrtBound`) and square-root families for every finite aperiodic
   monoid (`BlockTriangular.hasRootFamily`, `cor:aperiodic`).
