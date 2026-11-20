@@ -1511,8 +1511,11 @@ on the hosts of `NodeDuals` (the sub-hosts of the thinned dense hosts). Lemma
     `NodeDuals k (t+1)` with exactly these exponents (`jl:recurrence`).
   - `exponents_explicit` (`jl:exponents`): `θ_t = 1/2 - 2^{-t}` and `δ_t = 2^{1-2t}`
     satisfy the recurrence.
-  - `nodeDuals_of_samplers`: the level duals at every level, by induction on the
-    level, from `NodeDuals k 1` and the samplers.
+  - `nodeDuals_of_samplers`: by induction on the level, from `NodeDuals k 1` and the
+    samplers, the level duals at every level `t ≥ 1` whose successor rank is
+    admissible (`2(t+1) + k mod 2 ≤ k`), which are the levels `RankLossInput` needs.
+    The duals at the last admissible level itself follow by one more step of
+    `nonempty_nodeDuals_succ`, given the sampler at the level below.
   - `rankLossInput_of_samplers`, `jonesSqrtBound_of_samplers`: with the level-`0`
     step, the rank-loss input and `JonesSqrtBound`.
 - **Departures, same statement.** The hosts are those of `NodeDuals`, not every
