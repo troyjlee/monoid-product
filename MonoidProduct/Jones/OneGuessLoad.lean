@@ -27,6 +27,8 @@ one-allowance sampler are at most `C_t A_W (1 + log(B + 2))^c h(s)`, with
   non-EMPTY load.
 * `oneGuess_empty_le`: EMPTY is output only after a stop at block size one, so on an input with
   `s ≥ 1` it has probability at most `1 / (B (s + 1))`.
+* `oneGuess_empty_charge`: hence the weighted false-EMPTY validity load of one allowance, with the
+  level-`t` dual of the host, is at most `C A_W (1 + log(B + 2))^c / (s + 1)^γ` when `s ≥ 1`.
 -/
 
 set_option linter.unusedSectionVars false
@@ -772,5 +774,63 @@ theorem oneGuess_empty_le (ht1 : 1 ≤ t) (D : NodeDuals k t) (L : Ladder k (t +
       exact absurd (Finset.mem_univ _) h
   rw [h0]
   exact scale_empty_le ht1 D hB σ lo hi E hlh hhi hE W w hs
+
+
+/-- **The false-EMPTY charge of one allowance** (the EMPTY part of `js:one-guess-load`): on an
+input with `s ≥ 1`, the probability of EMPTY times the load of the host's level-`t` dual is at
+most `C A_W (1 + log(B + 2))^c / (s + 1)^γ`: EMPTY has probability at most `1 / (B (s + 1))`,
+the load is at most `C (1 + log(B + 2))^c √(B κ)`, and `B^{-1} √(B κ) ≤ A_W`. -/
+theorem oneGuess_empty_charge (ht1 : 1 ≤ t) (D : NodeDuals k t) (L : Ladder k (t + 1))
+    {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) (lo hi : ℕ) (E : Finset ℕ)
+    (hlh : lo ≤ hi) (hhi : hi ≤ N - 1) (hE : E ⊆ pieceBase hB σ lo hi) (W : ℕ)
+    (w : Fin N → Option (Fin (k + 1))) (hs : 1 ≤ sourceCount t (subHost hB σ lo hi E) w) :
+    (oneGuess D L ht1 hB σ lo hi E hlh hhi hE W).prob w emptyLabel *
+        (hostDual ht1 D hB σ lo hi E hlh hhi hE).load w ≤
+      D.C * allowanceCost D.θ B (baseCard hB σ lo hi) W * ellog B ^ D.c *
+        decay 0 (gamma D.θ D.δ) (sourceCount t (subHost hB σ lo hi E) w) := by
+  set s : ℝ := (sourceCount t (subHost hB σ lo hi E) w : ℝ) with hsdef
+  set κ : ℝ := (baseCard hB σ lo hi : ℝ) with hκdef
+  have hb : (1 : ℝ) ≤ B := by exact_mod_cast hB
+  have hκ : 0 ≤ κ := Nat.cast_nonneg _
+  have hs' : 1 ≤ s := by rw [hsdef]; exact_mod_cast hs
+  have hlog : 0 ≤ ellog B ^ D.c :=
+    pow_nonneg (zero_le_one.trans (one_le_ellog (Nat.cast_nonneg B))) _
+  have hp := oneGuess_empty_le ht1 D L hB σ lo hi E hlh hhi hE W w hs
+  have hv := D.pos t ht1 le_rfl N B hB σ lo hi E hlh hhi hE w hs
+  have hcost : (hostDual ht1 D hB σ lo hi E hlh hhi hE).load w ≤
+      D.C * ellog B ^ D.c * Real.sqrt (B * κ) :=
+    hv.trans (div_le_self (mul_nonneg (mul_nonneg D.C_pos.le hlog) (Real.sqrt_nonneg _))
+      (Real.one_le_rpow hs' D.δ_pos.le))
+  have hsp : (s + 1)⁻¹ ≤ decay 0 (gamma D.θ D.δ) s := by
+    unfold decay
+    rw [pow_zero, ← one_div]
+    apply one_div_le_one_div_of_le (Real.rpow_pos_of_pos (by linarith) _)
+    exact Real.rpow_le_self_of_one_le (by linarith) ((min_le_left _ _).trans
+      ((alpha_le_quarter D.θ_nonneg).trans (by norm_num)))
+  have hqua : Real.sqrt κ ≤ (κ * (κ + (W : ℝ))) ^ (1 / 4 : ℝ) := by
+    calc Real.sqrt κ = (κ ^ 2) ^ (1 / 4 : ℝ) := by
+          rw [← Real.rpow_natCast κ 2, ← Real.rpow_mul hκ, Real.sqrt_eq_rpow]
+          norm_num
+      _ ≤ _ := Real.rpow_le_rpow (sq_nonneg _)
+          (by nlinarith [mul_nonneg hκ (Nat.cast_nonneg W)]) (by norm_num)
+  have ha := empty_charge_le D.θ hb hκ
+    ((alpha_le_quarter D.θ_nonneg).trans (by norm_num : (1 / 4 : ℝ) ≤ 1))
+  rw [Real.rpow_neg_one] at ha
+  have hA : (B : ℝ)⁻¹ * Real.sqrt (B * κ) ≤ allowanceCost D.θ B κ W :=
+    ha.trans (mul_le_mul_of_nonneg_left hqua (by positivity))
+  have h0 : 0 ≤ allowanceCost D.θ B κ W := by unfold allowanceCost; positivity
+  have hc : 0 ≤ D.C * ellog B ^ D.c := mul_nonneg D.C_pos.le hlog
+  calc _ ≤ (oneGuess D L ht1 hB σ lo hi E hlh hhi hE W).prob w emptyLabel *
+          (D.C * ellog B ^ D.c * Real.sqrt (B * κ)) :=
+        mul_le_mul_of_nonneg_left hcost
+          ((oneGuess D L ht1 hB σ lo hi E hlh hhi hE W).prob_nonneg _ _)
+    _ ≤ (1 / (B * (s + 1))) * (D.C * ellog B ^ D.c * Real.sqrt (B * κ)) :=
+        mul_le_mul_of_nonneg_right hp (mul_nonneg hc (Real.sqrt_nonneg _))
+    _ = (D.C * ellog B ^ D.c) * ((B : ℝ)⁻¹ * Real.sqrt (B * κ)) * (s + 1)⁻¹ := by
+        rw [one_div, mul_inv_rev]
+        ring
+    _ ≤ (D.C * ellog B ^ D.c) * allowanceCost D.θ B κ W * decay 0 (gamma D.θ D.δ) s :=
+        mul_le_mul (mul_le_mul_of_nonneg_left hA hc) hsp (by positivity) (mul_nonneg hc h0)
+    _ = _ := by ring
 
 end MonoidProduct.Jones.SourceSampling

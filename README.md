@@ -126,7 +126,9 @@ level (`rankLossInput_of_nodeDuals`). The lifting of the level duals to the next
 from the source sampler of the manuscript (`nonempty_nodeDuals_succ`, `Jones/Lifting.lean`), and
 that sampler is constructed from the level duals and the quotient families
 (`sourceSampler_of_nodeDuals`, `Jones/SourceSamplerBuild.lean`); so the rank-loss input reduces
-to the level-zero step and the level duals at level one (`rankLossInput_of_levelOne`).
+to the level-zero step and the level duals at level one (`rankLossInput_of_levelOne`); a
+level-one dual given without the first quotient ladder also yields the level-zero step
+(`rankLossInput_of_levelDual`).
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones

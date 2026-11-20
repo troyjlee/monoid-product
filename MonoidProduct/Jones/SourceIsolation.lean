@@ -319,4 +319,60 @@ theorem guarded_afterMask_good_probability {P : Finset ℕ} {B : ℕ}
   intro σ hσ
   simpa only [guardedFinder, ite_eq_right hσ.selected_nonempty] using hfinder σ hσ
 
+/-! ### Ranks of sources -/
+
+/-- The rank of a hull in a family: the number of members starting at or before it. -/
+def startRank (R : Finset Hull) (e : Hull) : ℕ := (R.filter fun f => f.start ≤ e.start).card
+
+/-- Ranks of members with distinct starts are distinct. -/
+theorem startRank_injOn (R : Finset Hull)
+    (hinj : ∀ e ∈ R, ∀ f ∈ R, e.start = f.start → e = f) : Set.InjOn (startRank R) R := by
+  have hlt : ∀ e ∈ R, ∀ f ∈ R, e.start < f.start → startRank R e < startRank R f := by
+    intro e _ f hf hef
+    apply Finset.card_lt_card
+    rw [Finset.ssubset_iff_of_subset]
+    · exact ⟨f, Finset.mem_filter.mpr ⟨hf, le_rfl⟩,
+        fun h => absurd (Finset.mem_filter.mp h).2 (by omega)⟩
+    · intro g hg
+      rw [Finset.mem_filter] at hg ⊢
+      exact ⟨hg.1, by omega⟩
+  intro e he f hf h
+  rcases lt_trichotomy e.start f.start with hef | hef | hef
+  · exact absurd h (hlt e he f hf hef).ne
+  · exact hinj e he f hf hef
+  · exact absurd h (hlt f hf e he hef).ne'
+
+/-- **Central ranks**: among `m ≥ 4` members with distinct starts, at least half have rank in
+`[m/8, 7m/8]` (the central fraction `1/8` of `js:one-guess`). -/
+theorem card_le_two_mul_central (R : Finset Hull)
+    (hinj : ∀ e ∈ R, ∀ f ∈ R, e.start = f.start → e = f) (hm : 4 ≤ R.card) :
+    R.card ≤
+      2 * (R.filter fun e => R.card ≤ 8 * startRank R e ∧ 8 * startRank R e ≤ 7 * R.card).card := by
+  set m := R.card with hmdef
+  have hinjR := startRank_injOn R hinj
+  have himage : R.image (startRank R) = Finset.Icc 1 m := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro j hj
+      obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hj
+      rw [Finset.mem_Icc]
+      constructor
+      · exact Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨he, le_rfl⟩⟩
+      · exact Finset.card_le_card (Finset.filter_subset _ _)
+    · rw [Nat.card_Icc, Finset.card_image_of_injOn hinjR]
+      omega
+  have hcard : (R.filter fun e => m ≤ 8 * startRank R e ∧ 8 * startRank R e ≤ 7 * m).card =
+      ((Finset.Icc 1 m).filter fun j => m ≤ 8 * j ∧ 8 * j ≤ 7 * m).card := by
+    rw [← himage, Finset.filter_image, Finset.card_image_of_injOn
+      (hinjR.mono (Finset.coe_subset.mpr (Finset.filter_subset _ _)))]
+  rw [hcard]
+  have hsub : Finset.Icc ((m + 7) / 8) (7 * m / 8) ⊆
+      (Finset.Icc 1 m).filter fun j => m ≤ 8 * j ∧ 8 * j ≤ 7 * m := by
+    intro j hj
+    rw [Finset.mem_Icc] at hj
+    rw [Finset.mem_filter, Finset.mem_Icc]
+    omega
+  have := Finset.card_le_card hsub
+  rw [Nat.card_Icc] at this
+  omega
+
 end MonoidProduct.Jones.SourceIsolation

@@ -38,10 +38,17 @@ Consequences:
 
 * **`sourceSampler_of_nodeDuals`**: `js:sampler`.
 * **`nodeDuals_of_levelOne`**: the level duals at every level `t ≥ 1` whose successor rank is
-  admissible, from `NodeDuals k 1` (`ja:level-one`), by the paired induction of `jt:jones`
-  (`Lifting.nonempty_nodeDuals_succ` with the sampler built from the ladder through `R_{t+1}`).
+  admissible and whose ladder through `R_t` is given, from `NodeDuals k 1` (`ja:level-one`), by
+  the paired induction of `jt:jones` (`Lifting.nonempty_nodeDuals_succ` with the sampler built
+  from the ladder through `R_{t+1}`).
 * **`rankLossInput_of_levelOne`**, **`jonesSqrtBound_of_levelOne`**: with the level-`0` step
   (`ja:initial-quotient`), the rank-loss input and `JonesSqrtBound`.
+* From an unconditional level-one dual: **`levelZero_of_levelDual`**, the level-`0` step itself
+  (on the dense host at scale one, level-`0` rank loss is the existence of a level-one source,
+  `levelLoss_zero_eq`, and the level-one dual there has load `O(√n)`); hence
+  **`rankLossInput_of_levelDual`**, **`nodeDuals_of_levelDual`** (the level duals at every needed
+  level with no ladder premise: the ladders come from the rank-loss input) and
+  **`jonesSqrtBound_of_levelDual`**.
 -/
 
 set_option linter.unusedSectionVars false
@@ -129,60 +136,6 @@ private theorem ssb_rawCharge_svload (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B)
     Finset.mem_univ, ite_true]
   ring
 
-/-- Ranks of sources with distinct starts are distinct. -/
-private theorem ssb_rank_injOn (R : Finset Hull)
-    (hinj : ∀ e ∈ R, ∀ f ∈ R, e.start = f.start → e = f) :
-    Set.InjOn (fun e : Hull => (R.filter fun g => g.start ≤ e.start).card) R := by
-  have hlt : ∀ e ∈ R, ∀ f ∈ R, e.start < f.start →
-      (R.filter fun g => g.start ≤ e.start).card < (R.filter fun g => g.start ≤ f.start).card := by
-    intro e _ f hf hef
-    apply Finset.card_lt_card
-    rw [Finset.ssubset_iff_of_subset]
-    · exact ⟨f, Finset.mem_filter.mpr ⟨hf, le_rfl⟩,
-        fun h => absurd (Finset.mem_filter.mp h).2 (by omega)⟩
-    · intro g hg
-      rw [Finset.mem_filter] at hg ⊢
-      exact ⟨hg.1, by omega⟩
-  intro e he f hf h
-  rcases lt_trichotomy e.start f.start with hef | hef | hef
-  · exact absurd h (hlt e he f hf hef).ne
-  · exact hinj e he f hf hef
-  · exact absurd h (hlt f hf e he hef).ne'
-
-/-- Among `m ≥ 4` members with distinct starts, at least half have rank in `[m/8, 7m/8]`. -/
-private theorem ssb_central_rank_card (R : Finset Hull)
-    (hinj : ∀ e ∈ R, ∀ f ∈ R, e.start = f.start → e = f) (hm : 4 ≤ R.card) :
-    R.card ≤ 2 * (R.filter fun e => R.card ≤ 8 * (R.filter fun g => g.start ≤ e.start).card ∧
-      8 * (R.filter fun g => g.start ≤ e.start).card ≤ 7 * R.card).card := by
-  set m := R.card with hmdef
-  set rk : Hull → ℕ := fun e => (R.filter fun g => g.start ≤ e.start).card with hrk
-  have hinjR : Set.InjOn rk R := ssb_rank_injOn R hinj
-  have himage : R.image rk = Finset.Icc 1 m := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro j hj
-      obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hj
-      rw [Finset.mem_Icc]
-      constructor
-      · exact Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨he, le_rfl⟩⟩
-      · exact Finset.card_le_card (Finset.filter_subset _ _)
-    · rw [Nat.card_Icc, Finset.card_image_of_injOn hinjR]
-      omega
-  have hcard : (R.filter fun e => m ≤ 8 * rk e ∧ 8 * rk e ≤ 7 * m).card =
-      ((Finset.Icc 1 m).filter fun j => m ≤ 8 * j ∧ 8 * j ≤ 7 * m).card := by
-    rw [← himage, Finset.filter_image, Finset.card_image_of_injOn
-      (hinjR.mono (Finset.coe_subset.mpr (Finset.filter_subset _ _)))]
-  change m ≤ 2 * (R.filter fun e => m ≤ 8 * rk e ∧ 8 * rk e ≤ 7 * m).card
-  rw [hcard]
-  have hsub : Finset.Icc ((m + 7) / 8) (7 * m / 8) ⊆
-      (Finset.Icc 1 m).filter fun j => m ≤ 8 * j ∧ 8 * j ≤ 7 * m := by
-    intro j hj
-    rw [Finset.mem_Icc] at hj
-    rw [Finset.mem_filter, Finset.mem_Icc]
-    omega
-  have := Finset.card_le_card hsub
-  rw [Nat.card_Icc] at this
-  omega
-
 open Classical in
 /-- The designated sources: all of them when `s < 4`, the central ones otherwise. -/
 private noncomputable def ssbDesignated {N : ℕ} (w : Fin N → Option (Fin (k + 1))) (t : ℕ)
@@ -205,17 +158,17 @@ private theorem ssb_designated_card {N : ℕ} (w : Fin N → Option (Fin (k + 1)
   · rw [Finset.filter_true_of_mem fun e _ => Or.inl h4]
     omega
   · push Not at h4
-    refine (ssb_central_rank_card R (sources_start_inj w t x) h4).trans ?_
+    refine (card_le_two_mul_central R (sources_start_inj w t x) h4).trans ?_
     refine Nat.mul_le_mul_left 2 (Finset.card_le_card fun e he => ?_)
     rw [Finset.mem_filter] at he ⊢
     refine ⟨he.1, Or.inr ⟨?_, ?_⟩⟩
-    · have h1 : (R.card : ℝ) ≤ 8 * ((R.filter fun g => g.start ≤ e.start).card : ℝ) := by
+    · have h1 : (R.card : ℝ) ≤ 8 * (startRank R e : ℝ) := by
         exact_mod_cast he.2.1
-      change 1 / 8 * (R.card : ℝ) ≤ ((R.filter fun g => g.start ≤ e.start).card : ℝ)
+      change 1 / 8 * (R.card : ℝ) ≤ (startRank R e : ℝ)
       linarith
-    · have h2 : 8 * ((R.filter fun g => g.start ≤ e.start).card : ℝ) ≤ 7 * (R.card : ℝ) := by
+    · have h2 : 8 * (startRank R e : ℝ) ≤ 7 * (R.card : ℝ) := by
         exact_mod_cast he.2.2
-      change ((R.filter fun g => g.start ≤ e.start).card : ℝ) ≤ (1 - 1 / 8) * (R.card : ℝ)
+      change (startRank R e : ℝ) ≤ (1 - 1 / 8) * (R.card : ℝ)
       linarith
 
 /-- The useful labels of the sampler, as an event on its labels. -/
@@ -994,5 +947,119 @@ theorem jonesSqrtBound_of_levelOne
     (h1 : ∀ k : ℕ, 2 * 2 + k % 2 ≤ k → Nonempty (Ladder k 1) → Nonempty (NodeDuals k 1)) :
     BlockTriangular.JonesSqrtBound :=
   jonesSqrtBound_of_jonesRankLoss fun k => rankLossInput_of_levelOne (h0 k) (h1 k)
+
+
+/-! ### From an unconditional level-one dual -/
+
+/-- On the dense host at scale one, level-`0` rank loss (`rank < p_0 = k`) is the existence of
+a level-one source: ranks keep the parity of `k + 2`, so `rank < k` means `rank ≤ k - 2`, and a
+window of rank at most `p_1 = k - 2` contains a level-one event. -/
+theorem levelLoss_zero_eq (hk : 2 + k % 2 ≤ k) {n : ℕ} (w : Fin n → Option (Fin (k + 1))) :
+    levelLoss k 0 n w = decide (0 < sourceCount 1 (denseNode n) w) := by
+  have ht : 2 * 1 + k % 2 ≤ k := by omega
+  have := levelFact ht
+  have : Fact (k - 2 * 1 < k + 2) := ⟨by omega⟩
+  rw [sourceCount_dense (by decide : 1 ≤ 1) ht, Bool.eq_iff_iff]
+  simp only [levelLoss, RankLayers.rankLoss, Nat.mul_zero, Nat.sub_zero, decide_eq_true_eq]
+  have hp := (MonoidProduct.wordProd (Diagram.hookLetter (k + 2)) w).rank_mod_two
+  rw [wordProd_eq_winProd] at hp ⊢
+  have hc := RankFinder.rank_le_iff_contains (p := k - 2 * 1) (Diagram.hookLetter (k + 2))
+    w ⟨0, n⟩
+  constructor
+  · intro h
+    have hlow : (win w 0 n).rank ≤ k - 2 * 1 := by
+      change (MonoidProduct.winProd (Diagram.hookLetter (k + 2)) w 0 n).rank ≤ _
+      omega
+    obtain ⟨a, b, hm, _, hb⟩ := hc.mp hlow
+    exact eventCount_pos ((RankFinder.minimal_iff_rankMinimal _ w a b).mpr hm) hb
+  · intro h
+    obtain ⟨p, hm⟩ := Finset.card_pos.mp h
+    obtain ⟨_, hmin⟩ := QuotientSearch.mem_minimalSet.mp hm
+    have hlow := hc.mpr ⟨p.1.val, p.2.val,
+      (RankFinder.minimal_iff_rankMinimal _ w _ _).mp hmin, Nat.zero_le _,
+      by have := p.2.isLt; change p.2.val ≤ n; omega⟩
+    change (MonoidProduct.winProd (Diagram.hookLetter (k + 2)) w 0 n).rank ≤ k - 2 * 1 at hlow
+    omega
+
+/-- **The level-`0` step from a level-one dual** (`ja:initial-quotient`): the level-one dual of
+the dense host at scale one decides level-`0` rank loss with load `O(√n)`. -/
+theorem levelZero_of_levelDual (D : NodeDuals k 1) (hk : 2 + k % 2 ≤ k) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ n : ℕ, HasDual (levelLoss k 0 n) (A * Real.sqrt n) := by
+  have hd : 0 ≤ D.C * ellog 1 ^ D.c :=
+    mul_nonneg D.C_pos.le (pow_nonneg (zero_le_one.trans (one_le_ellog zero_le_one)) _)
+  refine ⟨2 * (D.C * ellog 1 ^ D.c), by positivity, ?_⟩
+  intro n
+  have hP : pieceBase Nat.one_pos (oneMask n) 0 (n - 1) = denseBase n := by
+    ext z
+    simp [pieceBase_one (N := n) le_rfl, denseBase]
+  let x := subHost Nat.one_pos (oneMask n) 0 (n - 1) (denseBase n)
+  have hx : x = denseNode n := by
+    unfold x subHost denseNode
+    rw [hP]
+  let H := hostDual (by decide : 1 ≤ 1) D Nat.one_pos (oneMask n) 0 (n - 1) (denseBase n)
+    (Nat.zero_le _) le_rfl hP.symm.subset
+  let F : BoolDual (fun w : Fin n → Option (Fin (k + 1)) => decide (0 < sourceCount 1 x w)) :=
+    { dim := H.dim, vec := H.vec
+      feasible := fun u v hu hv => H.feasible u v (by simpa using hu) (by simpa using hv) }
+  have hf : levelLoss k 0 n =
+      fun w : Fin n → Option (Fin (k + 1)) => decide (0 < sourceCount 1 x w) := by
+    funext w
+    rw [hx]
+    exact levelLoss_zero_eq hk w
+  rw [hf]
+  apply F.hasDual (by positivity)
+  intro w
+  change H.load w ≤ _
+  have hκ : ((pieceBase Nat.one_pos (oneMask n) 0 (n - 1)).card : ℝ) = (n - 1 : ℕ) := by
+    rw [hP, denseBase, card_range]
+  have hn : ((n - 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast Nat.sub_le n 1
+  have hu := denseVolume_le 1 w
+  norm_num at hu
+  have hu' : sourceVolume 1 x w ≤ (n : ℝ) := by rw [hx]; linarith
+  by_cases hz : sourceCount 1 x w = 0
+  · have h := D.neg 1 (by decide) le_rfl n 1 Nat.one_pos (oneMask n) 0 (n - 1) (denseBase n)
+        (Nat.zero_le _) le_rfl hP.symm.subset w hz
+    simp only [Nat.cast_one, Real.one_rpow, mul_one, hκ] at h
+    have hnon : 0 ≤ sourceVolume 1 x w := Nat.cast_nonneg _
+    have hsqrt : Real.sqrt (((n - 1 : ℕ) : ℝ) + sourceVolume 1 x w) ≤ 2 * Real.sqrt n := by
+      have hs := Real.sq_sqrt (show 0 ≤ ((n - 1 : ℕ) : ℝ) + sourceVolume 1 x w by positivity)
+      nlinarith [Real.sq_sqrt (Nat.cast_nonneg n), Real.sqrt_nonneg (n : ℝ),
+        Real.sqrt_nonneg (((n - 1 : ℕ) : ℝ) + sourceVolume 1 x w)]
+    refine h.trans ?_
+    calc _ ≤ (D.C * ellog 1 ^ D.c) * (2 * Real.sqrt n) := mul_le_mul_of_nonneg_left hsqrt hd
+         _ = _ := by ring
+  · have hs : 0 < sourceCount 1 x w := Nat.pos_of_ne_zero hz
+    have h := D.pos 1 (by decide) le_rfl n 1 Nat.one_pos (oneMask n) 0 (n - 1) (denseBase n)
+        (Nat.zero_le _) le_rfl hP.symm.subset w hs
+    simp only [Nat.cast_one, one_mul, hκ] at h
+    have hr : 1 ≤ (sourceCount 1 x w : ℝ) ^ D.δ :=
+      Real.one_le_rpow (by exact_mod_cast hs) D.δ_pos.le
+    refine h.trans ?_
+    calc _ ≤ (D.C * ellog 1 ^ D.c) * Real.sqrt ((n - 1 : ℕ) : ℝ) :=
+            div_le_self (by positivity) hr
+         _ ≤ (D.C * ellog 1 ^ D.c) * Real.sqrt n :=
+            mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hn) hd
+         _ ≤ _ := by nlinarith [mul_nonneg hd (Real.sqrt_nonneg (n : ℝ))]
+
+/-- **The rank-loss input from the level-one duals alone**: an unconditional level-one dual
+also gives the level-`0` step (`levelZero_of_levelDual`). -/
+theorem rankLossInput_of_levelDual (h1 : 2 + k % 2 ≤ k → Nonempty (NodeDuals k 1)) :
+    RankLossInput k := by
+  refine rankLossInput_of_levelOne (fun hk _ => ?_) (fun hk _ => h1 (by omega))
+  obtain ⟨D⟩ := h1 hk
+  exact levelZero_of_levelDual D hk
+
+/-- **The level duals at every level** whose successor rank is admissible, from an
+unconditional level-one dual: the ladders come from the rank-loss input. -/
+theorem nodeDuals_of_levelDual (D : NodeDuals k 1) :
+    ∀ t : ℕ, 1 ≤ t → 2 * (t + 1) + k % 2 ≤ k → Nonempty (NodeDuals k t) := fun t ht hk =>
+  nodeDuals_of_levelOne (fun _ _ => ⟨D⟩) t ht hk
+    (nonempty_ladder (rankLossInput_of_levelDual fun _ => ⟨D⟩) (by omega))
+
+/-- **`JonesSqrtBound` from the level-one duals alone**, at every strand count. -/
+theorem jonesSqrtBound_of_levelDual
+    (h1 : ∀ k : ℕ, 2 + k % 2 ≤ k → Nonempty (NodeDuals k 1)) :
+    BlockTriangular.JonesSqrtBound :=
+  jonesSqrtBound_of_jonesRankLoss fun k => rankLossInput_of_levelDual (h1 k)
 
 end MonoidProduct.Jones.SourceSampling

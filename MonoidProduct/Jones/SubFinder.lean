@@ -19,8 +19,10 @@ of `𝓘_t` and the product families of `R_0, …, R_t`.
 * `subFinder_correct`: it returns the first eligible event (`extremePair false`) with probability
   at least `1 - ε` when `U_t ≤ W`.
 * `subFinder_cost`: its expected cost is at most `A_ε B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c`
-  (`ℓ = hi + 1 - lo`) on every input, when `W ≥ 1` and the base of `[lo, hi]` has at most `W`
-  addresses (`EligibleFinding.procs_cost_piece`).
+  (`ℓ = hi + 1 - lo`) on every input, when `W ≥ 1` and the thinned base has at most `W` addresses
+  in the closed interval `[lo, hi]` (`pieceBase hB σ lo (hi + 1)`, at most one more than the
+  sub-host's base `pieceBase hB σ lo hi` in `[lo, hi)`; `EligibleFinding.procs_cost_piece`).  The
+  sampler checks this count publicly before running the finder.
 * `extremePair_of_sources_eq`: a host with a single eligible source `e` has `e` as its first
   eligible event.
 -/
@@ -78,7 +80,9 @@ theorem subFinderConst_nonneg (D : NodeDuals k t) (L : Ladder k t) (ε : ℝ) :
   unfold subFinderConst
   positivity
 
-/-- **The finder cap on a sub-host**, on every input. -/
+/-- **The finder cap on a sub-host**, on every input, when the thinned base has at most `W`
+addresses in the closed interval `[lo, hi]` (one more address than the sub-host's base in
+`[lo, hi)` at most). -/
 theorem subFinder_cost (D : NodeDuals k t) (L : Ladder k t) (ε : ℝ) {N B : ℕ} (hB : 0 < B)
     (σ : Mask (denseBase N) B) {W : ℝ} {lo hi : ℕ} {E : Finset ℕ}
     (w : Fin N → Option (Fin (k + 1))) (hW : 1 ≤ W) (hlh : lo ≤ hi) (hhi : hi < N)

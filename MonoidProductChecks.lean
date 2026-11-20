@@ -27692,6 +27692,14 @@ Auinger's generation theorem from its wreath step. -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceSampling.sourceCount_thinHost
 
+/-- info: 'MonoidProduct.Jones.SourceSampling.stageTrial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.stageTrial
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.stageTrial_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.stageTrial_cost_le
+
 /-- info: 'MonoidProduct.Jones.SourceSampling.detectors_false_no' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceSampling.detectors_false_no
@@ -27800,6 +27808,10 @@ Auinger's generation theorem from its wreath step. -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceSampling.oneGuess_empty_le
 
+/-- info: 'MonoidProduct.Jones.SourceSampling.oneGuess_empty_charge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.oneGuess_empty_charge
+
 /-- info: 'MonoidProduct.Jones.SourceSampling.goodScale' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceSampling.goodScale
@@ -27856,6 +27868,26 @@ Auinger's generation theorem from its wreath step. -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceSampling.jonesSqrtBound_of_levelOne
 
+/-- info: 'MonoidProduct.Jones.SourceSampling.levelLoss_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.levelLoss_zero_eq
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.levelZero_of_levelDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.levelZero_of_levelDual
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.rankLossInput_of_levelDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.rankLossInput_of_levelDual
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.nodeDuals_of_levelDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.nodeDuals_of_levelDual
+
+/-- info: 'MonoidProduct.Jones.SourceSampling.jonesSqrtBound_of_levelDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceSampling.jonesSqrtBound_of_levelDual
+
 /-- info: 'MonoidProduct.Jones.SourceSamplerChecks.rank_le_iff_event' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceSamplerChecks.rank_le_iff_event
@@ -27903,3 +27935,15 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.EligibleFinding.procs_cost_piece' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.EligibleFinding.procs_cost_piece
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.startRank' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceIsolation.startRank
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.startRank_injOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceIsolation.startRank_injOn
+
+/-- info: 'MonoidProduct.Jones.SourceIsolation.card_le_two_mul_central' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.SourceIsolation.card_le_two_mul_central

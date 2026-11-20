@@ -1556,8 +1556,10 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
 - **The finder on a sub-host** (`SubFinder`). The first-event procedure of
   `jf:eligible-finder` on `[lo, hi]` with eligible starts `E`: correct with probability
   `1 - ε` when `U_t ≤ W` (`subFinder_correct`), and of expected cost
-  `A_ε B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c` when the base of `[lo, hi]` has at most `W`
-  addresses (`subFinder_cost`, from `procs_cost_piece`; `procs_cost` is now derived from it).
+  `A_ε B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c` when the thinned base has at most `W` addresses
+  in the closed interval `[lo, hi]` (at most one more than the sub-host's base in `[lo, hi)`;
+  the sampler checks this count publicly) (`subFinder_cost`, from `procs_cost_piece`;
+  `procs_cost` is now derived from it).
 - **Labels** (`SourceLabels`). FAIL, EMPTY, a pair with its claimed bridge, and END. A pair
   `[a, a']`, `[c, c']` is valid when its endpoints are ordered inside the host with `a`
   eligible, both windows are rank-minimal for `p_t`, the window `[a + 1, c')` has rank above
@@ -1569,7 +1571,8 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
   `Transfer.BoolDual.band` and `bnot`, with load `8544 C √span`; EMPTY uses the level-`t`
   dual of the host itself.
 - **One allowance** (`OneGuess.oneGuess`, `js:one-guess`). Count-scale estimation at block
-  sizes `2^i`, `i < ⌊log₂ κ⌋ + 14`, with the descending detectors of the thinned sub-hosts
+  sizes `2^i`, `i < ⌊log₂ κ⌋ + 14`, with the descending detectors of the thinned sub-hosts,
+  answering NO without queries when the thinned sub-host has an empty base (`stageTrial`)
   (negative allowance `C_F (κ + W) / 2^i`, `C_F = 2^24`, errors at most
   `2^{-6} / (B (R + 1))`); EMPTY on a NO at block size one; after a stop at `2^i`, fresh
   isolation at block size `128 · 2^i`, the finder on the thinned sub-host, the successor
@@ -1577,12 +1580,18 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
   - `scale_cost_le`, `isolation_charge`, `oneGuess_load` (`js:one-guess-load`): on every
     input the raw load of the non-EMPTY labels is at most
     `K B^β (κ (κ + W))^{1/4} (1 + log(B + 2))^c h(s)`.
-  - `oneGuess_empty_le`: EMPTY has probability at most `1 / (B (s + 1))` when `s ≥ 1`.
+  - `oneGuess_empty_le`: EMPTY has probability at most `1 / (B (s + 1))` when `s ≥ 1` (the
+    manuscript's false-EMPTY bound `C η_b / (s + 1)^a` with `a = 1`, which is all the
+    sampler needs); `oneGuess_empty_charge`: hence the weighted false-EMPTY load of one
+    allowance is at most `C A_W (1 + log(B + 2))^c / (s + 1)^γ`.
   - When `U_{t+1} ≤ W`: EMPTY has probability at least `1/2` when `s = 0`
     (`oneGuess_empty_mass`); the stopping scale lies in a window of twelve stages with
     probability at least `1/2` (`scale_window_ge`); after such a stop a valid label
-    displaying a source of any designated set holding half of the sources has probability
-    at least a constant (`isolation_mass_ge`, `oneGuess_source_mass`).
+    displaying a source of any designated set holding at least half of the sources has
+    probability at least a constant (`isolation_mass_ge`, `oneGuess_source_mass`). This is the
+    specialization of the manuscript's "any fixed central positive fraction of the ranks" used
+    by the lifting: the ranks in `[s/8, 7s/8]` hold at least half of `s ≥ 4` sources
+    (`SourceIsolation.card_le_two_mul_central`), and all sources are designated when `s < 4`.
 - **The sampler** (`OneGuess.sampler`, `SourceSamplerBuild`, `js:sampler`). With probability
   `B^{-α}/2` the one-allowance sampler on the dense base of `[lo, hi]` (scale one, the same
   eligible starts, allowance `((t + 1)(t + 2) + 1) L`); otherwise allowance `2^j κ`,
@@ -1592,10 +1601,17 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
   `c (κ / (κ + U_{t+1}))^{1/4}` (the first adequate allowance) and, when `s ≥ 1`, at least
   `c B^{-α}` (the dense branch). This gives both bounds of `SourceSampler`.
 - **The paired induction.** `nodeDuals_of_levelOne`: `NodeDuals k t` at every level `t ≥ 1`
-  whose successor rank is admissible, from `NodeDuals k 1` (`Lifting.nonempty_nodeDuals_succ`
-  with the sampler from the ladder through `R_{t+1}`). `rankLossInput_of_levelOne`,
-  `jonesSqrtBound_of_levelOne`: with the level-`0` step, the rank-loss input and
-  `JonesSqrtBound`.
+  whose successor rank is admissible, from `NodeDuals k 1` and the ladder through `R_t`
+  (`Lifting.nonempty_nodeDuals_succ` with the sampler from the ladder through `R_{t+1}`).
+  `rankLossInput_of_levelOne`, `jonesSqrtBound_of_levelOne`: with the level-`0` step, the
+  rank-loss input and `JonesSqrtBound`, where the level-one dual may use the ladder through
+  `R_1`.
+- **From an unconditional level-one dual.** On the dense host at scale one, level-`0` rank loss
+  is the existence of a level-one source (`levelLoss_zero_eq`), and the level-one dual of that
+  host has load `O(√n)`: so `NodeDuals k 1` gives the level-`0` step (`levelZero_of_levelDual`).
+  Hence `rankLossInput_of_levelDual`, `jonesSqrtBound_of_levelDual`, and
+  `nodeDuals_of_levelDual`: the level duals at every needed level from `NodeDuals k 1` alone, the
+  ladders coming from the rank-loss input.
 - **Departures, same statement.** The sampler thins by masks of the whole thinned base (a
   global grid) instead of the sub-host's own base, so that thinned sub-hosts stay hosts of
   the level duals. The bridge of a pair is decided and validated with the family of
@@ -1622,7 +1638,10 @@ The rank-loss input `JonesRankLoss` now rests on two inputs, both from the secti
    predicate, from the constructed level-zero product family (`initialFamily`).
 
 From these two inputs `rankLossInput_of_levelOne` gives `RankLossInput k`, and
-`jonesSqrtBound_of_levelOne` gives `JonesSqrtBound` (see "The source sampler with two
+`jonesSqrtBound_of_levelOne` gives `JonesSqrtBound`; there the level-one dual may use the
+ladder through `R_1`. A level-one dual given without that ladder also yields the level-`0`
+step (`levelZero_of_levelDual`), so it alone gives the rank-loss input
+(`rankLossInput_of_levelDual`, `jonesSqrtBound_of_levelDual`; see "The source sampler with two
 simultaneous bounds"). Everything between is proved: the source sampler `js:sampler`, the
 lifting `jl:lifting`, the capped eligible finder `jf:eligible-finder`, the transfer sampler
 `jt:sampler-transfer`, the transfer `jt:transfer`, the bounded count `jt:bounded-count`, the
@@ -1642,12 +1661,14 @@ Verified on 2026-11-20 for the source sampler: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and
 `Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
 `OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation`, `SourceSamplerBuild` and
-`SourceSamplerChecks` build without warnings. They add 123 exact axiom guards to
-`MonoidProductChecks.lean` (50 theorems, 61 definitions and 1 instance of the nine
-production modules and `EligibleFinding.procs_cost_piece`, and 11 regression theorems). All
-of them use only axioms among `propext`, `Classical.choice` and `Quot.sound`; 15 use none.
-In particular `sourceSampler_of_nodeDuals`, `nodeDuals_of_levelOne`,
-`rankLossInput_of_levelOne` and `jonesSqrtBound_of_levelOne` use exactly these three axioms.
+`SourceSamplerChecks` build without warnings. They add 134 exact axiom guards to
+`MonoidProductChecks.lean` (59 theorems, 63 definitions and 1 instance of the nine
+production modules, `EligibleFinding.procs_cost_piece` and the shared rank count of
+`SourceIsolation`, and 11 regression theorems). All of them use only axioms among `propext`,
+`Classical.choice` and `Quot.sound`; 15 use none. In particular
+`sourceSampler_of_nodeDuals`, `nodeDuals_of_levelOne`, `rankLossInput_of_levelOne`,
+`jonesSqrtBound_of_levelOne`, `nodeDuals_of_levelDual`, `rankLossInput_of_levelDual` and
+`jonesSqrtBound_of_levelDual` use exactly these three axioms.
 
 Verified on 2026-11-20 for the lifting: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and

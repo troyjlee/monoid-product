@@ -170,8 +170,7 @@ private theorem og_scale_eq (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB 
     scale D ht1 hB σ lo hi E hlh hhi hE W =
       scaleEstimator (fullBase N hB σ) (stagesAt (baseCard hB σ lo hi))
         (thresholdsAt (baseCard hB σ lo hi))
-        (fun i τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h)) := rfl
+        (fun i τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h) := rfl
 
 /-- **The stopping scale lies in the good window** with probability at least `1/2`. -/
 theorem scale_window_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 < B)
@@ -212,14 +211,12 @@ theorem scale_window_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 
   set f : ℕ → ℝ := fun j => if j = 0 then 1 / 32 else 9 * 2 ^ j / m with hf
   have hstage : ∀ i : Fin (stagesAt κ),
       (stage (fullBase N hB σ) (Nat.two_pow_pos i.val) (thresholdsAt κ)
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h))).prob w none ≤
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h)).prob w none ≤
         f i.val := by
     rintro ⟨j, hj⟩
     rcases j with _ | j
     · have h0 := og_stage_one_prob_none_le (fullBase N hB σ) (thresholdsAt κ)
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W 0 τ).trial h)) w R hRP (by omega) hthr
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W 0 τ h) w R hRP (by omega) hthr
         hη0 1 (fun τ h _ hh => detectors_false_no D ht1 hB σ lo hi E hlh hhi hE W 0 τ w h hh)
       refine h0.trans ?_
       simp only [hf, ite_true]
@@ -227,8 +224,7 @@ theorem scale_window_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 
       rw [hmR]
       nlinarith
     · have h1 := stage_prob_none_le (fullBase N hB σ) (Nat.two_pow_pos (j + 1)) (thresholdsAt κ)
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W (j + 1) τ).trial h)) w R hRP hinj
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W (j + 1) τ h) w R hRP hinj
         (by omega) hthr hη0 1
         (fun τ h _ hh => detectors_false_no D ht1 hB σ lo hi E hlh hhi hE W (j + 1) τ w h hh)
       rw [Nat.cast_pow, Nat.cast_ofNat, hmR] at h1
@@ -238,8 +234,7 @@ theorem scale_window_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 
       exact og_premature_le m hs (j + 1) hη
   have hearly : (∑ i : Fin (stagesAt κ), if i.val < r then
       (stage (fullBase N hB σ) (Nat.two_pow_pos i.val) (thresholdsAt κ)
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h))).prob w none
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h)).prob w none
       else 0) ≤ 10 / 32 := by
     calc _ ≤ ∑ i : Fin (stagesAt κ), if i.val < r then f i.val else 0 := by
           apply Finset.sum_le_sum
@@ -263,8 +258,7 @@ theorem scale_window_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 
           linarith
   -- late survival
   have hlate := scaleEstimator_late_le (fullBase N hB σ) (stagesAt κ) (thresholdsAt κ)
-    (fun i τ h => Preparation.ofTrial
-      ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h)) w R hRP
+    (fun i τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h) w R hRP
     (fun i τ => sourceVolume t (thinHost hB σ lo hi E (Nat.two_pow_pos i.val) τ) w)
     (fun i => stageAllow κ W i.val) (V := V) (φ := 1 / 2 ^ 24) (η := η)
     (fun i τ => by
@@ -297,8 +291,7 @@ theorem scale_window_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 
     calc _ ≤ (1 / 4 : ℝ) ^ 3 := pow_le_pow_left₀ h0 h4 3
       _ = 1 / 64 := by norm_num
   have hgood := scaleEstimator_good_range (fullBase N hB σ) (stagesAt κ) (thresholdsAt κ)
-    (fun i τ h => Preparation.ofTrial
-      ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h)) w r (r + 12)
+    (fun i τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h) w r (r + 12)
     (by omega) hrM
   rw [og_scale_eq]
   linarith
@@ -334,21 +327,18 @@ theorem scale_zero_ge (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 < 
     nlinarith
   have h0 : (scale D ht1 hB σ lo hi E hlh hhi hE W).prob w 0 =
       (stage (fullBase N hB σ) (Nat.two_pow_pos 0) (thresholdsAt κ)
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W 0 τ).trial h))).prob w none := by
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W 0 τ h)).prob w none := by
     rw [og_scale_eq]
     exact firstNoPreparation_prob_zero _ w
   rw [h0]
   have hsome := stage_prob_some_le (fullBase N hB σ) (Nat.two_pow_pos 0) (thresholdsAt κ)
-    (fun τ h => Preparation.ofTrial
-      ((detectors D ht1 hB σ lo hi E hlh hhi hE W 0 τ).trial h)) w
+    (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W 0 τ h) w
     ((subHost hB σ lo hi E).sources w t) hRP (fun _ => (0 : ℝ)) (V := 0) (W := 1) (η := η)
     (fun _ => le_rfl) (by rw [stratifiedAverage_const (Nat.two_pow_pos 0)]; simp) one_pos hη0
     (le_refl 1)
     (fun τ h0 _ h _ => detectors_false_yes D ht1 hB σ lo hi E hlh hhi hE W 0 τ w h h0 (hvol τ))
   have hsum := Preparation.sum_prob (stage (fullBase N hB σ) (Nat.two_pow_pos 0) (thresholdsAt κ)
-    (fun τ h => Preparation.ofTrial
-      ((detectors D ht1 hB σ lo hi E hlh hhi hE W 0 τ).trial h))) w
+    (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W 0 τ h)) w
   rw [Fintype.sum_option, Fintype.sum_unique] at hsum
   rw [hR0] at hsome
   simp only [Nat.cast_zero, zero_div, zero_add] at hsome

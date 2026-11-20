@@ -20,8 +20,8 @@ Fix the level duals of `𝓘_t` (`NodeDuals k t`, `t ≥ 1`) and the product fam
 
 * *Count-scale estimation* (`scale`).  Stage `i < M = ⌊log₂ κ⌋ + 14` draws a fresh mask `τ` of
   the whole thinned base `P_B` at block size `2^i` (`CompositeThinning`: the thinned sub-host is
-  the sub-host at block size `B 2^i`), answers NO without queries on an empty selected base, and
-  otherwise runs the descending cascade of native threshold detectors built from the level-`t`
+  the sub-host at block size `B 2^i`), answers NO without queries when the thinned sub-host has
+  an empty base (`stageTrial`), and otherwise runs the descending cascade of native threshold detectors built from the level-`t`
   dual of the thinned sub-host, with negative allowance `W_i = C_F (κ + W) / 2^i` and errors
   `(1/2)^e / (R + 1)`, `(1/2)^e ≤ 2^{-6} / B` (`js:count-detector`).  The first NO stops.
 * *EMPTY*: a NO at block size one.
@@ -212,6 +212,29 @@ theorem sourceCount_thinHost {N B B₀ : ℕ} (hB : 0 < B) (σ : Mask (denseBase
   unfold sourceCount
   rw [thinHost_sources]
 
+/-- **The detector of stage `i`** at threshold `2^h` after the mask `τ`: NO without queries
+when the thinned sub-host has an empty base, otherwise the native detector. -/
+noncomputable def stageTrial (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
+    (lo hi : ℕ) (E : Finset ℕ) (hlh : lo ≤ hi) (hhi : hi ≤ N - 1)
+    (hE : E ⊆ pieceBase hB σ lo hi) (W i : ℕ) (τ : Mask (fullBase N hB σ) (2 ^ i)) (h : ℕ) :
+    Preparation (Fin N) (Option (Fin (k + 1))) (Option Unit) :=
+  if (pieceBase (Nat.mul_pos hB (Nat.two_pow_pos i)) (compMask hB σ (Nat.two_pow_pos i) τ)
+      lo hi).Nonempty then
+    Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h)
+  else Preparation.pure none
+
+/-- The stage detector costs at most the query budget of the native detector. -/
+theorem stageTrial_cost_le (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
+    (lo hi : ℕ) (E : Finset ℕ) (hlh : lo ≤ hi) (hhi : hi ≤ N - 1)
+    (hE : E ⊆ pieceBase hB σ lo hi) (W i : ℕ) (τ : Mask (fullBase N hB σ) (2 ^ i)) (h : ℕ)
+    (w : Fin N → Option (Fin (k + 1))) :
+    (stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h).cost w ≤
+      (((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h).q : ℝ) := by
+  unfold stageTrial
+  split_ifs
+  · exact le_rfl
+  · exact Nat.cast_nonneg _
+
 /-- False NO of the stage detectors: with at least `2^h` selected sources, the detector at
 threshold `2^h` says NO with probability at most `(1/2)^e / (2^h + 1)`. -/
 theorem detectors_false_no (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
@@ -220,9 +243,16 @@ theorem detectors_false_no (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask (
     (w : Fin N → Option (Fin (k + 1))) (h : ℕ)
     (hh : 2 ^ h ≤ (selectedSources ((subHost hB σ lo hi E).sources w t)
       (Nat.two_pow_pos i) τ).card) :
-    (Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h)).prob w
+    (stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h).prob w
         none ≤ (1 / 2 : ℝ) ^ errExpAt B / ((2 : ℝ) ^ h + 1) ^ 1 := by
-  rw [Preparation.ofTrial_prob]
+  have hne : (pieceBase (Nat.mul_pos hB (Nat.two_pow_pos i))
+      (compMask hB σ (Nat.two_pow_pos i) τ) lo hi).Nonempty := by
+    obtain ⟨e, he⟩ := Finset.card_pos.mp (lt_of_lt_of_le (Nat.two_pow_pos h) hh)
+    rw [← thinHost_sources] at he
+    exact ⟨e.start, thinHost_eligible_subset hB σ (Nat.two_pow_pos i) τ hE
+      (Finset.mem_filter.mp he).2⟩
+  unfold stageTrial
+  rw [ite_eq_left_iff.mpr (fun h => absurd hne h), Preparation.ofTrial_prob]
   have := (detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).positive h w
     (by rw [sourceCount_thinHost]; exact hh)
   simpa [eligibleTargetError] using this
@@ -237,12 +267,17 @@ theorem detectors_false_yes (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask 
       (Nat.two_pow_pos i) τ).card = 0)
     (hU : sourceVolume t (thinHost hB σ lo hi E (Nat.two_pow_pos i) τ) w ≤
       stageAllow (baseCard hB σ lo hi) W i) :
-    (Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h)).prob w
+    (stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h).prob w
         (some ()) ≤ (1 / 2 : ℝ) ^ errExpAt B / ((2 : ℝ) ^ h + 1) ^ 1 := by
-  rw [Preparation.ofTrial_prob]
-  have := (detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).negative h w
-    (by rw [sourceCount_thinHost]; exact h0) hU
-  simpa [eligibleTargetError] using this
+  unfold stageTrial
+  split_ifs
+  · rw [Preparation.ofTrial_prob]
+    have := (detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).negative h w
+      (by rw [sourceCount_thinHost]; exact h0) hU
+    simpa [eligibleTargetError] using this
+  · rw [Preparation.pure_prob]
+    simp only [reduceCtorEq, ↓reduceIte]
+    positivity
 
 /-- **Count-scale estimation** (`js:early-stop`): stages at block sizes `2^i`, `i < M`. -/
 noncomputable def scale (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B)
@@ -251,7 +286,7 @@ noncomputable def scale (ht1 : 1 ≤ t) {N B : ℕ} (hB : 0 < B) (σ : Mask (den
     Preparation (Fin N) (Option (Fin (k + 1))) (Fin (stagesAt (baseCard hB σ lo hi) + 1)) :=
   scaleEstimator (fullBase N hB σ) (stagesAt (baseCard hB σ lo hi))
     (thresholdsAt (baseCard hB σ lo hi))
-    (fun i τ h => Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h))
+    (fun i τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h)
 
 end Detectors
 

@@ -138,59 +138,6 @@ private theorem average_ge_of_good {P : Finset ℕ} {B : ℕ} (R C : Finset Hull
         (1 / W) * stratifiedAverage vol := by linarith
   exact (mul_le_mul_of_nonneg_left h2 hc).trans hp
 
-/-- The rank of a hull in a family: the number of members starting at or before it. -/
-private def srank (R : Finset Hull) (e : Hull) : ℕ := (R.filter fun f => f.start ≤ e.start).card
-
-/-- Ranks of members with distinct starts are distinct. -/
-private theorem srank_injOn (R : Finset Hull)
-    (hinj : ∀ e ∈ R, ∀ f ∈ R, e.start = f.start → e = f) : Set.InjOn (srank R) R := by
-  have hlt : ∀ e ∈ R, ∀ f ∈ R, e.start < f.start → srank R e < srank R f := by
-    intro e _ f hf hef
-    apply Finset.card_lt_card
-    rw [Finset.ssubset_iff_of_subset]
-    · exact ⟨f, Finset.mem_filter.mpr ⟨hf, le_rfl⟩,
-        fun h => absurd (Finset.mem_filter.mp h).2 (by omega)⟩
-    · intro g hg
-      rw [Finset.mem_filter] at hg ⊢
-      exact ⟨hg.1, by omega⟩
-  intro e he f hf h
-  rcases lt_trichotomy e.start f.start with hef | hef | hef
-  · exact absurd h (hlt e he f hf hef).ne
-  · exact hinj e he f hf hef
-  · exact absurd h (hlt f hf e he hef).ne'
-
-/-- **Central ranks**: among `m ≥ 4` members with distinct starts, at least half have rank in
-`[m/8, 7m/8]`. -/
-private theorem central_card (R : Finset Hull)
-    (hinj : ∀ e ∈ R, ∀ f ∈ R, e.start = f.start → e = f) (hm : 4 ≤ R.card) :
-    R.card ≤ 2 * (R.filter fun e => R.card ≤ 8 * srank R e ∧ 8 * srank R e ≤ 7 * R.card).card := by
-  set m := R.card with hmdef
-  have hinjR := srank_injOn R hinj
-  have himage : R.image (srank R) = Finset.Icc 1 m := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro j hj
-      obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hj
-      rw [Finset.mem_Icc]
-      constructor
-      · exact Finset.card_pos.mpr ⟨e, Finset.mem_filter.mpr ⟨he, le_rfl⟩⟩
-      · exact Finset.card_le_card (Finset.filter_subset _ _)
-    · rw [Nat.card_Icc, Finset.card_image_of_injOn hinjR]
-      omega
-  have hcard : (R.filter fun e => m ≤ 8 * srank R e ∧ 8 * srank R e ≤ 7 * m).card =
-      ((Finset.Icc 1 m).filter fun j => m ≤ 8 * j ∧ 8 * j ≤ 7 * m).card := by
-    rw [← himage, Finset.filter_image, Finset.card_image_of_injOn
-      (hinjR.mono (Finset.coe_subset.mpr (Finset.filter_subset _ _)))]
-  rw [hcard]
-  have hsub : Finset.Icc ((m + 7) / 8) (7 * m / 8) ⊆
-      (Finset.Icc 1 m).filter fun j => m ≤ 8 * j ∧ 8 * j ≤ 7 * m := by
-    intro j hj
-    rw [Finset.mem_Icc] at hj
-    rw [Finset.mem_filter, Finset.mem_Icc]
-    omega
-  have := Finset.card_le_card hsub
-  rw [Nat.card_Icc] at this
-  omega
-
 /-- The premature bound of a stage with `μ = m / 2^j` is at most `9 · 2^j / m`. -/
 private theorem premature_le (m : ℕ) (hm : 1 ≤ m) (j : ℕ) :
     Real.exp (-(((m : ℝ) / 2 ^ j) / 8)) + 4 ^ 1 * (1 / 2 : ℝ) ^ errExp / ((m : ℝ) / 2 ^ j) ^ 1 ≤
@@ -793,18 +740,19 @@ theorem central_mass_bound (ht1 : 1 ≤ t) (ht : 2 * (t + 1) + k % 2 ≤ k) (I :
   have hcount : R.card = eventCount (ψ k t ∘ letter k) x := sourceCount_dense ht1 ht' x
   have hinj := sources_start_inj x t (denseNode N)
   refine core_mass ht1 ht' I L F x
-    (R.filter fun e => R.card ≤ 8 * srank R e ∧ 8 * srank R e ≤ 7 * R.card)
-    (Finset.filter_subset _ _) (show 1 ≤ R.card by omega) (central_card R hinj (by omega)) _ ?_
+    (R.filter fun e => R.card ≤ 8 * startRank R e ∧ 8 * startRank R e ≤ 7 * R.card)
+    (Finset.filter_subset _ _) (show 1 ≤ R.card by omega)
+    (card_le_two_mul_central R hinj (by omega)) _ ?_
   intro e he a b ha hb
   have heR : e ∈ R := Finset.filter_subset _ _ he
   have hcent := (Finset.mem_filter.mp he).2
-  have hrank : eventRank (ψ k t ∘ letter k) x e.start = srank R e :=
+  have hrank : eventRank (ψ k t ∘ letter k) x e.start = startRank R e :=
     eventRank_dense ht1 ht' x e
   simp only [TransferPrep.central, densePrep, kind, Bool.and_eq_true, decide_eq_true_eq]
   refine ⟨pivot_label_valid ht' x e heR a b ha hb, ?_⟩
   rw [Fin.val_castSucc, ha, hrank, ← hcount]
-  have h1 : (R.card : ℝ) ≤ 8 * (srank R e : ℝ) := by exact_mod_cast hcent.1
-  have h2 : 8 * (srank R e : ℝ) ≤ 7 * (R.card : ℝ) := by exact_mod_cast hcent.2
+  have h1 : (R.card : ℝ) ≤ 8 * (startRank R e : ℝ) := by exact_mod_cast hcent.1
+  have h2 : 8 * (startRank R e : ℝ) ≤ 7 * (R.card : ℝ) := by exact_mod_cast hcent.2
   constructor <;> linarith
 
 /-- Pivots at `m ≥ 1`. -/

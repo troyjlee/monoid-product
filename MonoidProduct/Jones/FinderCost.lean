@@ -16,8 +16,9 @@ import MonoidProduct.Jones.FinderSteps
   sub-host `[lo, hi]` of `ℓ = hi + 1 - lo` letters with eligible starts in the thinned base, and
   every allowance `W ≥ k ≥ 1` (`k` the size of the thinned base), the crossing list and the finder
   cost at most `K (e + 1)^p finderCap D B ℓ W` in expectation at accuracy offset `e`.
-* `procs_cost_piece`: the same bound when only the base of the sub-host `[lo, hi]` has at most
-  `W` addresses (every host visited by the procedures lies in `[lo, hi]`); `procs_cost` follows.
+* `procs_cost_piece`: the same bound when only the thinned base in the closed interval `[lo, hi]`
+  has at most `W` addresses (every host visited by the procedures lies in `[lo, hi]`);
+  `procs_cost` follows.
 
 The proof is by induction on the level; the bounds hold on every input (no promise), since the
 step costs are input-independent caps.  Every factor of the cap is at least `1` once `ℓ, W ≥ 1`.
@@ -613,8 +614,8 @@ private theorem level_succ (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (h : q
     refine mul_le_mul_of_nonneg_right (h1.trans ?_) hcap
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hKX) (by positivity)
 
-/-- **The finder cap on a sub-host**: the bound of `procs_cost` when only the base of the
-sub-host, `[lo, hi]` (the thinned base in `[lo, hi + 1)`), has at most `W` addresses; every host
+/-- **The finder cap on a sub-host**: the bound of `procs_cost` when only the thinned base in the
+closed interval `[lo, hi]` (`pieceBase hB σ lo (hi + 1)`) has at most `W` addresses; every host
 visited by the procedures lies in `[lo, hi]`. -/
 theorem procs_cost_piece (D : NodeDuals k t) (L : Ladder k t) (q : ℕ) (hqt : q ≤ t) :
     ∃ K : ℝ, 0 ≤ K ∧ ∃ p : ℕ, ∀ (N B : ℕ) (hB : 0 < B) (σ : Mask (denseBase N) B) (W : ℝ)

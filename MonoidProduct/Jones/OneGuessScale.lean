@@ -97,7 +97,7 @@ theorem scale_stop_le (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 < 
     have hRpos : 0 < R.card := by exact_mod_cast (lt_of_lt_of_le one_pos hR1)
     have hst := stage_prob_none_le (fullBase N hB σ) (Nat.two_pow_pos i)
       (thresholdsAt (baseCard hB σ lo hi))
-      (fun τ h => Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h))
+      (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h)
       w R (scSources_start_mem hB σ lo hi E hE w) (sources_start_inj w t _) hRpos
       (scSources_lt hB σ lo hi E hE w) (by positivity) 1
       (fun τ h _ hh => detectors_false_no D ht1 hB σ lo hi E hlh hhi hE W i τ w h hh)
@@ -124,7 +124,7 @@ theorem scale_empty_le (ht1 : 1 ≤ t) (D : NodeDuals k t) {N B : ℕ} (hB : 0 <
     omega
   have hst := scaleEstimator_empty_le (fullBase N hB σ) (stagesAt (baseCard hB σ lo hi))
     (thresholdsAt (baseCard hB σ lo hi)) hM
-    (fun i τ h => Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h))
+    (fun i τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h)
     w R (scSources_start_mem hB σ lo hi E hE w) hs (scSources_lt hB σ lo hi E hE w)
     (by positivity : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ errExpAt B) 1
     (fun τ h _ hh => detectors_false_no D ht1 hB σ lo hi E hlh hhi hE W 0 τ w h hh)
@@ -475,14 +475,14 @@ private theorem scStage_cap (D : NodeDuals k t) (ht1 : 1 ≤ t) {N B : ℕ} (hB 
     (hiM : i < stagesAt (baseCard hB σ lo hi)) (hκ : 1 ≤ baseCard hB σ lo hi)
     (τ : Mask (fullBase N hB σ) (2 ^ i)) {h : ℕ}
     (hh : h < thresholdsAt (baseCard hB σ lo hi)) :
-    (Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h)).cost w ≤
+    (stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h).cost w ≤
       scDetConst D.C * allowanceCost D.θ B (baseCard hB σ lo hi) W * ellog B *
         ((2 : ℝ) ^ i) ^ (-alpha D.θ) * ellog ((B : ℝ) * 2 ^ i) ^ D.c *
           ((h : ℝ) + 1) * ((2 : ℝ) ^ (-(saving D / 2))) ^ h := by
   have hb := (detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).budget_geometric h
     (scStage_hone D hB σ lo hi W i τ hκ hh)
   have hd := scDetectorScale_le D hB σ hhi W hiM hκ τ
-  change (((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h).q : ℝ) ≤ _
+  refine (stageTrial_cost_le D ht1 hB σ lo hi E hlh hhi hE W i τ h w).trans ?_
   have h0 : 0 ≤ ((h : ℝ) + 1) * ((2 : ℝ) ^ (-(saving D / 2))) ^ h := by positivity
   calc _ ≤ _ := hb
     _ ≤ _ := by
@@ -503,8 +503,7 @@ private theorem scStage_cost_bound (D : NodeDuals k t) (ht1 : 1 ≤ t) {N B : �
           η / ((2 : ℝ) ^ Nat.log 2 ⌊μ / 2⌋₊ + 1) ^ 1 ≤
         Ks * ellog μ * μ ^ (-(saving D / 2))) :
     (stage (fullBase N hB σ) (Nat.two_pow_pos i) (thresholdsAt (baseCard hB σ lo hi))
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h))).cost w ≤
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h)).cost w ≤
       scDetConst D.C * allowanceCost D.θ B (baseCard hB σ lo hi) W * ellog B *
           ((2 : ℝ) ^ i) ^ (-alpha D.θ) * ellog ((B : ℝ) * 2 ^ i) ^ D.c /
         (1 - (2 : ℝ) ^ (-(saving D / 2))) ^ 2 *
@@ -530,7 +529,7 @@ private theorem scStage_cost_bound (D : NodeDuals k t) (ht1 : 1 ≤ t) {N B : �
     positivity
   have hKq : 0 ≤ K / (1 - q) ^ 2 := div_nonneg hK0 h1q.le
   have hcap : ∀ τ, ∀ h < thresholdsAt (baseCard hB σ lo hi),
-      (Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h)).cost w ≤
+      (stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h).cost w ≤
         K * ((h : ℝ) + 1) * q ^ h :=
     fun τ h hh => scStage_cap D ht1 hB σ lo hi E hlh hhi hE W w hiM hκ τ hh
   have hs0 : 0 ≤ s := le_trans zero_le_one (le_max_right _ _)
@@ -559,7 +558,7 @@ private theorem scStage_cost_bound (D : NodeDuals k t) (ht1 : 1 ≤ t) {N B : �
     have hη1 : (1 / 2 : ℝ) ^ errExpAt B ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
     have hst := stage_cost_le (fullBase N hB σ) (Nat.two_pow_pos i)
       (thresholdsAt (baseCard hB σ lo hi))
-      (fun τ h => Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h))
+      (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h)
       w R (scSources_start_mem hB σ lo hi E hE w) (sources_start_inj w t _) hK0 hq0 hq1 hη0 1
       hcap (fun τ h _ hh => detectors_false_no D ht1 hB σ lo hi E hlh hhi hE W i τ w h hh) hj
       (by rw [Nat.cast_pow, Nat.cast_ofNat]; exact hjμ)
@@ -576,7 +575,7 @@ private theorem scStage_cost_bound (D : NodeDuals k t) (ht1 : 1 ≤ t) {N B : �
   · rw [ite_eq_right hμ] at hfac
     have hst := stage_cost_uniform (fullBase N hB σ) (Nat.two_pow_pos i)
       (thresholdsAt (baseCard hB σ lo hi))
-      (fun τ h => Preparation.ofTrial ((detectors D ht1 hB σ lo hi E hlh hhi hE W i τ).trial h))
+      (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i τ h)
       w hK0 hq0 hq1 hcap
     calc _ ≤ _ := hst
       _ ≤ _ := le_mul_of_one_le_right hKq hfac
@@ -631,8 +630,7 @@ theorem scale_cost_le (ht1 : 1 ≤ t) (D : NodeDuals k t) :
   rw [hγ] at hsum
   have hterm : ∀ i : Fin (stagesAt (baseCard hB σ lo hi)),
       (stage (fullBase N hB σ) (Nat.two_pow_pos i.val) (thresholdsAt (baseCard hB σ lo hi))
-        (fun τ h => Preparation.ofTrial
-          ((detectors D ht1 hB σ lo hi E hlh hhi hE W i.val τ).trial h))).cost w ≤
+        (fun τ h => stageTrial D ht1 hB σ lo hi E hlh hhi hE W i.val τ h)).cost w ≤
       Kc * (((2 : ℝ) ^ i.val) ^ (-alpha D.θ) * ellog ((B : ℝ) * 2 ^ i.val) ^ D.c *
         scProf (saving D) s i.val) := by
     intro i
