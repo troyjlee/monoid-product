@@ -916,8 +916,9 @@ theorem sourceSampler_of_nodeDuals (ht1 : 1 ≤ t) (D : NodeDuals k t) (L : Ladd
            second := fun N B hB σ lo hi E hlh hhi hE hne w =>
              (hraw N B hB σ lo hi E hlh hhi hE hne w).2.2 }⟩
 
-/-- **The level duals at every level** whose successor rank is admissible, from `NodeDuals k 1`,
-by the paired induction of `jt:jones`. -/
+/-- **The level duals at every level** whose successor rank is admissible, from `NodeDuals k 1`
+and the ladder through `R_t` (a premise: `Nonempty (Ladder k t)`), by the paired induction of
+`jt:jones`.  `nodeDuals_of_levelDual` removes the ladder premise. -/
 theorem nodeDuals_of_levelOne
     (h1 : 2 * 2 + k % 2 ≤ k → Nonempty (Ladder k 1) → Nonempty (NodeDuals k 1)) :
     ∀ t : ℕ, 1 ≤ t → 2 * (t + 1) + k % 2 ≤ k → Nonempty (Ladder k t) →

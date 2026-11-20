@@ -21,9 +21,10 @@ Fix the level duals of `𝓘_t` (`NodeDuals k t`, `t ≥ 1`) and the product fam
 * *Count-scale estimation* (`scale`).  Stage `i < M = ⌊log₂ κ⌋ + 14` draws a fresh mask `τ` of
   the whole thinned base `P_B` at block size `2^i` (`CompositeThinning`: the thinned sub-host is
   the sub-host at block size `B 2^i`), answers NO without queries when the thinned sub-host has
-  an empty base (`stageTrial`), and otherwise runs the descending cascade of native threshold detectors built from the level-`t`
-  dual of the thinned sub-host, with negative allowance `W_i = C_F (κ + W) / 2^i` and errors
-  `(1/2)^e / (R + 1)`, `(1/2)^e ≤ 2^{-6} / B` (`js:count-detector`).  The first NO stops.
+  an empty base (`stageTrial`), and otherwise runs the descending cascade of native threshold
+  detectors built from the level-`t` dual of the thinned sub-host, with negative allowance
+  `W_i = C_F (κ + W) / 2^i` and errors `(1/2)^e / (R + 1)`, `(1/2)^e ≤ 2^{-6} / B`
+  (`js:count-detector`).  The first NO stops.
 * *EMPTY*: a NO at block size one.
 * *Fresh isolation* after a stop at `2^i`, `0 < i < M` (`isolation`): a fresh mask at block size
   `B' = 128 · 2^i` and allowance `W' = C_F (κ + W) / B'`; if the thinned base is empty, or the

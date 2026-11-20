@@ -1538,9 +1538,11 @@ constructed in "The source sampler with two simultaneous bounds".
 ## The source sampler with two simultaneous bounds
 
 `Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
-`OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation` and `SourceSamplerBuild` prove Lemmas
-`js:one-guess` and `js:sampler` of `square-root-products-and-optimization.tex` on the hosts
-of `NodeDuals`: `sourceSampler_of_nodeDuals` constructs `SourceSampler k t θ_t δ_t` (the
+`OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation` and `SourceSamplerBuild` prove Lemma
+`js:sampler` of `square-root-products-and-optimization.tex` on the hosts of `NodeDuals`, with
+the specialization of Lemma `js:one-guess` that it uses (false-EMPTY exponent `a = 1`, and the
+source mass for designated sets holding at least half of the sources):
+`sourceSampler_of_nodeDuals` constructs `SourceSampler k t θ_t δ_t` (the
 structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
 (`NodeDuals k t`, `t ≥ 1`) and the product families of `R_0, …, R_{t+1}`
 (`Ladder k (t + 1)`), with centrality fraction `1/8` and cutoff `m₁ = 4`.

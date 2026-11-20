@@ -10,13 +10,13 @@
   thinned sub-host, the successor and the bridge; load `OneGuessLoad`, masses `OneGuessWindow`,
   `OneGuessIsolation`), labels with exact validity duals (`Jones/SourceLabels.lean`), the
   mixture over allowances and the dense branch. Thinning uses masks of the whole thinned base
-  (`Jones/CompositeThinning.lean`), so thinned sub-hosts are again hosts of the level duals;
-  the finder cap holds on sub-hosts (`EligibleFinding.procs_cost_piece`, `Jones/SubFinder.lean`).
-  Hence the level duals at every needed level from `NodeDuals k 1` (`nodeDuals_of_levelOne`),
-  and the rank-loss input and `JonesSqrtBound` from the level-`0` step and `NodeDuals k 1`
-  only (`rankLossInput_of_levelOne`, `jonesSqrtBound_of_levelOne`). An unconditional
-  `NodeDuals k 1` also gives the level-`0` step (`levelZero_of_levelDual`), hence the level duals
-  at every needed level, the rank-loss input and `JonesSqrtBound` from it alone
+  (`Jones/CompositeThinning.lean`), so thinned sub-hosts are again hosts of the level duals; the
+  finder cap holds on sub-hosts (`EligibleFinding.procs_cost_piece`, `Jones/SubFinder.lean`).
+  Hence the level duals at every needed level from `NodeDuals k 1` and the quotient ladder
+  (`nodeDuals_of_levelOne`), and the rank-loss input and `JonesSqrtBound` from the level-`0`
+  step and `NodeDuals k 1` only (`rankLossInput_of_levelOne`, `jonesSqrtBound_of_levelOne`). An
+  unconditional `NodeDuals k 1` also gives the level-`0` step (`levelZero_of_levelDual`), hence
+  the level duals at every needed level, the rank-loss input and `JonesSqrtBound` from it alone
   (`nodeDuals_of_levelDual`, `rankLossInput_of_levelDual`, `jonesSqrtBound_of_levelDual`). The
   central-rank count is shared by both samplers (`SourceIsolation.card_le_two_mul_central`).
 
