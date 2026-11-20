@@ -3,29 +3,32 @@
 Source: `square-root-products-and-optimization.tex`, cited by LaTeX label.
 Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md).
 
-This is a partial formalization. The square-root query theorem
-`main:statement` / `main:block-product` is proved in Lean **conditional on the
-diagonal square-root family** `DiagonalRootFamily cfg.Diag A` (the manuscript's
-`jt:aperiodic`), which is the only remaining hypothesis: for every configuration
+The square-root query theorem `main:statement` / `main:block-product` is proved in Lean for
+every configuration, with no hypothesis (`productSqrtBound`, `Jones/LevelOne.lean`). It is
+assembled from the theorem **conditional on the diagonal square-root family**
+`DiagonalRootFamily cfg.Diag A` (the manuscript's `jt:aperiodic`): for every configuration
 with such a family, `productSqrtBound_of_diagonalRoot` proves the target
 statement `ProductSqrtBound cfg`, with a coefficient fixed from the configuration
 and `A` before the alphabet and the length. The diagonal family is closed under
 division and finite direct products (`jg:division-closure`), and it is proved for
 finite commutative aperiodic monoids, Rees matrix monoids over the trivial group,
 the Boolean unitriangular monoids `UT_k(𝔹)` and the partial-translation monoids
-`Mₖ`. The theorem is therefore unconditional whenever every diagonal block divides
+`Mₖ`, which gives the theorem directly whenever every diagonal block divides
 a finite direct product of such monoids: for example commutative diagonal blocks,
 diagonal entries `0` or `-∞`, unitriangular Boolean blocks and partial-translation
 blocks, as well as scalar diagonal blocks, i.e. max-plus upper unitriangular
 products (`productSqrtBound_scalar`). For a general finite aperiodic diagonal
-monoid the family is proved conditionally on one named statement that is not
-formalized, the square-root bound for Jones monoids on the hook–identity alphabet
-(`JonesSqrtBound`): Auinger's generation theorem (`AuingerGeneration`) is proved
-(`auingerGeneration`), and `productSqrtBound_of_jonesSqrtBound` gives the theorem
+monoid the family comes from the square-root bound for Jones monoids on the hook–identity
+alphabet (`JonesSqrtBound`) and Auinger's generation theorem (`AuingerGeneration`,
+proved as `auingerGeneration`): `productSqrtBound_of_jonesSqrtBound` gives the theorem
 for every configuration from `JonesSqrtBound` alone. The rank ladder of `jt:jones`
-is proved as well, so `JonesSqrtBound` follows from the rank-loss input of that
+is proved, so `JonesSqrtBound` follows from the rank-loss input of that
 ladder (`JonesRankLoss`, `jonesSqrtBound_of_jonesRankLoss`), the transfer step of the
-manuscript; `J_3` has a family unconditionally (`hasRootFamily_jones_three`). Through a formalized
+manuscript, and that input is proved at every level from the level-one duals of
+`ja:level-one` (`LevelOne.rankLossInput`), so `JonesSqrtBound` is proved
+(`jonesSqrtBound`) and so is the upper bound of `cor:aperiodic` for every finite aperiodic
+monoid (`hasRootFamily`); `J_3` also has a family by a direct argument
+(`hasRootFamily_jones_three`). Through a formalized
 Krohn–Rhodes theorem for finite aperiodic monoids, Auinger's theorem is equivalent
 to `ResetCascadeJones`: every cascade of two-state resets divides a finite direct
 product of Jones monoids, which is proved too (`resetCascadeJones`). The
@@ -775,7 +778,9 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   duals of the invariant at every level `t ≥ 1`; `jl:lifting` in `Jones/Lifting.lean`
   from the source sampler `js:sampler`, which `Jones/SourceSamplerBuild.lean` constructs,
   with `rankLossInput_of_levelOne` reducing the input to the level-`0` step and the level
-  duals at level one). The
+  duals at level one; those duals, `ja:level-one`, in `Jones/LevelOne.lean`
+  (`nodeDuals_levelOne`), which also give the level-`0` step, so the input holds,
+  `LevelOne.rankLossInput`, and `JonesSqrtBound` is proved, `jonesSqrtBound`). The
   rank-layer reconstruction `jt:recover-layer`, the lift `jt:rectangular-lift` for
   the minimum-rank ideal of `J_r` and the ladder itself are proved; see "Link
   patterns and the rank ladder" in `docs/jones/FORMALIZATION_STATUS.md`. With Auinger's theorem,
@@ -802,8 +807,8 @@ the easy inclusion of `jg:auinger`, and `jt:aperiodic` from its two inputs).
   aperiodicity of `J_n` implicitly (in `jg:auinger`); it is proved here. The two
   inputs are named propositions in the statements, not fields of a structure.
   `AuingerGeneration` is now proved (`auingerGeneration`); `JonesSqrtBound` is
-  reduced to `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`), which is not
-  formalized.
+  reduced to `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`), which is proved
+  (`LevelOne.rankLossInput`), so `JonesSqrtBound` is proved (`jonesSqrtBound`).
 
 ## Proved: the aperiodic Krohn–Rhodes theorem and the reset-cascade form of Auinger's theorem
 
@@ -901,31 +906,20 @@ generated by Brauer type monoids*, Forum Math. 26 (2014), Sections 2 and 4.
 
 ## Remaining obligations
 
-1. The diagonal prerequisite for a general finite aperiodic diagonal monoid, an
-   instance of `DiagonalRootFamily`. Every step from the manuscript's two inputs is
-   proved (`productSqrtBound_of_auinger_jones`), and so is Auinger's theorem, so the
-   block theorem for every configuration needs only `JonesSqrtBound`
-   (`productSqrtBound_of_jonesSqrtBound`):
-   - `JonesSqrtBound`: a square-root family on the hook–identity alphabet of every
-     Jones monoid, the quantum part of `jt:jones` (the sampler, the eligible-event
-     duals and the quotient ladder; see "Still open" in
-     `docs/jones/FORMALIZATION_STATUS.md`). Its algebraic event lemma (`lem:events`,
-     `jg:events`) is proved in `Jones/Events.lean`, derivative-record recovery
-     (`lem:records`) from the lower rank-quotient families in
-     `Jones/RecordRecovery.lean`, the outgoing-volume and weighted continuation
-     geometry (`lem:volumes`, `lem:overlap`) in `Jones/Continuation.lean`, and the
-     probability and budget ledger of the sampler (`lem:sampler`, for supplied
-     detectors and finders) in `Jones/ScaleEstimation.lean` and
-     `Jones/SamplerBudget.lean`, with its threshold detectors built from a supplied
-     lower dual in `Jones/SourceDetector.lean`; the exact-certificate induction that
-     produces that dual from measured procedures is in
-     `Jones/CertificateInduction.lean`. The rank-layer reconstruction and the ladder
-     are proved in `Jones/RankLayers.lean` and `Jones/RankLadder.lean`, so
-     `JonesSqrtBound` follows from the rank-loss input `JonesRankLoss`
-     (`jonesSqrtBound_of_jonesRankLoss`), which is what remains;
-   - `AuingerGeneration`: Auinger's theorem (`jg:auinger`) is proved
-     (`auingerGeneration`, `Jones/Auinger/Generation.lean`), through the Krohn–Rhodes
-     theorem, the cascade induction, the reset gadget and the marker embedding.
+None for the endpoints of the plan. The block theorem holds for every configuration
+(`productSqrtBound : ProductSqrtBound cfg`) and every finite aperiodic monoid has a diagonal
+square-root family (`hasRootFamily`), both in `Jones/LevelOne.lean`:
 
-   Until `JonesSqrtBound` is proved, the unconditional general endpoints of the plan
-   remain open.
+- `JonesSqrtBound`, a square-root family on the hook–identity alphabet of every Jones monoid,
+  the quantum part of `jt:jones`, is proved (`jonesSqrtBound`): the rank ladder and the
+  rank-layer reconstruction (`Jones/RankLayers.lean`, `Jones/RankLadder.lean`) reduce it to the
+  rank-loss input `JonesRankLoss`, which the transfer, the sampler, the eligible finder, the
+  lifting, the source sampler and the level-one duals prove (see "Status of the Jones chain"
+  in `docs/jones/FORMALIZATION_STATUS.md`);
+- `AuingerGeneration`: Auinger's theorem (`jg:auinger`) is proved
+  (`auingerGeneration`, `Jones/Auinger/Generation.lean`), through the Krohn–Rhodes
+  theorem, the cascade induction, the reset gadget and the marker embedding.
+
+Constants are not optimized, and the Jones exponents at level one are `θ_1 = 1/4`,
+`δ_1 = 1/8` rather than the manuscript's `0` and `1/2` (see "The first eligible-event dual"
+in `docs/jones/FORMALIZATION_STATUS.md`).

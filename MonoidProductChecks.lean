@@ -11,6 +11,7 @@ import MonoidProduct.Jones.CupDerivativeChecks
 import MonoidProduct.Jones.CupStructureChecks
 import MonoidProduct.Jones.Labelled.Checks
 import MonoidProduct.Jones.LastValidityChecks
+import MonoidProduct.Jones.LevelOneChecks
 import MonoidProduct.Jones.QuotientFinderChecks
 import MonoidProduct.Jones.RankChecks
 import MonoidProduct.Jones.RankExactChecks
@@ -27947,3 +27948,315 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.SourceIsolation.card_le_two_mul_central' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.SourceIsolation.card_le_two_mul_central
+
+/-- info: 'MonoidProduct.Jones.LevelOne.mem_activePositions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.mem_activePositions
+
+/-- info: 'MonoidProduct.Jones.LevelOne.mem_intervalEvents_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.mem_intervalEvents_zero
+
+/-- info: 'MonoidProduct.Jones.LevelOne.eligActive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.eligActive
+
+/-- info: 'MonoidProduct.Jones.LevelOne.sources_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.sources_zero
+
+/-- info: 'MonoidProduct.Jones.LevelOne.sourceCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.sourceCount_zero
+
+/-- info: 'MonoidProduct.Jones.LevelOne.bridgeR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.bridgeR
+
+/-- info: 'MonoidProduct.Jones.LevelOne.hookProd_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.hookProd_gap
+
+/-- info: 'MonoidProduct.Jones.LevelOne.rankBridge_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.rankBridge_zero_iff
+
+/-- info: 'MonoidProduct.Jones.LevelOne.consecutive_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.consecutive_zero
+
+/-- info: 'MonoidProduct.Jones.LevelOne.last_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.last_zero
+
+/-- info: 'MonoidProduct.Jones.LevelOne.outSpan_zero_of_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.outSpan_zero_of_next
+
+/-- info: 'MonoidProduct.Jones.LevelOne.outSpan_zero_of_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.outSpan_zero_of_last
+
+/-- info: 'MonoidProduct.Jones.LevelOne.sourceVolume_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.sourceVolume_one_eq
+
+/-- info: 'MonoidProduct.Jones.LevelOne.hasDual_allOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.hasDual_allOn
+
+/-- info: 'MonoidProduct.Jones.LevelOne.readLetter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.readLetter
+
+/-- info: 'MonoidProduct.Jones.LevelOne.readLetter_prob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.readLetter_prob
+
+/-- info: 'MonoidProduct.Jones.LevelOne.readLetter_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.readLetter_cost
+
+/-- info: 'MonoidProduct.Jones.LevelOne.successor_none_tail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.successor_none_tail
+
+/-- info: 'MonoidProduct.Jones.LevelOne.eligCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.eligCoords
+
+/-- info: 'MonoidProduct.Jones.LevelOne.pivot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.pivot
+
+/-- info: 'MonoidProduct.Jones.LevelOne.hostEmb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.hostEmb
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ
+
+/-- info: 'MonoidProduct.Jones.LevelOne.ZLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.ZLabel
+
+/-- info: 'MonoidProduct.Jones.LevelOne.afterPivot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.afterPivot
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zsampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zsampler
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zkind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zkind
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zvalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zvalid
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zvload' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zvload
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zvload_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zvload_nonneg
+
+/-- info: 'MonoidProduct.Jones.LevelOne.hasDual_zvalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.hasDual_zvalid
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zvalidDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zvalidDual
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zvalidDual_load' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zvalidDual_load
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zsound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zsound
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zprep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zprep
+
+/-- info: 'MonoidProduct.Jones.LevelOne.activeElig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.activeElig
+
+/-- info: 'MonoidProduct.Jones.LevelOne.pivot_prob_some_of_not' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.pivot_prob_some_of_not
+
+/-- info: 'MonoidProduct.Jones.LevelOne.pivot_prob_some' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.pivot_prob_some
+
+/-- info: 'MonoidProduct.Jones.LevelOne.pivot_prob_none_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.pivot_prob_none_of_empty
+
+/-- info: 'MonoidProduct.Jones.LevelOne.pivot_prob_none_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.pivot_prob_none_le
+
+/-- info: 'MonoidProduct.Jones.LevelOne.pivot_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.pivot_cost_le
+
+/-- info: 'MonoidProduct.Jones.LevelOne.card_activeElig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.card_activeElig
+
+/-- info: 'MonoidProduct.Jones.LevelOne.card_eligCoords_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.card_eligCoords_le
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_verified' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_verified
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_correct
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_none_of_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_none_of_last
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_cost_of_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_cost_of_next
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_cost_le
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_reward_of_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_reward_of_next
+
+/-- info: 'MonoidProduct.Jones.LevelOne.succ_tail_of_next' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.succ_tail_of_next
+
+/-- info: 'MonoidProduct.Jones.LevelOne.afterCharge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.afterCharge
+
+/-- info: 'MonoidProduct.Jones.LevelOne.afterCharge_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.afterCharge_le
+
+/-- info: 'MonoidProduct.Jones.LevelOne.afterPivot_valid_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.afterPivot_valid_ge
+
+/-- info: 'MonoidProduct.Jones.LevelOne.afterPivot_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.afterPivot_support
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zuseful_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zuseful_ge
+
+/-- info: 'MonoidProduct.Jones.LevelOne.zcharge_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.zcharge_le
+
+/-- info: 'MonoidProduct.Jones.LevelOne.levelZeroSampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.levelZeroSampler
+
+/-- info: 'MonoidProduct.Jones.LevelOne.nodeDuals_levelOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.nodeDuals_levelOne
+
+/-- info: 'MonoidProduct.Jones.LevelOne.levelZeroStep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.levelZeroStep
+
+/-- info: 'MonoidProduct.Jones.LevelOne.rankLossInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.rankLossInput
+
+/-- info: 'MonoidProduct.Jones.LevelOne.initialQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOne.initialQuotient
+
+/-- info: 'MonoidProduct.BlockTriangular.jonesSqrtBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.jonesSqrtBound
+
+/-- info: 'MonoidProduct.BlockTriangular.productSqrtBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.productSqrtBound
+
+/-- info: 'MonoidProduct.BlockTriangular.hasRootFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.BlockTriangular.hasRootFamily
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.pairWord' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.pairWord
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.pairWord_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.pairWord_consecutive
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.bridgeR_iff_events' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.bridgeR_iff_events
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.bridge_checks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.bridge_checks
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.fourHooks_pair_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.fourHooks_pair_valid
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.fourHooks_pair_kind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.fourHooks_pair_kind
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.fourHooks_gap_invalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.fourHooks_gap_invalid
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.fourHooks_letter_invalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.fourHooks_letter_invalid
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.fourHooks_empty_invalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.fourHooks_empty_invalid
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.endWord' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.endWord
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.endWord_last_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.endWord_last_valid
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.endWord_last_invalid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.endWord_last_invalid
+
+/-- info: 'MonoidProduct.Jones.LevelOneChecks.endWord_empty_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LevelOneChecks.endWord_empty_valid
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_targets_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_targets_split
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_targets_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_targets_last

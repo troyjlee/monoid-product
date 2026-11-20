@@ -25,7 +25,10 @@ physical dual on every public base and eligible subset.  Here the hosts are thos
   (`Node.mass_comparison`) and `h(s) ≤ M (s+1)^{-γ/2}` (`decay_le`, the logarithm absorbed into
   half the saving), so `ε = γ/2`; the constants come from `certificate_constants`, and
   `exists_rootDual` gives the dual at the depth-zero root, where `K = k`.  An empty base has a
-  constant-false target predicate and the zero dual.
+  constant-false target predicate and the zero dual.  This holds at every source level `t`,
+  `t = 0` included (sources the eligible active letters, `LevelOne`): a valid nontarget pair or
+  END naming no child has only empty-base children, so it is a terminal with no target
+  (`term_sign`).
 * `nonempty_nodeDuals_succ`: `NodeDuals k t` and the sampler give `NodeDuals k (t+1)`, whose
   exponents are `θ_{t+1} = 1/4 + θ_t/2` and `δ_{t+1} = γ_t / 2` (`jl:recurrence`).
 * `exponents_explicit` (`jl:exponents`): `θ_t = 1/2 - 2^{-t}` and `δ_t = 2^{1-2t}` satisfy the
@@ -111,7 +114,7 @@ theorem gamma_le {θ δ : ℝ} : gamma θ δ ≤ 1 / 4 - θ / 2 ∧ gamma θ δ 
 
 /-- **Every continuation node is a certificate node**, with `ε = γ/2`, `Φ = B^β (1+log(B+2))^c`,
 `Φ' = (1 + log(B + 2))^c √B` and payment constant `C M √(2^{t+1})`. -/
-theorem exists_nodes {t : ℕ} (ht : 1 ≤ t) {θ δ : ℝ} (Sm : SourceSampler k t θ δ) {M : ℝ}
+theorem exists_nodes {t : ℕ} {θ δ : ℝ} (Sm : SourceSampler k t θ δ) {M : ℝ}
     (hM : ∀ s : ℕ, decay Sm.d (gamma θ δ) s ≤ M * ((s : ℝ) + 1) ^ (-(gamma θ δ / 2)))
     {N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) (ν : LNode hB σ) :
     Nonempty (CertificateInduction.Node (system (k := k) hB σ t) Sm.rho (gamma θ δ / 2)
@@ -131,7 +134,7 @@ theorem exists_nodes {t : ℕ} (ht : 1 ≤ t) {θ δ : ℝ} (Sm : SourceSampler 
     have : (0 : ℝ) ≤ ellog s := by linarith [one_le_ellog (Nat.cast_nonneg s : (0 : ℝ) ≤ s)]
     positivity
   have hsq := Real.sqrt_nonneg ((2 : ℝ) ^ (t + 1))
-  refine exists_node ht ν ((le_max_left _ _).trans (le_max_left _ _))
+  refine exists_node ν ((le_max_left _ _).trans (le_max_left _ _))
     ((le_max_right _ _).trans (le_max_left _ _)) T
     (Sm.useful_pos N B hB σ ν.node.lo ν.node.hi ν.node.eligible ν.lo_le ν.hi_le hE hne) ?_ ?_
   · intro w hA _
@@ -210,12 +213,12 @@ private def emptyDual {t N B : ℕ} (hB : 0 < B) (σ : Mask (denseBase N) B) (lo
     rw [this, card_empty] at hx
     exact lt_irrefl 0 hx
 
-/-- **`jl:lifting`, the eligible-event part of `𝓘_{t+1}`**: from the source sampler at level
-`t ≥ 1`, one constant `A` and, on every host of `NodeDuals` and every eligible subset, one exact
+/-- **`jl:lifting`, the eligible-event part of `𝓘_{t+1}`**: from the source sampler at any level
+`t`, one constant `A` and, on every host of `NodeDuals` and every eligible subset, one exact
 dual for `r_{t+1} > 0` with loads `A B^{θ_{t+1}} (1 + log(B + 2))^c √(k + U_{t+1})` when
 `r_{t+1} = 0` and `A (1 + log(B + 2))^c √(B k) / r_{t+1}^{δ_{t+1}}` when `r_{t+1} > 0`, where
 `θ_{t+1} = 1/4 + θ/2` and `δ_{t+1} = γ/2 = (1/2) min(1/4 - θ/2, δ/2)`. -/
-theorem exists_liftedDual {t : ℕ} (ht : 1 ≤ t) {θ δ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1 / 2)
+theorem exists_liftedDual {t : ℕ} {θ δ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1 / 2)
     (hδ : 0 < δ)
     (Sm : SourceSampler k t θ δ) :
     ∃ A : ℝ, 0 < A ∧ ∀ (N B : ℕ) (hB : 0 < B) (σ : Mask (denseBase N) B) (lo hi : ℕ)
@@ -249,7 +252,7 @@ theorem exists_liftedDual {t : ℕ} (ht : 1 ≤ t) {θ δ : ℝ} (hθ0 : 0 ≤ �
   · let ν : LNode hB σ :=
       { node := subHost hB σ lo hi E, tag := false, base_eq := rfl, base_ne := hne,
         elig := hE, lo_le := hlh, hi_le := hhi }
-    have nodes := fun μ => (exists_nodes ht Sm hM hB σ (k := k) μ).some
+    have nodes := fun μ => (exists_nodes Sm hM hB σ (k := k) μ).some
     obtain ⟨F, hneg, hpos⟩ := exists_rootDual (system (k := k) hB σ t) (system_wf t) Sm.rho_pos
       Sm.rho_lt_one hε0 hε1 (mul_nonneg hBr hl) (mul_nonneg hl (Real.sqrt_nonneg _)) hB₀ hB₀
       hBC hBC hA₀ hA₁ nodes ν (fun w => root_admissible w t lo hi _ E)
@@ -319,12 +322,12 @@ private theorem div_rpow_le {X : ℝ} (hX : 0 ≤ X) {r : ℕ} (hr : 0 < r) {δ 
     (Real.rpow_le_rpow_of_exponent_le hr1 h)
 
 /-- **`NodeDuals` at the next level** (`jl:lifting`): the level duals of `𝓘_t` and the source
-sampler at level `t ≥ 1` give the level duals of `𝓘_{t+1}`, with exponents
+sampler at level `t` give the level duals of `𝓘_{t+1}`, with exponents
 `θ_{t+1} = 1/4 + θ_t/2` and `δ_{t+1} = (1/2) min(1/4 - θ_t/2, δ_t/2)` (`jl:recurrence`). -/
-theorem nonempty_nodeDuals_succ {t : ℕ} (ht : 1 ≤ t) (D : NodeDuals k t)
+theorem nonempty_nodeDuals_succ {t : ℕ} (D : NodeDuals k t)
     (Sm : SourceSampler k t D.θ D.δ) :
     ∃ D' : NodeDuals k (t + 1), D'.θ = beta D.θ ∧ D'.δ = gamma D.θ D.δ / 2 := by
-  obtain ⟨A, hA, hF⟩ := exists_liftedDual ht D.θ_nonneg D.θ_lt D.δ_pos Sm
+  obtain ⟨A, hA, hF⟩ := exists_liftedDual D.θ_nonneg D.θ_lt D.δ_pos Sm
   choose F hFneg hFpos using hF
   have hγ := gamma_pos D.θ_lt D.δ_pos
   have hθθ : D.θ ≤ beta D.θ := by unfold beta; linarith [D.θ_lt]
@@ -447,7 +450,7 @@ theorem nodeDuals_of_samplers
     intro hk ⟨L⟩
     obtain ⟨D⟩ := ih (by omega) ⟨ladderRestrict L (Nat.le_succ t)⟩
     obtain ⟨Sm⟩ := hS t ht (by omega) ⟨ladderRestrict L (Nat.le_succ t)⟩ D
-    obtain ⟨D', -⟩ := nonempty_nodeDuals_succ ht D Sm
+    obtain ⟨D', -⟩ := nonempty_nodeDuals_succ D Sm
     exact ⟨D'⟩
 
 /-- **The rank-loss input** from the level-`0` step, `NodeDuals k 1` and the source samplers. -/

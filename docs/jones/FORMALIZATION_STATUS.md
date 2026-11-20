@@ -29,11 +29,11 @@ that sampler (`jt:sampler-transfer`) from the level-`t` eligible-event dual
 and the capped eligible finder, that finder (`jf:eligible-finder`) from the
 level duals of the invariant on the sub-hosts, and the lifting of those level
 duals to the next level (`jl:lifting`) from the source sampler `js:sampler`,
-and that sampler from the level duals and the quotient families. So the rank-loss input
-rests on the level-one duals (`ja:level-one`) and the level-`0` step
-(`ja:initial-quotient`).
-Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
-quantum query algorithm or upper bound is claimed.
+and that sampler from the level duals and the quotient families, and finally the level-one
+duals (`ja:level-one`) from a source sampler at source level zero, which also give the level-`0`
+step (`ja:initial-quotient`). So the rank-loss input holds for every Jones monoid
+(`LevelOne.rankLossInput`), and the square-root bound on the hook–identity alphabet of every
+Jones monoid is proved (`BlockTriangular.jonesSqrtBound`), with no hypothesis.
 The existing fixed-height partial-translation theorems are unchanged.
 
 Current Jones manuscript `jones.tex` checked on 2026-11-08:
@@ -736,8 +736,8 @@ fixed-cap promise detectors of `lem:sampler` and `lem:cappedfinder` from the
 lower exact dual of the existence of an eligible source. The dual is supplied:
 a finite oriented family `SourceDual r` on the original query coordinates, with
 loads of the `eq:invariant` form (positives `A₁/r^δ`, negatives
-`A₀ sqrt(k + U)`). Constructing it (`lem:base`, `prop:lift`) is item 2 of
-"Still open".
+`A₀ sqrt(k + U)`). It is constructed at level one in "The first eligible-event dual" and at
+the higher levels in "Lifting the eligible-event dual".
 
 - `promise_hasDualOn` restricts the family to the promise
   `R ≤ r ∨ (r = 0 ∧ U ≤ W)`, `R ≥ 1`, and balances the opposite loads by
@@ -1475,7 +1475,11 @@ constructed in "The source sampler with two simultaneous bounds".
   rank `εs ≤ j ≤ (1-ε)s`, and every valid source when `s < m₁`.
 - **Continuation geometry** (`LiftGeometry`).
   - At a level `t ≥ 1` events start strictly before they end (`start_lt_finish`), and
-    targets are at most sources (`targets_card_le`).
+    targets are at most sources (`targets_card_le`). At level `0` the left child of a pivot
+    `[i, i]` may have an empty base; a valid nontarget pair or END naming no child then has
+    only empty-base children, so neither input has a target (`kids_targets_split`,
+    `kids_targets_last`, `term_sign`), and the lifting holds at every source level `t`,
+    `t = 0` included (`exists_liftedDual`, `nonempty_nodeDuals_succ`).
   - The children of a node whose base is the thinned base on its interval have the
     thinned base on their intervals (`leftBase_pieceBase`, `rightBase_pieceBase`). So
     the hosts of `NodeDuals` are closed under continuation.
@@ -1626,38 +1630,102 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
   is a valid END and `[1, 2]` is not; in `h_0 h_2 h_4` the pair is a valid target; constants
   at small values.
 
-## Still open
+## The first eligible-event dual
 
-The rank-loss input `JonesRankLoss` now rests on two inputs, both from the section
-`ja:base` of `square-root-products-and-optimization.tex`:
+`Jones/LevelZeroEvents`, `LevelZeroTools`, `LevelZeroSampler`, `LevelZeroLaws`,
+`LevelZeroAfter`, `LevelZeroBounds` and `LevelOne` prove Lemma `ja:level-one` and Corollary
+`ja:initial-quotient` of `square-root-products-and-optimization.tex` (section `ja:base`), with
+the search primitives of Lemma `ja:search`, on the hosts of `NodeDuals`. No product family is
+used: the level-one dual queries letters only.
 
-1. The level-one duals `NodeDuals k 1` (`ja:level-one`): the eligible-event dual of `𝓘_1`
-   on the sub-hosts of the thinned dense hosts, every eligible subset. The exact-certificate
-   induction that turns measured procedures into such a dual is proved (see
-   "Exact-certificate assembly and induction"), as is the level-zero physical finder (see
-   "Constructed level-zero physical finder").
-2. The level-`0` step (`ja:initial-quotient`): root-cost duals of the level-`0` rank-loss
-   predicate, from the constructed level-zero product family (`initialFamily`).
+- **Level-zero sources** (`LevelZeroEvents`). The level-zero events of a host are the singleton
+  hulls of its active letters (`mem_intervalEvents_zero`), so the sources at level zero are the
+  eligible active letters (`sources_zero`, `sourceCount_zero`). With only identity letters
+  between two active letters their product is the product of the two hooks (`hookProd_gap`), so
+  the level-zero bridge is the Jones bridge relation of the two letters, rank at most
+  `p_1 = k - 2` (`bridgeR`, `rankBridge_zero_iff`); `consecutive_zero`, `last_zero`. The
+  outgoing span of an active letter is the distance to the next active letter of the host, or
+  to its right end (`outSpan_zero_of_next`, `outSpan_zero_of_last`), and `U_1` is their sum
+  (`sourceVolume_one_eq`).
+- **Tools** (`LevelZeroTools`). An all-coordinates test on `m` coordinates has an exact dual of
+  cost `16 √m` (`hasDual_allOn`); one query reads a letter (`readLetter`); the geometric
+  successor windows return NONE, when a successor at distance `d` exists, with probability
+  small enough to pay the root length of the whole remaining window
+  (`successor_none_tail`).
+- **The sampler** (`LevelZeroSampler`). Marked search on the public eligible list
+  (`CappedQueryVerifiedSearch.search`) for a uniform eligible active pivot `i` (`pivot`; EMPTY
+  on NONE), the geometric successor windows on `[i + 1, hi]` (`succ`), and the letters read by
+  one query each: labels EMPTY, a pair `(i, j)` with its two letters (a target exactly when
+  they satisfy `bridgeR`), END `i` with its letter, FAIL (`ZLabel`, `zsampler`, `zkind`).
+  Validity (`zvalid`): EMPTY when no eligible letter is active; a pair when `lo ≤ i < j ≤ hi`,
+  `i` is eligible, the letters are the displayed ones and every letter between is the
+  identity; END when `lo ≤ i ≤ hi < N`, `i` is eligible, its letter is the displayed one and
+  every later letter up to `hi` is the identity. Exact validity duals of load `16 √|E|`,
+  `16 √(j - i + 1)`, `16 √(hi - i + 1)` (`hasDual_zvalid`); valid labels are sound
+  (`zsound`); `zprep` is a `SourcePrep k 0`.
+- **Laws and charges** (`LevelZeroLaws`, `LevelZeroAfter`, `LevelZeroBounds`). The pivot is
+  uniform among the eligible active letters, NONE with probability at most
+  `1/(6561 (s+1)^2)` when `s ≥ 1` and with certainty when `s = 0`, cost `4096 √(|E|/(s+1))`
+  (`pivot_prob_some`, `pivot_prob_none_le`, `pivot_cost_le`). With a next active letter the
+  successor is correct with probability at least `1 - 1/6561`, and its cost, the root length
+  of a returned pair and its false NONE are `O(√(j - i))` (`succ_correct`,
+  `succ_cost_of_next`, `succ_reward_of_next`, `succ_tail_of_next`). After an active pivot the
+  cost and validity load are at most `2^27 √(d_i + 1)` (`afterCharge_le`). The useful mass is
+  at least `1/4` (`zuseful_ge`; centrality fraction `1/8`, cutoff `m₁ = 4`) and the raw charge
+  satisfies `D √(s + 1) ≤ 2^34 √(κ + U_1)` (`zcharge_le`; Cauchy–Schwarz over the pivots).
+- **`ja:level-one`** (`LevelOne`). `levelZeroSampler : SourceSampler k 0 0 (1/2)` (`β = γ =
+  1/4`, no logarithm; the second bound from `U_1 ≤ hi - lo < B (κ + 2)`), and the lifting at
+  source level zero from the vacuous level duals of `𝓘_0` gives `nodeDuals_levelOne`:
+  `NodeDuals k 1` with `θ_1 = 1/4`, `δ_1 = 1/8`.
+- **Consequences, unconditional.** `levelZeroStep` (`ja:initial-quotient`: the level-`0`
+  rank-loss duals of cost `A √n`, by `levelZero_of_levelDual`), `initialQuotient`
+  (`Ladder k 1`: product families of `R_0` and `R_1 = J_{k+2}/I_{k-2}`), `rankLossInput`,
+  `BlockTriangular.jonesSqrtBound`, the block triangular theorem for every configuration
+  (`BlockTriangular.productSqrtBound`) and square-root families for every finite aperiodic
+  monoid (`BlockTriangular.hasRootFamily`, `cor:aperiodic`).
+- **Departures, same use.** The manuscript runs the Bellman recursion of `ja:level-one`
+  directly, with a ZERO terminal for fewer than `M` eligible letters and a median of
+  `a_0` samples, and obtains `θ_1 = 0`, `δ_1 = 1/2`. Here the level-zero sampler feeds the
+  lifting of `jl:lifting` at source level zero: small counts are continued by splits and END
+  (any rank is useful when `s < 4`), a single uniform pivot suffices for centrality, and the
+  exponents are `θ_1 = 1/4`, `δ_1 = 1/8` (the factor `1/2` and `B^{1/4}` of the lifting).
+  `NodeDuals` needs only `θ < 1/2` and `δ > 0`. Corollary `ja:initial-quotient` is obtained
+  from the level-one dual on the dense host at scale one and the rank ladder, not by the
+  cup factorization of `jg:cup-bridge`.
+- **Checks** (`LevelOneChecks`). `h_0 h_2`, `h_0 h_4` are bridges and `h_0 h_1`, `h_0 h_0` are
+  not (from the level-one events); in `h_0 h_2 h_0 h_2` a valid target pair, pairs invalid
+  across a hook or with a wrong letter, EMPTY invalid; in `h_0 h_2 1` a valid and an invalid
+  END, and EMPTY valid with no eligible start.
 
-From these two inputs `rankLossInput_of_levelOne` gives `RankLossInput k`, and
-`jonesSqrtBound_of_levelOne` gives `JonesSqrtBound`; there the level-one dual may use the
-ladder through `R_1`. A level-one dual given without that ladder also yields the level-`0`
-step (`levelZero_of_levelDual`), so it alone gives the rank-loss input
-(`rankLossInput_of_levelDual`, `jonesSqrtBound_of_levelDual`; see "The source sampler with two
-simultaneous bounds"). Everything between is proved: the source sampler `js:sampler`, the
+## Status of the Jones chain
+
+Nothing in the chain from the event lemma to `JonesSqrtBound` remains open. The rank-loss
+input `JonesRankLoss` is proved (`LevelOne.rankLossInput`) from the level-one duals
+(`ja:level-one`, `nodeDuals_levelOne`), which also give the level-`0` step
+(`ja:initial-quotient`); everything between is proved: the source sampler `js:sampler`, the
 lifting `jl:lifting`, the capped eligible finder `jf:eligible-finder`, the transfer sampler
 `jt:sampler-transfer`, the transfer `jt:transfer`, the bounded count `jt:bounded-count`, the
 action `jt:action`, derivative-record recovery `lem:records`, and the rank ladder of
-`jt:jones` with the rank-layer reconstruction (see the sections above).
-Auinger's generation theorem `thm:auinger` is no longer open: `auingerGeneration`
-(`Jones/Auinger/Generation.lean`) proves `AuingerGeneration`. With the square-root
-family on the hook–identity alphabet of every Jones monoid (`JonesSqrtBound`, the
-output of the rank ladder) it gives the upper bound of `cor:aperiodic`
-(`hasRootFamily_of_jonesSqrtBound`) and the block triangular theorem for every
-configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
-follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
+`jt:jones` with the rank-layer reconstruction (see the sections above). Auinger's generation
+theorem `thm:auinger` is proved (`auingerGeneration`, `Jones/Auinger/Generation.lean`). With
+the square-root family on the hook–identity alphabet of every Jones monoid
+(`BlockTriangular.jonesSqrtBound`) it gives the upper bound of `cor:aperiodic`
+(`BlockTriangular.hasRootFamily`) and the block triangular theorem for every configuration
+(`BlockTriangular.productSqrtBound`), with no hypothesis.
 
 ## Verification
+
+Verified on 2026-11-20 for the first eligible-event dual: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and
+`Jones/LevelZeroEvents`, `LevelZeroTools`, `LevelZeroSampler`, `LevelZeroLaws`,
+`LevelZeroAfter`, `LevelZeroBounds`, `LevelOne` and `LevelOneChecks` build without warnings.
+They add 78 exact axiom guards to `MonoidProductChecks.lean` (46 theorems, 16 definitions and 1
+inductive type of the seven production modules, the two new continuation lemmas
+`Lifting.kids_targets_split` and `kids_targets_last`, and 11 regression theorems and 2
+regression definitions). All of them use only axioms among `propext`, `Classical.choice` and
+`Quot.sound`; one (`ZLabel`) uses none. In particular `levelZeroSampler`, `nodeDuals_levelOne`,
+`rankLossInput`, `BlockTriangular.jonesSqrtBound`, `BlockTriangular.productSqrtBound` and
+`BlockTriangular.hasRootFamily` use exactly these three axioms.
 
 Verified on 2026-11-20 for the source sampler: `lake build MonoidProduct
 MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and

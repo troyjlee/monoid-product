@@ -930,7 +930,7 @@ theorem nodeDuals_of_levelOne
     intro hk ⟨L⟩
     obtain ⟨D⟩ := ih (by omega) ⟨ladderRestrict L (Nat.le_succ t)⟩
     obtain ⟨Sm⟩ := sourceSampler_of_nodeDuals ht D L
-    obtain ⟨D', -⟩ := nonempty_nodeDuals_succ ht D Sm
+    obtain ⟨D', -⟩ := nonempty_nodeDuals_succ D Sm
     exact ⟨D'⟩
 
 /-- **The rank-loss input** from the level-`0` step and `NodeDuals k 1`. -/

@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- Proved `ja:level-one` and `ja:initial-quotient` (`Jones/LevelOne.lean`): a source sampler at
+  source level zero (`levelZeroSampler`; `Jones/LevelZeroSampler.lean`: a uniform verified
+  eligible active pivot by marked search, the geometric successor windows, the two letters read
+  by one query each, exact all-coordinate validity duals; laws and charges in
+  `LevelZeroLaws`, `LevelZeroAfter`, `LevelZeroBounds`; level-zero events in
+  `LevelZeroEvents`), and the lifting run at source level zero give the level duals of
+  `𝓘_1` with no product family (`nodeDuals_levelOne`, `θ_1 = 1/4`, `δ_1 = 1/8`). The lifting
+  now holds at every source level: `Lifting.exists_liftedDual` and
+  `Lifting.nonempty_nodeDuals_succ` no longer assume `1 ≤ t` (a valid split or END naming no
+  child has no target, `kids_targets_split`, `kids_targets_last`, `term_sign`). Hence, with
+  no hypothesis: the level-`0` step (`levelZeroStep`) and `Ladder k 1` (`initialQuotient`),
+  the rank-loss input (`LevelOne.rankLossInput`), the square-root bound for every Jones monoid
+  on its hook–identity alphabet (`BlockTriangular.jonesSqrtBound`), square-root families for
+  every finite aperiodic monoid (`BlockTriangular.hasRootFamily`, `cor:aperiodic`) and the
+  block triangular theorem for every configuration (`BlockTriangular.productSqrtBound`).
+
 - Constructed the source sampler of `js:sampler` (`Jones/SourceSamplerBuild.lean`,
   `sourceSampler_of_nodeDuals`) from the level duals of `𝓘_t` and the product families of
   `R_0, …, R_{t+1}`, on the sub-hosts of the thinned dense hosts: the one-allowance sampler of

@@ -95,27 +95,30 @@ Chan optimization, error coupling, padding and negative-profit preprocessing
 are all supplied rather than assumed. See the
 [formalization status and proof map](docs/stock-root/FORMALIZATION_STATUS.md).
 
-## Planned block triangular product extension
+## Block triangular product theorem
 
+The square-root query theorem for block upper triangular max-plus products is proved for
+every configuration, with no hypothesis (`BlockTriangular.productSqrtBound`,
+`Jones/LevelOne.lean`), and so is the upper bound of `cor:aperiodic`: every finite aperiodic
+monoid has a square-root family (`BlockTriangular.hasRootFamily`).
 The [block triangular max-plus formalization plan](docs/tropical/BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md)
 covers fixed aperiodic Boolean diagonal blocks and arbitrary numerical upper
-blocks. It maps the new proof to existing code and records its two
-prerequisites: the Jones development (unfinished) and hidden unitriangular
-products (now formalized, see below). The general block-product
-square-root theorem is now proved conditional on the diagonal square-root family
-(`productSqrtBound_of_diagonalRoot`), and unconditionally for scalar diagonal
+blocks. It maps the proof to existing code and records its two
+prerequisites: the Jones development and hidden unitriangular
+products (both formalized, see below). The general block-product
+square-root theorem is proved from the diagonal square-root family
+(`productSqrtBound_of_diagonalRoot`), and directly for scalar diagonal
 blocks (`productSqrtBound_scalar`). The diagonal family is closed under
 division and finite direct products and holds for commutative aperiodic, Rees,
-Boolean unitriangular and partial-translation monoids, so the theorem is also
-unconditional for diagonal blocks dividing finite products of these
+Boolean unitriangular and partial-translation monoids, which gives the theorem
+for diagonal blocks dividing finite products of these
 (`productSqrtBound_of_blocks`). For a general finite aperiodic diagonal monoid
-the theorem is proved conditional on one unformalized input, the square-root
-bound for Jones monoids on the hook–identity alphabet
+the theorem follows from the square-root bound for Jones monoids on the hook–identity alphabet
 (`productSqrtBound_of_jonesSqrtBound`); the Jones algebra it uses (the
 inflation product law, hook generation and aperiodicity) is formalized in `Jones/`.
-The rank ladder of the Jones theorem is proved too (`Jones/RankLadder.lean`), so that
-input reduces to the rank-loss predicate at each level of the ladder
-(`jonesSqrtBound_of_jonesRankLoss`); `J_3` has a square-root family unconditionally.
+The rank ladder of the Jones theorem is proved (`Jones/RankLadder.lean`), so that
+bound reduces to the rank-loss predicate at each level of the ladder
+(`jonesSqrtBound_of_jonesRankLoss`); `J_3` has a square-root family by a direct argument.
 The transfer through a rank-one ideal action is proved for a supplied event sampler
 (`transfer_hasDual`, `Jones/Transfer.lean`), and the sampler is constructed from the
 eligible-event dual and the capped eligible finder at its level
@@ -125,10 +128,11 @@ so the rank-loss input reduces to the level-zero step and those level duals at e
 level (`rankLossInput_of_nodeDuals`). The lifting of the level duals to the next level is proved
 from the source sampler of the manuscript (`nonempty_nodeDuals_succ`, `Jones/Lifting.lean`), and
 that sampler is constructed from the level duals and the quotient families
-(`sourceSampler_of_nodeDuals`, `Jones/SourceSamplerBuild.lean`); so the rank-loss input reduces
-to the level-zero step and the level duals at level one (`rankLossInput_of_levelOne`); a
-level-one dual given without the first quotient ladder also yields the level-zero step
-(`rankLossInput_of_levelDual`).
+(`sourceSampler_of_nodeDuals`, `Jones/SourceSamplerBuild.lean`). The level duals at level one
+are constructed from a source sampler at source level zero, by the lifting at that level
+(`nodeDuals_levelOne`, `Jones/LevelOne.lean`); they also give the level-zero step, so the
+rank-loss input holds (`LevelOne.rankLossInput`) and the Jones bound is proved
+(`BlockTriangular.jonesSqrtBound`).
 Auinger's generation theorem, that every finite aperiodic monoid divides a Jones
 monoid, is proved (`auingerGeneration`, `Jones/Auinger/`), from the Krohn–Rhodes
 theorem for finite aperiodic monoids (`KrohnRhodes/`), Auinger's labelled Jones

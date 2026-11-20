@@ -138,7 +138,7 @@ theorem SourcePrep.useful_valid {t N : ℕ} {x : Node} (T : SourcePrep k t N x) 
     T.valid o w = true :=
   ((Bool.and_eq_true _ _).mp h).1
 
-/-- **The conclusion of `js:sampler`** at source level `t ≥ 1` on the hosts of `NodeDuals`: for
+/-- **The conclusion of `js:sampler`** at source level `t` on the hosts of `NodeDuals`: for
 every sub-host `[lo, hi]` (`hi ≤ N - 1`) of a word of `N` letters whose base is the dense base
 thinned at block size `B` restricted to `[lo, hi)`, when that base is nonempty (empty bases are
 discarded, `jg:weighted-promise-use`), and every eligible subset `E` of that base,

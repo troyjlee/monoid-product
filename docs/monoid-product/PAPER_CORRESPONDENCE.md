@@ -1303,6 +1303,26 @@ Regressions: `Jones/SourceSamplerChecks.lean` (in `h_0 h_2 h_0 h_2` a valid nont
 same pair invalid when claiming a target, a valid and an invalid END; in `h_0 h_2 h_4` a valid
 target pair; constants).
 
+## The first eligible-event dual `ja:level-one`
+
+Source: `square-root-products-and-optimization.tex`, section `ja:base`: Lemmas `ja:search` and
+`ja:level-one`, Corollary `ja:initial-quotient`. `Jones/LevelZeroEvents`, `LevelZeroTools`,
+`LevelZeroSampler`, `LevelZeroLaws`, `LevelZeroAfter`, `LevelZeroBounds`, `LevelOne`. Namespace
+`MonoidProduct.Jones.LevelOne` (the last three endpoints in `MonoidProduct.BlockTriangular`).
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| Level-one targets: physically consecutive active pairs with eligible first letter and types in the relation; `U_1 = V_0` | `mem_intervalEvents_zero`, `sources_zero`, `sourceCount_zero`, `bridgeR`, `hookProd_gap`, `rankBridge_zero_iff`, `consecutive_zero`, `last_zero`, `outSpan_zero_of_next`, `outSpan_zero_of_last`, `sourceVolume_one_eq` | The relation is the Jones bridge (rank of the two-hook product at most `p_1 = k - 2`); level-zero sources are the eligible active letters. |
+| Lemma `ja:search`: marked search, uniform among marks, false NONE `≤ η/(s+1)^a`; successor windows with cost and reported root span `O(√d_i)` | `pivot`, `pivot_prob_some`, `pivot_prob_none_le`, `pivot_cost_le`, `succ`, `succ_correct`, `succ_cost_of_next`, `succ_reward_of_next`, `succ_tail_of_next`, `succ_none_of_last`, `succ_cost_le`, `successor_none_tail` | From `CappedQueryVerifiedSearch.search` (`a = 2`, `η = 1/6561`) and `SuccessorWindows.successor` on `[i + 1, hi]`; a false NONE of the successor also pays the END window. |
+| Labels and their total validity ("pair and split validity demands the displayed types, eligibility of the first endpoint, and physical consecutivity") | `ZLabel`, `zsampler`, `zkind`, `zvalid`, `zvload`, `hasDual_allOn`, `hasDual_zvalid`, `zsound`, `zprep` | Labels carry the two letters; validity loads `16 √width`. END replaces the paper's FAIL on a pivot without successor. |
+| Valid raw mass uniformly positive; raw output bound `D ≤ C √((k + V_0)/(s+1))` | `afterCharge_le`, `afterPivot_valid_ge`, `zuseful_ge`, `zcharge_le` | Useful mass `≥ 1/4` (centrality `1/8`, `m₁ = 4`); `D √(s+1) ≤ 2^34 √(κ + U_1)`. |
+| Lemma `ja:level-one` (Bellman recursion on central splits) | `levelZeroSampler`, `Lifting.exists_liftedDual` and `Lifting.nonempty_nodeDuals_succ` at `t = 0`, `nodeDuals_levelOne` | `NodeDuals k 1` with `θ_1 = 1/4`, `δ_1 = 1/8` through the lifting at source level zero (departure: the paper's direct recursion gives `0` and `1/2`). |
+| Corollary `ja:initial-quotient` | `levelZeroStep`, `initialQuotient` | Level-`0` rank-loss duals of cost `A √n` from the level-one dual on the dense host (`levelZero_of_levelDual`), and `Ladder k 1` from the rank ladder (not by the cup factorization). |
+| The rank-loss input and the main results | `rankLossInput`, `jonesSqrtBound`, `productSqrtBound`, `hasRootFamily` | Unconditional. |
+
+Regressions: `Jones/LevelOneChecks.lean` (bridges `h_0 h_2`, `h_0 h_4` and non-bridges
+`h_0 h_1`, `h_0 h_0`; valid and invalid pairs, ENDs and EMPTY labels).
+
 ## Exponential-width tropical products: complete qualitative upper bound
 
 The qualitative `O(C^k sqrt(n))` full-matrix quantum query upper bound from
@@ -1458,8 +1478,9 @@ remain separate.
 ## Block upper triangular max-plus products: algebraic layer and stream reduction
 
 Source: `square-root-products-and-optimization.tex` (cited by LaTeX label).
-The query theorem `main:statement` / `main:block-product` is **not**
-formalized. What is formalized is the block algebra it works in, the
+This section covers the block algebra of the query theorem
+`main:statement` / `main:block-product`, which is proved for every configuration
+(`productSqrtBound`; see "The first eligible-event dual `ja:level-one`"). Here: the
 Green-class algebra of `alg:green` and `alg:gap-product`, and the finite local
 stream reduction `alg:stream-reduction` as an exact identity on visible
 macroletters. See
@@ -1806,6 +1827,7 @@ Auinger section below. The algebra used is in the previous Jones section.
 | `jt:jones`, arbitrary letters from hook–identity letters | `JonesHookRootFamily`, `exists_diagonalRootFamily_jones_of_hook`, `hasRootFamily_jones_iff`, `hasRootFamily_jones_of_le_two` | Coefficient `2 A √c`, `c` the common hook-word length; unconditional for `n ≤ 2` (and for `n = 3` by `RankLadder.hasRootFamily_jones_three`, see "Link patterns and the rank ladder"). |
 | `jg:auinger` | `AuingerGeneration`, `isAperiodicMonoid_of_divides_jones`, `auingerGeneration_iff` | Division form for the concrete Jones monoids. The easy inclusion (divisors of finite products of Jones monoids are aperiodic) is proved here; the statement itself is `auingerGeneration` (Auinger section below). |
 | `jt:aperiodic` (upper bound) and the block theorem | `JonesSqrtBound`, `hasRootFamily_of_auinger`, `hasRootFamily_of_auinger_jones`, `productSqrtBound_of_auinger_jones` | Conditional on `AuingerGeneration` and `JonesSqrtBound`: every finite aperiodic monoid has a diagonal family, and `ProductSqrtBound cfg` holds for every configuration. |
+| The unconditional endpoints | `jonesSqrtBound`, `hasRootFamily`, `productSqrtBound` (`Jones/LevelOne.lean`) | No hypothesis: `JonesSqrtBound` from the rank-loss input (`LevelOne.rankLossInput`), then `cor:aperiodic` and the block theorem with `auingerGeneration`. |
 
 Regressions: `Tropical/Block/RootJonesChecks.lean` (`J_0`, `J_1`, `J_2`; the
 hook–identity family of `J_2`; a product of Jones monoids of widths `3` and `5` is

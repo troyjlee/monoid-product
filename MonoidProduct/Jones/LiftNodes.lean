@@ -317,34 +317,47 @@ theorem rightChild_empty {w : Fin N → Option (Fin (k + 1))} {t : ℕ} {ν : LN
   have hE : (ν.node.rightChild e f).eligible ⊆ (ν.node.rightChild e f).base := inter_subset_right
   exact ⟨sources_eq_empty_of_base hE he, targets_eq_empty_of_base hE he⟩
 
+/-- On a valid nontarget pair the children's target counts add up to the parent's, children
+with an empty base included (they are omitted and have no target). -/
+theorem kids_targets_split {w : Fin N → Option (Fin (k + 1))} {t : ℕ} (ν : LNode hB σ)
+    {e f : Hull} (hs : (SourceLabel.split e f).Sound w t ν.node) :
+    ∑ μ ∈ kids ν (.split e f), (μ.node.targets w t).card = (ν.node.targets w t).card := by
+  classical
+  rw [sum_kids_split, ← pairSplit_targets ν.valid hs]
+  congr 1
+  · by_cases hL : (leftBase ν.node.base e).Nonempty
+    · rw [dite_eq_left (leftOK_of_split' hs hL)]
+      rfl
+    · rw [dite_eq_right fun h => hL h.2.2.2, (leftChild_empty (w := w) (t := t) (f := f) hL).1]
+      rfl
+  · by_cases hR : (rightBase ν.node.base f).Nonempty
+    · rw [dite_eq_left (rightOK_of_split hs hR)]
+      rfl
+    · rw [dite_eq_right fun h => hR h.2.2.2.2,
+        (rightChild_empty (w := w) (t := t) (e := e) hR).2]
+      rfl
+
+/-- On a valid END the child's target count is the parent's, an omitted child (empty base)
+included. -/
+theorem kids_targets_last {w : Fin N → Option (Fin (k + 1))} {t : ℕ} (ν : LNode hB σ)
+    {e : Hull} (hs : (SourceLabel.last e).Sound w t ν.node) :
+    ∑ μ ∈ kids ν (.last e), (μ.node.targets w t).card = (ν.node.targets w t).card := by
+  classical
+  rw [sum_kids_last, ← congrArg card (endChild_targets ν.valid hs)]
+  by_cases hL : (leftBase ν.node.base e).Nonempty
+  · rw [dite_eq_left (leftOK_of_end' hs hL)]
+    rfl
+  · rw [dite_eq_right fun h => hL h.2.2.2,
+      (leftChild_empty (w := w) (t := t) (e := e) (f := e) hL).2]
+    rfl
+
 /-- On a valid label the children's target counts add up to the parent's. -/
 theorem kids_targets {w : Fin N → Option (Fin (k + 1))} {t : ℕ} (ν : LNode hB σ)
     {l : SourceLabel} (hs : l.Sound w t ν.node) (hne : (kids ν l).Nonempty) :
     ∑ μ ∈ kids ν l, (μ.node.targets w t).card = (ν.node.targets w t).card := by
-  classical
   cases l with
-  | split e f =>
-    rw [sum_kids_split, ← pairSplit_targets ν.valid hs]
-    congr 1
-    · by_cases hL : (leftBase ν.node.base e).Nonempty
-      · rw [dite_eq_left (leftOK_of_split' hs hL)]
-        rfl
-      · rw [dite_eq_right fun h => hL h.2.2.2, (leftChild_empty (w := w) (t := t) (f := f) hL).1]
-        rfl
-    · by_cases hR : (rightBase ν.node.base f).Nonempty
-      · rw [dite_eq_left (rightOK_of_split hs hR)]
-        rfl
-      · rw [dite_eq_right fun h => hR h.2.2.2.2,
-          (rightChild_empty (w := w) (t := t) (e := e) hR).2]
-        rfl
-  | last e =>
-    rw [sum_kids_last, ← congrArg card (endChild_targets ν.valid hs)]
-    by_cases hL : (leftBase ν.node.base e).Nonempty
-    · rw [dite_eq_left (leftOK_of_end' hs hL)]
-      rfl
-    · rw [dite_eq_right fun h => hL h.2.2.2,
-        (leftChild_empty (w := w) (t := t) (e := e) (f := e) hL).2]
-      rfl
+  | split e f => exact kids_targets_split ν hs
+  | last e => exact kids_targets_last ν hs
   | empty => exact absurd hne (by simp [kids])
   | target e f => exact absurd hne (by simp [kids])
   | fail => exact absurd hne (by simp [kids])
@@ -480,8 +493,10 @@ theorem kids_central {w : Fin N → Option (Fin (k + 1))} {t : ℕ} (ν : LNode 
         _ ≤ (1 - εc / 2) * (s + 1) := by nlinarith
         _ ≤ ρ * (s + 1) := mul_le_mul_of_nonneg_right hρ1 (by positivity)
 
-/-- A terminal label (no children) valid on two inputs has the same sign on both. -/
-theorem term_sign {w w' : Fin N → Option (Fin (k + 1))} {t : ℕ} (ht : 1 ≤ t) (ν : LNode hB σ)
+/-- A terminal label (no children) valid on two inputs has the same sign on both.  A valid
+nontarget pair or END naming no child has only omitted children (empty bases), so neither input
+has a target. -/
+theorem term_sign {w w' : Fin N → Option (Fin (k + 1))} {t : ℕ} (ν : LNode hB σ)
     {l : SourceLabel} (hk : kids ν l = ∅) (hs : l.Sound w t ν.node)
     (hs' : l.Sound w' t ν.node) :
     ((ν.node.targets w t).card = 0 ↔ (ν.node.targets w' t).card = 0) := by
@@ -498,24 +513,15 @@ theorem term_sign {w w' : Fin N → Option (Fin (k + 1))} {t : ℕ} (ht : 1 ≤ 
   | empty => exact ⟨fun _ => hzero hs', fun _ => hzero hs⟩
   | target e f => exact ⟨fun h => absurd h (hpos hs).ne', fun h => absurd h (hpos hs').ne'⟩
   | split e f =>
-    exfalso
-    have hL := leftOK_of_split ht hs
-    have : leftNode ν e f hL ∈ kids ν (.split e f) := by
-      classical
-      unfold kids
-      exact mem_union_left _ (by rw [dite_eq_left hL]; exact mem_singleton_self _)
-    rw [hk] at this
-    exact notMem_empty _ this
+    have h0 : ∀ {v : Fin N → Option (Fin (k + 1))}, SourceLabel.Sound v t ν.node (.split e f) →
+        (ν.node.targets v t).card = 0 := fun {v} h => by
+      rw [← kids_targets_split ν h, hk, sum_empty]
+    exact ⟨fun _ => h0 hs', fun _ => h0 hs⟩
   | last e =>
-    exfalso
-    have hL := leftOK_of_end ht hs
-    have : endNode ν e hL ∈ kids ν (.last e) := by
-      classical
-      change endNode ν e hL ∈ (if h : LeftOK ν e then {endNode ν e h} else ∅)
-      rw [dite_eq_left hL]
-      exact mem_singleton_self _
-    rw [hk] at this
-    exact notMem_empty _ this
+    have h0 : ∀ {v : Fin N → Option (Fin (k + 1))}, SourceLabel.Sound v t ν.node (.last e) →
+        (ν.node.targets v t).card = 0 := fun {v} h => by
+      rw [← kids_targets_last ν h, hk, sum_empty]
+    exact ⟨fun _ => h0 hs', fun _ => h0 hs⟩
   | fail => exact absurd hs id
 
 /-! ### Nodes from the purified sampler -/
@@ -527,7 +533,7 @@ theorem sound_node {w : Fin N → Option (Fin (k + 1))} {t : ℕ} (ν : LNode hB
 
 /-- **A node of the system from a source sampler** at its host, with positive useful mass and the
 two payments of its raw charge. -/
-theorem exists_node {t : ℕ} (ht : 1 ≤ t) (ν : LNode hB σ) {ρ ε Φ Φ' C εc : ℝ} {m₁ : ℕ}
+theorem exists_node {t : ℕ} (ν : LNode hB σ) {ρ ε Φ Φ' C εc : ℝ} {m₁ : ℕ}
     (hρ1 : 1 - εc / 2 ≤ ρ) (hρm : (m₁ : ℝ) / (m₁ + 1) ≤ ρ)
     (T : SourcePrep k t N (subHost hB σ ν.node.lo ν.node.hi ν.node.eligible))
     (hpos : ∀ w, 0 < eventMass T.P (T.useful εc m₁) w)
@@ -620,7 +626,7 @@ theorem exists_node {t : ℕ} (ht : 1 ≤ t) (ν : LNode hB σ) {ρ ε Φ Φ' C 
     have hsy := hsound o y hboth.2
     change 0 < (ν.node.targets x t).card at hx
     change (ν.node.targets y t).card = 0 at hy
-    have := (term_sign ht ν hk hsx hsy).mpr hy
+    have := (term_sign ν hk hsx hsy).mpr hy
     omega
   · intro o x _ _ hσ hne
     exact kids_targets ν (hsound o x hσ) hne

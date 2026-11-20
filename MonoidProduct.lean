@@ -382,6 +382,13 @@ import MonoidProduct.Jones.Labelled.Monoid
 import MonoidProduct.Jones.Labelled.Pad
 import MonoidProduct.Jones.Labelled.Stack
 import MonoidProduct.Jones.Labelled.Walk
+import MonoidProduct.Jones.LevelOne
+import MonoidProduct.Jones.LevelZeroAfter
+import MonoidProduct.Jones.LevelZeroBounds
+import MonoidProduct.Jones.LevelZeroEvents
+import MonoidProduct.Jones.LevelZeroLaws
+import MonoidProduct.Jones.LevelZeroSampler
+import MonoidProduct.Jones.LevelZeroTools
 import MonoidProduct.Jones.LiftGeometry
 import MonoidProduct.Jones.LiftNodes
 import MonoidProduct.Jones.LiftSampler
