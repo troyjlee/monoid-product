@@ -1452,8 +1452,10 @@ on the hosts of `NodeDuals` (the sub-hosts of the thinned dense hosts). Lemma
 
 - **Input** (`LiftSampler`). `SourceSampler k t θ δ` is the conclusion of `js:sampler`
   at source level `t`. On every sub-host whose base (the thinned dense base on the
-  host's interval) is nonempty, and every eligible subset, it gives a finite capped
-  preparation (`SourcePrep`) with:
+  host's interval) is nonempty, and every eligible subset, it gives a sampler
+  (`SourcePrep`, the part of `js:sampler` the lifting uses: a retained-history
+  preparation with an inputwise load bound, without the native procedure or the
+  products and records carried by the manuscript's labels) with:
   - labels EMPTY, target pair, nontarget pair, END and FAIL (`SourceLabel`);
   - total validity duals (`Transfer.BoolDual`);
   - soundness of valid labels (`SourceLabel.Sound`): EMPTY means no eligible

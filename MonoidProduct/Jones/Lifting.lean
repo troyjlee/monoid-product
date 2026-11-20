@@ -31,8 +31,9 @@ physical dual on every public base and eligible subset.  Here the hosts are thos
 * `exponents_explicit` (`jl:exponents`): `θ_t = 1/2 - 2^{-t}` and `δ_t = 2^{1-2t}` satisfy the
   recurrence for `t ≥ 1` (with `θ_1 = 0`, `δ_1 = 1/2`).
 * `nodeDuals_of_samplers`, `rankLossInput_of_samplers`, `jonesSqrtBound_of_samplers`: by induction
-  on the level (the paired induction of `jt:jones`), the level duals at every level follow from
-  `NodeDuals k 1` and the samplers, and with the level-`0` step they give the rank-loss input and
+  on the level (the paired induction of `jt:jones`), the level duals at every level whose
+  successor rank is admissible (the levels the rank-loss input needs) follow from `NodeDuals k 1`
+  and the samplers, and with the level-`0` step they give the rank-loss input and
   `JonesSqrtBound`.
 -/
 
@@ -428,9 +429,11 @@ noncomputable def ladderRestrict {q q' : ℕ} (L : Ladder k q) (h : q' ≤ q) : 
   family t ht := L.family t (ht.trans h)
   coefficient_le t ht := L.coefficient_le t (ht.trans h)
 
-/-- **The level duals at every level** from `NodeDuals k 1` and the source samplers, by induction
-on the level (the paired induction of `jt:jones`): at each admissible level `t ≥ 1` the sampler is
-supplied from the level duals of `𝓘_t` and the quotient families through `R_t`. -/
+/-- **The level duals at every level `RankLossInput` needs** from `NodeDuals k 1` and the source
+samplers, by induction on the level (the paired induction of `jt:jones`): the levels `t ≥ 1` whose
+successor rank is admissible (`2(t + 1) + k mod 2 ≤ k`).  At each such level below `t` the sampler
+is supplied from the level duals of `𝓘_t` and the quotient families through `R_t`.  The duals at
+the last admissible level itself follow by one more `nonempty_nodeDuals_succ`. -/
 theorem nodeDuals_of_samplers
     (h1 : 2 * 2 + k % 2 ≤ k → Nonempty (Ladder k 1) → Nonempty (NodeDuals k 1))
     (hS : ∀ t : ℕ, 1 ≤ t → 2 * (t + 2) + k % 2 ≤ k → Nonempty (Ladder k t) →

@@ -38,13 +38,9 @@ variable {k N : ℕ}
 /-- At a level `t ≥ 1`, every event starts strictly before it ends. -/
 theorem start_lt_finish {w : Fin N → Option (Fin (k + 1))} {t A B : ℕ} (ht : 1 ≤ t) {e : Hull}
     (he : e ∈ intervalEvents w t A B) : e.start < e.finish := by
-  obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
-  rw [intervalEvents_succ, mem_next] at he
-  obtain ⟨a, b, hc, -, rfl⟩ := he
-  have hb := intervalEvents_valid w t' A B b hc.2.1
-  change a.start < b.finish
-  have := hc.2.2.1
-  omega
+  apply denseSource_start_lt_finish ht w
+  rw [denseNode_sources ht]
+  exact window_subset _ _ _ he
 
 /-- The starts of the targets are starts of sources. -/
 private theorem target_start_mem {w : Fin N → Option (Fin (k + 1))} {t : ℕ} {x : Node} {g : Hull}

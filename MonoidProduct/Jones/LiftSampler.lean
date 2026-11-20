@@ -21,9 +21,12 @@ takes it as a hypothesis.
   source (`s = 0`); a pair that its two events are consecutive level-`t` events of the host with
   an eligible pivot start, and whether their bridge is a target; END that its event is the last
   level-`t` event of the host, with an eligible start.  FAIL is never valid.
-* `SourcePrep k t N x`: the sampler at one host `x`: a finite capped preparation, the kind of
-  each label, total exact validity duals (`Transfer.BoolDual`) with input loads `vload`, and
-  soundness of valid labels.
+* `SourcePrep k t N x`: the part of the sampler at one host `x` that the lifting uses: a
+  retained-history preparation with an inputwise load bound, the kind of each label (its hulls
+  and bridge class; the products and records the manuscript's labels also carry are not used),
+  total exact validity duals (`Transfer.BoolDual`) with input loads `vload`, and soundness of valid
+  labels.  The native procedure and the bound relating its queries to the load are part of the
+  sampler's construction, not recorded here.
 * `sourceRank`, `Central`: the rank `j` of a displayed source among the eligible sources, and
   centrality `ε s ≤ j ≤ (1 - ε) s`.  `SourcePrep.useful`: the useful labels of `js:sampler`:
   valid terminals (EMPTY, target pairs), valid sources of central rank, and every valid source
@@ -75,9 +78,11 @@ def SourceLabel.Sound {N : ℕ} (w : Fin N → Option (Fin (k + 1))) (t : ℕ) (
   | .last e => IsEnd w t x e
   | .fail => False
 
-/-- The source sampler at one host `x` of a word of `N` letters: a finite capped preparation, the
-kind of each label, total exact validity duals with input loads `vload`, and soundness of the
-valid labels. -/
+/-- The part of the source sampler at one host `x` of a word of `N` letters that the lifting
+uses: a retained-history preparation (finite history states, physical query factors and an
+inputwise load bound), the kind of each label (its hulls and bridge class, not the products and
+records the manuscript's labels also carry), total exact validity duals with input loads `vload`,
+and soundness of the valid labels. -/
 structure SourcePrep (k t N : ℕ) (x : Node) where
   /-- The labels. -/
   O : Type
