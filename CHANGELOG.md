@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Proved `jl:lifting` and `jl:exponents` on the sub-hosts of the thinned dense hosts
+  (`Jones/Lifting.lean`): from the source sampler of `js:sampler`, a named hypothesis
+  (`SourceSampler`: total validity duals, positive useful mass and the two simultaneous raw
+  bounds), one exact dual for the eligible level-`(t+1)` events on every host and eligible
+  subset (`exists_liftedDual`), by the weighted continuation as a certificate system
+  (`Jones/LiftNodes.lean`) and the proved exact-certificate induction. Hence `NodeDuals k (t+1)`
+  from `NodeDuals k t` and the sampler, with `θ_{t+1} = 1/4 + θ_t/2` and
+  `δ_{t+1} = (1/2) min(1/4 - θ_t/2, δ_t/2)` (`nonempty_nodeDuals_succ`); the explicit
+  exponents (`exponents_explicit`); and the rank-loss input and `JonesSqrtBound` from the
+  level-`0` step, `NodeDuals k 1` and the samplers (`rankLossInput_of_samplers`,
+  `jonesSqrtBound_of_samplers`).
+
 - The two exact-dual assemblies (`TransferStep`, `CertificateAssembly`) share the tensor-vector
   algebra (`QueryGram.filteredSum_eq_mul`, `sum_mul_sum_sum`, `filteredSum_tensor`,
   `load_tensor`); the sampler's event-mass laws follow from those of `prepEventMass`

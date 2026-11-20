@@ -1146,8 +1146,8 @@ proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamili
 | The paired induction of `jt:jones` (the ladder) | `levelLoss`, `RankLossInput`, `JonesRankLoss`, `extendLadder`, `nonempty_ladder`, `nonempty_productFamily`, `exists_jonesHookRootFamily`, `jonesSqrtBound_of_jonesRankLoss`, `productSqrtBound_of_jonesRankLoss` | Conditional on the named rank-loss input (`ja:initial-quotient` at level `0`, `jt:sampler-transfer`, `jt:transfer`, `jt:action` above; the last three are proved, the sampler from the level-`t` dual and the capped eligible finder; see the next sections). |
 | `jt:jones` for `r = 2, 3` ("the quotient by the minimum-rank ideal ... is an active-letter OR test") | `rankLossInput_of_le_one`, `hasRootFamily_jones_three` | No hypothesis. |
 
-`jt:action`, `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer` and `jf:eligible-finder`
-are in the next sections.
+`jt:action`, `jt:bounded-count`, `jt:transfer`, `jt:sampler-transfer`, `jf:eligible-finder` and
+`jl:lifting` are in the next sections.
 Regressions: `Jones/RankLadderChecks.lean` (patterns of explicit diagrams; one pattern
 does not determine a diagram; overlapping crossings must be glued, not multiplied;
 `J_2` from the ladder).
@@ -1256,6 +1256,29 @@ Source: `square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder`,
 Regressions: `Jones/FinderChecks.lean` (on `h_0 h_2 h_4` the last level-one event of `[0, 2]`
 crosses the cut and lies in neither half; level-zero crossing lists are empty; events at given
 starts).
+
+## Lifting the eligible-event dual `jl:lifting`
+
+Source: `square-root-products-and-optimization.tex`, Proposition `jl:lifting` and Lemma
+`jl:exponents`, with `jg:weighted-domain`, `jg:weighted-continuation`, `ja:purification`,
+`ja:bellman` and Lemma `js:sampler`. `Jones/LiftSampler`, `LiftGeometry`, `LiftNodes`,
+`Lifting`. Namespace `MonoidProduct.Jones.Lifting`.
+
+| Manuscript step | Lean declarations | Exact scope |
+| --- | --- | --- |
+| "Assume `𝓘_t`"; Lemma `js:sampler` "supplies two estimates for the same raw preparation and validity factors" | `NodeDuals`, `SourceLabel`, `SourcePrep`, `SourcePrep.useful`, `SourceSampler` | `js:sampler` is a hypothesis (its conclusion), on the sub-hosts of the thinned dense hosts with a nonempty base and every eligible subset; not constructed. |
+| The weighted promise `Ω(P, E, d)` and the induction order of `jg:weighted-continuation` | `LNode`, `system`, `system_wf` | Nodes of a thinned dense host whose base is the thinned base on their interval; child relation "fewer eligible starts". |
+| "A valid nontarget pair or END specifies the common physical children"; `jl:child-identities` | `kids`, `kids_targets`, `kids_admissible`, `kids_mass`, `kids_volume`, `kids_sources`, `leftBase_pieceBase`, `rightBase_pieceBase` | Children with an empty base are omitted (they have neither sources nor targets). |
+| Useful continuations: central splits for large `s`, `s_j ≤ s - 1` for bounded `s` | `sourceRank`, `Central`, `leftChild_sources_card`, `rightChild_sources_card`, `sourceRank_of_isEnd`, `kids_central` | `ρ = max(1 - ε/2, m₁/(m₁+1), 1/2)`. |
+| Purify the sampler; the continuation components and `ja:bellman` | `exists_node`, `CertificateInduction.exists_rootDual` | Through the proved exact-certificate induction. |
+| `K ≤ k ≤ 2^w K` and absorbing the logarithm into `(s+1)^{γ/2}` | `Node.mass_comparison`, `sqrt_card_add_le`, `decay_le`, `exists_nodes` | `ε = γ/2`. |
+| `jl:lifting` | `exists_liftedDual`, `nonempty_nodeDuals_succ` | `θ_{t+1} = 1/4 + θ_t/2`, `δ_{t+1} = (1/2) min(1/4 - θ_t/2, δ_t/2)`; on the hosts of `NodeDuals`. |
+| `jl:exponents` | `exponents_explicit`, `exponents_one` | `θ_t = 1/2 - 2^{-t}`, `δ_t = 2^{1-2t}`. |
+| The paired induction of `jt:jones` | `nodeDuals_of_samplers`, `rankLossInput_of_samplers`, `jonesSqrtBound_of_samplers` | From the level-`0` step, `NodeDuals k 1` (`ja:level-one`) and the samplers at every level. |
+
+Regressions: `Jones/LiftingChecks.lean` (in `h_0 h_2 h_0 h_2` an overlapping nontarget split with
+children keeping `0` and `2` sources, and its omitted right child on a thinned base; in
+`h_0 h_2 h_4` a target pair and an END of rank `s`; the exponents at levels two and three).
 
 ## Exponential-width tropical products: complete qualitative upper bound
 

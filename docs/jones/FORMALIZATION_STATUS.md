@@ -26,8 +26,10 @@ the partial-constant action of `J_r` on lower link patterns (`jt:action`),
 the bounded number of ideal events (`jt:bounded-count`), the transfer
 through a rank-one ideal action (`jt:transfer`) for a supplied event sampler,
 that sampler (`jt:sampler-transfer`) from the level-`t` eligible-event dual
-and the capped eligible finder, and that finder (`jf:eligible-finder`) from the
-level duals of the invariant on the sub-hosts.
+and the capped eligible finder, that finder (`jf:eligible-finder`) from the
+level duals of the invariant on the sub-hosts, and the lifting of those level
+duals to the next level (`jl:lifting`) from the source sampler `js:sampler`,
+which is a named hypothesis.
 Apart from `J_2` and `J_3`, whose ladders have no step, no complete Jones
 quantum query algorithm or upper bound is claimed.
 The existing fixed-height partial-translation theorems are unchanged.
@@ -1441,6 +1443,90 @@ that input of `jt:sampler-transfer`.
   is empty; the level-two event `[0, 2]` is the event at its start, and there is no
   level-one event at the start `2`.
 
+## Lifting the eligible-event dual
+
+`Jones/LiftSampler`, `LiftGeometry`, `LiftNodes` and `Lifting` prove Proposition
+`jl:lifting` and Lemma `jl:exponents` of `square-root-products-and-optimization.tex`
+on the hosts of `NodeDuals` (the sub-hosts of the thinned dense hosts). Lemma
+`js:sampler`, which the proof cites, is a named hypothesis.
+
+- **Input** (`LiftSampler`). `SourceSampler k t θ δ` is the conclusion of `js:sampler`
+  at source level `t`. On every sub-host whose base (the thinned dense base on the
+  host's interval) is nonempty, and every eligible subset, it gives a finite capped
+  preparation (`SourcePrep`) with:
+  - labels EMPTY, target pair, nontarget pair, END and FAIL (`SourceLabel`);
+  - total validity duals (`Transfer.BoolDual`);
+  - soundness of valid labels (`SourceLabel.Sound`): EMPTY means no eligible
+    source; a pair means consecutive level-`t` events with an eligible pivot start,
+    with bridge a target or not; END means the last level-`t` event, eligible;
+  - positive useful mass `g`;
+  - the two simultaneous raw bounds of `js:sampler`:
+    `D ≤ C g B^β (1+log(B+2))^c √(k + U_{t+1}) h(s)` on every input (`js:first-bound`,
+    and `js:empty-bound` at `s = 0`) and `D ≤ C g (1+log(B+2))^c √(B k) h(s)` for `s ≥ 1`
+    (`js:second-bound`). Here `β = 1/4 + θ/2`, `h(s) = (1+log(s+2))^d/(s+1)^γ` and
+    `γ = min(1/4 - θ/2, δ/2)`.
+
+  The useful labels (`SourcePrep.useful`) are valid terminals, valid sources of central
+  rank `εs ≤ j ≤ (1-ε)s`, and every valid source when `s < m₁`.
+- **Continuation geometry** (`LiftGeometry`).
+  - At a level `t ≥ 1` events start strictly before they end (`start_lt_finish`), and
+    targets are at most sources (`targets_card_le`).
+  - The children of a node whose base is the thinned base on its interval have the
+    thinned base on their intervals (`leftBase_pieceBase`, `rightBase_pieceBase`). So
+    the hosts of `NodeDuals` are closed under continuation.
+  - At a split with pivot rank `j` the children keep `j - 1` and `s - j` sources
+    (`leftChild_sources_card`, `rightChild_sources_card`), and the last source has
+    rank `s` (`sourceRank_of_isEnd`).
+  - Children of an eligible pivot have fewer eligible starts.
+- **The system** (`LiftNodes`). On a thinned dense host, `system t` is the weighted
+  continuation as a `CertificateInduction.System`:
+  - nodes `LNode`: base the thinned base on the interval, nonempty;
+  - `r = r_{t+1}`, `s = r_t`, `U = U_{t+1}`, `K` the weighted mass;
+  - promise the weighted domain `Node.Admissible`;
+  - child relation "fewer eligible starts", which is well founded.
+
+  The public children of a label are given by `kids`: both children of a nontarget
+  pair and the child of an END, each when its public conditions hold. A child with an
+  empty base is omitted; it has no sources or targets. On valid labels:
+  - target counts add exactly (`kids_targets`);
+  - children stay in their promises (`kids_admissible`);
+  - masses, volumes and sources do not increase (`kids_mass`, `kids_volume`,
+    `kids_sources`);
+  - useful continuations are central, `s_j + 1 ≤ ρ (s+1)` (`kids_central`, from the
+    ranks; at `s < m₁` from `s_j ≤ s - 1`).
+
+  `exists_node` makes the purified sampler (`exists_purified_vectors`) a certificate
+  node when its raw charge is paid by the useful mass.
+- **The lifting** (`Lifting`).
+  - `exists_nodes`: the payments come from the two sampler bounds, with
+    `k ≤ 2^{t+1} K` on the weighted promise and `h(s) ≤ M (s+1)^{-γ/2}`
+    (`decay_le`), so `ε = γ/2`.
+  - `exists_liftedDual` (`jl:lifting`): with the constants of `certificate_constants`
+    and `exists_rootDual` at the depth-zero root (`K = k`), one constant `A` and, on
+    every host and eligible subset, one exact dual for `r_{t+1} > 0`. Its loads are
+    `A B^{θ_{t+1}} (1+log(B+2))^c √(k + U_{t+1})` when `r_{t+1} = 0` and
+    `A (1+log(B+2))^c √(B k)/r_{t+1}^{δ_{t+1}}` when `r_{t+1} > 0`, with
+    `θ_{t+1} = 1/4 + θ/2` and `δ_{t+1} = γ/2`. An empty base gets the zero dual.
+  - `nonempty_nodeDuals_succ`: `NodeDuals k t` and the sampler give
+    `NodeDuals k (t+1)` with exactly these exponents (`jl:recurrence`).
+  - `exponents_explicit` (`jl:exponents`): `θ_t = 1/2 - 2^{-t}` and `δ_t = 2^{1-2t}`
+    satisfy the recurrence.
+  - `nodeDuals_of_samplers`: the level duals at every level, by induction on the
+    level, from `NodeDuals k 1` and the samplers.
+  - `rankLossInput_of_samplers`, `jonesSqrtBound_of_samplers`: with the level-`0`
+    step, the rank-loss input and `JonesSqrtBound`.
+- **Departures, same statement.** The hosts are those of `NodeDuals`, not every
+  public scale-`b` base; this class is closed under the continuation. The sampler
+  is stated on nonempty bases only, since empty bases are discarded
+  (`jg:weighted-promise-use`). Its useful labels at `s < m₁` include END, whose
+  child has `s - 1` sources.
+- **Checks** (`LiftingChecks`).
+  - In `h_0 h_2 h_0 h_2` the overlapping level-one pair `[0, 1]`, `[1, 2]` is a valid
+    nontarget split of `[0, 3]` with children keeping `0` and `2` sources. On the
+    thinned base `{0}` its right child has an empty base and is omitted.
+  - In `h_0 h_2 h_4` the pair is a target, and `[1, 2]` is an END of rank `s`.
+  - The exponents at levels two and three are `1/4, 1/8` and `3/8, 1/32`.
+
 ## Still open
 
 1. Construct the actual source sampler and its total validity witnesses;
@@ -1456,8 +1542,9 @@ that input of `jt:sampler-transfer`.
    the thinned dense hosts from the level duals (see "The Jones sampler supplies
    the transfer" and "The capped eligible finder"). Still to do: the sampler
    with all allowances and both simultaneous bounds used by the lifting
-   (`js:sampler`), on general bases. The lower duals themselves come from
-   item 2.
+   (`js:sampler`), in the form `SourceSampler` on the sub-hosts of the thinned
+   dense hosts (see "Lifting the eligible-event dual"), from the level duals of
+   `𝓘_t` and the quotient families through `R_t`.
 2. Construct the eligible-event dual: supply the measured procedures of
    `lem:base` and `prop:lift` as node data for the proved exact-certificate
    induction (see "Exact-certificate assembly and induction"). Then the
@@ -1475,7 +1562,9 @@ that input of `jt:sampler-transfer`.
    the rank ladder"). What remains of this item is that input: at level `0`
    the first step from `R_0` to `R_1` (`ja:initial-quotient`), and at the levels
    `t ≥ 1` the level duals of `𝓘_t` on the sub-hosts of the thinned dense hosts
-   (`NodeDuals`), which the lifting `jl:lifting` produces. The action
+   (`NodeDuals`). The lifting `jl:lifting` produces them level by level from
+   `NodeDuals k 1` (`ja:level-one`) and the source sampler of item 1
+   (`nodeDuals_of_samplers`, `rankLossInput_of_samplers`). The action
    `jt:action`, the bounded count `jt:bounded-count`, the transfer `jt:transfer`,
    the transfer sampler `jt:sampler-transfer` and the capped eligible finder
    `jf:eligible-finder` are proved from these, and give the rank-loss input
@@ -1492,6 +1581,16 @@ configuration (`productSqrtBound_of_jonesSqrtBound`). `JonesSqrtBound` itself
 follows from `JonesRankLoss` (`jonesSqrtBound_of_jonesRankLoss`).
 
 ## Verification
+
+Verified on 2026-11-20 for the lifting: `lake build MonoidProduct
+MonoidProductChecks` and `python3 scripts/export-monoid.py --check-only` pass, and
+`Jones/LiftSampler`, `LiftGeometry`, `LiftNodes`, `Lifting` and `LiftingChecks`
+build without warnings. They add 88 exact axiom guards to `MonoidProductChecks.lean`
+(53 theorems and 18 definitions of the four production modules, and 14 regression
+theorems and 3 regression definitions). All of them use only axioms among
+`propext`, `Classical.choice` and `Quot.sound`; one uses none. In particular
+`exists_liftedDual`, `nonempty_nodeDuals_succ`, `nodeDuals_of_samplers` and
+`rankLossInput_of_samplers` use exactly these three axioms.
 
 Verified on 2026-11-19 for the capped eligible finder: `lake build
 MonoidProduct MonoidProductChecks` and `python3 scripts/export-monoid.py

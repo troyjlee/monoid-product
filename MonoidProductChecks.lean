@@ -33,6 +33,8 @@ import MonoidProduct.Jones.TransferChecks
 import MonoidProduct.Jones.SamplerTransferChecks
 import MonoidProduct.Jones.FinderAssembly
 import MonoidProduct.Jones.FinderChecks
+import MonoidProduct.Jones.Lifting
+import MonoidProduct.Jones.LiftingChecks
 import MonoidProduct.KrohnRhodes.Checks
 import MonoidProduct.KrohnRhodes.ResetWreathChecks
 import MonoidProduct.Tropical.Block.AlgebraChecks
@@ -27056,3 +27058,355 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.FinderChecks.host' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.FinderChecks.host
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourcePrep.useful_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourcePrep.useful_valid
+
+/-- info: 'MonoidProduct.Jones.Lifting.start_lt_finish' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.start_lt_finish
+
+/-- info: 'MonoidProduct.Jones.Lifting.targets_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.targets_card_le
+
+/-- info: 'MonoidProduct.Jones.Lifting.sources_pos_of_targets_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sources_pos_of_targets_pos
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftBase_pieceBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftBase_pieceBase
+
+/-- info: 'MonoidProduct.Jones.Lifting.rightBase_pieceBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rightBase_pieceBase
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftChild_sources_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftChild_sources_card
+
+/-- info: 'MonoidProduct.Jones.Lifting.rightChild_sources_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rightChild_sources_card
+
+/-- info: 'MonoidProduct.Jones.Lifting.sourceRank_of_isEnd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sourceRank_of_isEnd
+
+/-- info: 'MonoidProduct.Jones.Lifting.sources_eq_empty_of_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sources_eq_empty_of_base
+
+/-- info: 'MonoidProduct.Jones.Lifting.targets_eq_empty_of_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.targets_eq_empty_of_base
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftEligible_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftEligible_card_lt
+
+/-- info: 'MonoidProduct.Jones.Lifting.rightEligible_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rightEligible_card_lt
+
+/-- info: 'MonoidProduct.Jones.Lifting.endEligible_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.endEligible_card_lt
+
+/-- info: 'MonoidProduct.Jones.Lifting.LNode.valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.LNode.valid
+
+/-- info: 'MonoidProduct.Jones.Lifting.LNode.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.LNode.mass_pos
+
+/-- info: 'MonoidProduct.Jones.Lifting.system_wf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.system_wf
+
+/-- info: 'MonoidProduct.Jones.Lifting.sum_kids_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sum_kids_split
+
+/-- info: 'MonoidProduct.Jones.Lifting.sum_kids_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sum_kids_last
+
+/-- info: 'MonoidProduct.Jones.Lifting.mem_kids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.mem_kids
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_dec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_dec
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_mass
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftOK_of_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftOK_of_split
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftOK_of_end' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftOK_of_end
+
+/-- info: 'MonoidProduct.Jones.Lifting.rightOK_of_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rightOK_of_split
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftOK_of_split'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftOK_of_split'
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftOK_of_end'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftOK_of_end'
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftChild_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftChild_empty
+
+/-- info: 'MonoidProduct.Jones.Lifting.rightChild_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rightChild_empty
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_targets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_targets
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_targets_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_targets_zero
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_admissible
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_volume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_volume
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_sources' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_sources
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids_central' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids_central
+
+/-- info: 'MonoidProduct.Jones.Lifting.term_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.term_sign
+
+/-- info: 'MonoidProduct.Jones.Lifting.sound_node' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sound_node
+
+/-- info: 'MonoidProduct.Jones.Lifting.exists_node' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.exists_node
+
+/-- info: 'MonoidProduct.Jones.Lifting.decay_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.decay_le
+
+/-- info: 'MonoidProduct.Jones.Lifting.sqrt_card_add_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sqrt_card_add_le
+
+/-- info: 'MonoidProduct.Jones.Lifting.mass_subHost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.mass_subHost
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourceSampler.rho_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourceSampler.rho_pos
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourceSampler.rho_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourceSampler.rho_lt_one
+
+/-- info: 'MonoidProduct.Jones.Lifting.gamma_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.gamma_pos
+
+/-- info: 'MonoidProduct.Jones.Lifting.gamma_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.gamma_le
+
+/-- info: 'MonoidProduct.Jones.Lifting.exists_nodes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.exists_nodes
+
+/-- info: 'MonoidProduct.Jones.Lifting.exists_liftedDual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.exists_liftedDual
+
+/-- info: 'MonoidProduct.Jones.Lifting.nonempty_nodeDuals_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.nonempty_nodeDuals_succ
+
+/-- info: 'MonoidProduct.Jones.Lifting.exponents_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.exponents_explicit
+
+/-- info: 'MonoidProduct.Jones.Lifting.exponents_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.exponents_one
+
+/-- info: 'MonoidProduct.Jones.Lifting.nodeDuals_of_samplers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.nodeDuals_of_samplers
+
+/-- info: 'MonoidProduct.Jones.Lifting.rankLossInput_of_samplers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rankLossInput_of_samplers
+
+/-- info: 'MonoidProduct.Jones.Lifting.jonesSqrtBound_of_samplers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.jonesSqrtBound_of_samplers
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.bridge_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.bridge_of_mem
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.not_bridge_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.not_bridge_of_not_mem
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.four_events' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.four_events
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.split_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.split_sound
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.split_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.split_rank
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.split_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.split_left
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.split_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.split_right
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.thin_split_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.thin_split_sound
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.thin_right_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.thin_right_base
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.target_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.target_sound
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.end_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.end_sound
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.end_rank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.end_rank
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.exponents_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.exponents_two
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.exponents_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.exponents_three
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourceLabel' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourceLabel
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourceLabel.Sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourceLabel.Sound
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourcePrep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourcePrep
+
+/-- info: 'MonoidProduct.Jones.Lifting.sourceRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.sourceRank
+
+/-- info: 'MonoidProduct.Jones.Lifting.Central' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.Central
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourcePrep.useful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourcePrep.useful
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourceSampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourceSampler
+
+/-- info: 'MonoidProduct.Jones.Lifting.LNode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.LNode
+
+/-- info: 'MonoidProduct.Jones.Lifting.system' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.system
+
+/-- info: 'MonoidProduct.Jones.Lifting.LeftOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.LeftOK
+
+/-- info: 'MonoidProduct.Jones.Lifting.RightOK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.RightOK
+
+/-- info: 'MonoidProduct.Jones.Lifting.leftNode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.leftNode
+
+/-- info: 'MonoidProduct.Jones.Lifting.rightNode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.rightNode
+
+/-- info: 'MonoidProduct.Jones.Lifting.endNode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.endNode
+
+/-- info: 'MonoidProduct.Jones.Lifting.kids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.kids
+
+/-- info: 'MonoidProduct.Jones.Lifting.UsefulRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.UsefulRank
+
+/-- info: 'MonoidProduct.Jones.Lifting.SourceSampler.rho' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.SourceSampler.rho
+
+/-- info: 'MonoidProduct.Jones.Lifting.ladderRestrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.Lifting.ladderRestrict
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.fourHooks' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.fourHooks
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.full
+
+/-- info: 'MonoidProduct.Jones.LiftingChecks.thin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.LiftingChecks.thin
