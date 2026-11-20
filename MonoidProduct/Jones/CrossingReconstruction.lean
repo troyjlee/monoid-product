@@ -28,7 +28,8 @@ homomorphism `f : M →* O`.
 * `reconstruct_correct`: if `combine` is correct on every zero prefix and zero suffix of a word
   with zero quotient product and false predicate, and `zero` is correct when the predicate holds,
   then the error is at most `(1/8)^(depth+1)`.  `reconstruct_cost`: the expected cost is at most
-  `(521 C_F + 3 C_G + 2) (depth + 1) √N` on every input, including erroneous branches.
+  `(521 C_F + 3 C_G + 2) (depth + 1) √N` on every input, an average over all branches with the
+  erroneous ones included.
 * `reconstructFamily`: the result as a verified family for `f` of the product.
 -/
 
@@ -323,7 +324,8 @@ theorem reconstruct_correct (φ : M →* Q) (L : NonzeroLift φ) (letter : S →
         exact rangeProd_eq_one_of_le _ (by omega)
       rw [h1, map_one]
 
-/-- **Cost of the reconstruction** on every input, including erroneous branches. -/
+/-- **Cost of the reconstruction**: the expected cost on every input, an average over all
+branches with the erroneous ones included. -/
 theorem reconstruct_cost (φ : M →* Q) (L : NonzeroLift φ) (letter : S → M) (f : M →* O)
     (F : WordFamily (φ ∘ letter)) {pred : (n : ℕ) → (Fin n → S) → Bool} (G : PredFamily pred)
     (combine : M → M → O) (zero : O) (n depth : ℕ) (x : Fin n → S) :

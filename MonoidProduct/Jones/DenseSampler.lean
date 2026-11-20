@@ -71,15 +71,20 @@ theorem rawCharge_bind (P : Preparation I S O) (Q : O → Preparation I S R)
   simp_rw [mul_assoc]
   ring_nf
 
+/-- At a fixed input, the mass of an event is the mass of the outcome predicate it defines
+there, so the probability laws of `prepEventMass` apply. -/
+theorem eventMass_eq_prepEventMass (P : Preparation I S O) (ev : O → (I → S) → Bool)
+    (x : I → S) : eventMass P ev x = prepEventMass P x (fun o => ev o x = true) := by
+  unfold eventMass prepEventMass
+  refine Finset.sum_congr rfl fun o _ => ?_
+  by_cases h : ev o x = true <;> simp [h]
+
 /-- The mass of an event under a bind. -/
 theorem eventMass_bind (P : Preparation I S O) (Q : O → Preparation I S R)
     (ev : R → (I → S) → Bool) (x : I → S) :
     eventMass (P.bind Q) ev x = ∑ o, P.prob x o * eventMass (Q o) ev x := by
-  unfold eventMass
-  simp_rw [Preparation.bind_prob, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun r _ => ?_
-  split_ifs <;> simp
+  simpa only [eventMass_eq_prepEventMass] using
+    prepEventMass_bind P Q x (fun r => ev r x = true)
 
 /-- The raw charge of a relabelled preparation. -/
 theorem rawCharge_relabel (P : Preparation I S O) (f : O → R) (c : R → (I → S) → ℝ)
@@ -100,21 +105,9 @@ theorem rawCharge_relabel (P : Preparation I S O) (f : O → R) (c : R → (I �
 theorem eventMass_relabel (P : Preparation I S O) (f : O → R) (ev : R → (I → S) → Bool)
     (x : I → S) :
     eventMass (P.relabel f) ev x = ∑ o, if ev (f o) x = true then P.prob x o else 0 := by
-  unfold eventMass
-  simp_rw [Preparation.relabel_prob]
-  have h (r : R) : (if ev r x = true then ∑ o, if f o = r then P.prob x o else 0 else 0) =
-      ∑ o, if f o = r then (if ev (f o) x = true then P.prob x o else 0) else 0 := by
-    split_ifs with hr
-    · exact Finset.sum_congr rfl fun o _ => by split_ifs with ho <;> simp_all
-    · exact (Finset.sum_eq_zero fun o _ => by split_ifs with ho <;> simp_all).symm
-  simp_rw [h]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun o _ => ?_
-  rw [Finset.sum_eq_single (f o)]
-  · simp
-  · intro r _ hr
-    simp [Ne.symm hr]
-  · simp
+  change eventMass (P.relabel f) ev x = eventMass P (fun o w => ev (f o) w) x
+  simpa only [eventMass_eq_prepEventMass] using
+    prepEventMass_relabel P f x (fun r => ev r x = true)
 
 /-- The raw charge of a deterministic label is its verification charge. -/
 theorem rawCharge_pure (o : O) (c : O → (I → S) → ℝ) (x : I → S) :
@@ -144,22 +137,14 @@ theorem sum_prob_mul_le (P : Preparation I S O) (x : I → S) (c : O → ℝ) {B
 /-- The mass of an event is at least the probability of any label in it. -/
 theorem prob_le_eventMass (P : Preparation I S O) (ev : O → (I → S) → Bool) (x : I → S)
     (o : O) (ho : ev o x = true) : P.prob x o ≤ eventMass P ev x := by
-  unfold eventMass
-  have h := Finset.single_le_sum (s := Finset.univ) (a := o)
-    (f := fun r => if ev r x = true then P.prob x r else 0)
-    (fun r _ => by split_ifs <;> first | exact P.prob_nonneg x r | exact le_rfl)
-    (Finset.mem_univ o)
-  simpa [ho] using h
+  simpa only [eventMass_eq_prepEventMass] using
+    prepEventMass_ge_label P x (fun o => ev o x = true) o ho
 
 /-- Event masses are monotone in the event. -/
 theorem eventMass_mono (P : Preparation I S O) {ev ev' : O → (I → S) → Bool} (x : I → S)
     (h : ∀ o, ev o x = true → ev' o x = true) : eventMass P ev x ≤ eventMass P ev' x := by
-  unfold eventMass
-  refine Finset.sum_le_sum fun o _ => ?_
-  by_cases ho : ev o x = true
-  · simp [ho, h o ho]
-  · simp only [ho, Bool.false_eq_true, ite_false]
-    split_ifs <;> first | exact P.prob_nonneg x o | exact le_rfl
+  simpa only [eventMass_eq_prepEventMass] using
+    prepEventMass_mono P x (E := fun o => ev o x = true) (F := fun o => ev' o x = true) h
 
 end Basics
 

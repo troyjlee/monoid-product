@@ -185,7 +185,9 @@ theorem boundedCount_correct (φ : M →* Q) (L : NonzeroLift φ) (letter : S �
     ((collect F.toBlocks d' m₀ 0).bind cont).prob x (boundedCountTarget φ letter m₀ x)
   linarith
 
-/-- **Cost of the bounded count** on every input, including every erroneous branch. -/
+/-- **Cost of the bounded count**: the expected cost on every input, an average over all
+branches with the erroneous ones included.  It does not cap individual executions; a fixed query
+cap comes from extracting an algorithm from the exact dual `boundedCount_hasDual`. -/
 theorem boundedCount_cost (φ : M →* Q) (L : NonzeroLift φ) (letter : S → M)
     (F : WordFamily (φ ∘ letter)) (m₀ n depth : ℕ) (x : Fin n → S) :
     (boundedCount φ L letter F m₀ n depth).cost x ≤

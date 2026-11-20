@@ -3,7 +3,7 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import MonoidProduct.Jones.QuotientProductRecovery
+import MonoidProduct.Jones.QuotientExactValidity
 
 /-!
 # The product from pieces with nonzero quotient products
@@ -39,7 +39,12 @@ variable {S Q M : Type} [Fintype S] [DecidableEq S]
   [MonoidWithZero Q] [Fintype Q] [DecidableEq Q] [Nontrivial Q]
   [Monoid M] [Fintype M] [DecidableEq M]
 
-/-- The lift of the quotient product of the window `[u, v)`; the identity when it is empty. -/
+/-- The lift of the quotient product of the window `[u, v)`; the identity when it is empty.
+
+Departure from the proof of `jt:bounded-count`, which rejects inconsistent outcomes: a zero
+reported for a window is lifted like any other value, without a check.  Only an erroneous search
+history reports a zero for a window that avoids every event, and `assemble_correct` counts such
+histories in its error allowance. -/
 noncomputable def piece (φ : M →* Q) (L : NonzeroLift φ) (letter : S → M)
     (F : BlockFamily (φ ∘ letter)) {n : ℕ} (u v depth : ℕ) : Preparation (Fin n) S M :=
   if h : u < v ∧ v ≤ n then (F.block ⟨u, v⟩ h.2 depth).relabel L.lift else Preparation.pure 1
@@ -52,19 +57,6 @@ noncomputable def assemble (φ : M →* Q) (L : NonzeroLift φ) (letter : S → 
     (piece φ L letter F lo e depth).bind fun A =>
       (if h : e < n then readLetter letter ⟨e, h⟩ else Preparation.pure 1).bind fun m =>
         (assemble φ L letter F depth (e + 1) E).relabel fun B => A * m * B
-
-/-- Relabeling can only increase the probability of the image of a label. -/
-private theorem piece_relabel_prob_ge {I O R : Type} [Fintype I] [DecidableEq I]
-    [Fintype O] [DecidableEq O] [Fintype R] [DecidableEq R]
-    (P : Preparation I S O) (f : O → R) (x : I → S) (o : O) :
-    P.prob x o ≤ (P.relabel f).prob x (f o) := by
-  rw [relabel_prob]
-  have h := Finset.single_le_sum
-    (s := (Finset.univ : Finset O)) (a := o)
-    (f := fun p => if f p = f o then P.prob x p else 0)
-    (fun p _ => by split_ifs <;> first | exact P.prob_nonneg x p | exact le_rfl)
-    (Finset.mem_univ o)
-  simpa only [ite_true] using h
 
 /-- A piece whose window is empty or has nonzero quotient product returns the window's actual
 product with error at most `(1/8)^(depth+1)`. -/
@@ -82,7 +74,7 @@ private theorem piece_correct (φ : M →* Q) (L : NonzeroLift φ) (letter : S �
       rw [map_winProd φ letter x]
       exact hne h.1
     have hb := F.correct ⟨u, v⟩ h.2 depth x
-    have hr := piece_relabel_prob_ge (F.block ⟨u, v⟩ h.2 depth) L.lift x
+    have hr := relabel_prob_ge (F.block ⟨u, v⟩ h.2 depth) L.lift x
       (product (φ ∘ letter) x ⟨u, v⟩)
     rw [hlift] at hr
     exact hb.trans hr
@@ -158,7 +150,7 @@ theorem assemble_correct (φ : M →* Q) (L : NonzeroLift φ) (letter : S → M)
             winProd letter x lo e * m * B).prob x (winProd letter x lo n) := by
       rw [dite_eq_left hen]
       have hread := readLetter_correct letter ⟨e, hen⟩ x
-      have hr := piece_relabel_prob_ge (assemble φ L letter F depth (e + 1) E)
+      have hr := relabel_prob_ge (assemble φ L letter F depth (e + 1) E)
         (fun B => winProd letter x lo e * letter (x ⟨e, hen⟩) * B) x
         (winProd letter x (e + 1) n)
       simp only [hsplit] at hr

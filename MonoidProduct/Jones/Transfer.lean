@@ -33,8 +33,11 @@ Setting.  The ideal is the zero set of `ψ : M →* Z`, `Z` a finite nontrivial 
   the proposition: raw preparation-plus-validity load `≤ C √N h(m)` and valid mass `≥ p₀`
   (property 2); raw mass `≥ g₀` of central pivots (event rank in `[ε m, (1 - ε) m]`) for
   `m ≥ m₁`, and of pivots for `0 < m < m₁` (property 3); `h ≤ H` with `H` nonincreasing and
-  `∑ H(j)/(j+1)` summable (`jt:summability`).  Property 4 (valid terminals at `m = 0`) is
-  contained in the valid-mass bound: at `m = 0` no pivot is valid.
+  `∑ H(j)/(j+1)` summable (`jt:summability`).  Of property 4 only what the valid-mass bound
+  gives is used: at `m = 0` no pivot is valid, so soundness and valid mass `≥ p₀` give correct
+  full-product terminals with mass at least `p₀`.  That these terminals are obtained from the
+  nonzero quotient value needs more, a lift of nonzero quotient values (`NonzeroLift ψ`, as for
+  a Rees quotient); it is not assumed.
 * **`transfer_hasDual`**: exact duals of load `A √N` for every `F_{s,T}`, one `A` for all `s`, `T`
   and `N`.  **`transfer_action_hasDual`**: the complete partial transformation `φ(x₁ ⋯ x_N)`,
   from the predicates `F_{s,{q}}`, at cost `2 |Q|² A √N`.  `nonempty_transfer_predFamily`: the
@@ -84,8 +87,9 @@ def TransferLabel.Sound (letter : S → M) (ψ : M →* Z) {N : ℕ} (x : Fin N 
   | .pivot e p => Minimal (ψ ∘ letter) x e.1 e.2 ∧ winProd letter x e.1 e.2 = p
   | .terminal g => wordProd letter x = g
 
-/-- The preparation of one host length: a finitely capped physical preparation, the meaning of
-its labels, and total exact validity duals; every valid label is sound. -/
+/-- The preparation of one host length: the retained-history Gram data of a finitely capped
+physical preparation (the stopping schedule and query cap themselves are not recorded), the
+meaning of its labels, and total exact validity duals; every valid label is sound. -/
 structure TransferPrep (letter : S → M) (ψ : M →* Z) (N : ℕ) where
   /-- The labels. -/
   O : Type
@@ -93,7 +97,7 @@ structure TransferPrep (letter : S → M) (ψ : M →* Z) (N : ℕ) where
   [fintypeO : Fintype O]
   /-- Labels have decidable equality. -/
   [decEqO : DecidableEq O]
-  /-- The retained-history preparation. -/
+  /-- The retained-history preparation: states, query factors and inputwise load bounds. -/
   P : Preparation (Fin N) S O
   /-- The total validity predicate of each label. -/
   valid : O → (Fin N → S) → Bool

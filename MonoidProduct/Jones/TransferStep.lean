@@ -277,21 +277,6 @@ noncomputable def AndStep.weight (T : AndStep f ι) (c : T.O → ι → ℝ) (o 
   else 0
 
 omit [DecidableEq I] [Fintype S] in
-private theorem filteredSum_eq_mul {K : Type} [Fintype K] (u v : (I → S) → I → K → ℝ)
-    (x y : I → S) :
-    filteredSum u v x y = ∑ i, (if x i = y i then (0 : ℝ) else 1) * ∑ k, u x i k * v y i k := by
-  unfold filteredSum
-  refine Finset.sum_congr rfl fun i _ => ?_
-  split_ifs <;> simp
-
-private theorem sum_mul_sum_sum {α β : Type} {γ : α → Type} [Fintype α] [Fintype β]
-    [∀ a, Fintype (γ a)] (δ : β → ℝ) (F : β → (a : α) → γ a → ℝ) :
-    ∑ i, δ i * ∑ a, ∑ b, F i a b = ∑ a, ∑ b, ∑ i, δ i * F i a b := by
-  simp only [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun a _ => Finset.sum_comm
-
-omit [DecidableEq I] [Fintype S] in
 /-- On a label shared by a true and a false input, the weighted child constraints sum to one. -/
 private theorem continuation_one (T : AndStep f ι) (D : ∀ o j, BoolDual (T.g o j))
     (c : T.O → ι → ℝ) (hc : ∀ o, ∀ j ∈ T.kids o, c o j ≠ 0) (o : T.O) {x y : I → S}
@@ -340,13 +325,8 @@ noncomputable def AndStep.assemble (T : AndStep f ι) (D : ∀ o j, BoolDual (T.
         ∑ l, ∑ d, T.σ x o l * T.weight c o j x * (D o j).vec x i d *
           (T.σ y o l * T.weight c o j y * (D o j).vec y i d) =
         dot (T.σ x o) (T.σ y o) * (T.weight c o j x * T.weight c o j y *
-          filteredSum (D o j).vec (D o j).vec x y) := by
-      intro o j
-      rw [filteredSum_eq_mul, Finset.mul_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [dot, Finset.mul_sum, Finset.sum_mul]
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun l _ => by ring
+          filteredSum (D o j).vec (D o j).vec x y) := fun o j =>
+      filteredSum_tensor _ _ _ _ _ _ x y
     have hp : ∀ o, ∑ j, dot (T.σ x o) (T.σ y o) * (T.weight c o j x * T.weight c o j y *
         filteredSum (D o j).vec (D o j).vec x y) = dot (T.σ x o) (T.σ y o) := by
       intro o
@@ -380,11 +360,7 @@ theorem AndStep.assemble_load (T : AndStep f ι) (D : ∀ o j, BoolDual (T.g o j
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun o _ => ?_
   rw [Finset.sum_comm, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  simp only [dot, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun l _ => by ring
+  exact Finset.sum_congr rfl fun j _ => load_tensor (T.σ x o) (T.weight c o j x) ((D o j).vec x)
 
 omit [DecidableEq I] [Fintype S] in
 /-- **The scales of the continuation**: with `c_j² = √(N_j/N)` for nonempty children, child loads

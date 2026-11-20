@@ -159,4 +159,50 @@ theorem filteredSum_eq_one_sub_final_gram
       1 - dot (psi x) (psi y) := by
   rw [filteredSum_eq_gram_difference T a b G hsame hstep, hinit, hfinal]
 
+/-! ### Tensor vectors
+
+The algebra shared by the assemblies of exact duals from a label state tensored with weighted
+child vectors. -/
+
+/-- A filtered sum is the sum, over the coordinates where the inputs differ, of the inner
+products of the two vectors there. -/
+theorem filteredSum_eq_mul {I S K : Type} [Fintype I] [DecidableEq S] [Fintype K]
+    (u v : (I → S) → I → K → ℝ) (x y : I → S) :
+    QuantumQueryComplexity.filteredSum u v x y =
+      ∑ i, (if x i = y i then (0 : ℝ) else 1) * ∑ k, u x i k * v y i k := by
+  unfold QuantumQueryComplexity.filteredSum
+  refine Finset.sum_congr rfl fun i _ => ?_
+  split_ifs <;> simp
+
+/-- Moving a weighted outer sum inside a double sum. -/
+theorem sum_mul_sum_sum {α β : Type} {γ : α → Type} [Fintype α] [Fintype β]
+    [∀ a, Fintype (γ a)] (δ : β → ℝ) (F : β → (a : α) → γ a → ℝ) :
+    ∑ i, δ i * ∑ a, ∑ b, F i a b = ∑ a, ∑ b, ∑ i, δ i * F i a b := by
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_comm
+
+/-- The filtered inner product of the tensor vectors `a ⊗ α u` and `b ⊗ β v` is
+`⟨a, b⟩ α β` times the filtered inner product of `u` and `v`. -/
+theorem filteredSum_tensor {I S L K : Type} [Fintype I] [DecidableEq S] [Fintype L] [Fintype K]
+    (a b : L → ℝ) (α β : ℝ) (u v : (I → S) → I → K → ℝ) (x y : I → S) :
+    ∑ i, (if x i = y i then (0 : ℝ) else 1) *
+        ∑ l, ∑ d, a l * α * u x i d * (b l * β * v y i d) =
+      dot a b * (α * β * QuantumQueryComplexity.filteredSum u v x y) := by
+  rw [filteredSum_eq_mul, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [dot, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun l _ => by ring
+
+/-- The load of the tensor vector `a ⊗ α u` is `⟨a, a⟩ α²` times the load of `u`. -/
+theorem load_tensor {I L K : Type} [Fintype I] [Fintype L] [Fintype K] (a : L → ℝ) (α : ℝ)
+    (u : I → K → ℝ) :
+    ∑ i, ∑ l, ∑ d, a l * α * u i d * (a l * α * u i d) =
+      dot a a * (α ^ 2 * ∑ i, ∑ d, u i d * u i d) := by
+  simp only [dot, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun l _ => by ring
+
 end MonoidProduct.Infix.QueryGram

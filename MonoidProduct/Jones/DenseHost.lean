@@ -333,7 +333,7 @@ structure EligibleFinder (k t : ℕ) (θ : ℝ) where
   /-- The finder at error `ε`, host length `N`, block size `B`, mask `σ` and allowance `W`. -/
   finder : ℝ → ∀ (N B : ℕ) (_hB : 0 < B) (_σ : Mask (denseBase N) B) (_W : ℝ),
     Preparation (Fin N) (Option (Fin (k + 1))) (Option (Fin N × Fin N))
-  /-- The cap, on every input. -/
+  /-- The expected preparation cost on every input. -/
   cost : ∀ (ε : ℝ) (N B : ℕ) (hB : 0 < B) (σ : Mask (denseBase N) B) (W : ℝ)
     (w : Fin N → Option (Fin (k + 1))), 0 < ε → 1 ≤ (denseThin N hB σ).base.card →
     ((denseThin N hB σ).base.card : ℝ) ≤ W →

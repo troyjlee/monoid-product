@@ -27,7 +27,7 @@ dense base, allowance `W = C_t L`) and `jt:sampler-transfer`.  For the sampler
 * `densePrep_pivot_mass`: for `m ≥ 1`, raw mass at least `g₀` of valid pivots.
 
 Both mass bounds come from one estimate: the scale estimator stops at a good scale with probability
-at least `3/4` (early stops by Chernoff, late stops by fresh volume masks), and then a designated
+at least `1/2` (early stops by Chernoff, late stops by fresh volume masks), and then a designated
 source family of at least `m/2` sources is uniquely isolated with selected volume at most `W'` with
 probability at least `1/(4 C₂) - 1/C_F` (`js:isolation`); the finder and the product recovery then
 return the isolated source and its actual product.

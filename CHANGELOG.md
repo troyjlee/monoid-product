@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- The two exact-dual assemblies (`TransferStep`, `CertificateAssembly`) share the tensor-vector
+  algebra (`QueryGram.filteredSum_eq_mul`, `sum_mul_sum_sum`, `filteredSum_tensor`,
+  `load_tensor`); the sampler's event-mass laws follow from those of `prepEventMass`
+  (`DenseSampler.eventMass_eq_prepEventMass`); the bounded count uses
+  `QuotientSearch.relabel_prob_ge`. Documentation: the finder, bounded-count and
+  reconstruction costs are expected costs on every input; the scale estimator stops at a good
+  scale with probability at least `1/2`; `jt:transfer` uses of its property 4 only the correct
+  terminals given by the valid mass; `lowerPattern_mul_congr` is for each fixed right factor;
+  `piece` lifts an inconsistent zero instead of rejecting it.
+
 - Proved `jf:eligible-finder` on the thinned dense hosts (`Jones/FinderAssembly.lean`): from
   the level duals of the invariant at every level `1 ≤ q ≤ t` on the sub-hosts of the thinned
   dense hosts (`NodeDuals`) and the product families of `R_0, …, R_t`, the capped eligible

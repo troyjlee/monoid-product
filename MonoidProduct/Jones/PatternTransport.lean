@@ -76,7 +76,8 @@ private theorem exists_inl_of_outer {u : Endpoint n} {i : Fin n}
   · exact ⟨a, rfl⟩
   · cases h
 
-/-- **The lower pattern of a product depends only on the lower pattern of the left factor.** -/
+/-- **For each fixed right factor `y`, the lower pattern of `d * y` depends on `d` only through
+the lower pattern of `d`.** -/
 theorem lowerPattern_mul_congr {d e : Diagram n} (h : d.lowerPattern = e.lowerPattern)
     (y : Diagram n) : (d * y).lowerPattern = (e * y).lowerPattern := by
   funext j

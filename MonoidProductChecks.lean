@@ -5688,6 +5688,22 @@ info: 'MonoidProduct.Graph.vertexFailureProfile_one_strongCertificateSize' depen
 #guard_msgs in
 #print axioms MonoidProduct.Infix.QueryGram.filteredSum_eq_one_sub_final_gram
 
+/-- info: 'MonoidProduct.Infix.QueryGram.filteredSum_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Infix.QueryGram.filteredSum_eq_mul
+
+/-- info: 'MonoidProduct.Infix.QueryGram.sum_mul_sum_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Infix.QueryGram.sum_mul_sum_sum
+
+/-- info: 'MonoidProduct.Infix.QueryGram.filteredSum_tensor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Infix.QueryGram.filteredSum_tensor
+
+/-- info: 'MonoidProduct.Infix.QueryGram.load_tensor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Infix.QueryGram.load_tensor
+
 /-- info: 'MonoidProduct.Infix.QueryGram.loads_eq_twice_activeMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.Infix.QueryGram.loads_eq_twice_activeMass
@@ -26418,6 +26434,10 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.DenseSampler.rawCharge_bind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.DenseSampler.rawCharge_bind
+
+/-- info: 'MonoidProduct.Jones.DenseSampler.eventMass_eq_prepEventMass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Jones.DenseSampler.eventMass_eq_prepEventMass
 
 /-- info: 'MonoidProduct.Jones.DenseSampler.eventMass_bind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

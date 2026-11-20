@@ -117,21 +117,6 @@ noncomputable def weight (r : (I → S) → ℕ) (rc : ι → (I → S) → ℕ)
     (μ : ι) : ℝ :=
   if 0 < r x then ((rc μ x : ℝ) / r x) / c μ else c μ
 
-omit [DecidableEq I] [Fintype S] in
-private theorem filteredSum_eq_mul {K : Type} [Fintype K] (u v : (I → S) → I → K → ℝ)
-    (x y : I → S) :
-    filteredSum u v x y = ∑ i, (if x i = y i then (0 : ℝ) else 1) * ∑ k, u x i k * v y i k := by
-  unfold filteredSum
-  refine Finset.sum_congr rfl fun i _ => ?_
-  split_ifs <;> simp
-
-private theorem sum_mul_sum_sum {α β : Type} {γ : α → Type} [Fintype α] [Fintype β]
-    [∀ a, Fintype (γ a)] (δ : β → ℝ) (F : β → (a : α) → γ a → ℝ) :
-    ∑ i, δ i * ∑ a, ∑ b, F i a b = ∑ a, ∑ b, ∑ i, δ i * F i a b := by
-  simp only [Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun a _ => Finset.sum_comm
-
 /-- The assembled exact dual of the parent: the preparation vectors, and for each label and each
 child the label state tensored with the weighted child vectors, all at the original physical
 query coordinate. Feasibility on the promise uses the exact addition of target counts on
@@ -159,13 +144,8 @@ noncomputable def assemble (T : Step r Ω ι) (rc : ι → (I → S) → ℕ)
         ∑ l, ∑ d, T.σ x p l * weight r rc c x μ.1 * (D p μ.1 μ.2).vec x i d *
           (T.σ y p l * weight r rc c y μ.1 * (D p μ.1 μ.2).vec y i d) =
         dot (T.σ x p) (T.σ y p) * (weight r rc c x μ.1 * weight r rc c y μ.1 *
-          filteredSum (D p μ.1 μ.2).vec (D p μ.1 μ.2).vec x y) := by
-      intro p μ
-      rw [filteredSum_eq_mul, Finset.mul_sum, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [dot, Finset.mul_sum, Finset.sum_mul]
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun l _ => by ring
+          filteredSum (D p μ.1 μ.2).vec (D p μ.1 μ.2).vec x y) := fun p μ =>
+      filteredSum_tensor _ _ _ _ _ _ x y
     have hp : ∀ p, ∑ μ : T.kids p, dot (T.σ x p) (T.σ y p) * (weight r rc c x μ.1 *
         weight r rc c y μ.1 * filteredSum (D p μ.1 μ.2).vec (D p μ.1 μ.2).vec x y) =
         dot (T.σ x p) (T.σ y p) := by
@@ -224,10 +204,7 @@ theorem assemble_load (T : Step r Ω ι) (rc : ι → (I → S) → ℕ)
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Finset.sum_comm, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun μ _ => ?_
-  simp only [dot, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun d _ => Finset.sum_congr rfl fun l _ => by ring
+  exact Finset.sum_congr rfl fun μ _ =>
+    load_tensor (T.σ x p) (weight r rc c x μ.1) ((D p μ.1 μ.2).vec x)
 
 end MonoidProduct.Jones.CertificateAssembly

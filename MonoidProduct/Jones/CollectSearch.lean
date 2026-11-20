@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
 import MonoidProduct.Jones.MinimalCollect
+import MonoidProduct.Jones.QuotientExactValidity
 
 /-!
 # The repeated first-interval search
@@ -30,18 +31,6 @@ open MonoidProduct.ColoredInversion
 variable {S Q : Type} [Fintype S] [DecidableEq S]
   [MonoidWithZero Q] [Fintype Q] [DecidableEq Q] [Nontrivial Q]
   {letter : S → Q}
-
-/-- Relabelling a preparation does not lower the probability of the image of a label. -/
-private theorem prob_le_relabel_prob {I O R : Type} [Fintype I] [DecidableEq I]
-    [Fintype O] [DecidableEq O] [Fintype R] [DecidableEq R]
-    (P : Preparation I S O) (f : O → R) (x : I → S) (o : O) :
-    P.prob x o ≤ (P.relabel f).prob x (f o) := by
-  rw [relabel_prob]
-  simpa using Finset.single_le_sum
-    (fun a (_ : a ∈ Finset.univ) => show 0 ≤ if f a = f o then P.prob x a else 0 by
-      split_ifs
-      · exact P.prob_nonneg x a
-      · exact le_rfl) (Finset.mem_univ o)
 
 /-- At most `k` first-interval searches, each restarted just after the last start found. -/
 noncomputable def collect (F : BlockFamily letter) {n : ℕ} (depth : ℕ) :
@@ -80,7 +69,7 @@ theorem collect_correct (F : BlockFamily letter) {n : ℕ} (depth k lo : ℕ) (x
       have hQ : 1 - k * (5 * (1 / 8 : ℝ) ^ (depth + 3)) ≤
           ((collect F depth k (e.1.val + 1)).relabel (Option.map (insert e))).prob x
             ((collectSpec letter x k (e.1.val + 1)).map (insert e)) :=
-        (ih (e.1.val + 1)).trans (prob_le_relabel_prob _ _ x _)
+        (ih (e.1.val + 1)).trans (relabel_prob_ge _ _ x _)
       have h := bind_correct_of_label _ (fun r => match r with
           | none => Preparation.pure (some ∅)
           | some e => (collect F depth k (e.1.val + 1)).relabel (Option.map (insert e)))

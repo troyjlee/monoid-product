@@ -2,7 +2,7 @@
 
 ## Scope and source
 
-The foundation modules (88 Jones modules in the library root, with their
+The foundation modules (the Jones modules in the library root, with their
 regression modules in the checks root) are proved and exported, including the actual
 finite Jones monoid with graph-derived multiplication, associativity, rank
 monotonicity, exact possible ranks, concrete hooks, and finite rank-collapse
@@ -1079,7 +1079,7 @@ rank-loss predicate at each level is the one named input.
   (`recoverProduct`, `recoverSuffix`), and returns a supplied combination of
   the two. `reconstruct_correct` and `reconstruct_cost`: error at most
   `(1/8)^(depth+1)` and expected cost at most `(521 C_F + 3 C_G + 2)(depth+1)√n`
-  on every input, including every erroneous branch.
+  on every input (an average over all branches, erroneous ones included).
 - **Duals and preparations.** `PredFamily.ofHasDual`: total duals of cost
   `A √n` for a Boolean property of words give a verified predicate family
   (adversary tightness, then the majority of `4 (depth+1)` runs; coefficient
