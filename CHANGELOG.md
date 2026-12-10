@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Proved the level-one bound the induction uses and `ja:initial-quotient`
   (`Jones/LevelOne.lean`): a source sampler at source level zero (`levelZeroSampler`;

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "MonoidProduct: a Lean formalization of the quantum query complexity of the semigroup product problem"
 type: software
-version: 0.2.0
+version: 0.3.0
 authors:
   - family-names: Lee
     given-names: Troy
@@ -34,6 +34,9 @@ keywords:
   - strong certificates
   - planar graphs
   - graph minors
+  - Jones monoids
+  - Krohn-Rhodes theorem
+  - tropical matrices
 abstract: >-
   A machine-checked Lean 4 formalization, over Mathlib, of the results of
   "The quantum query complexity of the semigroup product problem" by Troy Lee
@@ -48,5 +51,13 @@ abstract: >-
   known vertex set, including planarity, minor-closed classes and failure
   profiles. Beyond the paper, it proves Wagner's theorem for the
   rotation-system definition of planarity: a finite graph is planar exactly
-  when it has neither a K5 nor a K3,3 minor. It builds on the
-  QuantumQueryComplexity library and the Rao-BCW sunflower bound.
+  when it has neither a K5 nor a K3,3 minor. It also formalizes square-root
+  bounds from manuscripts in preparation: every finite aperiodic monoid has
+  dual bounds of cost O(sqrt(n)) for its products, through Auinger's theorem
+  that every finite aperiodic monoid divides a Jones monoid and the
+  Krohn-Rhodes theorem for aperiodic monoids; block upper triangular max-plus
+  products; the monoid M2 and the partial-translation monoids M_k, with cost
+  2^{O(k^3)} sqrt(n); infix products by adaptive separators; and colored
+  inversions and the maximum later-minus-earlier stock gain, in O(sqrt(n))
+  queries independent of the prices. It builds on the QuantumQueryComplexity
+  library and the Rao-BCW sunflower bound.
