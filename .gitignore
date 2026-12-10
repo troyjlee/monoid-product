@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 /scripts/forbidden-patterns.local.txt
 /Scratch.lean
+
+# Audit records stay on disk, out of the repository.
+/audit-evidence/
+/AUDIT-*.md
+/AUDIT_LOG.md
+/.lean-loop/
