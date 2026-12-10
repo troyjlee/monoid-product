@@ -9,7 +9,7 @@ import MonoidProduct.Jones.HookGeneration
 /-!
 # Every admissible rank below `rank x` is reached in the left ideal of `x`
 
-`square-root-products-and-optimization.tex`, proof of `jt:action`: "It remains to show
+[MS1], proof of `jt:action`: "It remains to show
 nonemptiness whenever `q = rank(x) ≥ p`."  The manuscript builds the representative from the
 upper cup pattern of `x`.  Here it is obtained from hook generation and reflection instead.
 

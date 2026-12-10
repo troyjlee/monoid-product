@@ -12,7 +12,7 @@ set_option linter.unusedFintypeInType false
 # The finite Gram-matrix core of adaptive purification
 
 This file formalizes the geometric Gram kernel used in Lemma `infix-purify`
-of `constant.tex`. It does not postulate, or construct, the capped quantum
+of [MS3]. It does not postulate, or construct, the capped quantum
 separator procedure. A preparation factorization and validity factors are
 separate prerequisites, not consequences of this file.
 -/

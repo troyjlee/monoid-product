@@ -9,7 +9,7 @@ import MonoidProduct.Dyck.FixedHeight.CarrierThinning
 /-!
 # Outgoing volumes of event families
 
-Source: `jones.tex`, `lem:volumes`.  For a closed physical interval `J = [A, B]` and an event
+Source: [MS2], `lem:volumes`.  For a closed physical interval `J = [A, B]` and an event
 family, the outgoing span of a member `e` is `d_J(e) = en(succ e) - st(e)`, using the successor's
 *end*, or `B - st(e)` for the last member.  The level volume `V(J, E)` sums the spans of the
 members with eligible starts, and `U_t = ∑_{q < t} V_q`.

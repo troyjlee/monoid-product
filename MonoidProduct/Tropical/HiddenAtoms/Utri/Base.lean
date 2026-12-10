@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # The base of the pure induction: widths up to three
 
-`hid:pure-base` of `square-root-products-and-optimization.tex`.
+`hid:pure-base` of [MS1].
 
 * `pureBound_zero`, `pureBound_one`: products of width `0` and `1` are constant.
 * `topEntry_product_two`: for unitriangular letters of width two the top entry of

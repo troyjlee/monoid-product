@@ -7,7 +7,7 @@ set_option linter.style.header false
 # A size-capped scanner gives the containing-atom locator
 
 In the strong hidden-atom interface `hid:strong-interface` of
-`square-root-products-and-optimization.tex`, the size-capped center scanner is
+[MS1], the size-capped center scanner is
 assumed in addition to the containing-atom locator.  The locator is in fact a
 consequence of the scanner, with a universal constant:
 `HasScanner.hasLocator` turns a scanner with coefficient `κ` into a locator with

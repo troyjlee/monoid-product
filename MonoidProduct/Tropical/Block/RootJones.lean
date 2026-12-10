@@ -10,7 +10,7 @@ set_option linter.style.header false
 /-!
 # Jones monoids, Auinger's theorem and the general diagonal family
 
-`square-root-products-and-optimization.tex` obtains the diagonal prerequisite for a general
+[MS1] obtains the diagonal prerequisite for a general
 finite aperiodic monoid (`jt:aperiodic`) from three inputs: the Jones product theorem
 (`jt:jones`), Auinger's generation theorem (`jg:auinger`), and the division closure
 (`jg:division-closure`, proved in `RootClosure.lean`).  This file proves every step of that

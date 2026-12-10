@@ -8,7 +8,7 @@ set_option linter.style.header false
 # Hidden neighbour OR: the continuation ledger
 
 The reciprocal-weight continuation of one non-base round of `hid:neighbor-or` of
-`square-root-products-and-optimization.tex`, closed by `adv:erasure` with the
+[MS1], closed by `adv:erasure` with the
 moments of `adv:reciprocal`.
 
 * `kappa`: the budget is `B = κ c` with `κ = 1000`.

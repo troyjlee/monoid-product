@@ -10,7 +10,7 @@ import MonoidProduct.Jones.RankQuotientFinder
 /-!
 # Recovering the rank layers of a Jones monoid
 
-`square-root-products-and-optimization.tex`, Section `jt:actions-section`, for the concrete
+[MS1], Section `jt:actions-section`, for the concrete
 Jones monoid `J_w = Diagram w` and its rank quotients `J_w / I_p = RankQuotient w p`, on any
 physical alphabet `letter : S → Diagram w`.
 

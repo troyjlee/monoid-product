@@ -7,7 +7,7 @@ set_option linter.style.header false
 # The physical dyadic tree and its saturated hulls
 
 `hid:dyadic` and the semantic part of `hid:node-geometry` and `hid:gap` of
-`square-root-products-and-optimization.tex`, for pure letters of width `k + 4`.
+[MS1], for pure letters of width `k + 4`.
 
 The tree is the fixed dyadic tree `DyadicNode D` of the array development, placed on the
 host: the node `u` is the tick interval `[nlo u, nhi u) = [lo + u.lo, lo + u.hi)` of length

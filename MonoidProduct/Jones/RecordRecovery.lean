@@ -9,7 +9,7 @@ import QuantumQueryComplexity.Quantum.ReadAll
 /-!
 # Derivative-record recovery
 
-Source: `jones.tex`, `lem:records`.  Fix `J_{k+2}` and a level `q` whose threshold
+Source: [MS2], `lem:records`.  Fix `J_{k+2}` and a level `q` whose threshold
 `p_q = k - 2q` is a possible rank.  A `Ladder k q` holds full-product preparation families for
 the rank quotients `R_t = J_{k+2} / I_{k-2t}`, `t ≤ q`, on the hook–identity alphabet: the
 same conditional interface as `RankFinder.RankProductFamily`.  `Ladder.ofUpper` builds a ladder

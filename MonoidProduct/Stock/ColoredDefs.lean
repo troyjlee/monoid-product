@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Colored-inversion inputs and compatible intervals
 
-Definitions for Sections 1 and 3 of `colored_inversion_stock_root_proof.tex`.
+Definitions for Sections 1 and 3 of [MS4].
 A full-value record query returns one complete `CRecord`. Compatibility ignores
 chronology; an inversion additionally requires the red position to precede the blue.
 -/

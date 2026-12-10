@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # Canonical atom access
 
-`alg:atom-access` of `square-root-products-and-optimization.tex`: the macroletter partition
+`alg:atom-access` of [MS1]: the macroletter partition
 `macroPart a letter read q` satisfies the strong hidden-atom interface used in
 `hid:unitriangular`, with coefficient `c = 16 scanConst A C = 160000 (1 + A + C)`, conditional
 on the diagonal square-root family `A` and the weighted products of the strictly higher classes

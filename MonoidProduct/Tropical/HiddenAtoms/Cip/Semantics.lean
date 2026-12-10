@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: semantics
 
-The order-free facts behind `hid:cip` of `square-root-products-and-optimization.tex`.
+The order-free facts behind `hid:cip` of [MS1].
 
 * Summaries: `good_summ_iff` (a summary is good exactly for a compatible
   interval), `summ_split` (summaries of adjacent whole-atom pieces combine),

@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Paid pivot and neighbor payload histories
 
-The local interface of `constant.tex`, `lem:ut-hidden-or`, retains the actual
+The local interface of [MS3], `lem:ut-hidden-or`, retains the actual
 pivot and three payload calls. The hypotheses concern individual paid calls,
 not a parent OR factor. Constructing those calls for pure products is separate.
 The indexed history is a conditional semantic interface: a hidden locator does

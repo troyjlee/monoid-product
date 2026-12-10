@@ -159,8 +159,7 @@
 - Proved the exact `2^k` state-chain reduction, additive dependent-family clean
   factors and final native query extraction, including small/empty dimensions
   and empty words. The sharper batched coefficient remains separate.
-- Added complete exact axiom guards, regressions, source audit and verification
-  evidence in `audit-evidence/2026-11-11-general-exponential-width-query/`.
+- Added complete exact axiom guards and regressions.
 
 Earlier entries below describe intermediate milestones before this closure.
 
@@ -624,7 +623,7 @@ Earlier entries below describe intermediate milestones before this closure.
   the query bound remain open.
 
 - Began the block upper triangular max-plus product formalization
-  (`square-root-products-and-optimization.tex`) with its algebraic layer in
+  ([MS1]) with its algebraic layer in
   `Tropical/Block/`. `Defs` sets up Boolean matrices, block configurations
   (fixed block sizes and finite aperiodic Boolean diagonal monoids), the block
   monoid with its diagonal homomorphism, the full product of a word, and the
@@ -776,7 +775,7 @@ Earlier entries below describe intermediate milestones before this closure.
   See `docs/stock-root/FORMALIZATION_STATUS.md`.
 
 - Completed the unconditional adaptive-separator O(√n) quantum query upper
-  bounds for clean infix, A₂¹, and B₂¹ from `constant.tex` Section 3.5.
+  bounds for clean infix, A₂¹, and B₂¹ from [MS3] Section 3.5.
   Includes native verified search, finite retained-history expected-cost
   factors, probability-weighted validity purification, concrete recursive
   child factors, and the input-sensitive potential. Explicit Big-O and

@@ -11,7 +11,7 @@ set_option linter.unusedFintypeInType false
 /-!
 # Unconditional square-root quantum query bounds
 
-Theorem `infix-sqrt` of constant.tex, Section 3.5, is proved here with an explicit
+Theorem `infix-sqrt` of [MS3], Section 3.5, is proved here with an explicit
 (nonoptimized) constant. The capped verified separator, weighted validity
 charge, purification, concrete child factors, and strong-induction profile have
 all been constructed. No separator, recursive-factor, or infix-bound premise

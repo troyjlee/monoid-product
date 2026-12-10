@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # The block theorem conditional on the diagonal family, and native extraction
 
-`main:block-product` and `main:statement` of `square-root-products-and-optimization.tex`, with
+`main:block-product` and `main:statement` of [MS1], with
 the diagonal square-root family (`DiagonalRootFamily cfg.Diag A`, supplied in the manuscript by
 `jt:aperiodic`) as the only hypothesis.
 

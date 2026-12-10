@@ -1,6 +1,6 @@
 # Block upper triangular max-plus products: formalization status
 
-Source: `square-root-products-and-optimization.tex`, cited by LaTeX label.
+Source: [MS1], cited by LaTeX label.
 Plan: [BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md](BLOCK_TRIANGULAR_FORMALIZATION_PLAN.md).
 
 The square-root query theorem `main:statement` / `main:block-product` is proved in Lean for

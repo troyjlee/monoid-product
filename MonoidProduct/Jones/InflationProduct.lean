@@ -9,7 +9,7 @@ import MonoidProduct.Jones.CupDerivative
 # Products of inflated diagrams
 
 `inflateCups x a b` is the square form of the rectangular composite `A_a x B_b` of
-`square-root-products-and-optimization.tex` (`jg:events-section`): it inserts an upper cup at
+[MS1] (`jg:events-section`): it inserts an upper cup at
 `a, a+1` and a lower cup at `b, b+1` around a diagram `x` on two fewer strands.
 
 * `inflateCups_mul_inflateCups`: when the two middle cups coincide they close one internal

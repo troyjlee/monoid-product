@@ -11,7 +11,7 @@ import MonoidProduct.Jones.SamplerBudget
 /-!
 # The dense host of the transfer sampler
 
-`square-root-products-and-optimization.tex`, proof of `jt:sampler-transfer`: "On a host `[A,B]`
+[MS1], proof of `jt:sampler-transfer`: "On a host `[A,B]`
 with gap length `L = B - A ≥ 1`, take the dense half-open base `P = [A,B)`, eligibility `E = P`,
 scale `b = 1` and `k = L`.  Positive-level events do not start at `B`, so their eligible source
 count is exactly the number `m` of minimal `I_{p_t}` intervals, by Lemma `jg:event-geometry`.  The

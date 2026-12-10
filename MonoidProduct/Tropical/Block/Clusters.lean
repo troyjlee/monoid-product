@@ -8,7 +8,7 @@ set_option linter.style.header false
 # Clusters of selected positions
 
 The combinatorics behind `alg:cluster-shift` and `alg:strict-shift` of
-`square-root-products-and-optimization.tex`.  Selected positions
+[MS1].  Selected positions
 `c 0 < c 1 < ⋯ < c (u-1)` (`IsSel u c`) fall into *clusters*: maximal runs of
 consecutive positions.  With the shifted index `shift c q = c q - q`:
 

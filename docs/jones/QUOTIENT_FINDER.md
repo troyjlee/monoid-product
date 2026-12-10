@@ -4,7 +4,7 @@
 
 `Jones/QuotientSearch.lean`, `MinimalIdealIntervals.lean`, and
 `QuotientFinder.lean` formalize the first-interval part of
-`jones.tex`, Lemma `lem:quotientfinder`. They work for any finite nontrivial
+[MS2], Lemma `lem:quotientfinder`. They work for any finite nontrivial
 monoid with zero and any interpretation of a finite physical alphabet.
 The queried alphabet is the original word alphabet, not an event list.
 

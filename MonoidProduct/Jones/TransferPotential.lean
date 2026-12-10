@@ -8,7 +8,7 @@ import Mathlib.Analysis.PSeries
 /-!
 # The integrable count potential of the transfer
 
-`square-root-products-and-optimization.tex`, proof of `jt:transfer`, the scalar budget
+[MS1], proof of `jt:transfer`, the scalar budget
 `jt:integrable-potential`:
 
 > set `K(m) = A + B ∑_{j=1}^m H(j)/(j+1)`.  This is increasing and bounded by

@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Canonical macroletters: delimiters, payloads and their class
 
 The semantic side of the macroletter construction of `alg:section` of
-`square-root-products-and-optimization.tex` (the delimiters `alg:source-delimiters` and the
+[MS1] (the delimiters `alg:source-delimiters` and the
 represented words).  The paid side (`alg:atom-access`) is not part of this file.
 
 Everything is on the doubled lattice of `Mid.lean`: the tree of depth `D` covers the positions

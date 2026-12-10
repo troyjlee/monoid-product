@@ -9,7 +9,7 @@ set_option linter.style.header false
 A finite map from logical lattice cells to blocks induces its distribution by
 counting genuine cells, not by granting a random hidden block. These identities
 supply the auxiliary moments and central-quarter load averaging in
-`constant.tex`, Lemma `ut-hidden-or`. Discovering the block containing the sampled
+[MS3], Lemma `ut-hidden-or`. Discovering the block containing the sampled
 cell remains a paid operation; the map here describes its correct output.
 -/
 

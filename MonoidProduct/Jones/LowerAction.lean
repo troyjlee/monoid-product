@@ -10,7 +10,7 @@ import MonoidProduct.Jones.RankLayers
 /-!
 # The partial-constant Jones action (`jt:action`)
 
-`square-root-products-and-optimization.tex`, Section `jt:actions-section`.  For a rank `p`, the
+[MS1], Section `jt:actions-section`.  For a rank `p`, the
 lower link patterns of the rank-`p` diagrams form a finite set `Q_p` (`LowerPattern n p`).  For a
 pattern `s` choose a rank-`p` diagram `d` with lower pattern `s`; if `d * x` still has rank `p`,
 the action of `x` sends `s` to the lower pattern of `d * x`, and otherwise it is undefined.  The

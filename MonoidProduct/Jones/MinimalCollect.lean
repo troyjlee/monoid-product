@@ -8,7 +8,7 @@ import MonoidProduct.Jones.QuotientFinder
 /-!
 # Collecting the minimal ideal intervals one by one
 
-`square-root-products-and-optimization.tex`, proof of `jt:bounded-count`: "Use
+[MS1], proof of `jt:bounded-count`: "Use
 Lemma `jf:quotient-bisection` to find the first minimal interval.  After finding `[a,b]`, search
 again on the suffix starting at `a+1`, not at `b+1`.  Strict endpoint order shows that this suffix
 retains exactly the later minimal intervals, including those overlapping `[a,b]`."

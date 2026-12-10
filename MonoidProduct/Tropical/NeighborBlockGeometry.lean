@@ -8,7 +8,7 @@ set_option linter.style.header false
 # Fixed original-block hosts and exact erasure geometry
 
 Hosts are intervals of indices in one original hull family. Restriction never
-rebuilds that family or moves its logical cuts (`constant.tex`, hidden-neighbor OR).
+rebuilds that family or moves its logical cuts ([MS3], hidden-neighbor OR).
 -/
 namespace MonoidProduct.Tropical.NeighborBlockGeometry
 open scoped BigOperators

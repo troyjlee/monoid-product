@@ -14,7 +14,7 @@ it returns the actual capped matrix, not a negative decision for the whole gap.
 Two previous-width products determine this answer. The factors use one final
 norm-two mask and retain the exact original full-record support. Pure four-state
 letters have unconditional factors via the canonical three-state construction.
-This is the tile step of the hull/gap paragraph of `constant.tex`, not yet the
+This is the tile step of the hull/gap paragraph of [MS3], not yet the
 ordered public-cover transcript or the full width induction.
 -/
 

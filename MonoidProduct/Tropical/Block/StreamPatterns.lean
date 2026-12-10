@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Stream patterns
 
 The objects of `alg:stream-reduction` in
-`square-root-products-and-optimization.tex`.  Fix a block configuration and a
+[MS1].  Fix a block configuration and a
 `J`-class (named by a representative `a`), and an entry `(s, t)` with
 `blk s < blk t`.  A word `Z₀ ⋯ Z_{m-1}` of macroletters is read through:
 

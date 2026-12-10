@@ -9,7 +9,7 @@ set_option linter.style.header false
 /-!
 # Fixed-arity record optimization with exact factors
 
-`opt:chan` of `square-root-products-and-optimization.tex`, in its clean-cost form and
+`opt:chan` of [MS1], in its clean-cost form and
 abstract over the states of the recursion.  On the promise `valid u` of a state `u` of
 rank `L`, a decomposition returns a crossing value and at most `256` children, each of
 rank at most `L / 128`, and the objective is the maximum of the crossing value and of

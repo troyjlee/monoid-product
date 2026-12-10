@@ -8,7 +8,7 @@ import MonoidProduct.Jones.FinderSteps
 /-!
 # The cap of the capped eligible finder
 
-`square-root-products-and-optimization.tex`, proof of `jf:eligible-finder`: the finder cap
+[MS1], proof of `jf:eligible-finder`: the finder cap
 `C_t b^{θ_t/2} (L W)^{1/4} (1 + log(b + 2))^{d_t}` (`jf:finder-cap`).
 
 * `finderCap D B ℓ W = B^{θ/2} (ℓ W)^{1/4} (1 + log(B + 2))^c`.

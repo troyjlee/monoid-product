@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # Hidden neighbour OR: the recursion
 
-`hid:neighbor-or` of `square-root-products-and-optimization.tex`: on the hidden-atom
+`hid:neighbor-or` of [MS1]: on the hidden-atom
 interface with a locator of coefficient `c`, the OR of public vertex values `v` over
 the atoms of the host and of public edge values `e` over its adjacent pairs has clean
 cost `10⁷ c √L` (`hasProfile_neighborOr`).  The proof is the recursion of

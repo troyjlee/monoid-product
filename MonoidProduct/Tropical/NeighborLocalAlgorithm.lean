@@ -8,7 +8,7 @@ set_option linter.style.header false
 
 The child functions are named by retained literal lattice endpoints. Hidden
 block ordinals occur only in the semantic proofs, never in the child selector.
-This supplies the semantic bridge in `constant.tex`, `lem:ut-hidden-or`;
+This supplies the semantic bridge in [MS3], `lem:ut-hidden-or`;
 constructing a complete paid local algorithm remains a separate obligation.
 -/
 namespace MonoidProduct.Tropical.NeighborLocalAlgorithm

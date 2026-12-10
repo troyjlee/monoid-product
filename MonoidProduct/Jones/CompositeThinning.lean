@@ -8,7 +8,7 @@ import MonoidProduct.Jones.FinderGeometry
 /-!
 # Thinning a sub-host on the global grid
 
-`square-root-products-and-optimization.tex`, proof of `js:one-guess` ("Thinning and a
+[MS1], proof of `js:one-guess` ("Thinning and a
 count-threshold detector", "Fresh isolation"): the sampler thins the public base of its host
 again.  The hosts of the level duals (`EligibleFinding.NodeDuals`) are the sub-hosts `[lo, hi]` of
 the dense host `[0, N - 1]` thinned at block size `B` by a mask `σ`; their base is the thinned

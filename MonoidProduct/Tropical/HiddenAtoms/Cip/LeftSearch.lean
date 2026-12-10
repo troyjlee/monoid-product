@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: the left extension of a band
 
-`hid:cip` (`square-root-products-and-optimization.tex`, "Canonical compatible
+`hid:cip` ([MS1], "Canonical compatible
 bands"): after the maximal right extension `[s, v)`, hold `v` fixed and extend left
 as far as compatibility allows, to `bandL a v x`.  Compatibility ignores the atom
 order, so this is the radius search of the reflected partition (`Partition.reflect`,

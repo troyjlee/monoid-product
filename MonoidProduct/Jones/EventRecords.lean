@@ -8,7 +8,7 @@ import MonoidProduct.Jones.Events
 /-!
 # Derivative records of events
 
-Source: `jones.tex`, the definition of the event hierarchy before `lem:events` and
+Source: [MS2], the definition of the event hierarchy before `lem:events` and
 `lem:records`.  A level-`t` event of an ordered list `L` of placed letters of `J_{k+2}` carries a
 **derivative record**: the one-cup letter of `J_{k+2-2t}` placed on its hull in the `t`-th cup
 derivative of `L`.  Level-zero records are the letters themselves; the record of a level-`(t+1)`

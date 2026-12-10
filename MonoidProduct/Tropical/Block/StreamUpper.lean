@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # The finite local stream reduction: objective ≤ entry
 
-`alg:stream-reduction` of `square-root-products-and-optimization.tex`, as an
+`alg:stream-reduction` of [MS1], as an
 exact identity on a visible word of macroletters.  Let `Z₀ ⋯ Z_{m-1}` be block
 letters whose diagonal tuples, and the diagonal tuple of their product, lie in
 the `J`-class of `a`.  Then for every entry `(s, t)` with `blk s < blk t`

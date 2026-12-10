@@ -8,7 +8,7 @@ import MonoidProduct.Jones.LiftGeometry
 /-!
 # The weighted continuation of a thinned dense host as a certificate system
 
-The recursion of the proof of `jl:lifting` (`square-root-products-and-optimization.tex`), on the
+The recursion of the proof of `jl:lifting` ([MS1]), on the
 hosts of `NodeDuals`, as a `CertificateInduction.System`, and its nodes from a purified source
 sampler.
 

@@ -8,7 +8,7 @@ import MonoidProduct.Jones.DenseSamplerLedger
 /-!
 # The Jones sampler supplies the transfer (`jt:sampler-transfer`)
 
-`square-root-products-and-optimization.tex`, Lemma `jt:sampler-transfer`: "Assume the level-`t`
+[MS1], Lemma `jt:sampler-transfer`: "Assume the level-`t`
 invariant and the quotient algorithms through `R_t = J_r/I_{p_t}`, with `t ≥ 1`.  The minimal
 `I_{p_t}` intervals satisfy Proposition `jt:transfer`, with
 `h_t(m) = C_t (1 + log (m + 2))^{d_t} / (m + 1)^{ζ_t}`, `ζ_t = min (1/4 - θ_t/2, δ_t/2) > 0`.

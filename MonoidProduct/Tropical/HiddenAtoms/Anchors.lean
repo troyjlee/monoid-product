@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Base anchors for the inflated scans
 
 The anchor argument in the proof of `mass:inflation` of
-`square-root-products-and-optimization.tex`.  An inflated scan at scale `R`
+[MS1].  An inflated scan at scale `R`
 of a window `[a, b)` looks at the base point `p = a/(2h+1)` (first scan) or
 `p = b/(2h+1)` (last scan) and makes two base scans there:
 

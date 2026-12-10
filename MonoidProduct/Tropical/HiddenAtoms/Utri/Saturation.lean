@@ -8,7 +8,7 @@ set_option linter.style.header false
 /-!
 # Saturation of center-assigned hidden words
 
-The algebra of `hid:switching` of `square-root-products-and-optimization.tex` on the words of
+The algebra of `hid:switching` of [MS1] on the words of
 a hidden partition, for pure letters of width `k + 4`.
 
 * `widest M = U(M) = M_{0,k+2} + M_{1,k+3} - M_{1,k+2}` (`hid:U`, with zero-based states;

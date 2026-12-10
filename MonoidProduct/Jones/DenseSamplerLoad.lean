@@ -8,7 +8,7 @@ import MonoidProduct.Jones.DenseSampler
 /-!
 # The load of the dense transfer sampler
 
-`square-root-products-and-optimization.tex`, proof of `js:one-guess` (load `js:one-guess-load`)
+[MS1], proof of `js:one-guess` (load `js:one-guess-load`)
 at scale `b = 1` on the dense base, and the EMPTY branch of `jt:sampler-transfer`.
 
 * `load_bound`: on every input with `m` minimal `I_{p_t}` intervals, the raw

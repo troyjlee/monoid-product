@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Correctness and termination of the doubling search
 
-The geometric part of `hid:macro-locator` of `square-root-products-and-optimization.tex`, for
+The geometric part of `hid:macro-locator` of [MS1], for
 pure letters of width `k + 4`.  `q` is the last hull of the inputs considered
 (`IsLastHull`), and `p` a host tick.
 

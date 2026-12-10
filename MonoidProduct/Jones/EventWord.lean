@@ -14,7 +14,7 @@ the one-cup diagram `D_{a,b}` (`some (a, b)`).  A list of items is `ItemsOrdered
 starts and hull ends both increase strictly along the list (hulls may overlap).  For a closed
 interval `J`, `wordProd L J` is the ordered product of the letters whose hulls lie in `J`.
 
-`deriv L` is the cup derivative of `lem:derivative` (`jones.tex`): for each pair of consecutive
+`deriv L` is the cup derivative of `lem:derivative` ([MS2]): for each pair of consecutive
 non-identity items `e, f` it places, on the pair hull from the start of `e` to the end of `f`,
 the bridge `B_b A_c` of the lower cup `b` of `e` and the upper cup `c` of `f`, as a letter of
 `J_k` (the identity when `|b - c| ≤ 1`, the one-cup diagram with the shifted indices otherwise).

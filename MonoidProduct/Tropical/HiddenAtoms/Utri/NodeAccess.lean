@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Paid words of windows, saturation tests, and capped hull words
 
-The access part of `hid:node-geometry` of `square-root-products-and-optimization.tex`, for
+The access part of `hid:node-geometry` of [MS1], for
 pure letters of width `k + 4`, assuming the full products of pure width `k + 3`
 (`PureBound (k + 3) C`) on every strong hidden-atom interface.
 

@@ -9,7 +9,7 @@ import MonoidProduct.Jones.Flip
 /-!
 # Hooks generate every Jones diagram
 
-Source: `square-root-products-and-optimization.tex`, `jg:one-cup-hooks` and
+Source: [MS1], `jg:one-cup-hooks` and
 `jt:jones-generators`.
 
 * `oneCup_eq_prod_up`, `oneCup_eq_prod_down`: the one-cup diagram `D_{a,b}` is the hook word

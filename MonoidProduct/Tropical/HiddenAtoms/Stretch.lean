@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Stretching a hidden partition into two halves per atom
 
 The partition used for two ordered streams (`hid:twostream` of
-`square-root-products-and-optimization.tex`): every atom of mass `d` is stretched
+[MS1]): every atom of mass `d` is stretched
 to mass `2d` and split into two atoms of mass `d`.  The lattice is refined by two;
 the atom `[s, t)` of `A` becomes the two atoms `[2s, s + t)` (the left half) and
 `[s + t, 2t)` (the right half) of `A.stretch`.  The stretched partition reads the

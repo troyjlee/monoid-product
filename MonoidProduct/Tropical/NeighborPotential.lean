@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Neighbor-aware hidden-block OR: exact path and load lemmas
 
 These are elementary foundations for the neighbor-aware construction in
-`constant.tex`. `pathFlag_erase` proves the graph-path decomposition, without
+[MS3]. `pathFlag_erase` proves the graph-path decomposition, without
 introducing an edge across the erased vertex. The potential bounds charge a
 neighbor at its own mass. This file does not construct the hidden-block locator,
 clean factors, or reciprocal-weight adversary induction.

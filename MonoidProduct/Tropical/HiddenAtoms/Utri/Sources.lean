@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # The paid saturated-block representation: macro-atoms and their sources
 
-`hid:sources` of `square-root-products-and-optimization.tex`, for pure letters of width
+`hid:sources` of [MS1], for pure letters of width
 `k + 4`: the semantic side.  The paid side is `MacroSearch`, `MacroPayload` and
 `MacroLocator`; the final hidden OR is `MacroOr`.
 

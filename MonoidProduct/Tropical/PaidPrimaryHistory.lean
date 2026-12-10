@@ -3,7 +3,7 @@ import MonoidProduct.Tropical.PaidNeighborCalls
 set_option linter.style.header false
 
 /-! # Actual paid three-locator histories
-The boundary-discovery part of `constant.tex`, `lem:ut-hidden-or`, composes
+The boundary-discovery part of [MS3], `lem:ut-hidden-or`, composes
 actual pivot and conditional neighbor calls. The root context is retained prior
 history; no local factor is assumed and no block ordinal is returned.
 -/

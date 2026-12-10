@@ -347,7 +347,7 @@ Some statements are formalized in a slightly different form:
   conversions.
 
 
-## Adaptive separators in `constant.tex` Section 3.5
+## Adaptive separators in [MS3] Section 3.5
 
 The new square-root clean-infix proof (`thm:infix-sqrt`, `lem:infix-purify`,
 `lem:infix-separator`, `cor:AB`) is fully formalized. The main entry point is
@@ -370,8 +370,8 @@ correspondence are in [Adaptive-separator formalization](ADAPTIVE_SEPARATOR_STAT
 
 ## Colored-inversion and stock square-root manuscript
 
-The separate source is stored at
-`docs/stock-root/colored_inversion_stock_root_proof.tex`.
+The source is the manuscript in preparation [MS4]; see
+[Manuscripts in preparation](../MANUSCRIPTS.md).
 The unconditional colored-inversion decision theorem is fully formalized:
 `ColoredRecursion.hasDual_CIP_sqrt`, followed by native
 `ColoredQuantumUpperBound.CIP_queryCounts`, `CIP_qQuery_sqrt`, and
@@ -1038,7 +1038,7 @@ gap, three distant hooks on six strands with a level-two event of rank zero).
 ## Derivative-record recovery
 
 `Jones/EventRecords`, `EventRecordsHook`, `InitialQuotient`, `RecordRecovery` prove
-`lem:records` of `jones.tex`, conditional on product families for the rank quotients
+`lem:records` of [MS2], conditional on product families for the rank quotients
 `R_1, …, R_q`. Names in `MonoidProduct.Jones`; the last two modules use the namespace
 `RecordRecovery`.
 
@@ -1056,7 +1056,7 @@ depending on the order of two commuting hooks, a level-two record;
 ## Outgoing volumes and the Jones continuation
 
 `Jones/Volumes`, `SplitCounts`, `Continuation` prove `lem:volumes` and the remaining
-parts of `lem:overlap` of `jones.tex` for the actual events of a hook–identity word.
+parts of `lem:overlap` of [MS2] for the actual events of a hook–identity word.
 Namespaces `MonoidProduct.Jones.Volumes`, `.SplitCounts`, `.Continuation`.
 
 | Manuscript step | Lean declarations | Exact scope |
@@ -1074,7 +1074,7 @@ volumes, a span shortened by restriction, an END that keeps its interval).
 ## The source-sampler ledger
 
 `Jones/ThresholdCascade`, `MaskChernoff`, `ScaleEstimation`, `SamplerBudget` prove the
-probabilistic and arithmetic steps of `lem:sampler` of `jones.tex`, with the threshold
+probabilistic and arithmetic steps of `lem:sampler` of [MS2], with the threshold
 detectors, the capped finder and the validity duals supplied as preparations with per-input
 hypotheses. Namespaces `MonoidProduct.Jones.ThresholdCascade`, `.MaskChernoff`,
 `.ScaleEstimation`, `.SamplerBudget`.
@@ -1128,7 +1128,7 @@ Not covered: the measured procedures of `lem:base` and `prop:lift` as node data.
 
 ## Link patterns and the rank ladder of `jt:jones`
 
-Source: `square-root-products-and-optimization.tex`, Section `jt:actions-section`
+Source: [MS1], Section `jt:actions-section`
 (`jt:recover-layer`, `jt:rectangular-lift`, the minimum-rank ideal of `J_r`) and the
 proof of `jt:jones`. `Jones/LinkPatterns`, `CrossingReconstruction`, `DualFamilies`,
 `RankLayers`, `RankLadder`. Namespaces `MonoidProduct.Jones.Diagram`,
@@ -1154,7 +1154,7 @@ does not determine a diagram; overlapping crossings must be glued, not multiplie
 
 ## The partial-constant Jones action `jt:action`
 
-Source: `square-root-products-and-optimization.tex`, Section `jt:actions-section`: the
+Source: [MS1], Section `jt:actions-section`: the
 definition of `φ_p` and Lemma `jt:action`. `Jones/PatternTransport`, `RankReach`,
 `LowerAction`. Namespaces `MonoidProduct.Jones.Labelled`, `.Diagram`, `.RankLayers`.
 
@@ -1173,7 +1173,7 @@ partial constant; the parity hypothesis is needed: `J_4` has no rank-1 diagram).
 
 ## A bounded number of ideal events `jt:bounded-count`
 
-Source: `square-root-products-and-optimization.tex`, Lemma `jt:bounded-count`.
+Source: [MS1], Lemma `jt:bounded-count`.
 `Jones/MinimalCollect`, `CollectSearch`, `PieceAssembly`, `BoundedCount`. Namespaces
 `MonoidProduct.Jones.QuotientSearch` and `.RankFinder`.
 
@@ -1191,7 +1191,7 @@ Regressions: `Jones/BoundedCountChecks.lean` (two overlapping minimal intervals 
 
 ## Transfer through a rank-one ideal action `jt:transfer`
 
-Source: `square-root-products-and-optimization.tex`, Proposition `jt:transfer`, with
+Source: [MS1], Proposition `jt:transfer`, with
 `ja:purification` and `ja:bellman`. `Jones/TransferStep`, `TransferEvents`,
 `TransferPotential`, `Transfer`, `RankTransfer`. Namespaces `MonoidProduct.Jones.Transfer`
 and `.RankLadder`.
@@ -1213,7 +1213,7 @@ monoid satisfies every hypothesis).
 
 ## The Jones sampler supplies the transfer `jt:sampler-transfer`
 
-Source: `square-root-products-and-optimization.tex`, Lemma `jt:sampler-transfer`, whose proof
+Source: [MS1], Lemma `jt:sampler-transfer`, whose proof
 applies `js:one-guess` on the dense base, with `jg:event-geometry`, `jg:outgoing` and
 `jf:quotient-bisection`. `Jones/DenseHost`, `DenseSampler`, `DenseSamplerLoad`,
 `DenseSamplerMass`, `DenseSamplerLedger`, `SamplerTransfer`. Namespaces
@@ -1237,7 +1237,7 @@ guard; `ζ_t = 4^{-t}` at the manuscript's exponents).
 
 ## The capped eligible finder `jf:eligible-finder`
 
-Source: `square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder`, with
+Source: [MS1], Lemma `jf:eligible-finder`, with
 `jf:quotient-bisection`, `jf:node-detector` and `jg:event-geometry`. `Jones/FinderGeometry`,
 `FinderSteps`, `FinderCorrect`, `FinderCost`, `FinderAssembly`. Namespace
 `MonoidProduct.Jones.EligibleFinding`.
@@ -1259,7 +1259,7 @@ starts).
 
 ## Lifting the eligible-event dual `jl:lifting`
 
-Source: `square-root-products-and-optimization.tex`, Proposition `jl:lifting` and Lemma
+Source: [MS1], Proposition `jl:lifting` and Lemma
 `jl:exponents`, with `jg:weighted-domain`, `jg:weighted-continuation`, `ja:purification`,
 `ja:bellman` and Lemma `js:sampler`. `Jones/LiftSampler`, `LiftGeometry`, `LiftNodes`,
 `Lifting`. Namespace `MonoidProduct.Jones.Lifting`.
@@ -1282,7 +1282,7 @@ children keeping `0` and `2` sources, and its omitted right child on a thinned b
 
 ## The source sampler with two simultaneous bounds `js:sampler`
 
-Source: `square-root-products-and-optimization.tex`, Lemmas `js:one-guess` and `js:sampler`,
+Source: [MS1], Lemmas `js:one-guess` and `js:sampler`,
 with `jf:eligible-finder`, `js:profile`/`js:invariant` and `jg:outgoing`.
 `Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
 `OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation`, `SourceSamplerBuild`. Namespace
@@ -1305,7 +1305,7 @@ target pair; constants).
 
 ## The first eligible-event dual `ja:level-one`
 
-Source: `square-root-products-and-optimization.tex`, section `ja:base`: Lemmas `ja:search` and
+Source: [MS1], section `ja:base`: Lemmas `ja:search` and
 `ja:level-one`, Corollary `ja:initial-quotient`. `Jones/LevelZeroEvents`, `LevelZeroTools`,
 `LevelZeroSampler`, `LevelZeroLaws`, `LevelZeroAfter`, `LevelZeroBounds`, `LevelOne`. Namespace
 `MonoidProduct.Jones.LevelOne` (the last three endpoints in `MonoidProduct.BlockTriangular`).
@@ -1326,7 +1326,7 @@ Regressions: `Jones/LevelOneChecks.lean` (bridges `h_0 h_2`, `h_0 h_4` and non-b
 ## Exponential-width tropical products: complete qualitative upper bound
 
 The qualitative `O(C^k sqrt(n))` full-matrix quantum query upper bound from
-`constant.tex`, `sec:unitriangular-candidate`, is now formalized for arbitrary
+[MS3], `sec:unitriangular-candidate`, is now formalized for arbitrary
 unitriangular letters on finite alphabets and finite original-input promises.
 The sharper batched coefficient is separate. See
 `docs/tropical/EXPONENTIAL_WIDTH_STATUS.md` for the precise scope and verification.
@@ -1477,7 +1477,7 @@ remain separate.
 
 ## Block upper triangular max-plus products: algebraic layer and stream reduction
 
-Source: `square-root-products-and-optimization.tex` (cited by LaTeX label).
+Source: [MS1] (cited by LaTeX label).
 This section covers the block algebra of the query theorem
 `main:statement` / `main:block-product`, which is proved for every configuration
 (`productSqrtBound`; see "The first eligible-event dual `ja:level-one`"). Here: the
@@ -1515,7 +1515,7 @@ Boolean representation).
 
 ## Block upper triangular max-plus products: exact composition and source contracts
 
-Source: `square-root-products-and-optimization.tex` (cited by LaTeX label).
+Source: [MS1] (cited by LaTeX label).
 These are the factor and source contracts that the block theorem is
 assembled from (see the conditional block theorem below). Composition
 results are in namespace `MonoidProduct.Tropical.ExactHistory`, the diagonal
@@ -1545,7 +1545,7 @@ diagonal family with coefficient `0`, and an empty window).
 
 ## Block upper triangular max-plus products: fixed-neighbourhood closure
 
-Source: `square-root-products-and-optimization.tex`, `mass:inflation`. All names
+Source: [MS1], `mass:inflation`. All names
 are in namespace `MonoidProduct.HiddenAtoms.Partition` unless stated otherwise.
 
 | Manuscript component | Lean declarations | Exact scope |
@@ -1567,7 +1567,7 @@ window entry, and mass inflation applied to unit atoms).
 
 ## Block upper triangular max-plus products: hidden neighbour OR
 
-Source: `square-root-products-and-optimization.tex`, `hid:neighbor-or` with
+Source: [MS1], `hid:neighbor-or` with
 `adv:reciprocal` and `adv:erasure`. Names in `MonoidProduct.HiddenAtoms.NeighborOr`.
 
 | Manuscript component | Lean declarations | Exact scope |
@@ -1584,7 +1584,7 @@ unit atoms, an edge not counted across a subhost end, the empty subhost).
 
 ## Block upper triangular max-plus products: optimization on hidden atoms
 
-Source: `square-root-products-and-optimization.tex`, `opt:chan`. Names in
+Source: [MS1], `opt:chan`. Names in
 `MonoidProduct.HiddenAtoms.Chan` unless stated otherwise.
 
 | Manuscript component | Lean declarations | Exact scope |
@@ -1600,7 +1600,7 @@ native cap of the hidden maximum).
 
 ## Block upper triangular max-plus products: hidden colored inversion
 
-Source: `square-root-products-and-optimization.tex`, `hid:cip` (with `hid:phi`,
+Source: [MS1], `hid:cip` (with `hid:phi`,
 `hid:phibounds`, `hid:radiuscost`, `hid:radiusaverage`, `hid:bandaverage`,
 `hid:erasureidentity`, `hid:weightedloss`, `hid:cipmoments`). Names in
 `MonoidProduct.HiddenAtoms.Cip` unless stated otherwise.
@@ -1625,7 +1625,7 @@ subhost, the atom order).
 
 ## Block upper triangular max-plus products: two ordered streams
 
-Source: `square-root-products-and-optimization.tex`, `hid:twostream`. Names in
+Source: [MS1], `hid:twostream`. Names in
 `MonoidProduct.HiddenAtoms` unless stated otherwise.
 
 | Manuscript component | Lean declarations | Exact scope |
@@ -1643,7 +1643,7 @@ non-unit atom, a pair across atoms, no pair inside one atom, negative thresholds
 
 ## Block upper triangular max-plus products: hidden unitriangular products through width three and numerical completion
 
-Source: `square-root-products-and-optimization.tex`, `hid:unitriangular`,
+Source: [MS1], `hid:unitriangular`,
 `hid:pure-base`, `hid:completion`. Names in `MonoidProduct.HiddenAtoms.Unitriangular`.
 
 | Manuscript component | Lean declarations | Exact scope |
@@ -1665,7 +1665,7 @@ three-atom host, splitting inside an atom, ordinary arrays).
 
 ## Block upper triangular max-plus products: saturation geometry of hidden words
 
-Source: `square-root-products-and-optimization.tex`, `hid:switching`,
+Source: [MS1], `hid:switching`,
 `hid:dyadic`, `hid:node-geometry`, `hid:gap`, `hid:hull-scan`. Pure letters of
 width `k + 4`; every cost assumes `PureBound (k + 3) C`. Names in
 `MonoidProduct.HiddenAtoms.Unitriangular`.
@@ -1694,7 +1694,7 @@ saturation and hulls agree with `DyadicNode.product`, `DyadicNode.Saturated` and
 
 ## Block upper triangular max-plus products: macro-atoms and every width
 
-Source: `square-root-products-and-optimization.tex`, `hid:sources`,
+Source: [MS1], `hid:sources`,
 `hid:source-map`, `hid:adjacent`, `hid:macro-locator`, `hid:macro-profile`,
 `hid:midpoint-separation`, `hid:threshold-cost`, `hid:completion`,
 `hid:unitriangular`. Pure letters of width `k + 4`; every cost assumes
@@ -1719,7 +1719,7 @@ unitriangular products of every width from any finite alphabet).
 
 ## Block upper triangular max-plus products: diagonal hulls, hull access and macroletters
 
-Source: `square-root-products-and-optimization.tex`, `alg:section` (the subsection
+Source: [MS1], `alg:section` (the subsection
 on dyadic hulls and their source geometry), `alg:hull-gap`,
 `alg:source-delimiters`, `alg:nonregular`. Names in
 `MonoidProduct.BlockTriangular.Hulls`. Every cost assumes
@@ -1746,7 +1746,7 @@ macroletters (`alg:atom-access`) are in the next section.
 
 ## Block upper triangular max-plus products: canonical atom access
 
-Source: `square-root-products-and-optimization.tex`, `alg:atom-access` and its
+Source: [MS1], `alg:atom-access` and its
 proof. Generic names in `MonoidProduct.HiddenAtoms.Partition`, the others in
 `MonoidProduct.BlockTriangular.Hulls`. Costs assume `DiagonalRootFamily cfg.Diag A`,
 `AboveFamily cfg a C`, `0 ≤ C`, and a promise in the class whose last hull is `q`.
@@ -1766,7 +1766,7 @@ preparation cost; whole-atom restrictions keep the interface).
 
 ## Block upper triangular max-plus products: the conditional block theorem
 
-Source: `square-root-products-and-optimization.tex`, `main:block-product` (with
+Source: [MS1], `main:block-product` (with
 `alg:finite-recurrence`) and `main:statement`. Generic names in
 `MonoidProduct.HiddenAtoms.Unitriangular`, the class step and induction in
 `MonoidProduct.BlockTriangular.Hulls`, the endpoints in
@@ -1790,7 +1790,7 @@ word; two alphabets with one coefficient; width three unconditionally).
 
 ## Block upper triangular max-plus products: division closure and diagonal root families
 
-Source: `square-root-products-and-optimization.tex`, `jg:division-closure`, and the
+Source: [MS1], `jg:division-closure`, and the
 diagonal prerequisite of `main:block-product` for particular diagonal monoids.
 Names in `MonoidProduct.BlockTriangular`. The general case (`jt:aperiodic`, through
 `jt:jones` and `jg:auinger`) is reduced in the next section to two inputs; `jg:auinger` is
@@ -1813,7 +1813,7 @@ unitriangular block).
 
 ## Block upper triangular max-plus products: the reduction to Jones and Auinger
 
-Source: `square-root-products-and-optimization.tex`, the last paragraph of the proof
+Source: [MS1], the last paragraph of the proof
 of `jt:jones`, `jg:auinger`, and `jt:aperiodic`. Names in
 `MonoidProduct.BlockTriangular`. Two inputs appear as named propositions:
 `JonesSqrtBound` (a square-root family on the hook–identity alphabet of every Jones
@@ -1836,7 +1836,7 @@ aperiodic; words of length zero).
 
 ## Block upper triangular max-plus products: Krohn–Rhodes and Auinger's theorem
 
-Source: `square-root-products-and-optimization.tex`, `jg:auinger` (cited there from
+Source: [MS1], `jg:auinger` (cited there from
 Auinger, whose proof combines the Krohn–Rhodes theorem with a Jones-specific
 construction). Names in `MonoidProduct.KrohnRhodes` and `MonoidProduct.BlockTriangular`.
 The Jones-specific step appears as the named proposition `ResetCascadeJones`; it is

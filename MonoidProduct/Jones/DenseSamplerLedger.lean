@@ -9,7 +9,7 @@ import MonoidProduct.Jones.DenseSamplerMass
 /-!
 # The ledger of the dense transfer sampler
 
-`square-root-products-and-optimization.tex`, proofs of `js:one-guess` (at scale `b = 1` on the
+[MS1], proofs of `js:one-guess` (at scale `b = 1` on the
 dense base, allowance `W = C_t L`) and `jt:sampler-transfer`.  For the sampler
 `DenseSampler.sampler` on a host of `N ≥ 1` letters with `m` minimal `I_{p_t}` intervals:
 

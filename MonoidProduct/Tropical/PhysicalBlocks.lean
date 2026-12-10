@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Physical sources and midpoint masses
 
-This file formalizes the interval geometry in `constant.tex`, paragraphs
+This file formalizes the interval geometry in [MS3], paragraphs
 “Right boundary and physical sources” and “Inputwise containing-block locator”.
 A paper hull `[l,r]` is represented in boundary coordinates as `(l-1,r]`.
 Real coordinates avoid rounding: integral original positions are recovered by

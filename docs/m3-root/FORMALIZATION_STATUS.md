@@ -188,12 +188,10 @@ any semantic, probability, oracle, dual, or preparation-existence premise.
 
 ## Source and verification
 
-The transferred source is
-`fixed_height_partial_translations_conditional_proof.tex`, 411 lines and
-34594 bytes, SHA-256
-`6661217ebe7902ead5fb52d3483b5b079a4b87663e62338abc450b65cc316fc3`.
+The transferred source is the note in preparation [MS5] (see
+[Manuscripts in preparation](../MANUSCRIPTS.md)).
 Its original conditional status language is preserved. The subsequent paper
-proof in `constant.tex`, Section 5.6, includes the arbitrary-eligibility base
+proof in [MS3], Section 5.6, includes the arbitrary-eligibility base
 but does not assert that the all-height theorem is already formalized.
 
 Verified checks:

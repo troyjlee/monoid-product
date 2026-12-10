@@ -9,7 +9,7 @@ import MonoidProduct.Jones.CompositeThinning
 /-!
 # The capped eligible finder on a sub-host
 
-`square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder` as used in the proof of
+[MS1], Lemma `jf:eligible-finder` as used in the proof of
 `js:one-guess` ("Fresh isolation and paid physical access"): the first eligible level-`t` event
 of a sub-host `[lo, hi]` of a thinned dense host, with eligible starts `E`, from the level duals
 of `𝓘_t` and the product families of `R_0, …, R_t`.

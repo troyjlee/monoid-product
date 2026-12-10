@@ -9,7 +9,7 @@ import MonoidProduct.Jones.CompositeThinning
 /-!
 # The labels of the source sampler and their total validity
 
-`square-root-products-and-optimization.tex`, start of the section of `js:sampler`: "A source label
+[MS1], start of the section of `js:sampler`: "A source label
 displays an eligible level-`t` hull and its immediate level-`t` successor, or a genuine END. …
 Its validity is local: endpoints, eligibility, guarded spans, … and physical consecutivity or
 END.  It does not assert firstness or unique isolation. … EMPTY has validity `s = 0`; FAIL is

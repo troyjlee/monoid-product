@@ -8,7 +8,7 @@ import MonoidProduct.Jones.OneGuess
 /-!
 # Count-scale estimation of the source sampler: work and stopping probabilities
 
-`square-root-products-and-optimization.tex`, proof of `js:one-guess` ("Estimating the count
+[MS1], proof of `js:one-guess` ("Estimating the count
 scale"), on a sub-host of a thinned dense host with base of `κ ≥ 1` addresses, scale `B`,
 allowance `W` and `s` eligible level-`t` sources.  Write `A_W = B^β (κ (κ + W))^{1/4}`
 (`SamplerBudget.allowanceCost`), `α = 1/4 - θ/2`, `γ = min (α, δ/2)`.

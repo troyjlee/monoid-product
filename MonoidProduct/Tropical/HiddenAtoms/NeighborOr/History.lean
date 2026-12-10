@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Hidden neighbour OR: one round of the history
 
 The calls of one round of the recursion of `hid:neighbor-or` of
-`square-root-products-and-optimization.tex`, on the hidden-atom interface, and
+[MS1], on the hidden-atom interface, and
 the exact moments of its public samples.
 
 * `hasProfile_primary`: on the inputs for which the subhost `u` is a whole-atom

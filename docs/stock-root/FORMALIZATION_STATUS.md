@@ -23,10 +23,9 @@ upper bound as well, including physical verification on every error branch.
 
 ## Source
 
-The 612-line manuscript `colored_inversion_stock_root_proof.tex` is the
-November 7, 2026 audited proof candidate. SHA-256:
-`3739c75a307a6f0a3194f1e8226f07e00f432605c986b41bb6e66a43a312e879`.
-The identical TeX and its compiled 13-page PDF are also in `~/TEX/POSET`.
+The source is the manuscript in preparation [MS4] (see
+[Manuscripts in preparation](../MANUSCRIPTS.md)), in its version of
+November 7, 2026.
 
 ## Complete colored-inversion decision construction
 

@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # The two special cases of the block monoid
 
-`main:special-cases` in `square-root-products-and-optimization.tex`:
+`main:special-cases` in [MS1]:
 
 * **scalar diagonal blocks.**  With `k` blocks of size one and the trivial
   diagonal monoid `{1}`, the block letters are exactly the upper unitriangular

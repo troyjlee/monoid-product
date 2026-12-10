@@ -9,7 +9,7 @@ import MonoidProduct.Jones.LevelZeroTools
 /-!
 # The level-zero source sampler: construction
 
-`square-root-products-and-optimization.tex`, Lemmas `ja:search` and `ja:level-one`, as a source
+[MS1], Lemmas `ja:search` and `ja:level-one`, as a source
 sampler at source level zero (`Lifting.SourcePrep k 0`), on a sub-host `[lo, hi]` of the
 thinned dense host with eligible starts `E`:
 

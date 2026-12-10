@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Paid macroletters
 
-The payload side of `alg:atom-access` of `square-root-products-and-optimization.tex`: once a
+The payload side of `alg:atom-access` of [MS1]: once a
 scan has found the two delimiters of an atom, its macroletter is computed from the incident
 hull and the hull-free gap by the paid products of `alg:hull-gap` (`Pieces.lean`), so every
 higher-class call is preceded by its diagonal check.

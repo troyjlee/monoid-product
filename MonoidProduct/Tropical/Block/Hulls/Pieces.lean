@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Weighted products of hulls and of hull-free windows
 
-Parts 2 and 3 of `alg:hull-gap` of `square-root-products-and-optimization.tex`, from diagonal
+Parts 2 and 3 of `alg:hull-gap` of [MS1], from diagonal
 products (`DiagonalRootFamily cfg.Diag A`) and the weighted products of the strictly higher
 classes (`AboveFamily cfg a C`).  Both paid products are explicit functions of the input defined
 on every input, built from `checkedProd`, so every higher-class call is preceded by its diagonal

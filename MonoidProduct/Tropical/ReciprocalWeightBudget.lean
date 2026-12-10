@@ -9,7 +9,7 @@ set_option linter.style.header false
 # Reciprocal-weight budgets for arbitrary hidden-neighbor blocks
 
 This transports the numerical stock lemmas to arbitrary real block masses, not
-colored words. It proves the two continuation bounds in `constant.tex`,
+colored words. It proves the two continuation bounds in [MS3],
 `eq:ut-reciprocal`, and their one-tenth potential saving. No locator, dual vectors,
 or independence of samples is assumed or constructed here. The selected child
 is fixed outside the auxiliary probability space. The geometric hypotheses are

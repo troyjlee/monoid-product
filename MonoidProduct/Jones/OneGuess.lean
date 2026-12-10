@@ -10,7 +10,7 @@ import MonoidProduct.Jones.Lifting
 /-!
 # The source sampler: construction
 
-`square-root-products-and-optimization.tex`, Lemmas `js:one-guess` and `js:sampler`, on the hosts
+[MS1], Lemmas `js:one-guess` and `js:sampler`, on the hosts
 of the level duals: a sub-host `[lo, hi]` (`hi ≤ N - 1`) of the dense host thinned at block size
 `B` by `σ`, with base `P = pieceBase hB σ lo hi` of `κ` addresses and eligible starts `E ⊆ P`.
 Fix the level duals of `𝓘_t` (`NodeDuals k t`, `t ≥ 1`) and the product families of

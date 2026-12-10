@@ -10,7 +10,7 @@ import MonoidProduct.Jones.SamplerTransfer
 /-!
 # The capped eligible finder (`jf:eligible-finder`) and the transfer from the level duals
 
-`square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder` on the thinned dense hosts,
+[MS1], Lemma `jf:eligible-finder` on the thinned dense hosts,
 and its use in `jt:sampler-transfer`.
 
 * **`eligibleFinder_of_nodeDuals`**: the level duals of `𝓘_t` on the sub-hosts of the thinned

@@ -9,7 +9,7 @@ import MonoidProduct.Jones.Transfer
 /-!
 # The rank ladder through the transfer
 
-`square-root-products-and-optimization.tex`, proof of `jt:jones`, step 2 at level `t ≥ 1`:
+[MS1], proof of `jt:jones`, step 2 at level `t ≥ 1`:
 "Lemma `jt:sampler-transfer` and Proposition `jt:transfer`, applied to `I_{p_t}` and `φ_{p_t}`,
 compute the complete partial action.  Every member of `I_{p_t}` acts with image size at most one by
 Lemma `jt:action`.  The same lemma says that its action is empty precisely when the word product

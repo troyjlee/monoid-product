@@ -3,7 +3,7 @@ import MonoidProduct.Stock.ColoredGeometryErasure
 /-!
 # Primary erasure labels and exact validity
 
-Section 5 of `colored_inversion_stock_root_proof.tex`, with half-open physical
+Section 5 of [MS4], with half-open physical
 intervals and zero-based Lean coordinates. A one-based central pivot satisfies
 `3n/8 ≤ p+1 ≤ 5n/8`. Auxiliary child samples are added separately and do not
 change this validity predicate.

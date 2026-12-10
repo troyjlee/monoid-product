@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Capped hull-midpoint searches
 
-The last assertion of `alg:hull-gap` of `square-root-products-and-optimization.tex`: in a window
+The last assertion of `alg:hull-gap` of [MS1]: in a window
 of length `O(R)`, the first or last intrinsic-hull midpoint among hulls of length `O(R)`.
 
 Hull midpoints are half-integers when a hull is a single position.  They are made integral by

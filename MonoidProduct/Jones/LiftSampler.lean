@@ -9,7 +9,7 @@ import MonoidProduct.Jones.CertificateInduction
 /-!
 # The source sampler used by the lifting (`js:sampler`)
 
-`square-root-products-and-optimization.tex`, Lemma `js:sampler`, as it is used in the proof of
+[MS1], Lemma `js:sampler`, as it is used in the proof of
 Proposition `jl:lifting`.  The lemma is not proved here: `SourceSampler k t θ δ` states its
 conclusion at source level `t` on the hosts of `NodeDuals` (the sub-hosts `[lo, hi]` of the
 thinned dense hosts, at scale `B`, with every eligible subset `E` of the base), and the lifting

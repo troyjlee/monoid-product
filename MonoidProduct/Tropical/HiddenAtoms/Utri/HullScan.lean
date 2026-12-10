@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Size-capped hull scans: first and last hulls in a window
 
-The first part of `hid:hull-scan` of `square-root-products-and-optimization.tex`, for pure
+The first part of `hid:hull-scan` of [MS1], for pure
 letters of width `k + 4`, assuming the full products of pure width `k + 3`.
 
 * `descend A L τ x u`: from a node, move to the left child if it is saturated, otherwise to

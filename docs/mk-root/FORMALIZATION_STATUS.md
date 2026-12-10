@@ -118,9 +118,8 @@ The build retains non-failing style/deprecation warnings. The result concerns
 quantum queries, not gate efficiency, workspace bounds, classical synthesis,
 a matching lower bound in k, or optimal constants.
 
-The quantitative source is preserved verbatim as
-`m_fixed_height_exp_cubic_quantitative_reconstruction.md`, SHA-256
-`1e4c2a4753801e7d23e1972fa72b68cd17235582de84c814b3ed4a30f712345f`.
+The quantitative source is an unpublished note of November 7, 2026, not
+released with the library (see [Manuscripts in preparation](../MANUSCRIPTS.md)).
 That source explicitly stated conditional analytic interfaces. The Lean
 endpoint above discharges them through the actual physical constructions;
 it does not import the paper assertion as an axiom.

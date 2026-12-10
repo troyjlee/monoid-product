@@ -9,7 +9,7 @@ set_option linter.style.header false
 # Block upper triangular max-plus matrices
 
 The setting of `main:statement` and `alg:section` in
-`square-root-products-and-optimization.tex`.  Fix `k ≥ 1` blocks of positive
+[MS1].  Fix `k ≥ 1` blocks of positive
 sizes `d₁, …, d_k` and, for each block `r`, a finite aperiodic monoid `D_r` of
 Boolean `d_r × d_r` matrices.  A *block letter* is a max-plus matrix
 

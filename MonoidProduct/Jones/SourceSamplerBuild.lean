@@ -9,7 +9,7 @@ import MonoidProduct.Jones.OneGuessIsolation
 /-!
 # The source sampler with two simultaneous bounds (`js:sampler`)
 
-`square-root-products-and-optimization.tex`, Lemma `js:sampler`: from the level duals of `𝓘_t`
+[MS1], Lemma `js:sampler`: from the level duals of `𝓘_t`
 (`NodeDuals k t`, `t ≥ 1`) and the product families of `R_0, …, R_{t+1}`
 (`Ladder k (t + 1)`), the conclusion `Lifting.SourceSampler k t θ_t δ_t` on the hosts of the level
 duals, with centrality fraction `1/8` and cutoff `m₁ = 4`.

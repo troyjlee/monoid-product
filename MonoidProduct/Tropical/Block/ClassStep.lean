@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # One class step of the block theorem
 
-The class step of `main:block-product` of `square-root-products-and-optimization.tex`: from the
+The class step of `main:block-product` of [MS1]: from the
 diagonal square-root family `A` and the weighted products of the strictly higher `J`-classes
 `C`, the weighted products of a class, with coefficient `stepConst cfg A C`, of the form
 `K_cfg (1 + P_cfg T_k) (1 + A + C)` of `alg:finite-recurrence`.  The layers are composed on

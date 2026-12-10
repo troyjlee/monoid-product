@@ -10,7 +10,7 @@ import MonoidProduct.Jones.Auinger.Generation
 /-!
 # The first eligible-event dual and its consequences (`ja:level-one`, `ja:initial-quotient`)
 
-`square-root-products-and-optimization.tex`, section `ja:base`.
+[MS1], section `ja:base`.
 
 * `levelZeroSampler`: the level-zero sampler of `LevelZeroSampler` is a `SourceSampler k 0 0 (1/2)`
   (centrality fraction `1/8`, cutoff `m₁ = 4`): its useful mass is at least `1/4`

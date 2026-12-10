@@ -32,16 +32,11 @@ gate complexity, or zero-error computation.
 
 ## Source correspondence
 
-The main research source is `m2_stratified_root_upper_candidate.md`, with
-`m2_stratified_root_refinement_error_physical.md` and the bounded-potential
-target `m2_root_upgrade_target.md`. Their original status language is retained;
-the Lean result does not assert publication, novelty, or an external audit.
-
-Source SHA-256 values:
-
-- Candidate: `51f31a4274351c962399da9ee856b9354d891a25c69d097566eaa7931d5697e2`.
-- Refinement: `59b9b407ba7849a8fdcbf5848203aaef36e37e051d72d43bd9e4559534383566`.
-- Transfer target: `f9fa6affa77a0a298f7eefd6eb86c712bc4dab5ef3c4a11a3a104c4ca11765ce`.
+The research source is a set of unpublished notes of November 7, 2026: a
+stratified root upper-bound argument, its refinement of the error and
+physical-dual accounting, and a bounded-potential transfer target. They are not
+released with the library; see [Manuscripts in preparation](../MANUSCRIPTS.md).
+The Lean result does not assert publication, novelty, or an external audit.
 
 The development preserves the correction requiring signed reset labels:
 `RESET(i,j,sign)` fixes the rank-one map on every shared valid label.

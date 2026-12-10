@@ -12,7 +12,7 @@ Finite inputs and public seeds suffice for exact-history labels. The ambient
 payload may contain real matrices and need not be finite. Primary and auxiliary
 ranges are separate, so decoding a primary branch never inspects the auxiliary
 label. These are kernel-preserving recodings, not output masks: their load and
-original-coordinate support are unchanged (`constant.tex`, `lem:transcript`).
+original-coordinate support are unchanged ([MS3], `lem:transcript`).
 -/
 
 namespace MonoidProduct.Tropical.ExactHistory.FiniteRange

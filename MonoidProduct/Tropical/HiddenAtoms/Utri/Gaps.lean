@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Capped words of whole-atom gaps
 
-`hid:gap` of `square-root-products-and-optimization.tex`, for pure letters of width `k + 4`,
+`hid:gap` of [MS1], for pure letters of width `k + 4`,
 assuming the full products of pure width `k + 3`.
 
 A gap is a whole-atom window `[g₁, g₂)` of the host containing no hull of the fixed tree.

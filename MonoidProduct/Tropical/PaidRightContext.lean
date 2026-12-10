@@ -14,7 +14,7 @@ The last intrinsic hull is discovered by an actual node program. Only after
 retaining that label is the following original interval read. Its factors are
 constructed on the reaching label fiber, so the input-dependent endpoint is
 not free advice. This module covers the discovery and tail portion of the
-right-boundary paragraph of `constant.tex`; it does not yet return witnesses.
+right-boundary paragraph of [MS3]; it does not yet return witnesses.
 -/
 
 namespace MonoidProduct.DyadicNode.PaidRightContext

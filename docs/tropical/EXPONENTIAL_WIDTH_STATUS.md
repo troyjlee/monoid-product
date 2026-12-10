@@ -2,7 +2,7 @@
 
 The qualitative `O(C^k sqrt(n))` bounded-error quantum query upper bound is now
 proved in Lean for the full product of arbitrary unitriangular tropical letters.
-The construction started November 8, 2026 against `constant.tex`,
+The construction started November 8, 2026 against [MS3],
 `sec:unitriangular-candidate`, and closed on November 11, 2026.
 
 The headline theorem is
@@ -813,6 +813,3 @@ occur. The cumulative continuation adds 2,053 guards across
 pins are unchanged and `git diff --check` passed. Existing dependency warnings
 remain. Independent source review found no circularity, unpaid root promises,
 missing continuation case, oracle relocation or uncharged family projection.
-
-Evidence:
-`audit-evidence/2026-11-11-general-exponential-width-query/verification-summary.txt`.

@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # The diagonal square-root family
 
-The block theorem of `square-root-products-and-optimization.tex` uses canonical
+The block theorem of [MS1] uses canonical
 diagonal products with clean coefficient `A_D`: an interval of length `L` has
 diagonal-product cost at most `A_D √L` (Section `alg:section`, where it is
 supplied by `jt:aperiodic`).  In this file it is an explicit hypothesis.

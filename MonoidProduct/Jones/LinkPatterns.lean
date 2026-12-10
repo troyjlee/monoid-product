@@ -8,7 +8,7 @@ import MonoidProduct.Jones.Aperiodic
 /-!
 # Link patterns and the reconstruction of a rank layer
 
-`square-root-products-and-optimization.tex`, Section `jt:actions-section`.  The *upper link
+[MS1], Section `jt:actions-section`.  The *upper link
 pattern* of a Jones diagram records, for every upper endpoint, its upper partner, or that it lies
 on a through string; the *lower link pattern* records the same for the lower row.
 

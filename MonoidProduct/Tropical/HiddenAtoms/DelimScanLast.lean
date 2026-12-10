@@ -7,7 +7,7 @@ set_option linter.style.header false
 
 The mirror image of `firstIn_eq_pick` (`DelimScan`): the reflected half of the size-capped
 atom-center scanner in the proof of `alg:atom-access` of
-`square-root-products-and-optimization.tex`.  It is proved directly rather than by reflection,
+[MS1].  It is proved directly rather than by reflection,
 because reflection exchanges the closed and open ends of the window `[α, β)`.
 
 * `lastIn_eq_pick`: the last scan of `[α, β)` is decided by three searches of a visible

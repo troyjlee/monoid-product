@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Hidden neighbour OR: the preparation ledger
 
 The expected exact-history load of one non-base round of `hid:neighbor-or` of
-`square-root-products-and-optimization.tex` is `O(c Φ / L)`, and the base case is
+[MS1] is `O(c Φ / L)`, and the base case is
 paid by the budget.
 
 * `sum_pivot_le`: a pivot falls in an atom of mass `d` for at most `d` seeds, so a sum

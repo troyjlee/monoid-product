@@ -1,7 +1,7 @@
 # Cup structure, exact ranks, and quotient zero
 
 This milestone supplies concrete prerequisites for the cup-derivative lemma
-in `~/TEX/POSET/jones.tex`. It does not assume the diagram presentation or the
+in [MS2]. It does not assume the diagram presentation or the
 cup derivative as an axiom.
 
 ## Rank parity

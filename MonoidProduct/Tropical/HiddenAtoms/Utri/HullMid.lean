@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Size-capped hull scans: crossing hulls and midpoints
 
-The second part of `hid:hull-scan` of `square-root-products-and-optimization.tex`, for pure
+The second part of `hid:hull-scan` of [MS1], for pure
 letters of width `k + 4`, assuming the full products of pure width `k + 3`.
 
 * `crossHulls A L τ x t h`: the hulls of height at most `h` crossing the tick `t`, i.e.

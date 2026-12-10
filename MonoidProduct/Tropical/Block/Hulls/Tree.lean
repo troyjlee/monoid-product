@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Intrinsic dyadic hulls of a `J`-class
 
 The first part of the subsection on dyadic hulls of `alg:section` of
-`square-root-products-and-optimization.tex`.  Fix `a : cfg.Diag`; its `J`-class plays the role
+[MS1].  Fix `a : cfg.Diag`; its `J`-class plays the role
 of `J`.
 
 The tree is the fixed public dyadic tree `DyadicNode D` of the array development on the

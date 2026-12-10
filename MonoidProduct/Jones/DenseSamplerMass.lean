@@ -8,7 +8,7 @@ import MonoidProduct.Jones.DenseSampler
 /-!
 # The valid and useful masses of the dense transfer sampler
 
-`square-root-products-and-optimization.tex`, proofs of `js:one-guess` ("Fresh isolation and paid
+[MS1], proofs of `js:one-guess` ("Fresh isolation and paid
 physical access", EMPTY) and `jt:sampler-transfer` on the dense host: the transfer sampler
 `densePrep` has constant raw mass of valid labels on every word, of valid central pivots on words
 with at least four events, and of valid pivots on words with at least one event.

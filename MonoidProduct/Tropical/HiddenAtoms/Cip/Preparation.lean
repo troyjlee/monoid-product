@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Hidden colored inversion: the preparation ledger
 
 The expected exact-history load of one non-base round of `hid:cip`
-(`square-root-products-and-optimization.tex`) is `O(c Φ / L)`
+([MS1]) is `O(c Φ / L)`
 (`hid:radiusaverage`, `hid:bandaverage`), paid by the saving `κ c Φ / (10 L)`.
 
 * Primary: summing over the pivots a function of the pivot atom is at most its

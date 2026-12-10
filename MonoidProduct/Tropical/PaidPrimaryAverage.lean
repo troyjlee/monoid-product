@@ -7,7 +7,7 @@ set_option linter.style.header false
 
 /-! # Central average of actual within-host primary charges
 
-The three discovery calls in `constant.tex`, `lem:ut-hidden-or`, charge
+The three discovery calls in [MS3], `lem:ut-hidden-or`, charge
 original block masses. Outside-host blocks are masked to zero, without
 renumbering the partition or querying hidden block ordinals.
 -/

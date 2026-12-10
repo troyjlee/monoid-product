@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # The top threshold as a hidden OR on macro-atoms
 
-The closing paragraph of `hid:sources` of `square-root-products-and-optimization.tex`, with
+The closing paragraph of `hid:sources` of [MS1], with
 the neighbouring-block identity `hid:adjacent`, for pure letters of width `k + 4`.
 
 * `lprod_gt_iff_adjacent`: the neighbouring-block identity for a list of unitriangular

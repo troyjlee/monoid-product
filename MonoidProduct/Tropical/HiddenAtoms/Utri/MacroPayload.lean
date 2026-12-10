@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # The paid capped source word of a macro-atom
 
-The payload part of `hid:macro-locator` of `square-root-products-and-optimization.tex`, for
+The payload part of `hid:macro-locator` of [MS1], for
 pure letters of width `k + 4`, assuming the full products of pure width `k + 3`.  The
 macro-atom of a point is named by its two incident boundaries (`MacroSearch`): `lft` is the
 hull at its left boundary (`none` for the host's left end) and `rgt` the hull at its right

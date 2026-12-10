@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # Hidden unitriangular products: semantics and the bound statements
 
-The setting of `hid:unitriangular` of `square-root-products-and-optimization.tex`:
+The setting of `hid:unitriangular` of [MS1]:
 the payloads of a hidden partition (`Partition`) are read as `k × k` max-plus
 matrices through a letter map `L : ℕ × ℕ × P → TMat k` of the located atoms
 `(start, stop, payload)`, and the target is the exact ordered product of the

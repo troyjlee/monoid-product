@@ -6,7 +6,7 @@ import Mathlib.NumberTheory.Harmonic.Defs
 # Chan optimization: depth-dependent amplification and contraction
 
 These are finite-depth cost and first-error bounds for Section 8 of
-`colored_inversion_stock_root_proof.tex`. All stochastic process hypotheses are
+[MS4]. All stochastic process hypotheses are
 explicit; the statements do not assume good branching after a first error.
 -/
 

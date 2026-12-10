@@ -4,7 +4,7 @@ import MonoidProduct.Infix.Defs
 # Exact combinatorics of adaptive separators
 
 These are the deterministic structural facts used in the square-root clean-infix
-construction (constant.tex, Lemma `infix-separator` and Theorem `infix-sqrt`).
+construction ([MS3], Lemma `infix-separator` and Theorem `infix-sqrt`).
 No quantum-search or factorization assumption is used here.
 -/
 

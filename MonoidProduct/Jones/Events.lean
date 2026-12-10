@@ -8,7 +8,7 @@ import MonoidProduct.Jones.EventWord
 /-!
 # Minimal intervals are the event hierarchy
 
-Source: `jones.tex`, `lem:events` (`square-root-products-and-optimization.tex`, `jg:events`,
+Source: [MS2], `lem:events` ([MS1], `jg:events`,
 `jg:rank-event`).  For an ordered list `L` of placed letters of `J_{k+2}`, `eventLevel k L t`
 is the family of level-`t` event hulls: level `0` is the non-identity hulls, and level `t + 1`
 is level `t` of the cup derivative `deriv L` (a list of letters of `J_k`).  The rank threshold

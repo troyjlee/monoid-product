@@ -5,7 +5,7 @@ set_option linter.style.header false
 # Capping the full top entry of a unitriangular tropical product
 
 This formalizes the algebra in the "Hull and gap payloads" paragraph of
-`constant.tex`. At a finite real threshold `τ`, keep every entry except that
+[MS3]. At a finite real threshold `τ`, keep every entry except that
 `(0, last)` is replaced by bottom when it is at most `τ`. The dimension is
 `k + 2`, so these are distinct extreme states, not arbitrary internal endpoints.
 

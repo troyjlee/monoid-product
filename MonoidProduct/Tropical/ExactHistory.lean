@@ -9,7 +9,7 @@ set_option linter.unusedFintypeInType false
 /-!
 # Exact-history composition with input-dependent loads
 
-This is the pointwise-profile form of `constant.tex`, `lem:transcript`.
+This is the pointwise-profile form of [MS3], `lem:transcript`.
 The orthogonal history tags and their mass identities come from
 `QuantumQueryComplexity.Adaptive`; we do not reconstruct that machinery.
 Unlike its uniform-cost chain corollaries, the result here preserves the sum
@@ -252,7 +252,7 @@ theorem profile_transcript {read : X → I → S} (answer : Fin m → X → A) (
   have hr := h.ofKer (g := fun x j => answer j x) fun x y => by rw [heq x, heq y]
   exact hr.mono fun x => (prefixLoad_full c x).le
 
-/-- `constant.tex`, `lem:transcript`: compose locally valid two-family factors
+/-- [MS3], `lem:transcript`: compose locally valid two-family factors
 on the original positions, retain history, then apply just one final mask. -/
 theorem profile_output {read : X → I → S} (answer : Fin m → X → A) (a₀ : A)
     (c : Fin m → X → ℝ) (g : X → O) (T : X → ℝ)

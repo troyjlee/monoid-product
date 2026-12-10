@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Arbitrary unitriangular letters from pure state paths
 
-The last paragraph of `hid:completion` of `square-root-products-and-optimization.tex`.
+The last paragraph of `hid:completion` of [MS1].
 For a set `B` of states, `chainLetter L B` is the pure letter of width `|B|` that
 keeps, at each atom, only the fields `(X_i)_{s_{t-1}, s_t}` between consecutive states
 of `B` (`UtriChain.letter`).  It is a fixed extraction from one original payload, so

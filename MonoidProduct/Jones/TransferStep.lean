@@ -10,7 +10,7 @@ import QuantumQueryComplexity.Duality.GramOn
 /-!
 # One Bellman step for a conjunction of child predicates
 
-`square-root-products-and-optimization.tex`, proof of `jt:transfer`, the continuation rule
+[MS1], proof of `jt:transfer`, the continuation rule
 required by `ja:bellman`:
 
 > On a true input, both children in `jt:contextual-and` are true; use both true child vectors

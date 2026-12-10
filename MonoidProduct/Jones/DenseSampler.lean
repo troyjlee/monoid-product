@@ -9,7 +9,7 @@ import MonoidProduct.Jones.QuotientExactValidity
 /-!
 # The transfer sampler on the dense host
 
-`square-root-products-and-optimization.tex`, proof of `jt:sampler-transfer`: the one-allowance
+[MS1], proof of `jt:sampler-transfer`: the one-allowance
 construction of `js:one-guess` on the dense base of the host `[0, N - 1]` (scale `1`, `k = L`,
 allowance `W = C_t L`), with the empty-source branch of `jt:sampler-transfer`.
 

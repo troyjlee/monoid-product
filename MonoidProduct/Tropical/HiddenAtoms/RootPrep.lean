@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Preparing the root context of the inflated partition
 
 The root context of the inflated partition in the proof of `mass:inflation` of
-`square-root-products-and-optimization.tex`: the two inflated host ends
+[MS1]: the two inflated host ends
 `rootCtx h x = (inflY x h lo, inflY x h hi)` are computed from the base
 containing-atom interface by walking `h` atoms inward from each host end.
 Since `prevB^[k] lo = lo` and `nextB^[k] hi = hi`, the inflated end

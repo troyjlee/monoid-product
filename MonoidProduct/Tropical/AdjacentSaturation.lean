@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Adjacent saturated blocks: the scalar reduction
 
-This is the finite-valued algebra in `constant.tex`, equations `eq:ut-self-cross`
+This is the finite-valued algebra in [MS3], equations `eq:ut-self-cross`
 and `eq:ut-neighbor-identity`. It proves that self-saturation reduces every
 ordered positive cross to an adjacent positive cross, with no dependence on the
 number of coordinates. The self-cross inequality is derived from two explicit

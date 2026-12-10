@@ -12,7 +12,7 @@ import MonoidProduct.Jones.DualFamilies
 /-!
 # Transfer through a rank-one ideal action (`jt:transfer`)
 
-`square-root-products-and-optimization.tex`, Proposition `jt:transfer`.  Let `I` be an ideal of a
+[MS1], Proposition `jt:transfer`.  Let `I` be an ideal of a
 finite monoid `M` and `φ : M → PT(Q)` an action on a finite state set, chronological
 (`φ(xy)` first applies `φ(x)`), such that every member of `I` acts with image size at most one.
 Given a sampler of minimal `I` intervals with the four properties of the proposition, every

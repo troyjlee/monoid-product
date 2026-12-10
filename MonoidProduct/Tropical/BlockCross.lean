@@ -7,7 +7,7 @@ set_option linter.unusedDecidableInType false
 /-!
 # Actual products and ordered block crosses
 
-The all-pairs step in `constant.tex`, Lemma `lem:ut-neighbors`.
+The all-pairs step in [MS3], Lemma `lem:ut-neighbors`.
 Interior domination allows simultaneous boundary deletion whenever no block's
 full entry exceeds the threshold. The resulting matrix product has only
 ordered two-block contributions. All statements concern `linProd`, not an

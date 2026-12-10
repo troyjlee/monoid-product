@@ -12,7 +12,9 @@ library.
 
 The [paper-correspondence record](PAPER_CORRESPONDENCE.md) lists each
 paper result with its Lean statement and any difference in hypotheses,
-constants or scope.
+constants or scope. Newer results formalize manuscripts in preparation, cited
+by tags such as [MS1]; the [list of manuscripts in preparation](../MANUSCRIPTS.md)
+describes them.
 
 ## Main results
 

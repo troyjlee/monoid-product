@@ -9,7 +9,7 @@ set_option linter.style.header false
 # The paid stream objectives on one root fiber
 
 The innermost layer of the class step of `main:block-product` of
-`square-root-products-and-optimization.tex`.  Fix a promise in the class whose last hull is `q`
+[MS1].  Fix a promise in the class whose last hull is `q`
 and whose prepared first and last diagonal labels are fixed.  The macroletters carry the strong
 interface (`alg:atom-access`); one mass inflation of radius `k` (`mass:inflation`) makes every
 stream of `alg:stream-reduction` a function of one derived payload, the window of radius `k`;

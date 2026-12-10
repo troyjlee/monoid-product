@@ -8,7 +8,7 @@ set_option linter.style.header false
 # The width step and hidden unitriangular products of every width
 
 The end of `hid:sources` (`hid:threshold-cost`) and the pure induction of
-`square-root-products-and-optimization.tex`, completing `hid:unitriangular`.
+[MS1], completing `hid:unitriangular`.
 
 * `thresholdBound_step`: the full products of pure width `k + 3` with coefficient `C` give the
   top thresholds of pure width `k + 4` with coefficient `thresholdConst C = 10^12 accConst C`.

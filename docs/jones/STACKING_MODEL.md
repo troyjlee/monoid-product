@@ -2,7 +2,7 @@
 
 `MonoidProduct/Jones/Stacking.lean` continues the concrete boundary-pairing
 model in `Diagram.lean`. Its source target is `sec:jones-background` and the
-stacking picture `fig:stacking` in `jones.tex`.
+stacking picture `fig:stacking` in [MS2].
 
 ## Proved
 

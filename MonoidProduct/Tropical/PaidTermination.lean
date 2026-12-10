@@ -7,7 +7,7 @@ set_option linter.style.header false
 
 These readouts use only retained data. Correctness refers to original interval
 products, not to possibly saturated aggregate gaps. This is the terminal and
-erasure interface of `constant.tex`, `lem:ut-hidden-or`, not a query recurrence.
+erasure interface of [MS3], `lem:ut-hidden-or`, not a query recurrence.
 -/
 namespace MonoidProduct.DyadicNode.PaidTermination
 open Tropical.LocalQuery Tropical Tropical.CappedProduct PaidAllDescriptorPayload

@@ -9,7 +9,7 @@ import MonoidProduct.Jones.Labelled.Stack
 /-!
 # The lower pattern of a product depends only on the lower pattern of the left factor
 
-`square-root-products-and-optimization.tex`, Section `jt:actions-section`: "The middle
+[MS1], Section `jt:actions-section`: "The middle
 connectivity depends only on the original lower pattern and `x`, so the choice of upper pattern
 does not matter."  This is what makes the partial-constant action `jt:action` well defined.
 

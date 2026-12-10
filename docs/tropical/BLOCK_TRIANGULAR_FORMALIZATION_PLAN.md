@@ -4,12 +4,10 @@ Status: planned, 11 November 2026. This document specifies new work; it does
 not report a formalization of the block theorem.
 
 The target is the standalone `MonoidProduct` project. The mathematical source
-is `/Users/troylee/TEX/POSET/miklos/square-root-products-and-optimization.tex`,
-especially `main:statement`, `main:block-product`, and Parts III–IV.
-The inspected source has SHA-256
-`926d3bcbeffba8232e417e8c7cb7a20db3cee1be302628b388a3bbd79d9e6b17`.
-Use its stable LaTeX labels rather than section numbers. The checkout was
-inspected at HEAD `2132727`, including its existing uncommitted developments.
+is [MS1],
+especially `main:statement`, `main:block-product`, and Parts III–IV (see
+[Manuscripts in preparation](../MANUSCRIPTS.md)). Use its stable LaTeX labels
+rather than section numbers.
 Lean and Mathlib are pinned to `v4.35.0-rc2`; keep the current dependency pins.
 
 ## 1. Target and scope

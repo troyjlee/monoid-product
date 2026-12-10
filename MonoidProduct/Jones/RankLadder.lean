@@ -12,7 +12,7 @@ import MonoidProduct.Jones.Auinger.Generation
 /-!
 # The rank ladder of `jt:jones`
 
-`square-root-products-and-optimization.tex`, proof of `jt:jones` (Section
+[MS1], proof of `jt:jones` (Section
 `jt:completion-section`), on the hook–identity alphabet of `J_{k+2}`.  The rank thresholds are
 `p_t = k - 2t` and the quotients `R_t = J_{k+2} / I_{p_t}`; `Ladder k q` holds verified product
 families of `R_0, …, R_q`, and `R_0` is constructed (`initialFamily`).

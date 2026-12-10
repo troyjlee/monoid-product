@@ -8,7 +8,7 @@ import MonoidProduct.Jones.OneGuessScale
 /-!
 # The load of the one-allowance source sampler
 
-`square-root-products-and-optimization.tex`, proof of `js:one-guess`, the load
+[MS1], proof of `js:one-guess`, the load
 `js:one-guess-load`: on every input, the query load plus all non-EMPTY validity loads of the
 one-allowance sampler are at most `C_t A_W (1 + log(B + 2))^c h(s)`, with
 `A_W = B^β (κ (κ + W))^{1/4}` and `h(s) = (1 + log (s + 2))^d / (s + 1)^γ`.

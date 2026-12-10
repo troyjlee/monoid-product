@@ -9,7 +9,7 @@ import MonoidProduct.Jones.Lifting
 /-!
 # Level-zero sources and the tools of the level-zero sampler
 
-`square-root-products-and-optimization.tex`, section `ja:base`: at source level zero the sources
+[MS1], section `ja:base`: at source level zero the sources
 of a host are its eligible active letters, and a level-one event is a physically consecutive
 pair of active letters whose product has rank at most `p_1 = k - 2` (the Jones bridge relation).
 

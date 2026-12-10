@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Capped scans from capped delimiter searches
 
 The combinatorial core of the size-capped atom-center scanner in the proof of `alg:atom-access`
-of `square-root-products-and-optimization.tex`, for an arbitrary hidden partition.
+of [MS1], for an arbitrary hidden partition.
 
 Fix an input `x`, a scale `R` and its integer mass cap `m`, i.e. `(k : ℝ) ≤ 2R ↔ k ≤ m` for every
 natural `k`, so that an atom is admissible for the scan exactly when its mass is at most `m`.  A

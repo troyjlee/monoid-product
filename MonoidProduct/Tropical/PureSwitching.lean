@@ -9,7 +9,7 @@ The switching bound is `M p j + M i q - M i j` when all three
 entries are finite, and `⊥` otherwise. For products of pure letters we
 prove the upper bound, widest-switching minimum, and contiguous-extension
 monotonicity from
-`constant.tex`, Lemma `lem:ut-switching`, including missing entries.
+[MS3], Lemma `lem:ut-switching`, including missing entries.
 The state endpoints are arbitrary, so the same statements apply to any
 contiguous range of states. These are matrix facts, not query-cost claims.
 -/

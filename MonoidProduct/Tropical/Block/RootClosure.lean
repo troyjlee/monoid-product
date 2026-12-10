@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Closure of the diagonal square-root family under division and finite products
 
-`jg:division-closure` of `square-root-products-and-optimization.tex`: the class of finite monoids
+`jg:division-closure` of [MS1]: the class of finite monoids
 with a square-root full-product bound is closed under finite direct products, submonoids and
 homomorphic images.  Here the bound is the clean dual form `DiagonalRootFamily M A` (one
 coefficient for every finite record alphabet and every length), and every closure step is a

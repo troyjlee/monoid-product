@@ -16,7 +16,7 @@ only on the inputs reaching that history, on the unchanged physical read map.
 The retained transcript costs the pointwise sum of the profiles along the
 actual `NodeProgram.run` trace. Only the final output projection costs two.
 
-This is the program-level bridge to `constant.tex`, `lem:transcript`; concrete
+This is the program-level bridge to [MS3], `lem:transcript`; concrete
 node-predicate factors remain explicit hypotheses, not a whole-program bound.
 These composition results track load and the fixed read map; they do not
 assert support containment for the final vector families.

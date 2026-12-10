@@ -4,7 +4,7 @@ import MonoidProduct.Tropical.DyadicIntegralCuts
 set_option linter.style.header false
 
 /-! # Neighbor boundary calls from retained physical labels
-The fixed-lattice calls in `constant.tex`, `lem:ut-hidden-or`, inspect the
+The fixed-lattice calls in [MS3], `lem:ut-hidden-or`, inspect the
 coordinate of an already paid pivot delimiter. They neither query an ordinal
 nor rediscover the root context. Endpoint premises below describe a prior
 history fiber, and do not make the pivot discovery free.

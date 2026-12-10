@@ -1,7 +1,7 @@
 # Concrete cup insertion, contraction, and local derivative
 
 This milestone formalizes both local bridge cases in the cup-derivative lemma
-of `~/TEX/POSET/jones.tex`, using actual planar diagrams and actual stacking.
+of [MS2], using actual planar diagrams and actual stacking.
 It also proves exact rank preservation by the two outer cup insertions.
 The general nonempty-word factorization and iterated event theorem remain
 separate obligations.

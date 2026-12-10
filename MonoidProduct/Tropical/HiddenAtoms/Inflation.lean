@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # Fixed-neighbourhood closure by mass inflation
 
-`mass:inflation` of `square-root-products-and-optimization.tex`.  A base
+`mass:inflation` of [MS1].  A base
 partition `A` with a scanner of coefficient `κ` (and a locator of coefficient
 `c`), a radius `h`, and derived records `G` of the `2h + 1` base atoms around
 each atom (with sentinels beyond the host) give the inflated partition

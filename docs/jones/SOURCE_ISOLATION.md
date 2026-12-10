@@ -1,7 +1,7 @@
 # Jones source-isolation stage
 
 `MonoidProduct/Jones/SourceIsolation.lean` formalizes the fresh public-mask
-randomization and unconditional volume/verification ledger in `jones.tex`,
+randomization and unconditional volume/verification ledger in [MS2],
 Lemma `lem:sampler`, paragraphs “One volume allowance” and “Fresh isolation
 and the physical finder.” It reuses the general finite block-mask probability
 lemmas already proved for physical carriers.

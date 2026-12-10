@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: the potential
 
-The potential `Φ = ∑ d_s √R_s` of `hid:cip` (`square-root-products-and-optimization.tex`,
+The potential `Φ = ∑ d_s √R_s` of `hid:cip` ([MS1],
 `hid:phi`, `hid:phibounds`, `hid:weightedloss`).
 
 * `phi_nonneg`, `phi_le` (`Φ ≤ L^{3/2}`), `pow_le_phi` (`∑ d^{3/2} ≤ Φ`).

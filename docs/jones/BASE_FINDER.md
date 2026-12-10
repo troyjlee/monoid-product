@@ -1,7 +1,7 @@
 # Constructed Jones level-zero finder
 
 `MonoidProduct/Jones/BaseFinder.lean` implements the level-zero first/last
-eligible-active search used by `jones.tex`, Lemma `lem:cappedfinder`, and the
+eligible-active search used by [MS2], Lemma `lem:cappedfinder`, and the
 checked minimum primitive in `lem:search`.
 
 ## What is constructed

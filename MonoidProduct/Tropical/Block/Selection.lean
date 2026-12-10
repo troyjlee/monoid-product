@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Ordered objectives as unitriangular products
 
 The ordered objective `max_{j₁ < ⋯ < j_t} ∑_r g_r(j_r)` of `alg:ordered-objective` of
-`square-root-products-and-optimization.tex` is the top entry of the max-plus product of
+[MS1] is the top entry of the max-plus product of
 `(t + 1) × (t + 1)` unitriangular letters: letter `j` has the tropical unit on the diagonal,
 `g_r(j)` at `(r, r + 1)` and `-∞` elsewhere (`selMat`).  A path from state `0` to state `t`
 advances one state at a time, at strictly increasing letters, and collects the values of the

@@ -12,7 +12,7 @@ import MonoidProduct.Jones.RankQuotientFinder
 /-!
 # A bounded number of ideal events (`jt:bounded-count`)
 
-`square-root-products-and-optimization.tex`, Lemma `jt:bounded-count`: if complete product in
+[MS1], Lemma `jt:bounded-count`: if complete product in
 `M / I` has a root-cost algorithm, then for every fixed `m₀` a root-cost procedure distinguishes
 fewer than `m₀` minimal `I` intervals from at least `m₀`, and in the former case also returns the
 complete product in `M`.

@@ -1,6 +1,6 @@
 # Last minimal intervals, product labels, and total verification
 
-This continues the formalization of `jones.tex`, Lemma `lem:quotientfinder`.
+This continues the formalization of [MS2], Lemma `lem:quotientfinder`.
 It closes the last-interval and local labeled-hull gaps listed in the earlier
 `QUOTIENT_FINDER.md` note, at the finite retained-history preparation level.
 

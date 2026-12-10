@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Hidden colored inversion: the continuation ledger
 
 The reciprocal-weight continuation of one non-base round of `hid:cip`
-(`square-root-products-and-optimization.tex`), closed by `adv:erasure` with the
+([MS1]), closed by `adv:erasure` with the
 moments of `adv:reciprocal` (`hid:cipmoments`).
 
 * `kap`: the budget is `B = κ c` with `κ = 10^4 (1 + cr)`; `budget B u x` is

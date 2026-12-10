@@ -10,7 +10,7 @@ import MonoidProduct.Dyck.FixedHeight.PointwisePurification
 # Exact valid-output purification for a Jones source sampler
 
 This module proves the finite-vector and simultaneous-funding part of
-`lem:purify` and the last step of `lem:sampler` in `jones.tex`. It starts from
+`lem:purify` and the last step of `lem:sampler` in [MS2]. It starts from
 retained-history preparation data and total exact validity witnesses. It does
 not construct the Jones source-finding procedure, its validity witnesses, or
 its useful-mass and cost estimates. In particular no success estimate for that

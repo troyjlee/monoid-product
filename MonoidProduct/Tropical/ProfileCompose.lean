@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Joint outputs and shared-query substitution with inputwise profiles
 
 The two consequences of `adv:history` stated after its proof in
-`square-root-products-and-optimization.tex`, in the pointwise-profile form of
+[MS1], in the pointwise-profile form of
 `HasProfile`.  Both keep the original physical query positions: every inner
 function reads the same `read : X → I → S`, and supports may overlap.
 

@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Green classes and endpoint products
 
 `alg:green`, the endpoint table `alg:endpoint-table` and the gap formula
-`alg:gap-product` of `square-root-products-and-optimization.tex`, for a finite
+`alg:gap-product` of [MS1], for a finite
 aperiodic monoid `M`, and then for the diagonal monoid `D = ∏ r, D_r` of a
 block configuration.
 

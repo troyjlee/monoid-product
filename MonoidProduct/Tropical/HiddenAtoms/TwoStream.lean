@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Two ordered streams on hidden atoms
 
-`hid:twostream` of `square-root-products-and-optimization.tex`: for two fields
+`hid:twostream` of [MS1]: for two fields
 `u, v : ℕ × ℕ × P → Trop` of the located atoms (a missing field is `⊥ = -∞`) and a
 threshold `τ : Trop`, the predicate `max_{s < s'} (u(s) + v(s')) > τ` over ordered
 pairs of distinct atoms has clean cost `O(c √L)` with only the containing-atom

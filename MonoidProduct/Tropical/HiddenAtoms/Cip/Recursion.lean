@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: the recursion
 
-`hid:cip` of `square-root-products-and-optimization.tex`: on the hidden-atom
+`hid:cip` of [MS1]: on the hidden-atom
 interface with only a containing-atom locator of coefficient `c`, colored inversion
 over the atoms of the host has clean cost `cipConst c √L` (`hasProfile_cip`),
 `cipConst = 10^8 (1 + cr)`, independent of the partition, the records and the finite

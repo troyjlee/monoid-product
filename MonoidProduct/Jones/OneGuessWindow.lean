@@ -8,7 +8,7 @@ import MonoidProduct.Jones.OneGuess
 /-!
 # Count-scale estimation of the source sampler: the good stopping window and EMPTY
 
-`square-root-products-and-optimization.tex`, proof of `js:one-guess` ("For correctness of the
+[MS1], proof of `js:one-guess` ("For correctness of the
 estimated scale, now suppose `U ≤ W`", and EMPTY), on a sub-host of a thinned dense host with
 `s` eligible level-`t` sources and outgoing volume `U_{t+1} ≤ W`.
 

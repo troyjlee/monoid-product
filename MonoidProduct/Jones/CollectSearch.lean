@@ -9,7 +9,7 @@ import MonoidProduct.Jones.QuotientExactValidity
 /-!
 # The repeated first-interval search
 
-`square-root-products-and-optimization.tex`, proof of `jt:bounded-count`: at most `k` calls of the
+[MS1], proof of `jt:bounded-count`: at most `k` calls of the
 constructed first-minimal-interval finder (`findFirst`), each on the suffix starting just after
 the last start found.
 

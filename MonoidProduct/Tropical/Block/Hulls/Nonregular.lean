@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Nonregular classes terminate
 
-`alg:nonregular` of `square-root-products-and-optimization.tex`.
+`alg:nonregular` of [MS1].
 
 * `hull_unique`: on the promise `InClass`, a nonregular class has at most one intrinsic hull.
   Two disjoint hulls with diagonal tuples `p, q` and intervening tuple `z` give `pz, q, (pz)q`

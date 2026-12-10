@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Hidden colored inversion: the exact radius search
 
 Finding the exact compatible-prefix radius `rad b x s` of `hid:cip`
-(`square-root-products-and-optimization.tex`, "Finding the exact compatible
+([MS1], "Finding the exact compatible
 prefix"), as one exact history on the original physical filters.
 
 The search starts from a known compatible prefix `[s, s + w)` of whole atoms

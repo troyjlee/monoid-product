@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: the objects
 
-`hid:cip` of `square-root-products-and-optimization.tex` on the hidden-atom
+`hid:cip` of [MS1] on the hidden-atom
 interface.  Every atom carries one record `rec (start, stop, payload)` in
 `CRecord ℝ`: idle, red `R(α)` or blue `B(β)`.  The order is the atom order; the
 mass of an atom is its access cost, not a multiplicity.

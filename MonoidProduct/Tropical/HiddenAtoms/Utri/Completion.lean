@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Numerical completion: from top thresholds to the full product
 
-The first paragraph of `hid:completion` of `square-root-products-and-optimization.tex`
+The first paragraph of `hid:completion` of [MS1]
 (the step from the top threshold to the exact numerical product), at every width
 `k + 2`, assuming the full products of pure width `k + 1`:
 

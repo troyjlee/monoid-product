@@ -6,7 +6,7 @@ set_option linter.style.header false
 # The hidden-atom source interface
 
 The containing-atom interface (stated before `hid:neighbor-or`) and the strong
-interface `hid:strong-interface` of `square-root-products-and-optimization.tex`,
+interface `hid:strong-interface` of [MS1],
 as contracts on clean factorizations with inputwise profiles (`HasProfile`).
 Semantic partition data is separate from query access.
 

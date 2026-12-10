@@ -7,7 +7,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Reciprocal child vectors for hidden-neighbor OR
 
-This constructs the continuation in `constant.tex`, Lemma `ut-hidden-or`.
+This constructs the continuation in [MS3], Lemma `ut-hidden-or`.
 Children use the original observation map on a shared primary-label promise.
 Their query supports may overlap: orthogonality is in workspace, not in the
 physical oracle. Auxiliary outcomes affect weights but never child selection.

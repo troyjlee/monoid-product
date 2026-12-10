@@ -9,7 +9,7 @@ import MonoidProduct.Jones.BaseFinder
 /-!
 # Event geometry of the capped eligible finder
 
-`square-root-products-and-optimization.tex`, proof of `jf:eligible-finder`.  The finder works on
+[MS1], proof of `jf:eligible-finder`.  The finder works on
 sub-hosts `[lo, hi]` of a word of `N` letters whose public base is the thinned dense base in
 `[lo, hi)` (`pieceBase`, a base of scale `B`), with an eligible set `E` of starts.  Answers are
 position pairs `(start, finish)` of hulls (`sourcePairs`); the canonical first or last eligible

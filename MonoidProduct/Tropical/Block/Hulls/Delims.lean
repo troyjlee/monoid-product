@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Visible delimiters of the macroletters and their capped searches
 
-The search side of `alg:atom-access` of `square-root-products-and-optimization.tex` for the
+The search side of `alg:atom-access` of [MS1] for the
 macroletter partition `macroPart a letter read q` of `Sources.lean` (`q` the last hull).
 
 * `dmid_injective`: distinct nodes have distinct tick midpoints (`dmid u = 2^k (2j + 1)` for the

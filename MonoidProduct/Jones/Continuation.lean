@@ -9,7 +9,7 @@ import MonoidProduct.Jones.SplitCounts
 /-!
 # Weighted continuation geometry for Jones events
 
-Source: `jones.tex`, `lem:volumes` and `lem:overlap`, instantiated with the actual events of a
+Source: [MS2], `lem:volumes` and `lem:overlap`, instantiated with the actual events of a
 hook–identity word `w` (`jonesEvents`).  The level-`q` events of a closed physical interval
 `[A, B]` are the events of `w` contained in it (`intervalEvents`); by restriction locality they
 are the events of the word restricted to `[A, B]` (`intervalEvents_eq_level`).

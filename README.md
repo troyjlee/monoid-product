@@ -12,7 +12,9 @@ The [library guide](docs/monoid-product/README.md) states the main results and
 their Lean counterparts; the
 [paper correspondence](docs/monoid-product/PAPER_CORRESPONDENCE.md) maps each
 result of the paper to its Lean statement and records differences in
-hypotheses, constants, or scope.
+hypotheses, constants, or scope. Newer results formalize manuscripts in
+preparation, which docstrings cite by tags such as [MS1]; the
+[list of manuscripts in preparation](docs/MANUSCRIPTS.md) describes them.
 
 ## Main results
 
@@ -71,7 +73,7 @@ explicit constant in Lean.
 
 ## Adaptive-separator square-root bounds
 
-The new proof in `constant.tex` Section 3.5 is fully formalized in
+The new proof in [MS3] Section 3.5 is fully formalized in
 [`Infix/SquareRootUpperBound.lean`](MonoidProduct/Infix/SquareRootUpperBound.lean).
 It exports unconditional `hasDual_inf_sqrt`, `A2_qQuery_sqrt`, and
 `B2_qQuery_sqrt`, explicit Big-O statements, and matching square-root

@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # Hidden unitriangular products of width at most three
 
-The pure base `hid:pure-base` of `square-root-products-and-optimization.tex`, completed
+The pure base `hid:pure-base` of [MS1], completed
 numerically (`hid:completion`), and the state-path reduction, for widths `k ≤ 3`.
 
 * `pureBound_two`: completion from the vertex-only hidden OR (`thresholdBound_two`),

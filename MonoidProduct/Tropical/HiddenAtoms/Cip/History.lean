@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: the exact histories of a round
 
-One non-base round of `hid:cip` (`square-root-products-and-optimization.tex`) on a
+One non-base round of `hid:cip` ([MS1]) on a
 subhost `u = (a, b)`, as exact histories on the original physical filters.
 
 * **Primary**: locate the atom `[s, t)` of the middle-quarter pivot tick; run the

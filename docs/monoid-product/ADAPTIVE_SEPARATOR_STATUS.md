@@ -1,6 +1,6 @@
 # Adaptive-separator square-root bound: completed formalization
 
-Date: 2026-11-07. Source: `~/TEX/POSET/constant.tex`, Section 3.5,
+Date: 2026-11-07. Source: [MS3], Section 3.5,
 Theorem 3.9 (`thm:infix-sqrt`), Lemmas 3.10–3.11
 (`lem:infix-purify`, `lem:infix-separator`), and `cor:AB`.
 

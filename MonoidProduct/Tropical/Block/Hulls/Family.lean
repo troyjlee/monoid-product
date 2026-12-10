@@ -9,7 +9,7 @@ set_option linter.style.header false
 /-!
 # Weighted products of intervals and the higher-class families
 
-The setting of `alg:section` of `square-root-products-and-optimization.tex`: a word of block
+The setting of `alg:section` of [MS1]: a word of block
 letters read through a letter map `letter : S → BlockLetter cfg` from the physical records
 `read : X → Fin n → S`, on a finite promise `X`.
 

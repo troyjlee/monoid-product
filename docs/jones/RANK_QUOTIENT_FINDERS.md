@@ -1,6 +1,6 @@
 # Concrete rank quotients and exact physical finder duals
 
-This continues `jones.tex`, Lemma `lem:quotientfinder`, and its exact-validity
+This continues [MS2], Lemma `lem:quotientfinder`, and its exact-validity
 conversion. It connects the already constructed physical preparations to the
 actual stacked Jones diagrams and their rank-collapse quotient.
 

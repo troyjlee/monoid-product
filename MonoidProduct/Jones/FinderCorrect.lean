@@ -8,7 +8,7 @@ import MonoidProduct.Jones.FinderSteps
 /-!
 # Correctness of the capped eligible finder
 
-`square-root-products-and-optimization.tex`, proof of `jf:eligible-finder`: "The canonical
+[MS1], proof of `jf:eligible-finder`: "The canonical
 answer is correct with any chosen fixed small error when `U_t ≤ W`."
 
 * `procs_correct`: at every level `q ≤ t` there is a constant `K` such that, on every word and

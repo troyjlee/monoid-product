@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # The class induction of the block theorem
 
-`main:block-product` of `square-root-products-and-optimization.tex`, conditional on the diagonal
+`main:block-product` of [MS1], conditional on the diagonal
 square-root family: the class step (`classFamily_step`) is iterated over the finitely many
 `J`-classes, from larger classes to smaller ones, along the measure `numAbove` of `alg:green`.
 

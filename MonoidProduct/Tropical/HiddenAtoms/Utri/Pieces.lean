@@ -7,7 +7,7 @@ set_option linter.style.header false
 # The cut decomposition of a hidden product
 
 The crossing step of the numerical completion in `hid:completion` of
-`square-root-products-and-optimization.tex`, for the public cuts of `opt:chan`
+[MS1], for the public cuts of `opt:chan`
 (`Chan.cutAtoms`, `Chan.cutChildren`, arity `256`).
 
 * `pieces b f l`: walking a list `l` of atoms from the frontier `f`, the ordered

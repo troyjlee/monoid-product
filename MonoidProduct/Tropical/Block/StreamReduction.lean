@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # The finite local stream reduction
 
-`alg:stream-reduction` of `square-root-products-and-optimization.tex`, as an
+`alg:stream-reduction` of [MS1], as an
 exact identity on a visible word of macroletters.
 
 Fix a block configuration, a `J`-class (named by a representative `a`) and an

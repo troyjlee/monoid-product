@@ -9,7 +9,7 @@ set_option linter.unusedFintypeInType false
 /-!
 # Conditional hidden-neighbor recursion on the original physical oracle
 
-This is the vector recursion in `constant.tex`, Lemma `ut-hidden-or`.
+This is the vector recursion in [MS3], Lemma `ut-hidden-or`.
 The local interface consists of exact-history profiles, smaller named children,
 exact fiber semantics, positive shared weights, and scalar expected-load ledgers.
 It does NOT assume feasible continuation factors or a parent dual. Strong

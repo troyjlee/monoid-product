@@ -37,9 +37,8 @@ monoid (`LevelOne.rankLossInput`), and the square-root bound on the hook–ident
 Jones monoid is proved (`BlockTriangular.jonesSqrtBound`), with no hypothesis.
 The existing fixed-height partial-translation theorems are unchanged.
 
-Current Jones manuscript `jones.tex` checked on 2026-11-08:
-SHA-256: `99c3de589b0700642ad477f0855850dc65091c8e088c2f6953a4eea69a45a225`.
-References below use stable source labels because the manuscript's section
+References below are to the Jones manuscript [MS2] as of 2026-11-08 (see
+[Manuscripts in preparation](../MANUSCRIPTS.md)). They use stable source labels because the manuscript's section
 numbers have changed since the first overlap formalization.
 
 ## Concrete planar pairings
@@ -1058,7 +1057,7 @@ See `RANK_QUOTIENT_FINDERS.md` for the complete assumptions and coefficients.
 and `RankLadder` prove `jt:recover-layer`, the instance of
 `jt:rectangular-lift` for the minimum-rank ideal of `J_r` (the manuscript states
 it for any nonempty proper rectangular-band ideal), and the ladder in the proof
-of `jt:jones`, in `square-root-products-and-optimization.tex`. `jt:action` is
+of `jt:jones`, in [MS1]. `jt:action` is
 proved in the next section. The transfer that computes the
 rank-loss predicate at each level is the one named input.
 
@@ -1113,7 +1112,7 @@ rank-loss predicate at each level is the one named input.
 ## The partial-constant Jones action
 
 `Jones/PatternTransport`, `RankReach` and `LowerAction` prove `jt:action` in
-`square-root-products-and-optimization.tex`, Section `jt:actions-section`.
+[MS1], Section `jt:actions-section`.
 
 - **Well-definedness.** `lowerPattern_mul_congr`: if `d` and `e` have the same
   lower pattern, so have `d * y` and `e * y`, for each fixed right factor `y`
@@ -1151,7 +1150,7 @@ rank-loss predicate at each level is the one named input.
 ## A bounded number of ideal events
 
 `Jones/MinimalCollect`, `CollectSearch`, `PieceAssembly` and `BoundedCount`
-prove `jt:bounded-count` in `square-root-products-and-optimization.tex`, for a
+prove `jt:bounded-count` in [MS1], for a
 finite monoid `M`, a quotient `φ : M →* Q` onto a finite monoid with zero with a
 lift of nonzero values, and a verified product family for `M / I` on the
 physical letters.
@@ -1201,7 +1200,7 @@ physical letters.
 ## Transfer through a rank-one ideal action
 
 `Jones/TransferStep`, `TransferEvents`, `TransferPotential`, `Transfer` and
-`RankTransfer` prove `jt:transfer` in `square-root-products-and-optimization.tex`,
+`RankTransfer` prove `jt:transfer` in [MS1],
 for a supplied sampler of ideal events, and connect it to the rank ladder. The
 ideal `I` is the zero set of `ψ : M →* Z`, `Z` a finite nontrivial monoid with
 zero (the Rees quotient); the events of a word are its minimal `I` intervals
@@ -1294,7 +1293,7 @@ image size at most one.
 
 `Jones/DenseHost`, `DenseSampler`, `DenseSamplerLoad`, `DenseSamplerMass`,
 `DenseSamplerLedger` and `SamplerTransfer` prove `jt:sampler-transfer` in
-`square-root-products-and-optimization.tex` from three inputs, and connect it
+[MS1] from three inputs, and connect it
 to the rank ladder. The setting is `J_{k+2}` on the hook–identity alphabet, a
 level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
 `I_{p_t}` of diagrams of rank at most `p_t = k - 2t` (the zero set of
@@ -1379,7 +1378,7 @@ level `t ≥ 1` with `p_{t+1} = k - 2(t+1)` a possible rank, and the ideal
 
 `Jones/FinderGeometry`, `FinderSteps`, `FinderCorrect`, `FinderCost` and
 `FinderAssembly` prove `jf:eligible-finder` in
-`square-root-products-and-optimization.tex` on the thinned dense hosts, in the
+[MS1] on the thinned dense hosts, in the
 form used by the transfer sampler (`DenseHost.EligibleFinder`), and so remove
 that input of `jt:sampler-transfer`.
 
@@ -1449,7 +1448,7 @@ that input of `jt:sampler-transfer`.
 ## Lifting the eligible-event dual
 
 `Jones/LiftSampler`, `LiftGeometry`, `LiftNodes` and `Lifting` prove Proposition
-`jl:lifting` and Lemma `jl:exponents` of `square-root-products-and-optimization.tex`
+`jl:lifting` and Lemma `jl:exponents` of [MS1]
 on the hosts of `NodeDuals` (the sub-hosts of the thinned dense hosts). Lemma
 `js:sampler`, which the proof cites, enters as the structure `SourceSampler`; it is
 constructed in "The source sampler with two simultaneous bounds".
@@ -1544,7 +1543,7 @@ constructed in "The source sampler with two simultaneous bounds".
 
 `Jones/CompositeThinning`, `SubFinder`, `SourceLabels`, `OneGuess`, `OneGuessScale`,
 `OneGuessLoad`, `OneGuessWindow`, `OneGuessIsolation` and `SourceSamplerBuild` prove Lemma
-`js:sampler` of `square-root-products-and-optimization.tex` on the hosts of `NodeDuals`, with
+`js:sampler` of [MS1] on the hosts of `NodeDuals`, with
 the specialization of Lemma `js:one-guess` that it uses (false-EMPTY exponent `a = 1`, and the
 source mass for designated sets holding at least half of the sources):
 `sourceSampler_of_nodeDuals` constructs `SourceSampler k t θ_t δ_t` (the
@@ -1637,7 +1636,7 @@ structure of "Lifting the eligible-event dual") from the level duals of `𝓘_t`
 `LevelZeroAfter`, `LevelZeroBounds` and `LevelOne` prove the level-one bound the induction
 uses (Lemma `ja:level-one` with `θ_1 = 1/4`, `δ_1 = 1/8` in place of `θ_1 = 0`, `δ_1 = 1/2`;
 see the departures below) and Corollary `ja:initial-quotient` on its admissible range
-`k + 2 ≥ 4` of `square-root-products-and-optimization.tex` (section `ja:base`), with
+`k + 2 ≥ 4` of [MS1] (section `ja:base`), with
 the search primitives of Lemma `ja:search`, on the hosts of `NodeDuals`. No product family is
 used: the level-one dual queries letters only.
 

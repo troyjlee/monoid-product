@@ -11,7 +11,7 @@ set_option linter.unusedFintypeInType false
 Deleting the last or first state of unitriangular matrices commutes with
 multiplication and ordered word products. A path cannot leave such a principal
 state interval and return. These identities justify the two previous-width
-products used for the widest switching predicate in `constant.tex`.
+products used for the widest switching predicate in [MS3].
 -/
 
 namespace MonoidProduct

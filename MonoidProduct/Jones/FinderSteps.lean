@@ -9,7 +9,7 @@ import MonoidProduct.Jones.DenseSampler
 /-!
 # The capped eligible finder: hypotheses, steps and procedures
 
-`square-root-products-and-optimization.tex`, Lemma `jf:eligible-finder`: "Assume `𝓘_t`.  For a
+[MS1], Lemma `jf:eligible-finder`: "Assume `𝓘_t`.  For a
 physical host of gap length `L`, a public scale-`b` base, and a public allowance `W ≥ k ≥ 1`,
 first and last eligible level-`t` events can be found with cap
 `C_t b^{θ_t/2} (L W)^{1/4} (1 + log(b + 2))^{d_t}`.  The canonical answer is correct with any

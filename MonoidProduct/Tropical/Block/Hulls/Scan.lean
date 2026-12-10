@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Whole-hull tests and first/last hulls in a window
 
-Part 1 of `alg:hull-gap` of `square-root-products-and-optimization.tex`: test whether a public
+Part 1 of `alg:hull-gap` of [MS1]: test whether a public
 position window contains an entire intrinsic hull, and find its first or last such hull.  Only
 diagonal products are used: every node test is one diagonal-product call (`hasProfile_nodeSat`,
 profile `2 A √len`).

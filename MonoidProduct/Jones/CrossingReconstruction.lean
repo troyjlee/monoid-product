@@ -8,7 +8,7 @@ import MonoidProduct.Jones.QuotientProductRecovery
 /-!
 # Reconstruction from the first and the latest crossing
 
-`square-root-products-and-optimization.tex`, proofs of `jt:recover-layer` and
+[MS1], proofs of `jt:recover-layer` and
 `jt:rectangular-lift`.  A finite monoid `M`, a quotient map `φ : M →* Q` onto a finite monoid with
 zero that lifts nonzero values (`NonzeroLift`), and a verified product family for `φ` on the
 physical letters (`WordFamily (φ ∘ letter)`) are given.  The target is `f (x₁ ⋯ x_N)` for a

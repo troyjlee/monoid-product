@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Fixed-arity record optimization on hidden atoms
 
-`opt:chan` of `square-root-products-and-optimization.tex` on the hidden-atom
+`opt:chan` of [MS1] on the hidden-atom
 interface.  Let `F (u) ∈ ℝ ∪ {-∞}` be an objective on whole-atom subhosts, with
 
 * threshold tests `τ < F u` (every `τ`, including `τ = -∞`, the finite-value

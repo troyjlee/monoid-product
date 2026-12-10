@@ -7,7 +7,7 @@ set_option linter.unusedDecidableInType false
 
 /-! # Full-top optimization split
 
-The "Optimization without a numerical search" paragraph of `constant.tex`.
+The "Optimization without a numerical search" paragraph of [MS3].
 Erasing just the extreme entry in each block separates paths contained in one
 block from paths crossing blocks. No purity or finite-entry hypothesis is used.
 -/

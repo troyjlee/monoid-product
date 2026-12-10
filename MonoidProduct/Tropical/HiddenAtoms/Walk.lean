@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Capped neighbour steps and bounded walks
 
 The capped neighbour primitive in the proof of `mass:inflation` of
-`square-root-products-and-optimization.tex`, built from the size-capped
+[MS1], built from the size-capped
 scanner of the hidden-atom interface.
 
 * `stepR x θ v`: the first scan of the window `[v, v + θ)` at scale `θ`.  At a

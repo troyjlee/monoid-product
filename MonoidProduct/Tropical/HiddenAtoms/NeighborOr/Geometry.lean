@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Hidden neighbour OR: the geometry of one erasure
 
-Static facts behind `hid:neighbor-or` of `square-root-products-and-optimization.tex`,
+Static facts behind `hid:neighbor-or` of [MS1],
 for a valid subhost `u = [a, b)` of mass `L = rank u` and the atom `[s, t)` of a tick
 `p ∈ [a, b)`.
 

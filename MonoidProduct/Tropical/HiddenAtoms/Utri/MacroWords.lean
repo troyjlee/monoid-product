@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Correctness and size of the paid capped source words
 
 The geometric part of the payload in `hid:macro-locator` of
-`square-root-products-and-optimization.tex`, for pure letters of width `k + 4`.  `q` is the last
+[MS1], for pure letters of width `k + 4`.  `q` is the last
 hull of the inputs considered, `p` a host tick, and `lft`, `rgt` the incident boundaries of the
 macro-atom of `p` (as `round_correct` provides them).
 

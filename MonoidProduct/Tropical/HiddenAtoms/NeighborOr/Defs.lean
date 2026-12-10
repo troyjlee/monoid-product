@@ -7,7 +7,7 @@ set_option linter.style.header false
 /-!
 # Hidden neighbour OR: the recursion data
 
-`hid:neighbor-or` of `square-root-products-and-optimization.tex` on the
+`hid:neighbor-or` of [MS1] on the
 hidden-atom interface.  For public Boolean functions `v` of one atom and `e` of
 two adjacent atoms (each given by its endpoints and payload), the target is the
 OR of `v` over the atoms of a whole-atom subhost `[a, b)` and of `e` over its

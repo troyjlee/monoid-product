@@ -5,7 +5,7 @@ import Mathlib.Tactic
 # Scalar potential for the square-root separator recurrence
 
 This module formalizes the arithmetic in the proof of the clean-infix square-root
-bound (constant.tex, proof of Theorem `infix-sqrt`). It does not assume or construct
+bound ([MS3], proof of Theorem `infix-sqrt`). It does not assume or construct
 separator vectors. The recurrence hypotheses are explicit in the closing lemmas.
 -/
 namespace MonoidProduct.Infix

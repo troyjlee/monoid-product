@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Hidden colored inversion: averages over a uniform physical point
 
-The averaging estimates of `hid:cip` (`square-root-products-and-optimization.tex`,
+The averaging estimates of `hid:cip` ([MS1],
 `hid:radiusaverage`, `hid:bandaverage`).
 
 * `sum_Ico_start`: a sum over the ticks of a subhost of a function of the containing

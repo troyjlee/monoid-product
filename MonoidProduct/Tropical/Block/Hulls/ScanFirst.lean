@@ -6,7 +6,7 @@ set_option linter.style.header false
 # The paid first macroletter scan
 
 The first half of the size-capped atom-center scanner of `alg:atom-access` of
-`square-root-products-and-optimization.tex` for the macroletter partition
+[MS1] for the macroletter partition
 `macroPart a letter read q` (`q` the last hull), at a public scale `R > 0` and a public window
 `[α, β)` of length at most `R`.  Write `m = capOf R` (atoms of mass at most `2R` are those of
 mass at most `m`) and `h = hgtOf R` (so `m ≤ 2^h`); a delimiter is visible when it is a host end

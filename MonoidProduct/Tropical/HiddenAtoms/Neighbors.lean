@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # Neighbouring atoms and inflated coordinates
 
-Semantics for `mass:inflation` of `square-root-products-and-optimization.tex`.
+Semantics for `mass:inflation` of [MS1].
 Atom ordinals are never used: the neighbours of an atom are reached by the
 boundary maps
 

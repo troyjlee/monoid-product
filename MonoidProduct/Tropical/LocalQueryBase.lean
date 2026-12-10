@@ -9,7 +9,7 @@ set_option linter.unusedFintypeInType false
 /-!
 # Concrete square-root clean factors on original addresses
 
-The width-two value base in `constant.tex`, Section `sec:unitriangular-candidate`,
+The width-two value base in [MS3], Section `sec:unitriangular-candidate`,
 is ordinary maximum finding. We instantiate the existing weighted random-scan
 MAX dual, rather than assume a local cost profile. Both vector families are
 supported on the selected original full-record addresses. The same construction

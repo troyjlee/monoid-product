@@ -3,7 +3,7 @@ import MonoidProduct.Stock.ColoredDefs
 /-!
 # Compatible-prefix radii and the restriction potential
 
-Section 3 of `colored_inversion_stock_root_proof.tex`. The ambient-coordinate
+Section 3 of [MS4]. The ambient-coordinate
 formulation keeps both children inside the original word. `intervalPotential`
 uses the child's physical right endpoint, so it is an actual restricted radius,
 not a potential inherited unchanged from the parent.

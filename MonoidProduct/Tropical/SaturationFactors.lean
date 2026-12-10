@@ -10,7 +10,7 @@ set_option linter.unusedFintypeInType false
 /-!
 # Concrete two-product saturation factors
 
-The saturation test in `constant.tex`, immediately after `lem:ut-switching`,
+The saturation test in [MS3], immediately after `lem:ut-switching`,
 uses three proper entries. They are obtained from the leading and trailing
 previous-width products, proved equal to actual principal restrictions here.
 We combine their actual two-family vectors using orthogonal descriptor tags,

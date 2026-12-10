@@ -8,7 +8,7 @@ import MonoidProduct.Jones.LiftNodes
 /-!
 # Lifting the eligible-event dual (`jl:lifting`, `jl:exponents`)
 
-`square-root-products-and-optimization.tex`, Proposition `jl:lifting`: assume `𝓘_t`; the
+[MS1], Proposition `jl:lifting`: assume `𝓘_t`; the
 eligible-event part of `𝓘_{t+1}` holds with
 `θ_{t+1} = 1/4 + θ_t/2` and `δ_{t+1} = (1/2) min(1/4 - θ_t/2, δ_t/2)` (`jl:recurrence`), one exact
 physical dual on every public base and eligible subset.  Here the hosts are those of `NodeDuals`

@@ -10,7 +10,7 @@ set_option linter.style.header false
 
 The semantic bridge between the finite local stream reduction (`alg:stream-reduction`, stated
 on a visible word) and the hidden macroletter partition of `alg:atom-access` of
-`square-root-products-and-optimization.tex`.
+[MS1].
 
 * `macroZ a letter read q x`: the macroletters of `x`, in order, as an indexed word.
   `blockProd_macroZ`: they multiply to the weighted product of the whole word;

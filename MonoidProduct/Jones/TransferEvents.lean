@@ -9,7 +9,7 @@ import MonoidProduct.Jones.LowerAction
 /-!
 # Children of an ideal-event pivot and the contextual identity
 
-`square-root-products-and-optimization.tex`, proof of `jt:transfer`.
+[MS1], proof of `jt:transfer`.
 
 **Event counts of the children.**  "If the pivot is the `j`th original minimal interval, the left
 child contains at most `j-1` original events and the right child at most `m-j`.  Restriction

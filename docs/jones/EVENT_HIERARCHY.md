@@ -1,7 +1,7 @@
 # Consecutive-pair hierarchy and higher-finder crossing completeness
 
 `MonoidProduct/Jones/EventHierarchy.lean` proves the structural geometry of
-`jones.tex`, Lemma `lem:events`, and the crossing candidate construction in
+[MS2], Lemma `lem:events`, and the crossing candidate construction in
 Lemma `lem:cappedfinder`.
 
 ## Constructed finite hierarchy

@@ -5,7 +5,7 @@ set_option linter.style.header false
 /-!
 # The doubling search for the macro-atom of a point
 
-The search part of `hid:macro-locator` of `square-root-products-and-optimization.tex`, for
+The search part of `hid:macro-locator` of [MS1], for
 pure letters of width `k + 4`, assuming the full products of pure width `k + 3`.  Throughout,
 `q` is a fixed node, the last hull of the inputs considered (`IsLastHull`), and `p` a host
 tick.

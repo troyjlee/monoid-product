@@ -8,7 +8,7 @@ import MonoidProduct.Jones.OneGuessWindow
 /-!
 # Fresh isolation of the source sampler: the mass of valid source labels
 
-`square-root-products-and-optimization.tex`, proof of `js:one-guess` ("Fresh isolation and paid
+[MS1], proof of `js:one-guess` ("Fresh isolation and paid
 physical access"): if `U_{t+1} ≤ W`, then for every designated set `C` of eligible level-`t`
 sources holding at least half of them, a valid label displaying a source of `C` has raw
 probability bounded below by a positive constant.

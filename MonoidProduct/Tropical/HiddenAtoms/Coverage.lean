@@ -6,7 +6,7 @@ set_option linter.style.header false
 # Coverage: explored segments know the neighbourhoods of light atoms
 
 The coverage step in the proof of `mass:inflation` of
-`square-root-products-and-optimization.tex`.  Take a target atom starting at
+[MS1].  Take a target atom starting at
 `s` whose `h`-neighbourhood (the atoms between the boundaries `prevB^[h] s` and
 `nextB^[h+1] s`) spans less than `2θ`, and an anchor atom starting at `s₀`
 within `h + 1` atoms of it on either side.  Then the segment explored from the

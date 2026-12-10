@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Strongly paid containing-block access for macro-atoms
 
-`hid:macro-locator` of `square-root-products-and-optimization.tex`, for pure letters of width
+`hid:macro-locator` of [MS1], for pure letters of width
 `k + 4`, assuming the full products of pure width `k + 3`.
 
 * `macroLocate A L τ q p x`: the boundaries named by the last round of the doubling search for

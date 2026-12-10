@@ -6,7 +6,7 @@ set_option linter.style.header false
 /-!
 # Record optimization: public cuts and the whole-atom children
 
-The decomposition step of `opt:chan` of `square-root-products-and-optimization.tex`
+The decomposition step of `opt:chan` of [MS1]
 with arity `b = 256`, on the hidden-atom interface.  A whole-atom subhost
 `u = [a, b)` of mass `L = rank u` (the conventions of `NeighborOr`) is cut at 256
 public ticks; the atoms meeting the cuts are removed, and the remaining whole-atom

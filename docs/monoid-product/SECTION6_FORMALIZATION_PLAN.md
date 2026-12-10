@@ -20,10 +20,9 @@ planarity bound is proved unconditionally.
 
 Prepared on 2026-11-01 against `MonoidProduct` commit `e1f7ef2` and Section 6,
 “Applications: matroid bases and graph certificates,” of
-`/Users/troylee/TEX/POSET/monoid.tex`.
+`monoid.tex`.
 
-The target is the standalone repository at
-`/Users/troylee/TEX/ADVERSARY/MonoidProduct`, with remote
+The target is this repository,
 `https://github.com/troyjlee/monoid-product.git`. The older package under
 `ADVERSARY/lean/MonoidProduct` is not the implementation target.
 

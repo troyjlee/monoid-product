@@ -8,7 +8,7 @@ import MonoidProduct.Jones.Volumes
 /-!
 # Exact source and target counts of continuation children
 
-Source: `jones.tex`, `lem:overlap`.  Let `S` be a strictly ordered family of valid source hulls
+Source: [MS2], `lem:overlap`.  Let `S` be a strictly ordered family of valid source hulls
 inside `[A, B]`, and `next S bridge` its selected consecutive-pair hulls (the targets).  A target
 is counted when its first source starts at an eligible address.
 

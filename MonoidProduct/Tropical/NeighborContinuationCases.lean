@@ -7,7 +7,7 @@ set_option linter.style.header false
 # Remaining original-host continuation cases
 
 Actual shared-query vector loads for large erasures, one surviving child, and
-terminal histories in `constant.tex`, `lem:ut-hidden-or`. The endpoint geometry
+terminal histories in [MS3], `lem:ut-hidden-or`. The endpoint geometry
 is that of the unchanged original block family.
 -/
 namespace MonoidProduct.Tropical.NeighborContinuationCases

@@ -9,7 +9,7 @@ A square-root family on one fixed finite alphabet `G`, read through `ι : G → 
 (`RootFamilyOn ι A`), extends to every record alphabet and every letter map as soon as each
 element of `M` is the product of a word over `G` of one common length `c`
 (`DiagonalRootFamily.of_words`, coefficient `2 A √c`).  This is the arbitrary-letter step of
-`jt:jones` (`square-root-products-and-optimization.tex`): each original position is expanded
+`jt:jones` ([MS1]): each original position is expanded
 into its fixed word of length `c`; a virtual position reads its original record once and
 applies the fixed table, so the expanded word of length `c n` is answered with the shared
 history of one product dual (`HasWeightedDual.composeShared`, a factor `2` for each virtual

@@ -8,7 +8,7 @@ import MonoidProduct.Jones.QuotientExactValidity
 /-!
 # The product from pieces with nonzero quotient products
 
-`square-root-products-and-optimization.tex`, proof of `jt:bounded-count`: "Compute the quotient
+[MS1], proof of `jt:bounded-count`: "Compute the quotient
 product on each open piece between consecutive endpoints and on the two tails.  ... every
 nonempty piece has a nonzero quotient product and lifts uniquely to `M`.  Empty pieces have
 product `1 ∉ I`.  Multiply these lifted values and the queried endpoint letters in their physical
