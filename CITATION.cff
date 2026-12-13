@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25035108"
     description: "Version 0.3.0"
+  - type: doi
+    value: "10.5281/zenodo.25158440"
+    description: "Version 0.4.0"
 keywords:
   - Lean 4
   - Mathlib
