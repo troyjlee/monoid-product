@@ -1323,6 +1323,139 @@ Source: [MS1], section `ja:base`: Lemmas `ja:search` and
 Regressions: `Jones/LevelOneChecks.lean` (bridges `h_0 h_2`, `h_0 h_4` and non-bridges
 `h_0 h_1`, `h_0 h_0`; valid and invalid pairs, ENDs and EMPTY labels).
 
+## Long tropical products
+
+The reference is the separate POSET note `tropical-batched-bounds.tex` and its
+companion `tropical-weighted-lower-bound.tex`. The tropical declarations below
+are in `MonoidProduct.Tropical.LongProduct`. The graph proof uses the sibling
+namespace `MonoidProduct.Tropical.WeightedGraph.Lower`.
+The word oracle returns an entire matrix.
+The output of `product F n` is a numerical `UTrop k`, with real strict entries
+or bottom. The quantum statements use worst-case query counts at error 1/3.
+
+### Unconditional statements
+
+| Result | Lean declaration | Scope |
+| --- | --- | --- |
+| Full numerical product, simultaneous rows and scalars | `batched_upper` | For any finite alphabet and `1 ≤ k ≤ n`. Write `r = ceil(log₂ k)` and `H = ceil(log₂ n)`. The bound is the minimum of `n` and `65536 k √k √n rowOverhead(H)^r 2^(r(r+1)/4)`. Both the degree-six polynomial and the integer ceilings are explicit. |
+| Logarithmic form | `logarithmic_upper`, `polynomial_log_upper` | For `2 ≤ k ≤ n`, write `K = log₂ k` and `N = log₂ n`. Above √n the exponent is at most `K²/4 + 6 (K+1) log₂ N + 92 K`. When `N ≤ K^D` it is at most `K²/4 + 12 D K log₂ K + 92 K`. |
+| Componentwise boundary computation | `quasipolynomial_upper` | For any finite alphabet and positive length, the bound is the minimum of `n` and `32768 k² √n overhead(H)^r 2^(r(r+1)/2)`. This version also covers widths greater than the length. |
+| Weighted lower bound, full and first-row outputs | `weighted_lower_bounds` | For all sufficiently large k, the three-term exponent below holds above the respective cubic and quadratic thresholds. |
+| Weighted lower bound, first-to-last entry | `weighted_corner_lower` | For all sufficiently large k and all `n ≥ k`. The output is the exact value at indices `0, ⊤`. |
+| Transition volume for the full product | `long_counting_qQuery` | For `k ≥ 12` and `n ≥ k³`, some alphabet of at most `k` matrices requires at least `√(n k³) / 20000` queries. |
+| First row | `long_row_counting_qQuery` | For `k ≥ 12` and `n ≥ k²`, at most `k` matrices suffice to force `k √n / 5000` queries. |
+| Below and above both thresholds | `all_lengths_lower`, `all_lengths_row_lower` | For `k ≥ 12` and `n ≥ 8`, some alphabet of at most `2 k` matrices forces `min(n, √(n k³)) / 1000000` queries for the product. The first-row bound is `min(n, √(n k²)) / 100000`. |
+| Earlier exponential bound | `product_upper`, `long_product_bounds` | The existing chain theorem and direct reading in the same output model. |
+
+The simultaneous proof uses `column_budget` to reverse the problem,
+`prefix_budget` to share the work for requested starting rows, and
+`candidate_factor` and `lists_of_rows` to evaluate the remaining scalar
+suffixes. `vector_crossing` works for a singleton family or for the
+coordinate columns. `Both.split` and `joint_budget` prove the two bounds
+together. `batched_product_dual` and `batched_upper` then give the full
+numerical product in the native quantum model. The explicit bound in
+`logarithmic_upper` recovers the leading quarter when
+`log log n = o(log k)`. For the example `N = K³`, apply
+`polynomial_log_upper` with `D = 3` to get `K²/4 + 36 K log₂ K + 92 K`.
+
+The simpler two-block scalar construction uses every time slot as an item. The
+`candidate_max` identity partitions paths by the time of the crossing.
+`detect_tree` and `masks_of_halves` implement comparisons for arbitrary
+subsets of these slots. `values_of_halves` retains the boundary history of
+a specified slot, so the costs along a branch add. The induction goes
+through `ScalarBudget.split`, `scalar_budget` and `tree_product_dual`.
+
+### Unconditional weighted lower bounds
+
+In `LongProduct/WeightedBounds.lean`, the theorems `weighted_lower_bounds`
+and `weighted_corner_lower` give the following query lower bound for
+sufficiently large k and every `n ≥ k^a`. Write `K = log₂ k`, `N = log₂ n`.
+
+```text
+c √(n k^a) 2^(c min(N − a K, √(K N), K² / log₂ K))
+```
+
+| Output | a | Maximum alphabet size | Lean theorem |
+| --- | --- | --- | --- |
+| Entire product | 3 | 3k | `weighted_lower_bounds`, first conjunct after positivity |
+| First row | 2 | 3k | `weighted_lower_bounds`, second conjunct after positivity |
+| First-to-last entry | 1 | 2k | `weighted_corner_lower` |
+
+The constant c is positive and independent of k and n. The full and row
+theorem uses one common constant. The finite alphabet may depend on k and n.
+The additional refinements in the companion note concerning a single
+alphabet across lengths, two consecutive integer answers, and nonnegative
+integer weights of bounded precision are outside these statements.
+
+### Weighted incidence adversary
+
+`WeightedGraph/Main.lean` proves `incidence_adversary` and
+`weighted_collision`. For every `q = 2^e` with `e ≥ 40000`, the bipartite
+incidence graph has q² vertices on each side. The real symmetric adversary
+on the Boolean cube has norm at least `√(2 q²) √e / 2000`. Its point filters
+have norm at most one and its line filters at most `q^(-1/24)`. This proves
+the hypothesis `WeightedCollision` used by `LongProduct/Incidence.lean`.
+
+The starting point was the equal-cost proof of CGKLPZ26, Section 6, in
+`QuantumQueryProblems/GraphCollision/Lower` at revision `5be4aff2` of
+`troyjlee/quantum-query-problems`. The graph definitions, orthogonal bases,
+planting, projections, counting and commutator proofs are adapted under
+`MonoidProduct/Tropical/WeightedGraph`. `WeightedCounting.lean` adapts the
+matrix counting lemma from `troyjlee/quantum-query-complexity` at
+`aeaa801a` to the local namespace. This keeps the repository's existing
+library pins and module boundaries.
+
+The unequal-price proof uses the following changes.
+
+* `Planting` keeps the normalizing denominator `√(p (1-r)^q)` explicit.
+  In `Adversary`, set `β = √p (√(1-r))^(q-1) / √r` and use `(B + β C) D`.
+  After dividing by β this is the convention of the weighted note.
+* `Cancellation` proves that the empty coefficient still vanishes when
+  no line through the planted point is covered. `QueryCases` and
+  `QueryBound` charge the factor β to two point terms and one line term.
+  The latter has squared coefficient `β² r ≤ p`, giving the respective
+  bounds `10 β` and `10` for the norm of the weighted query error.
+* `Parameters` chooses `u = 2^(e/48)`, `r = e/(256 q)`,
+  `p = u⁴ r / (1-r)^(q-1)` and diagonal parameter `ceil(u^36)`.
+  These give `β = u² = q^(1/24)`. `Ratio` controls the commutator and
+  normalizes the rectangular witness to half of each target price.
+* `Lift` extends the rectangle by zero and adds its transpose.
+  Compression recovers the rectangle. The two triangle-inequality terms
+  use the two halves of the filter budgets. `Main` enumerates both field
+  planes and instantiates the construction over `GaloisField 2 e`.
+
+### From collisions to tropical products
+
+The proof of `series` uses a direct sum with local decoding. A finite
+fallback ensures that scores are real. If only one input changes, equality
+of the sum forces equality of the changed score. This avoids a separate
+composition with the two-layer Hamming-weight promise. `HasGain.score`
+chooses the OR size, `choose_field` chooses the largest feasible graph
+index, and `choose_depth` rounds the unequal recursion depth. The
+`GraphFamily.estimate` proof chooses the number of copies and handles
+short lengths using a sum of ORs. `ScoreEstimate.full` and
+`ScoreEstimate.row` lift this single-entry promise to the actual outputs.
+For the corner alone `corner_qQuery` places the unused states inside a
+single packet and uses two public letters to fix both endpoints.
+
+### Components of the sharper estimates
+
+| Paper argument | Lean declarations | Scope |
+| --- | --- | --- |
+| Exact distinction-cost rules | `bool_after_record`, `weighted_or`, `TestTree.dual` | Adaptive Boolean composition, overlapping tests and the square-root-in-height term for middle states. |
+| Combinatorial group testing | `GroupTesting.group_testing`, `GroupTesting.recover` | Belovs' Section 3 dual, integrated entrywise and factored as a finite Gram matrix. All inner tests use a common oracle. |
+| Improving pairs | `rectangle_hit`, `tree_improvements`, `separating_masks`, `sparse_recovery` | Both finite and bottom thresholds. Polynomial evaluation masks separate all sparse sets deterministically. |
+| Random order and exact maxima | `updates_tail`, `order_failure`, `public_promises`, `batched_maxima`, `batched_tropical` | Independent random halvings replace a random permutation. A principal submatrix argument removes the seed at constant cost. The generic theorem assumes bounds on masked comparisons and specified scores. |
+| Entropy optimization | `balanced_split`, `WidthRecurrence.bound`, `WidthRecurrence.quarter`, `WidthRecurrence.product_upper` | Solves the one-step inequality on integer widths. The endpoint with leading coefficients 1/4 and 3/4 assumes the normalized recurrence and row duals. |
+| Packing and direct sum | `directSum_local`, `directSum_advPMOn`, `series`, `rectangle`, `packed_qQuery`, `packed_row_qQuery` | Arbitrary finite input promises. A public clock separates packets. A square layout gives the product and a single strip gives its first row. |
+| Unequal-depth graph recursion | `weighted_composition`, `collision_gate`, `Encoded.gate`, `HasGain.iterate`, `HasGain.packed`, `HasGain.long` | From a single weighted graph witness to actual query bounds with explicit length, width and alphabet constraints. Separate point and line tables use two sets of vertex indices. `HasGain.long` chooses the leaf size and the packing dimensions to give `k √n A^h / 5000` under its width and length conditions. |
+| Scaling beyond the transition volume | `gain_transfer`, `ScoreEstimate.full`, `ScoreEstimate.row`, `EntryEstimate.full`, `EntryEstimate.row` | Given the single-entry adversary estimate, the full and row exponents lose a factor of at most four. |
+
+For the sharper mixed coefficient the proof still needs to group time
+slots into subtrees, handle an intermediate block of states and prove
+the resulting one-step costs. The unconditional proof uses the explicit
+polynomial `rowOverhead` in place of those estimates.
+
 ## Exponential-width tropical products: complete qualitative upper bound
 
 The qualitative `O(C^k sqrt(n))` full-matrix quantum query upper bound from

@@ -28260,3 +28260,423 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Jones.Lifting.kids_targets_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Jones.Lifting.kids_targets_last
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.directSum_advPMOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.directSum_advPMOn
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.directSum_qQueryOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.directSum_qQueryOn
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.public_clock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.public_clock
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.packet_update' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.packet_update
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.batch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.batch
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.rectangle
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.packed_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.packed_qQuery
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.packed_row_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.packed_row_qQuery
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.long_counting_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.long_counting_qQuery
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.long_row_counting_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.long_row_counting_qQuery
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.gain_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.gain_transfer
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.EntryEstimate.full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.EntryEstimate.full
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.EntryEstimate.row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.EntryEstimate.row
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.GroupTesting.group_testing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.GroupTesting.group_testing
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.GroupTesting.recover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.GroupTesting.recover
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.bool_after_record' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.bool_after_record
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_or
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.TestTree.dual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.TestTree.dual
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.rectangle_hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.rectangle_hit
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.tree_improvements' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.tree_improvements
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.balanced_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.balanced_split
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.WidthRecurrence.bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.WidthRecurrence.bound
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.WidthRecurrence.quarter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.WidthRecurrence.quarter
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.rows_to_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.rows_to_product
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.WidthRecurrence.product_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.WidthRecurrence.product_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.product_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.product_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.long_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.long_product_bounds
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_composition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_composition
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.bridge_accepts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.bridge_accepts
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.collision_gate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.collision_gate
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.encoded_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.encoded_or
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.Encoded.gate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.Encoded.gate
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.HasGain.iterate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.HasGain.iterate
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.HasGain.packed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.HasGain.packed
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.separating_masks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.separating_masks
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.Separating.distinguishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.Separating.distinguishes
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.sparse_recovery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.sparse_recovery
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.public_promises' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.public_promises
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.updates_tail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.updates_tail
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.order_failure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.order_failure
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.batch_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.batch_step
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.batched_maxima' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.batched_maxima
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.batched_tropical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.batched_tropical
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.crossing_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.crossing_split
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.candidate_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.candidate_max
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.tree_of_program' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.tree_of_program
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.boundary_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.boundary_budget
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.detect_tree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.detect_tree
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.masks_of_halves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.masks_of_halves
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.values_of_halves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.values_of_halves
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.crossing_dual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.crossing_dual
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.ScalarBudget.split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.ScalarBudget.split
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.scalar_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.scalar_budget
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.tree_product_dual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.tree_product_dual
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.quasipolynomial_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.quasipolynomial_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.column_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.column_budget
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.cut_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.cut_of_rows
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.candidate_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.candidate_factor
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.prefix_budget
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.lists_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.lists_of_rows
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.mix_scores' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.mix_scores
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.masks_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.masks_of_rows
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.vector_crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.vector_crossing
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.Both.split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.Both.split
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.joint_budget
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.batched_product_dual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.batched_product_dual
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.batched_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.batched_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.HasGain.long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.HasGain.long
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.directSum_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.directSum_local
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.series' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.series
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.ScoreEstimate.full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.ScoreEstimate.full
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.ScoreEstimate.row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.ScoreEstimate.row
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.Encoded.series_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.Encoded.series_score
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.score_baseline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.score_baseline
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.HasGain.score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.HasGain.score
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.choose_field' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.choose_field
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.growth_condition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.growth_condition
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.choose_depth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.choose_depth
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.GraphFamily.scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.GraphFamily.scaled
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.GraphFamily.estimate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.GraphFamily.estimate
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.GraphFamily.bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.GraphFamily.bounds
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.WeightedCollision.family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.WeightedCollision.family
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.WeightedCollision.bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.WeightedCollision.bounds
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.logarithmic_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.logarithmic_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.polynomial_log_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.polynomial_log_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.all_lengths_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.all_lengths_lower
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.all_lengths_row_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.all_lengths_row_lower
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_point_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_point_eq
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_line_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_line_eq
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_point_weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_point_weighted
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_line_weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.queryErr_line_weighted
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.norm_queryErr_mul_weightD_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.norm_queryErr_mul_weightD_le
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.choose_prices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.choose_prices
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.Prices.boost_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.Prices.boost_eq
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.Prices.numerator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.Prices.numerator
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.Prices.commutator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.Prices.commutator
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.weighted_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.weighted_rectangle
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.lift_adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.lift_adversary
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.incidence_adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.incidence_adversary
+
+/-- info: 'MonoidProduct.Tropical.WeightedGraph.Lower.weighted_collision' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.WeightedGraph.Lower.weighted_collision
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_lower_bounds
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_entry_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_entry_score
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.gain_nonneg
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.corner_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.corner_qQuery
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_corner_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_corner_lower

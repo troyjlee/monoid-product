@@ -712,6 +712,10 @@ import MonoidProduct.Tropical.PhysicalBlocks
 import MonoidProduct.Tropical.PhysicalBlocksLocator
 import MonoidProduct.Tropical.ExponentialCoefficient
 import MonoidProduct.Tropical.LinProd
+import MonoidProduct.Tropical.LongProduct.AllLengths
+import MonoidProduct.Tropical.LongProduct.Bounds
+import MonoidProduct.Tropical.LongProduct.LogUpper
+import MonoidProduct.Tropical.LongProduct.WeightedBounds
 import MonoidProduct.Tropical.Lower
 import MonoidProduct.Tropical.Mask
 import MonoidProduct.Tropical.NeighborBlocks
