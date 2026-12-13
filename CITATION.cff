@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "MonoidProduct: a Lean formalization of the quantum query complexity of the semigroup product problem"
 type: software
-version: 0.3.0
+version: 0.4.0
 authors:
   - family-names: Lee
     given-names: Troy
@@ -40,6 +40,7 @@ keywords:
   - Jones monoids
   - Krohn-Rhodes theorem
   - tropical matrices
+  - graph collision
 abstract: >-
   A machine-checked Lean 4 formalization, over Mathlib, of the results of
   "The quantum query complexity of the semigroup product problem" by Troy Lee
@@ -62,5 +63,9 @@ abstract: >-
   products; the monoid M2 and the partial-translation monoids M_k, with cost
   2^{O(k^3)} sqrt(n); infix products by adaptive separators; and colored
   inversions and the maximum later-minus-earlier stock gain, in O(sqrt(n))
-  queries independent of the prices. It builds on the QuantumQueryComplexity
-  library and the Rao-BCW sunflower bound.
+  queries independent of the prices. For long products of unitriangular
+  max-plus matrices, it proves a batched upper bound and lower bounds
+  for the full product, the first row and the first-to-last entry. The
+  lower bounds use a weighted adversary for graph collision on the
+  point-line incidence graph over a finite field. The development builds
+  on the QuantumQueryComplexity library and the Rao-BCW sunflower bound.

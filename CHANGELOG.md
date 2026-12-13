@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.0
+
+- Added bounds for the bounded-error quantum query complexity of multiplying
+  `n` unitriangular max-plus matrices of width `k`. One query returns a whole
+  matrix. In `MonoidProduct.Tropical.LongProduct`, `logarithmic_upper` and
+  `polynomial_log_upper` give explicit bounds for the numerical product.
+  When `log log n = o(log k)`, the exponent above √n is at most
+  `(1/4 + o(1)) (log₂ k)²`.
+- Proved `weighted_lower_bounds` for the full product and first row, and
+  `weighted_corner_lower` for the first-to-last entry. For sufficiently large
+  `k` and `n ≥ k^a`, an alphabet of at most `3k` matrices forces at least
+  `c √(n k^a) 2^(c min(N − aK, √(KN), K² / log₂ K))` queries. Here
+  `K = log₂ k`, `N = log₂ n`, and `a = 3, 2, 1` respectively.
+- Proved `MonoidProduct.Tropical.WeightedGraph.Lower.incidence_adversary`
+  for graph collision on the finite-field incidence graph with point cost 1
+  and line cost `q^(-1/24)`. The [proof map](docs/monoid-product/PAPER_CORRESPONDENCE.md#long-tropical-products)
+  describes how this adversary yields the tropical lower bounds.
+- Added 71 Lean modules and 105 guarded axiom checks. The new theorems are
+  available through `import MonoidProduct`. Lean and Mathlib remain at
+  `v4.35.0-rc2`, with all dependency pins unchanged.
+
 ## 0.3.0
 
 - Proved the level-one bound the induction uses and `ja:initial-quotient`
