@@ -26,6 +26,12 @@ private def step (k : ℕ) : UTrop k :=
   UTrop.mk (fun i j => if i.val ≤ j.val ∧ j.val ≤ i.val + 1 then 0 else ⊥)
     ⟨fun i => by simp, fun i j h => by simp [show ¬ i.val ≤ j.val by omega]⟩
 
+private lemma step_int (k : ℕ) : Integral (step k) := by
+  intro i j
+  change IsInt (if i.val ≤ j.val ∧ j.val ≤ i.val + 1 then 0 else ⊥)
+  split_ifs
+  exacts [IsInt.zero, IsInt.bot]
+
 private lemma step_far (d : ℕ) (i j : Fin k) (h : i.val + d < j.val) :
     ((step k) ^ d).val i j = ⊥ := by
   induction d generalizing j with
@@ -89,6 +95,11 @@ private lemma bitWord_valid (m r : ℕ) :
     refine Or.inr ⟨i, fun x y => ?_⟩
     by_cases hx : i ∈ layerSet x <;> by_cases hy : i ∈ layerSet y <;>
       simp [layerRead, hx, hy, hn, Ne.symm hn]
+  · intro M hM
+    rcases mem_insert.mp hM with rfl | hM
+    · exact step_int _
+    · rw [mem_singleton.mp hM]
+      exact integral_one
 
 private lemma bitWord_adv (hr : r + 1 ≤ m) :
     layerTheta m r ≤ advPMOn (layerRead (n := m) (r := r) id)
@@ -123,14 +134,14 @@ private lemma bitWord_adv (hr : r + 1 ≤ m) :
 2s + 2t + 3 letters. This is a lower bound on the ordinary full product. -/
 theorem counting_qQuery (s t r m : ℕ) (hr : r + 1 ≤ m)
     (hk : width s t (r + 2) ≤ k) (hn : slots s t m ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ 2*t + 2*s + 3 ∧
+    ∃ F : Finset (UTrop k), F.card ≤ 2*t + 2*s + 3 ∧ (∀ M ∈ F, Integral M) ∧
       7 / 1376 * ((s : ℝ) * t * layerTheta m r) ≤ (qQuery (product F n) (1/3) : ℝ) := by
   obtain ⟨T,_,hT⟩ := Finset.exists_subset_card_eq
     (show r + 1 ≤ (univ : Finset (Fin m)).card by simpa using hr)
   have : Nonempty (Layers m r) := ⟨Sum.inr ⟨T,hT⟩⟩
-  obtain ⟨F,hF,hq⟩ := packed_qQuery _ _ _ (bitWord_valid m r) 0 (Fin.last (r+1)) s t hk
+  obtain ⟨F,hF,hi,hq⟩ := packed_qQuery _ _ _ (bitWord_valid m r) 0 (Fin.last (r+1)) s t hk
     (n := n) (by simpa [bitWord] using hn)
-  refine ⟨F, ?_, le_trans ?_ hq⟩
+  refine ⟨F, ?_, hi, le_trans ?_ hq⟩
   · have hu : (insert (step (r+2)) ({1} : Finset (UTrop (r+2)))).card ≤ 2 :=
       (card_insert_le _ _).trans (by simp)
     omega
@@ -172,11 +183,11 @@ theorem fit_square (hk : 12 ≤ k) (hn : k ^ 3 ≤ n) :
 /-- An explicit absolute constant in the full-output transition-volume
 lower bound for long products. Only O(k) distinct matrices are needed. -/
 theorem long_counting_qQuery (hk : 12 ≤ k) (hn : k ^ 3 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ k ∧ (∀ M ∈ F, Integral M) ∧
       Real.sqrt ((n : ℝ) * k^3) / 20000 ≤ (qQuery (product F n) (1/3) : ℝ) := by
   obtain ⟨d,m,hd,hdk,hkd,hm,hvol,hw,hl⟩ := fit_square hk hn
-  obtain ⟨F,hF,hq⟩ := counting_qQuery d d d m (by omega) hw hl
-  refine ⟨F, by omega, le_trans ?_ hq⟩
+  obtain ⟨F,hF,hi,hq⟩ := counting_qQuery d d d m (by omega) hw hl
+  refine ⟨F, by omega, hi, le_trans ?_ hq⟩
   have hsq : n * k^3 ≤ 6912 * (d*d)^2 * ((m-d)*(d+1)) := by
     calc
       _ ≤ (2*m*d^2) * (12*d)^3 := Nat.mul_le_mul hvol (Nat.pow_le_pow_left hkd 3)
@@ -220,7 +231,7 @@ theorem fit_row (hk : 12 ≤ k) (hn : k ^ 2 ≤ n) :
 
 /-- Unconditional first-row lower bound, using just one row of packets. -/
 theorem long_row_counting_qQuery [NeZero k] (hk : 12 ≤ k) (hn : k ^ 2 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ k ∧ (∀ M ∈ F, Integral M) ∧
       Real.sqrt ((n : ℝ) * k ^ 2) / 5000 ≤ (qQuery (fun x => (product F n x).val 0)
         (1 / 3) : ℝ) := by
   obtain ⟨d, m, hd, hdk, hkd, hm, hv, hw, hl⟩ := fit_row hk hn
@@ -228,12 +239,13 @@ theorem long_row_counting_qQuery [NeZero k] (hk : 12 ≤ k) (hn : k ^ 2 ≤ n) :
   obtain ⟨T, _, hT⟩ := Finset.exists_subset_card_eq
     (show d + 1 ≤ (univ : Finset (Fin m)).card by simpa using hr)
   have : Nonempty (Layers m d) := ⟨Sum.inr ⟨T, hT⟩⟩
-  obtain ⟨F, hF, hq⟩ := packed_row_qQuery _ _ _ (bitWord_valid m d) 0 (Fin.last (d + 1)) d hw
+  obtain ⟨F, hF, hi, hq⟩ := packed_row_qQuery _ _ _ (bitWord_valid m d) 0 (Fin.last (d + 1)) d hw
     (n := n) (by simpa [bitWord] using hl)
-  refine ⟨F, ?_, le_trans ?_ hq⟩
+  refine ⟨F, ?_, hi, ?_⟩
   · have hu : (insert (step (d + 2)) ({1} : Finset (UTrop (d + 2)))).card ≤ 2 :=
       (card_insert_le _ _).trans (by simp)
     omega
+  refine le_trans ?_ hq
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (bitWord_adv hr)
     (by positivity)) (by norm_num))
   have hsq : n * k ^ 2 ≤ 576 * d ^ 2 * ((m - d) * (d + 1)) := by

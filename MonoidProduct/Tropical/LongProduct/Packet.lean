@@ -59,6 +59,14 @@ theorem public_clock [Finite X] (M : X → UTrop (s + (r + t))) (A : X → UTrop
   rw [← WithBot.coe_add, WithBot.coe_le_coe]
   linarith
 
+/-- The public offset of `public_clock` can be taken to be an integer. -/
+theorem public_clock_int [Finite X] (M : X → UTrop (s + (r + t))) (A : X → UTrop r)
+    (b : ℝ) : ∃ p : ℝ, (∃ z : ℤ, p = z) ∧ ∀ x i u v,
+    (M x).val (src r t i) (mid s t u) + (A x).val u v + ↑(-p) ≤ (↑b : Trop) := by
+  obtain ⟨p, hp⟩ := public_clock M A b
+  refine ⟨(⌈p⌉ : ℤ), ⟨_, rfl⟩, fun x i u v => le_trans ?_ (hp x i u v)⟩
+  exact add_le_add le_rfl (WithBot.coe_le_coe.mpr (neg_le_neg (Int.le_ceil p)))
+
 /-- Clipping at the decoding floor, a fresh packet contributes precisely
 its requested cells and cannot improve any of the other cells. -/
 theorem packet_update (M : UTrop (s + (r + t))) (A : UTrop r)

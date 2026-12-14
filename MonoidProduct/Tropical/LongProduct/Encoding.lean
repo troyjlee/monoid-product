@@ -34,6 +34,9 @@ private def mark : UTrop 2 := join (1 : UTrop 1) (1 : UTrop 1) (fun _ _ => 0)
 private lemma mark_val : mark.val 0 1 = 0 :=
   join_lr (1 : UTrop 1) (1 : UTrop 1) (fun _ _ => 0) 0 0
 
+private lemma mark_int : Integral mark :=
+  integral_join integral_one integral_one fun _ _ => IsInt.zero
+
 private lemma mark_sq : mark * mark = mark := by
   have hdiag (i : Fin 2) : mark.val i i = 0 := mark.isUtri.diag i
   have hlo : mark.val 1 0 = ⊥ := mark.isUtri.below _ _ (by decide)
@@ -70,6 +73,11 @@ theorem encoded_or : Encoded (orN : (β → Bool) → Bool) 2 (Fintype.card β) 
       refine Or.inr ⟨i, fun x y => ?_⟩
       simp only [id_eq]
       cases x i <;> cases y i <;> simp [hne, Ne.symm hne]
+    · intro M hM
+      rcases mem_insert.mp hM with rfl | hM
+      · exact mark_int
+      · rw [mem_singleton.mp hM]
+        exact integral_one
   · simp [hne]
   · simp [encodeOr]
   · intro x
@@ -102,6 +110,7 @@ private lemma lift_slice {A : Finset (UTrop r)} {w : Program (β → Bool) r}
     rcases h.slot _ hv with hc | ⟨j, hj⟩
     · exact Or.inl fun _ _ => hc _ _
     · exact Or.inr ⟨(i, j), fun x y => hj (slice x i) (slice y i)⟩
+  · exact h.int
 
 /-- An iteratable compiler. The width recurrence is the sum of the
 two child widths plus twice the side size and two endpoints. -/
@@ -113,7 +122,7 @@ theorem Encoded.gate {f g : (β → Bool) → Bool} (hf : Encoded f r m) (hg : E
   let P (x : Vertex d × β → Bool) (i : Fin d) := f (slice x (.inl i)) = true
   let Q (x : Vertex d × β → Bool) (j : Fin d) := g (slice x (.inr j)) = true
   obtain ⟨F, w, i, j, hw, hF, hl, he⟩ :=
-    collision_gate (id : (Vertex d × β → Bool) → Vertex d × β → Bool) E A B _ _
+    collision_gate (id : (Vertex d × β → Bool) → Vertex d × β → Bool) E A B hu.int hv.int _ _
       (fun i => lift_slice hu (Sum.inl i)) (fun j => lift_slice hv (Sum.inr j))
       (m := m) (n := n) (by simp [hlu]) (by simp [hlv]) a b c e P Q
       (fun x i => by simpa [P, run, Function.comp_def] using hp (slice x (.inl i)))

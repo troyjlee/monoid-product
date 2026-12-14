@@ -43,6 +43,7 @@ lemma pull_valid {A : Finset (UTrop k)} {read : X → I → S}
     rcases hw.slot g hg with h | ⟨i, hi⟩
     · exact Or.inl fun x y => h _ _
     · exact Or.inr ⟨(d,i), fun x y => hi (x d) (y d)⟩
+  · exact hw.int
 
 /-- Packing with a common lower clipping level. The alphabet overhead is
 linear in the number of row and column destinations. -/
@@ -53,17 +54,17 @@ theorem rectangle [Finite X] (read : X → I → S) (A : Finset (UTrop r))
       v.length = slots s t w.length ∧
       ∀ x i j, (↑b : Trop) ⊔ (run v x).val (src (1 + (r + t)) t i) (dst s (1 + (r + t)) j) =
         (↑b : Trop) ⊔ (run w (x (i,j))).val a z := by
-  obtain ⟨G, u, hu, hg, hlen, he⟩ := batch (m := w.length) (copies (Fin t) read) A
+  obtain ⟨G, u, hu, hg, hlen, he⟩ := batch (m := w.length) (copies (Fin t) read) A h.int
     (fun d => w.map fun l x => l (x d)) (pull_valid h) (fun _ => by simp)
     (fun _ (_ : Fin 1) => True) (fun d j => d = j) (fun _ j => j)
     (by simp) a (fun _ => z) b
   obtain ⟨F, v, hv, hf, hvlen, hvout⟩ := batch (m := u.length)
-    (copies (Fin s) (copies (Fin t) read)) G (fun d => u.map fun l x => l (x d))
+    (copies (Fin s) (copies (Fin t) read)) G hu.int (fun d => u.map fun l x => l (x d))
     (pull_valid hu) (fun _ => by simp)
     (fun d i => d = i) (fun _ (_ : Fin t) => True) (fun i _ => i)
     (by simp) (src r t (0 : Fin 1)) (dst 1 r) b
   let curry (x : Fin s × Fin t → X) (i : Fin s) (j : Fin t) := x (i,j)
-  refine ⟨F, v.map (fun l x => l (curry x)), ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  refine ⟨F, v.map (fun l x => l (curry x)), ⟨?_, ?_, hv.int⟩, ?_, ?_, ?_⟩
   · intro l hl x
     obtain ⟨g, hm, rfl⟩ := List.mem_map.mp hl
     exact hv.mem _ hm _
@@ -103,6 +104,31 @@ theorem decoding_floor [Finite X] (f : X → Trop) :
     exact (hx.ne h.symm).elim
   · rwa [sup_eq_right.mpr hx.le, sup_eq_right.mpr hy.le] at h
 
+/-- The public floor of `decoding_floor` can be taken to be an integer. -/
+theorem decoding_floor_int [Finite X] (f : X → Trop) :
+    ∃ b : ℝ, (∃ z : ℤ, b = z) ∧
+      ∀ x y, (↑b : Trop) ⊔ f x = (↑b : Trop) ⊔ f y → f x = f y := by
+  obtain ⟨B,hB⟩ := (Set.finite_range fun x => (f x).unbotD 0).bddBelow
+  have H (x : X) : f x = ⊥ ∨ (↑(((⌊B⌋ - 1 : ℤ) : ℝ)) : Trop) < f x := by
+    rcases eq_or_ne (f x) ⊥ with hx | hx
+    · exact Or.inl hx
+    obtain ⟨a,ha⟩ := WithBot.ne_bot_iff_exists.mp hx
+    have h : B ≤ (f x).unbotD 0 := hB ⟨x,rfl⟩
+    rw [← ha, WithBot.unbotD_coe] at h
+    rw [← ha]
+    refine Or.inr (WithBot.coe_lt_coe.mpr ?_)
+    have := Int.floor_le B
+    push_cast
+    linarith
+  refine ⟨((⌊B⌋ - 1 : ℤ) : ℝ), ⟨_, rfl⟩, fun x y h => ?_⟩
+  rcases H x with hx | hx <;> rcases H y with hy | hy
+  · rw [hx, hy]
+  · rw [hx, sup_bot_eq, sup_eq_right.mpr hy.le] at h
+    exact (hy.ne h).elim
+  · rw [hy, sup_bot_eq, sup_eq_right.mpr hx.le] at h
+    exact (hx.ne h.symm).elim
+  · rwa [sup_eq_right.mpr hx.le, sup_eq_right.mpr hy.le] at h
+
 /-- Product of a word over a finite subalphabet of actual matrices. -/
 def product (A : Finset (UTrop k)) (n : ℕ) (x : Fin n → ↥A) : UTrop k :=
   (List.ofFn fun i => (x i).val).prod
@@ -127,6 +153,10 @@ theorem pad_oracle (read : X → I → S) (D : Type)
       · exact hv.slot _ hm
       · obtain ⟨_,rfl⟩ := List.mem_replicate.mp hm
         exact Or.inl fun _ _ => rfl
+    · intro M hM
+      rcases mem_insert.mp hM with rfl | hM
+      · exact integral_one
+      · exact hv.int M hM
   let R : (D → X) → Fin v.length → ↥(insert (1 : UTrop k) A) :=
     fun x i => ⟨v.get i x, h.mem _ (List.get_mem _ i) x⟩
   rw [← hl]

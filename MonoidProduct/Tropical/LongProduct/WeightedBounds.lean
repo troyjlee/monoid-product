@@ -41,31 +41,32 @@ private lemma same_constant {c : ℝ} {a k n : ℕ} (hc : 0 < c) (hk : 2 ≤ k) 
 
 /-- Both weighted lower bounds in the tropical batching theorem. A whole
 matrix is returned per query. At most 3k letters suffice, with k and n
-fixed before the alphabet is chosen. -/
+fixed before the alphabet is chosen. All finite entries of the letters
+are integers. -/
 theorem weighted_lower_bounds :
     ∃ (c : ℝ) (k₀ : ℕ), 0 < c ∧
       (∀ k n : ℕ, k₀ ≤ k → k ^ 3 ≤ n →
-        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧
+        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧ (∀ M ∈ F, Integral M) ∧
           c * √((n : ℝ) * k ^ 3) * (2 : ℝ) ^ (c * gain 3 k n) ≤
             (qQuery (product F n) (1 / 3) : ℝ)) ∧
       (∀ (k n : ℕ) [NeZero k], k₀ ≤ k → k ^ 2 ≤ n →
-        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧
+        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧ (∀ M ∈ F, Integral M) ∧
           c * √((n : ℝ) * k ^ 2) * (2 : ℝ) ^ (c * gain 2 k n) ≤
             (qQuery (fun x => (product F n x).val 0) (1 / 3) : ℝ)) := by
   obtain ⟨c,k₀,hc,hf,hr⟩ := WeightedGraph.Lower.weighted_collision.bounds
   refine ⟨c / 20000,max 2 k₀,by positivity,?_,?_⟩
   · intro k n hk hn
-    obtain ⟨F,hF,hq⟩ := hf k n (by omega) hn
-    exact ⟨F,hF,(same_constant hc (by omega : 2 ≤ k) hn).trans hq⟩
+    obtain ⟨F,hF,hi,hq⟩ := hf k n (by omega) hn
+    exact ⟨F,hF,hi,(same_constant hc (by omega : 2 ≤ k) hn).trans hq⟩
   · intro k n _ hk hn
-    obtain ⟨F,hF,hq⟩ := hr k n (by omega) hn
-    exact ⟨F,hF,(same_constant hc (by omega : 2 ≤ k) hn).trans hq⟩
+    obtain ⟨F,hF,hi,hq⟩ := hr k n (by omega) hn
+    exact ⟨F,hF,hi,(same_constant hc (by omega : 2 ≤ k) hn).trans hq⟩
 
 /-- Unconditional lower bound for the exact first-to-last product entry
 for every sufficiently large k and all n ≥ k. -/
 theorem weighted_corner_lower :
     ∃ (c : ℝ) (k₀ : ℕ), 0 < c ∧ ∀ (k n : ℕ) [NeZero k], k₀ ≤ k → k ≤ n →
-      ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧
+      ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧ (∀ M ∈ F, Integral M) ∧
         c * √((n : ℝ) * k) * (2 : ℝ) ^ (c * gain 1 k n) ≤
           (qQuery (fun x => (product F n x).val 0 ⊤) (1 / 3) : ℝ) := by
   obtain ⟨c,r₀,hc,H⟩ := weighted_entry_score
@@ -78,7 +79,7 @@ theorem weighted_corner_lower :
   have hm : d ≤ m := by unfold m; omega
   obtain ⟨X,I,S,hX,hX',hx,hI,hI',hS,R,r,G,w,i,j,hv,hr,hg,hw,he⟩ :=
     H d m (by unfold d; omega) hm
-  obtain ⟨F,hF,hq⟩ := corner_qQuery R G w hv i j (k := k) (by omega)
+  obtain ⟨F,hF,hi,hq⟩ := corner_qQuery R G w hv i j (k := k) (by omega)
     (n := n) (by unfold m at hw; omega)
   have hn' : k ^ 1 ≤ n := by simpa
   have hl : 2 * 1 * d ≤ k ^ 1 := by simpa
@@ -86,7 +87,7 @@ theorem weighted_corner_lower :
   have hs := scale_packet hc.le (by omega : 256 ≤ k) (by omega : d ≤ k) (by omega) hm
     (by omega : 1 ≤ n) (by decide : 1 ≤ 3) (by unfold m; omega) hl hu he
   rw [Nat.cast_one, one_mul] at hs
-  refine ⟨F,by omega,?_⟩
+  refine ⟨F,by omega,hi,?_⟩
   simpa only [pow_one] using
     (same_constant hc (by omega : 2 ≤ k) hn').trans (hs.trans hq)
 

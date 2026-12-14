@@ -213,4 +213,61 @@ lemma close_out :
   · intro l hl
     simp [hl]
 
+/-! ## Integer entries -/
+
+/-- A tropical number that is `-∞` or an integer. -/
+def IsInt (x : Trop) : Prop := x = ⊥ ∨ ∃ z : ℤ, x = ((z : ℝ) : Trop)
+
+lemma IsInt.bot : IsInt ⊥ := Or.inl rfl
+
+lemma IsInt.zero : IsInt 0 := Or.inr ⟨0, by simp⟩
+
+lemma IsInt.int (z : ℤ) : IsInt ((z : ℝ) : Trop) := Or.inr ⟨z, rfl⟩
+
+lemma IsInt.sup {x y : Trop} (hx : IsInt x) (hy : IsInt y) : IsInt (x ⊔ y) := by
+  rcases le_total x y with h | h
+  · rwa [sup_eq_right.mpr h]
+  · rwa [sup_eq_left.mpr h]
+
+/-- Every finite entry of the matrix is an integer. -/
+def Integral (M : UTrop m) : Prop := ∀ i j, IsInt (M.val i j)
+
+lemma integral_one : Integral (1 : UTrop m) := by
+  intro i j
+  simp only [UTrop.val_one, tone]
+  split_ifs
+  exacts [IsInt.zero, IsInt.bot]
+
+lemma integral_join {A : UTrop m} {B : UTrop n} {C : Fin m → Fin n → Trop}
+    (hA : Integral A) (hB : Integral B) (hC : ∀ i j, IsInt (C i j)) :
+    Integral (join A B C) := by
+  intro i j
+  refine Fin.addCases ?_ ?_ i <;> intro u <;> refine Fin.addCases ?_ ?_ j <;> intro v
+  · rw [join_ll]; exact hA u v
+  · rw [join_lr]; exact hC u v
+  · rw [join_rl]; exact IsInt.bot
+  · rw [join_rr]; exact hB u v
+
+lemma integral_internal {A : UTrop r} (hA : Integral A) : Integral (internal s t A) :=
+  integral_join integral_one (integral_join hA integral_one fun _ _ => IsInt.bot)
+    fun _ _ => IsInt.bot
+
+/-- An opening with an integer clock has integer entries. -/
+lemma integral_opening (t : ℕ) (on : Fin s → Prop) [DecidablePred on] (a : Fin r) {p : ℝ}
+    (hp : ∃ z : ℤ, p = z) : Integral (opening t on a p) := by
+  obtain ⟨z, rfl⟩ := hp
+  refine integral_join integral_one integral_one fun i j => ?_
+  split_ifs
+  exacts [IsInt.int z, IsInt.bot]
+
+/-- A closing with an integer clock has integer entries. -/
+lemma integral_closing (s : ℕ) (on : Fin t → Prop) [DecidablePred on] (z : Fin t → Fin r)
+    {p : ℝ} (hp : ∃ z : ℤ, p = z) : Integral (closing s on z p) := by
+  obtain ⟨c, rfl⟩ := hp
+  refine integral_join integral_one (integral_join integral_one integral_one fun i j => ?_)
+    fun _ _ => IsInt.bot
+  split_ifs
+  · exact Or.inr ⟨-c, by rw [Int.cast_neg]⟩
+  · exact IsInt.bot
+
 end MonoidProduct.Tropical.LongProduct

@@ -1345,6 +1345,8 @@ or bottom. The quantum statements use worst-case query counts at error 1/3.
 | Transition volume for the full product | `long_counting_qQuery` | For `k ≥ 12` and `n ≥ k³`, some alphabet of at most `k` matrices requires at least `√(n k³) / 20000` queries. |
 | First row | `long_row_counting_qQuery` | For `k ≥ 12` and `n ≥ k²`, at most `k` matrices suffice to force `k √n / 5000` queries. |
 | Below and above both thresholds | `all_lengths_lower`, `all_lengths_row_lower` | For `k ≥ 12` and `n ≥ 8`, some alphabet of at most `2 k` matrices forces `min(n, √(n k³)) / 1000000` queries for the product. The first-row bound is `min(n, √(n k²)) / 100000`. |
+| Entropy tradeoff in the upper exponent | `tradeoff_upper` | For any finite alphabet, `k, n ≥ 2` and every `t` in `[1/4, 1/2]`, with `K = log₂ k` and `J = log₂ ⌈log₂ n⌉`. Above √n the exponent is at most `(K² + 2(1+t) K J) / (4 h(t)) + 332 K log₂(2 + K)`, where `h` is the binary entropy. The width step with a middle block of states is `step_hyp`. |
+| Nonnegative integer entries in the lower bounds | `weighted_lower_bounds_nonneg`, `weighted_corner_lower_nonneg`, `all_lengths_lower_nonneg`, `all_lengths_row_lower_nonneg` | The same bounds, constants and alphabet sizes, for alphabets all of whose entries above the diagonal are nonnegative integers. The map is `phi` (`phi_injOn`, `phi_entries`, `phi_product_entry`). |
 | Earlier exponential bound | `product_upper`, `long_product_bounds` | The existing chain theorem and direct reading in the same output model. |
 
 The simultaneous proof uses `column_budget` to reverse the problem,
@@ -1364,6 +1366,27 @@ The simpler two-block scalar construction uses every time slot as an item. The
 subsets of these slots. `values_of_halves` retains the boundary history of
 a specified slot, so the costs along a branch add. The induction goes
 through `ScalarBudget.split`, `scalar_budget` and `tree_product_dual`.
+
+### Entropy tradeoff
+
+`LongProduct/ThreeBlocks.lean` splits the states into a left block, a middle
+block and a right block. `BlockItems.lean`, `BlockTests.lean` and
+`BlockValues.lean` define the items of one width step, their mask tests and
+their values. `BlockStep.lean` assembles the step, and `Tradeoff.lean` proves
+`step_hyp` and `base_hyp`, the two hypotheses of the recurrence solved in
+`TradeoffSolve.lean`. Together they give `tradeoff_upper`.
+
+### Integer and nonnegative entries
+
+Every alphabet built for the lower bounds has integer finite entries. The
+predicate is `Integral` in `LongProduct/Blocks.lean`, and it is a field of
+`Valid`, so `weighted_lower_bounds`, `weighted_corner_lower`,
+`all_lengths_lower` and `all_lengths_row_lower` also state it. The clock of a
+packet and the fallback entry of a series are integers obtained by rounding
+(`public_clock_int`, `decoding_floor_int`). `LongProduct/FiniteEntries.lean`
+then replaces each letter `X` by `phi X`, which adds `(v − u)(2kϖ + 1)` to a
+finite entry at `(u, v)` and puts `0` where the entry is `−∞`. Each entry of
+the old product is decoded from the same entry of the new one.
 
 ### Unconditional weighted lower bounds
 

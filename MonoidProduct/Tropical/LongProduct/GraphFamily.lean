@@ -162,11 +162,11 @@ count, with the entire matrix returned by a single oracle query. -/
 theorem GraphFamily.bounds (G : GraphFamily j₀) :
     ∃ (c : ℝ) (k₀ : ℕ), 0 < c ∧
       (∀ k n : ℕ, k₀ ≤ k → k ^ 3 ≤ n →
-        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧
+        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧ (∀ M ∈ F, Integral M) ∧
           c / 20000 * √((n : ℝ) * k ^ 3) * (2 : ℝ) ^ (c / 4 * gain 3 k n) ≤
             (qQuery (product F n) (1 / 3) : ℝ)) ∧
       (∀ (k n : ℕ) [NeZero k], k₀ ≤ k → k ^ 2 ≤ n →
-        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧
+        ∃ F : Finset (UTrop k), F.card ≤ 3 * k ∧ (∀ M ∈ F, Integral M) ∧
           c / 20000 * √((n : ℝ) * k ^ 2) * (2 : ℝ) ^ (c / 4 * gain 2 k n) ≤
             (qQuery (fun x => (product F n x).val 0) (1 / 3) : ℝ)) := by
   obtain ⟨c,r₀,hc,H⟩ := G.estimate

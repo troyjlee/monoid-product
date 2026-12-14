@@ -713,6 +713,14 @@ import MonoidProduct.Tropical.PhysicalBlocksLocator
 import MonoidProduct.Tropical.ExponentialCoefficient
 import MonoidProduct.Tropical.LinProd
 import MonoidProduct.Tropical.LongProduct.AllLengths
+import MonoidProduct.Tropical.LongProduct.BlockItems
+import MonoidProduct.Tropical.LongProduct.BlockStep
+import MonoidProduct.Tropical.LongProduct.BlockTests
+import MonoidProduct.Tropical.LongProduct.BlockValues
+import MonoidProduct.Tropical.LongProduct.FiniteEntries
+import MonoidProduct.Tropical.LongProduct.ThreeBlocks
+import MonoidProduct.Tropical.LongProduct.Tradeoff
+import MonoidProduct.Tropical.LongProduct.TradeoffSolve
 import MonoidProduct.Tropical.LongProduct.Bounds
 import MonoidProduct.Tropical.LongProduct.LogUpper
 import MonoidProduct.Tropical.LongProduct.WeightedBounds

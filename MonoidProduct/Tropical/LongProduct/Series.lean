@@ -52,6 +52,15 @@ private lemma fallback_val (A : UTrop r) (a b : Fin r) (z : ℝ) :
       rw [max_shift]
       exact le_sup_of_le_left (by simp)
 
+private lemma fallback_int (a b : Fin r) {z : ℝ} (hz : ∃ c : ℤ, z = c) :
+    Integral (fallback a b z) := by
+  obtain ⟨c, rfl⟩ := hz
+  refine integral_join integral_one integral_one fun _ j => IsInt.sup ?_ ?_
+  · split_ifs
+    exacts [IsInt.zero, IsInt.bot]
+  · split_ifs
+    exacts [IsInt.int c, IsInt.bot]
+
 private lemma on_link (A : UTrop m) (B : UTrop n) (a b : Fin m) (u v : Fin n) :
     (widen n A * bridge (fun i j => i = b ∧ j = u) * prependStates m B).val
       (a.castAdd n) (v.natAdd m) = A.val a b + B.val u v := by
@@ -66,7 +75,7 @@ private lemma finite_score [Finite X] (read : X → I → S)
       Valid read F v ∧ F.card ≤ G.card + 1 ∧ v.length = w.length + 1 ∧
       (∀ x, (run v x).val u z = ↑(g x)) ∧
       ∀ x y, g x = g y → (run w x).val a b = (run w y).val a b := by
-  obtain ⟨B,hB⟩ := decoding_floor (fun x => (run w x).val a b)
+  obtain ⟨B,hBz,hB⟩ := decoding_floor_int (fun x => (run w x).val a b)
   have hg (x : X) : ∃ z : ℝ, (↑B : Trop) ⊔ (run w x).val a b = ↑z :=
     by
       have ht : (⊥ : Trop) < (↑B : Trop) ⊔ (run w x).val a b :=
@@ -79,9 +88,10 @@ private lemma finite_score [Finite X] (read : X → I → S)
     ext i j
     simpa [prependStates] using congrArg
       (fun L : UTrop (1 + r) => L.val (i.natAdd 1) (j.natAdd 1)) he)
+    (fun _ hM => integral_prepend 1 hM)
   refine ⟨insert (fallback a b B) (G.image (prependStates 1)),
     (fun _ => fallback a b B) :: w.map (fun l x => prependStates 1 (l x)),
-    (0 : Fin 1).castAdd r, b.natAdd 1, g, ⟨?_,?_⟩,
+    (0 : Fin 1).castAdd r, b.natAdd 1, g, ⟨?_,?_,?_⟩,
     (card_insert_le _ _).trans (Nat.add_le_add_right card_image_le 1), by simp, ?_, ?_⟩
   · intro l hl x
     rcases List.mem_cons.mp hl with rfl | hl
@@ -91,6 +101,10 @@ private lemma finite_score [Finite X] (read : X → I → S)
     rcases List.mem_cons.mp hl with rfl | hl
     · exact Or.inl fun _ _ => rfl
     · exact hv.slot _ hl
+  · intro M hM
+    rcases mem_insert.mp hM with rfl | hM
+    · exact fallback_int a b hBz
+    · exact hv.int M hM
   · intro x
     simpa only [run, List.map_cons, List.prod_cons, List.map_map, Function.comp_def,
       map_list_prod] using (fallback_val (run w x) a b B).trans (hg x)
@@ -107,7 +121,7 @@ private lemma series_list {G : Finset (UTrop r)} {w : Program X r}
       ∀ x, (run v x).val i j = ↑((L.map fun d => f (x d)).sum) := by
   induction L with
   | nil =>
-    refine ⟨1, ∅, [], 0, 0, ⟨by simp, by simp⟩, ?_⟩
+    refine ⟨1, ∅, [], 0, 0, ⟨by simp, by simp, by simp⟩, ?_⟩
     simp [run, tone]
   | cons d L ih =>
     obtain ⟨k,F,v,i,j,hv,hk,hc,hl,hout⟩ := ih

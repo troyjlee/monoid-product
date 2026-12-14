@@ -53,7 +53,7 @@ theorem long_product_bounds (hk : 12 ≤ k) (hn : k ^ 3 ≤ n) :
       √((n : ℝ) * k ^ 3) / 20000 ≤ (qQuery (product F n) (1 / 3) : ℝ) ∧
       (qQuery (product F n) (1 / 3) : ℝ) ≤
         min (n : ℝ) (32768 * prefactor * exponentialBase ^ k * √(n : ℝ)) := by
-  obtain ⟨F, hF, hq⟩ := long_counting_qQuery hk hn
+  obtain ⟨F, hF, -, hq⟩ := long_counting_qQuery hk hn
   exact ⟨F, hF, hq, product_upper F n⟩
 
 end MonoidProduct.Tropical.LongProduct

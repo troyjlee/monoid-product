@@ -42,7 +42,7 @@ theorem HasGain.long (hw : HasGain E A L) (hd : 1 ≤ d) (ha : 1 ≤ A)
     (hb : 1 ≤ B) (hL : 1 ≤ B ^ L * (B - 1)) (hk : 12 ≤ k) (hn : k ^ 3 ≤ n)
     (hwidth : (2 * (d : ℝ) + 4) * B ^ (h + L) ≤ k / (3 : ℝ))
     (htime : 22 * k ^ 2 * (2 * d) ^ h ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧ (∀ M ∈ F, Integral M) ∧
       (k : ℝ) * √(n : ℝ) * A ^ h / 5000 ≤ (qQuery (product F n) (1 / 3) : ℝ) := by
   obtain ⟨r, m, hr, hrk, hkr, _, hv, _, hl⟩ := fit_square hk hn
   let M := (2 * d) ^ h
@@ -63,8 +63,8 @@ theorem HasGain.long (hw : HasGain E A L) (hd : 1 ≤ d) (ha : 1 ≤ A)
     apply le_trans _ hl
     unfold slots
     gcongr
-  obtain ⟨F, hF, hq⟩ := hw.packed hd ha hb hL b h r r hw' hl'
-  refine ⟨F, hF, le_trans ?_ hq⟩
+  obtain ⟨F, hF, hi, hq⟩ := hw.packed hd ha hb hL b h r r hw' hl'
+  refine ⟨F, hF, hi, le_trans ?_ hq⟩
   have he : k ^ 2 * n ≤ 576 * (r * r) ^ 2 * (b * M) := by
     calc
       _ ≤ (12 * r) ^ 2 * (2 * (2 * (b * M)) * r ^ 2) :=

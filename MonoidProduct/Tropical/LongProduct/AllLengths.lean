@@ -49,14 +49,15 @@ private lemma short_side (hk : 8 ≤ k) (hn : 8 ≤ n) (hu : n ≤ k ^ t)
       _ = _ := by rw [← mul_pow]; congr 1; ring
   · exact hu.trans (Nat.pow_le_pow_left (by omega) _)
 
-/-- Full numerical product at all lengths n ≥ 8, including n below k³. -/
+/-- Full numerical product at all lengths n ≥ 8, including n below k³.
+All finite entries of the letters are integers. -/
 theorem all_lengths_lower (hk : 12 ≤ k) (hn : 8 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧ (∀ M ∈ F, Integral M) ∧
       min (n : ℝ) (√((n : ℝ) * k ^ 3)) / 1000000 ≤
         (qQuery (product F n) (1 / 3) : ℝ) := by
   by_cases h : k ^ 3 ≤ n
-  · obtain ⟨F,hF,hq⟩ := long_counting_qQuery hk h
-    exact ⟨F,by omega,le_trans (div_le_div₀ (sqrt_nonneg _) (min_le_right _ _)
+  · obtain ⟨F,hF,hi,hq⟩ := long_counting_qQuery hk h
+    exact ⟨F,by omega,hi,le_trans (div_le_div₀ (sqrt_nonneg _) (min_le_right _ _)
       (by norm_num) (by norm_num)) hq⟩
   obtain ⟨d,hd,hk',hn',hu⟩ := short_side (by omega : 8 ≤ k) hn (le_of_not_ge h) (by decide)
   obtain ⟨X,I,S,hX,hX',hx,hI,hI',hS,R,r,G,w,i,j,hv,hr,hg,hw,he⟩ := unit_series d
@@ -66,21 +67,22 @@ theorem all_lengths_lower (hk : 12 ≤ k) (hn : 8 ≤ n) :
     have ht : d * (w.length + 2) + 2 ≤ 8 * d ^ 2 := by
       nlinarith [Nat.mul_le_mul_left d hw]
     exact (Nat.mul_le_mul_left d ht).trans_eq (by ring)
-  obtain ⟨F,hF,hq⟩ := packed_qQuery R G w hv i j d d (by unfold width; omega) hl (k := k)
-  refine ⟨F, by omega, le_trans ?_ hq⟩
+  obtain ⟨F,hF,hi,hq⟩ := packed_qQuery R G w hv i j d d (by unfold width; omega) hl (k := k)
+  refine ⟨F, by omega, hi, le_trans ?_ hq⟩
   refine le_trans ?_ (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left he (by positivity)) (by norm_num))
   have hu' : (n : ℝ) ≤ (16 * (d : ℝ)) ^ 3 := by exact_mod_cast hu
   linarith [min_le_left (n : ℝ) (√((n : ℝ) * k ^ 3)), Nat.cast_nonneg (α := ℝ) n]
 
-/-- First row at all lengths n ≥ 8, including n below k². -/
+/-- First row at all lengths n ≥ 8, including n below k². All finite
+entries of the letters are integers. -/
 theorem all_lengths_row_lower [NeZero k] (hk : 12 ≤ k) (hn : 8 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧ (∀ M ∈ F, Integral M) ∧
       min (n : ℝ) (√((n : ℝ) * k ^ 2)) / 100000 ≤
         (qQuery (fun x => (product F n x).val 0) (1 / 3) : ℝ) := by
   by_cases h : k ^ 2 ≤ n
-  · obtain ⟨F,hF,hq⟩ := long_row_counting_qQuery hk h
-    exact ⟨F,by omega,le_trans (div_le_div₀ (sqrt_nonneg _) (min_le_right _ _)
+  · obtain ⟨F,hF,hi,hq⟩ := long_row_counting_qQuery hk h
+    exact ⟨F,by omega,hi,le_trans (div_le_div₀ (sqrt_nonneg _) (min_le_right _ _)
       (by norm_num) (by norm_num)) hq⟩
   obtain ⟨d,hd,hk',hn',hu⟩ := short_side (by omega : 8 ≤ k) hn (le_of_not_ge h) (by decide)
   obtain ⟨X,I,S,hX,hX',hx,hI,hI',hS,R,r,G,w,i,j,hv,hr,hg,hw,he⟩ := unit_series d
@@ -88,8 +90,8 @@ theorem all_lengths_row_lower [NeZero k] (hk : 12 ≤ k) (hn : 8 ≤ n) :
     apply le_trans _ hn'
     unfold slots
     nlinarith [Nat.mul_le_mul_left d hw]
-  obtain ⟨F,hF,hq⟩ := packed_row_qQuery R G w hv i j d (k := k) (by unfold width; omega) hl
-  refine ⟨F,by omega,le_trans ?_ hq⟩
+  obtain ⟨F,hF,hi,hq⟩ := packed_row_qQuery R G w hv i j d (k := k) (by unfold width; omega) hl
+  refine ⟨F,by omega,hi,le_trans ?_ hq⟩
   refine le_trans ?_ (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left he (by positivity)) (by norm_num))
   have hu' : (n : ℝ) ≤ (16 * (d : ℝ)) ^ 2 := by exact_mod_cast hu

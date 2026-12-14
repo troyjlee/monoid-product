@@ -172,7 +172,7 @@ theorem HasGain.packed (hw : HasGain E A L) (hd : 1 ≤ d)
     (b h u v : ℕ)
     (hk : (2 * (d : ℝ) + 4) * B ^ (h + L) + u + 1 + 2 * v ≤ k)
     (hn : slots u v ((b + 5) * (2 * d) ^ h - 5) ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ 2 * k ∧ (∀ M ∈ F, Integral M) ∧
       7 / 1376 * ((u : ℝ) * v * (√((b : ℝ) * (2 * d) ^ h) * A ^ h)) ≤
         (qQuery (product F n) (1 / 3) : ℝ) := by
   obtain ⟨f, r, m, hf, he, hm, hr, _⟩ := hw.iterate hd ha hb hL b h h le_rfl
@@ -188,8 +188,8 @@ theorem HasGain.packed (hw : HasGain E A L) (hd : 1 ≤ d)
     unfold slots
     gcongr
     omega
-  obtain ⟨F, hF, hq⟩ := packed_qQuery _ _ _ hv i j u v hwidth hlen
-  exact ⟨F, by unfold width at hwidth; omega, le_trans
+  obtain ⟨F, hF, hi, hq⟩ := packed_qQuery _ _ _ hv i j u v hwidth hlen
+  exact ⟨F, by unfold width at hwidth; omega, hi, le_trans
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
       (he.trans (entry_adv ha')) (by positivity)) (by norm_num)) hq⟩
 

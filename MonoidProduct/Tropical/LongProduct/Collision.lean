@@ -31,6 +31,15 @@ def prependStates (m : ℕ) : UTrop n →* UTrop (m + n) where
 def bridge (R : Fin m → Fin n → Prop) : UTrop (m + n) :=
   join 1 1 (fun i j => if R i j then 0 else ⊥)
 
+lemma integral_prepend (m : ℕ) {B : UTrop n} (hB : Integral B) :
+    Integral (prependStates m B) :=
+  integral_join integral_one hB fun _ _ => IsInt.bot
+
+lemma integral_bridge (R : Fin m → Fin n → Prop) : Integral (bridge R) := by
+  refine integral_join integral_one integral_one fun i j => ?_
+  split_ifs
+  exacts [IsInt.zero, IsInt.bot]
+
 private lemma distribute (f : Fin m → Trop) (a : Trop) :
     univ.sup f + a = univ.sup (fun i => f i + a) := by
   by_cases h : (univ : Finset (Fin m)).Nonempty
@@ -134,7 +143,8 @@ theorem bridge_accepts (A : UTrop m) (B : UTrop n) (a : Fin m) (b : Fin n)
 
 /-- An injective monoid embedding preserves the read relation of every slot. -/
 lemma map_valid {read : X → I → S} {A : Finset (UTrop m)} {w : Program X m}
-    (h : Valid read A w) (f : UTrop m →* UTrop n) (hf : Function.Injective f) :
+    (h : Valid read A w) (f : UTrop m →* UTrop n) (hf : Function.Injective f)
+    (hint : ∀ M, Integral M → Integral (f M)) :
     Valid read (A.image f) (w.map fun l x => f (l x)) := by
   constructor
   · intro l hl x
@@ -145,6 +155,9 @@ lemma map_valid {read : X → I → S} {A : Finset (UTrop m)} {w : Program X m}
     rcases h.slot g hg with hp | ⟨i, hi⟩
     · exact Or.inl fun x y => congrArg f (hp x y)
     · exact Or.inr ⟨i, fun x y => hf.eq_iff.trans (hi x y)⟩
+  · intro M hM
+    obtain ⟨N, hN, rfl⟩ := mem_image.mp hM
+    exact hint N (h.int N hN)
 
 /-- Concatenate two programs using a single public relation between their states. -/
 lemma connect {read : X → I → S} {A : Finset (UTrop m)} {B : Finset (UTrop n)}
@@ -158,11 +171,13 @@ lemma connect {read : X → I → S} {A : Finset (UTrop m)} {B : Finset (UTrop n
     ext i j
     simpa [widen] using congrArg
       (fun L : UTrop (m + n) => L.val (i.castAdd n) (j.castAdd n)) he)
+    (fun _ hM => integral_widen n hM)
   have hv := map_valid g (prependStates m) (by
     intro M N he
     ext i j
     simpa [prependStates] using congrArg
       (fun L : UTrop (m + n) => L.val (i.natAdd m) (j.natAdd m)) he)
+    (fun _ hM => integral_prepend m hM)
   let F := insert (bridge R) (A.image (widen n) ∪ B.image (prependStates m))
   refine ⟨F, (w.map fun l x => widen n (l x)) ++
     ((fun _ => bridge R) :: v.map fun l x => prependStates m (l x)), ?_, ?_, ?_, ?_⟩
@@ -179,6 +194,12 @@ lemma connect {read : X → I → S} {A : Finset (UTrop m)} {B : Finset (UTrop n
       rcases List.mem_cons.mp hl with rfl | hl
       · exact Or.inl fun _ _ => rfl
       · exact hv.slot _ hl
+    · intro M hM
+      rcases mem_insert.mp hM with rfl | hM
+      · exact integral_bridge R
+      rcases mem_union.mp hM with hM | hM
+      · exact hw.int M hM
+      · exact hv.int M hM
   · exact (card_insert_le _ _).trans (Nat.add_le_add_right
       ((card_union_le _ _).trans (Nat.add_le_add card_image_le card_image_le)) 1)
   · simp [add_assoc]
@@ -194,6 +215,7 @@ can have different widths and lengths. The alphabet overhead is additive
 in the number of vertices and independent of the gains on the entry. -/
 theorem collision_gate [Finite X] (read : X → I → S) (E : Fin d → Fin d → Prop)
     (A : Finset (UTrop r)) (B : Finset (UTrop s))
+    (hA : ∀ M ∈ A, Integral M) (hB : ∀ M ∈ B, Integral M)
     (U : Fin d → Program X r) (V : Fin d → Program X s)
     (hu : ∀ i, Valid read A (U i)) (hv : ∀ j, Valid read B (V j))
     (lu : ∀ i, (U i).length = m) (lv : ∀ j, (V j).length = n)
@@ -205,10 +227,10 @@ theorem collision_gate [Finite X] (read : X → I → S) (E : Fin d → Fin d �
       Valid read F w ∧ F.card ≤ A.card + B.card + 4 * d + 1 ∧
       w.length = d * (m + 2) + d * (n + 2) + 1 ∧
       ∀ x, Accepts ((run w x).val start finish) (∃ i j, E i j ∧ P x i ∧ Q x j) := by
-  obtain ⟨G, u, gu, hG, hlu, hU⟩ := batch read A U hu lu
+  obtain ⟨G, u, gu, hG, hlu, hU⟩ := batch read A hA U hu lu
     (fun _ (_ : Fin 1) => True) (fun i j => i = j) (fun _ j => j)
     (by simp) a (fun _ => b) (-1)
-  obtain ⟨H, v, hv', hH, hlv, hV⟩ := batch read B V hv lv
+  obtain ⟨H, v, hv', hH, hlv, hV⟩ := batch read B hB V hv lv
     (fun i j => i = j) (fun _ (_ : Fin 1) => True) (fun i _ => i)
     (by simp) c (fun _ => e) (-1)
   let R := fun i j => ∃ x y : Fin d, dst 1 r x = i ∧ src s 1 y = j ∧ E x y

@@ -22,17 +22,19 @@ open scoped Classical
 variable {c : ℝ} {k n r m a r₀ : ℕ}
 
 /-- The single-entry adversary estimate needed from the weighted
-graph collision construction, with a linear alphabet bound. -/
+graph collision construction, with a linear alphabet bound, for an
+alphabet whose finite entries are integers. -/
 def EntryEstimate (c : ℝ) (a r₀ : ℕ) : Prop :=
   ∀ r m : ℕ, r₀ ≤ r → r ≤ m →
-    ∃ G : Finset (UTrop r), G.Nonempty ∧ G.card ≤ a * r ∧ ∃ i j : Fin r,
+    ∃ G : Finset (UTrop r), G.Nonempty ∧ (∀ M ∈ G, Integral M) ∧ G.card ≤ a * r ∧
+      ∃ i j : Fin r,
       c * √((m : ℝ) * r) * (2 : ℝ) ^ (c * gain 1 r m) ≤
         advPMOn (id : (Fin m → ↥G) → Fin m → ↥G) (fun x => (product G m x).val i j)
 
 private def inputs (G : Finset (UTrop r)) (m : ℕ) : Program (Fin m → ↥G) r :=
   List.ofFn (fun i x => (x i).val)
 
-private lemma inputs_valid (G : Finset (UTrop r)) (m : ℕ) :
+private lemma inputs_valid (G : Finset (UTrop r)) (hG : ∀ M ∈ G, Integral M) (m : ℕ) :
     Valid id G (inputs G m) := by
   constructor
   · intro l hl x
@@ -41,6 +43,7 @@ private lemma inputs_valid (G : Finset (UTrop r)) (m : ℕ) :
   · intro l hl
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hl
     exact Or.inr ⟨i, fun _ _ => Subtype.ext_iff.symm⟩
+  · exact hG
 
 private lemma inputs_run (G : Finset (UTrop r)) (x : Fin m → ↥G) :
     run (inputs G m) x = product G m x := by
@@ -64,26 +67,26 @@ def ScoreEstimate (c : ℝ) (a r₀ : ℕ) : Prop :=
 /-- Restrict a total single-entry lower bound to the program formulation. -/
 theorem EntryEstimate.promised (H : EntryEstimate c a r₀) : ScoreEstimate c a r₀ := by
   intro d l hd hl
-  obtain ⟨G,hG,hg,i,j,he⟩ := H d l hd hl
+  obtain ⟨G,hG,hGi,hg,i,j,he⟩ := H d l hd hl
   have : Nonempty ↥G := hG.to_subtype
   refine ⟨_,_,_,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,_,_,_,_,i,j,inputs_valid G l,le_rfl,hg,by simp [inputs],?_⟩
+    inferInstance,_,_,_,_,i,j,inputs_valid G hGi l,le_rfl,hg,by simp [inputs],?_⟩
   simpa only [inputs_run] using he
 
 /-- Full product in the cubic regime. The constant is independent of
 the width and length, including at the threshold n = k³. -/
 theorem ScoreEstimate.full (H : ScoreEstimate c a r₀) (hc : 0 ≤ c)
     (hk : 256 ≤ k) (hk' : 12 * r₀ ≤ k) (hn : k ^ 3 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧ (∀ M ∈ F, Integral M) ∧
       c / 20000 * √((n : ℝ) * k ^ 3) * (2 : ℝ) ^ (c / 4 * gain 3 k n) ≤
         (qQuery (product F n) (1 / 3) : ℝ) := by
   obtain ⟨d, m, hd, hdk, hkd, hm, hv, hw, hl⟩ := fit_square (by omega : 12 ≤ k) hn
   obtain ⟨X,I,S,hX,hX',hx,hI,hI',hS,R,r,G,w,i,j,hv',hr,hg,hwl,he⟩ :=
     H d m (by omega) (by omega)
   have hw' : width d d r ≤ k := by unfold width at *; omega
-  obtain ⟨F, hF, hq⟩ := packed_qQuery _ _ _ hv' i j d d
+  obtain ⟨F, hF, hi, hq⟩ := packed_qQuery _ _ _ hv' i j d d
     hw' (n := n) (by refine le_trans ?_ hl; unfold slots; gcongr)
-  refine ⟨F, ?_, ?_⟩
+  refine ⟨F, ?_, hi, ?_⟩
   · have := Nat.mul_le_mul_left a (show d ≤ k by omega)
     rw [add_mul, one_mul]
     omega
@@ -101,15 +104,15 @@ theorem ScoreEstimate.full (H : ScoreEstimate c a r₀) (hc : 0 ≤ c)
 /-- First row in the quadratic regime. -/
 theorem ScoreEstimate.row [NeZero k] (H : ScoreEstimate c a r₀) (hc : 0 ≤ c)
     (hk : 256 ≤ k) (hk' : 12 * r₀ ≤ k) (hn : k ^ 2 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧ (∀ M ∈ F, Integral M) ∧
       c / 20000 * √((n : ℝ) * k ^ 2) * (2 : ℝ) ^ (c / 4 * gain 2 k n) ≤
         (qQuery (fun x => (product F n x).val 0) (1 / 3) : ℝ) := by
   obtain ⟨d, m, hd, hdk, hkd, hm, hv, hw, hl⟩ := fit_row (by omega : 12 ≤ k) hn
   obtain ⟨X,I,S,hX,hX',hx,hI,hI',hS,R,r,G,w,i,j,hv',hr,hg,hwl,he⟩ :=
     H d m (by omega) (by omega)
-  obtain ⟨F, hF, hq⟩ := packed_row_qQuery _ _ _ hv' i j d
+  obtain ⟨F, hF, hi, hq⟩ := packed_row_qQuery _ _ _ hv' i j d
     (k := k) (by unfold width at *; omega) (n := n) (by refine le_trans ?_ hl; unfold slots; gcongr)
-  refine ⟨F, ?_, ?_⟩
+  refine ⟨F, ?_, hi, ?_⟩
   · have := Nat.mul_le_mul_left a (show d ≤ k by omega)
     rw [add_mul, one_mul]
     omega
@@ -123,7 +126,7 @@ theorem ScoreEstimate.row [NeZero k] (H : ScoreEstimate c a r₀) (hc : 0 ≤ c)
 the width and length, including at the threshold n = k³. -/
 theorem EntryEstimate.full (H : EntryEstimate c a r₀) (hc : 0 ≤ c)
     (hk : 256 ≤ k) (hk' : 12 * r₀ ≤ k) (hn : k ^ 3 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧ (∀ M ∈ F, Integral M) ∧
       c / 20000 * √((n : ℝ) * k ^ 3) * (2 : ℝ) ^ (c / 4 * gain 3 k n) ≤
         (qQuery (product F n) (1 / 3) : ℝ) :=
   H.promised.full hc hk hk' hn
@@ -131,7 +134,7 @@ theorem EntryEstimate.full (H : EntryEstimate c a r₀) (hc : 0 ≤ c)
 /-- First row in the quadratic regime. -/
 theorem EntryEstimate.row [NeZero k] (H : EntryEstimate c a r₀) (hc : 0 ≤ c)
     (hk : 256 ≤ k) (hk' : 12 * r₀ ≤ k) (hn : k ^ 2 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧
+    ∃ F : Finset (UTrop k), F.card ≤ (a + 1) * k ∧ (∀ M ∈ F, Integral M) ∧
       c / 20000 * √((n : ℝ) * k ^ 2) * (2 : ℝ) ^ (c / 4 * gain 2 k n) ≤
         (qQuery (fun x => (product F n x).val 0) (1 / 3) : ℝ) :=
   H.promised.row hc hk hk' hn

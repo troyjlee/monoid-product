@@ -28680,3 +28680,55 @@ Auinger's generation theorem from its wreath step. -/
 /-- info: 'MonoidProduct.Tropical.LongProduct.weighted_corner_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.Tropical.LongProduct.weighted_corner_lower
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.tradeoff_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.tradeoff_upper
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.step_hyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.step_hyp
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.base_hyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.base_hyp
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.tradeoff
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.phi_injOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.phi_injOn
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.phi_entries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.phi_entries
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.phi_product_entry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.phi_product_entry
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.exists_nonneg_int_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.exists_nonneg_int_alphabet
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.exists_intEntries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.exists_intEntries
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_lower_bounds_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_lower_bounds_nonneg
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.weighted_corner_lower_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.weighted_corner_lower_nonneg
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.all_lengths_lower_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.all_lengths_lower_nonneg
+
+/-- info: 'MonoidProduct.Tropical.LongProduct.all_lengths_row_lower_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MonoidProduct.Tropical.LongProduct.all_lengths_row_lower_nonneg

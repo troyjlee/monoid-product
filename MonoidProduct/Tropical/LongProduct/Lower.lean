@@ -52,6 +52,9 @@ def widen (d : ℕ) : UTrop k →* UTrop (k + d) where
   map_one' := join_one k d
   map_mul' A B := by rw [join_diag_mul, one_mul]
 
+lemma integral_widen (d : ℕ) {A : UTrop k} (hA : Integral A) : Integral (widen d A) :=
+  integral_join hA integral_one fun _ _ => IsInt.bot
+
 private lemma extend_valid (d : ℕ) {read : X → I → S} {A : Finset (UTrop k)}
     {v : Program X k} (h : Valid read A v) :
     Valid read (A.image (widen d)) (v.map fun l x => widen d (l x)) := by
@@ -69,6 +72,9 @@ private lemma extend_valid (d : ℕ) {read : X → I → S} {A : Finset (UTrop k
     rcases h.slot g hg with H | ⟨i, hi⟩
     · exact Or.inl fun x y => congrArg (widen d) (H x y)
     · exact Or.inr ⟨i, fun x y => hinj.eq_iff.trans (hi x y)⟩
+  · intro M hM
+    obtain ⟨N, hN, rfl⟩ := mem_image.mp hM
+    exact integral_widen d (h.int N hN)
 
 /-- Lower bound for any output determining the first s rows, in terms of
 the adversary bound of a single entry on a finite input promise. -/
@@ -78,7 +84,7 @@ theorem packed_projection [Nonempty O] [DecidableEq O] [Fintype X] [DecidableEq 
     (a z : Fin r) (s t : ℕ) (hk : width s t r ≤ k) (hn : slots s t w.length ≤ n)
     (proj : UTrop k → O) (hproj : ∀ M N, proj M = proj N →
       ∀ i j : Fin k, i.val < s → M.val i j = N.val i j) :
-    ∃ F : Finset (UTrop k), F.card ≤ A.card + 2*t + 2*s + 1 ∧
+    ∃ F : Finset (UTrop k), F.card ≤ A.card + 2*t + 2*s + 1 ∧ (∀ M ∈ F, Integral M) ∧
       7 / 1376 * ((s : ℝ) * t * advPMOn read (fun x => (run w x).val a z)) ≤
         (qQuery (proj ∘ product F n) (1/3) : ℝ) := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hk
@@ -88,7 +94,12 @@ theorem packed_projection [Nonempty O] [DecidableEq O] [Fintype X] [DecidableEq 
     (n := n) (by simpa [hl] using hn)
   let F := insert (1 : UTrop (width s t r + d)) (G.image (widen d))
   refine ⟨F, (card_insert_le _ _).trans (Nat.add_le_add_right
-    (card_image_le.trans hc) 1), ?_⟩
+    (card_image_le.trans hc) 1), ?_, ?_⟩
+  · intro M hM
+    rcases mem_insert.mp hM with rfl | hM
+    · exact integral_one
+    · obtain ⟨N, hN, rfl⟩ := mem_image.mp hM
+      exact integral_widen d (hv.int N hN)
   have hd : ∀ x y, proj (product F n (R x)) = proj (product F n (R y)) →
       ∀ c : Fin s × Fin t, (run w (x c)).val a z = (run w (y c)).val a z := by
     intro x y H
@@ -112,7 +123,7 @@ The number of queries gains the direct-sum factor s times t. -/
 theorem packed_qQuery
     (read : X → I → S) (A : Finset (UTrop r)) (w : Program X r) (hw : Valid read A w)
     (a z : Fin r) (s t : ℕ) (hk : width s t r ≤ k) (hn : slots s t w.length ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ A.card + 2*t + 2*s + 1 ∧
+    ∃ F : Finset (UTrop k), F.card ≤ A.card + 2*t + 2*s + 1 ∧ (∀ M ∈ F, Integral M) ∧
       7 / 1376 * ((s : ℝ) * t * advPMOn read (fun x => (run w x).val a z)) ≤
         (qQuery (product F n) (1/3) : ℝ) :=
   packed_projection read A w hw a z s t hk hn id fun _ _ h i j _ =>
@@ -122,7 +133,7 @@ theorem packed_qQuery
 theorem packed_row_qQuery [NeZero k]
     (read : X → I → S) (A : Finset (UTrop r)) (w : Program X r) (hw : Valid read A w)
     (a z : Fin r) (t : ℕ) (hk : width 1 t r ≤ k) (hn : slots 1 t w.length ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ A.card + 2*t + 2 + 1 ∧
+    ∃ F : Finset (UTrop k), F.card ≤ A.card + 2*t + 2 + 1 ∧ (∀ M ∈ F, Integral M) ∧
       7 / 1376 * ((t : ℝ) * advPMOn read (fun x => (run w x).val a z)) ≤
         (qQuery (fun x => (product F n x).val 0) (1/3) : ℝ) := by
   have hp : ∀ M N : UTrop k, M.val 0 = N.val 0 →
@@ -139,7 +150,7 @@ Unused states go inside the packet so both endpoints remain fixed. -/
 theorem corner_qQuery [NeZero k] (read : X → I → S) (A : Finset (UTrop r))
     (w : Program X r) (hw : Valid read A w) (a z : Fin r)
     (hk : r + 2 ≤ k) (hn : w.length + 2 ≤ n) :
-    ∃ F : Finset (UTrop k), F.card ≤ A.card + 3 ∧
+    ∃ F : Finset (UTrop k), F.card ≤ A.card + 3 ∧ (∀ M ∈ F, Integral M) ∧
       7 / 1376 * advPMOn read (fun x => (run w x).val a z) ≤
         (qQuery (fun x => (product F n x).val 0 ⊤) (1 / 3) : ℝ) := by
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hk
@@ -148,16 +159,20 @@ theorem corner_qQuery [NeZero k] (read : X → I → S) (A : Finset (UTrop r))
   subst k
   obtain ⟨b,hb⟩ := decoding_floor fun x => (run w x).val a z
   obtain ⟨G,v,hv,hc,hl,he⟩ := batch (m := w.length) (copies Unit read)
-    (A.image (widen d)) _ (fun i => pull_valid (extend_valid d hw) i)
+    (A.image (widen d)) (extend_valid d hw).int _ (fun i => pull_valid (extend_valid d hw) i)
     (by simp) (fun _ (_ : Fin 1) => True) (fun _ (_ : Fin 1) => True)
     (fun _ _ => ()) (by simp) (a.castAdd d) (fun _ => z.castAdd d) b
   obtain ⟨R,hR,hout⟩ := pad_oracle read Unit hv (n := n)
     (by simpa [hl] using hn)
   let F := insert (1 : UTrop (1 + (r + d + 1))) G
-  refine ⟨F,?_,?_⟩
+  refine ⟨F,?_,?_,?_⟩
   · have hg : (A.image (widen d)).card ≤ A.card := card_image_le
     simp only [Fintype.card_unit] at hc
     exact (card_insert_le _ _).trans (by omega)
+  · intro M hM
+    rcases mem_insert.mp hM with rfl | hM
+    · exact integral_one
+    · exact hv.int M hM
   let P := fun x => (product F n x).val 0 ⊤
   have hs : src (r + d) 1 (0 : Fin 1) = 0 := by apply Fin.ext; simp [src]
   have ht : dst 1 (r + d) (0 : Fin 1) = ⊤ := by
