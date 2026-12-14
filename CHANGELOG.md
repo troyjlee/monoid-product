@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.0
+
+- Proved `MonoidProduct.Tropical.LongProduct.tradeoff_upper`. For any finite
+  alphabet of unitriangular max-plus matrices of width `k ≥ 2`, length
+  `n ≥ 2` and every `t` in `[1/4, 1/2]`, the full product takes at most
+  `√n · 2^((K² + 2(1+t) K J) / (4 h(t)) + 332 K log₂(2 + K))` queries, where
+  `K = log₂ k`, `J = log₂ ⌈log₂ n⌉` and `h` is the binary entropy. The width
+  step (`step_hyp`) splits the states into three blocks.
+- The alphabets of `weighted_lower_bounds`, `weighted_corner_lower`,
+  `all_lengths_lower` and `all_lengths_row_lower` have integer finite entries,
+  and the theorems now say so. `Valid` has a new field `int`, and
+  `EntryEstimate` asks for an integral alphabet. Proofs that destructure these
+  theorems need one more component.
+- Added `LongProduct/FiniteEntries.lean`: the map `phi` (`phi_injOn`,
+  `phi_entries`, `phi_product_entry`) and the lower bounds
+  `weighted_lower_bounds_nonneg`, `weighted_corner_lower_nonneg`,
+  `all_lengths_lower_nonneg` and `all_lengths_row_lower_nonneg` for alphabets
+  all of whose entries above the diagonal are nonnegative integers, with the
+  same constants and alphabet sizes.
+- Added 8 Lean modules and 13 guarded axiom checks. Lean and Mathlib remain at
+  `v4.35.0-rc2`, with all dependency pins unchanged.
+
 ## 0.4.0
 
 - Added bounds for the bounded-error quantum query complexity of multiplying

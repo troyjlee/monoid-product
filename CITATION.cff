@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "MonoidProduct: a Lean formalization of the quantum query complexity of the semigroup product problem"
 type: software
-version: 0.4.0
+version: 0.5.0
 authors:
   - family-names: Lee
     given-names: Troy
@@ -70,5 +70,7 @@ abstract: >-
   max-plus matrices, it proves a batched upper bound and lower bounds
   for the full product, the first row and the first-to-last entry. The
   lower bounds use a weighted adversary for graph collision on the
-  point-line incidence graph over a finite field. The development builds
+  point-line incidence graph over a finite field, and hold for alphabets
+  with nonnegative integer entries. An entropy tradeoff sharpens the
+  upper bound when log n is large. The development builds
   on the QuantumQueryComplexity library and the Rao-BCW sunflower bound.
