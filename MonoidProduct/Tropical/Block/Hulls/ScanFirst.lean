@@ -1,6 +1,9 @@
 import MonoidProduct.Tropical.Block.Hulls.AtomPay
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # The paid first macroletter scan
@@ -33,8 +36,10 @@ namespace MonoidProduct.BlockTriangular.Hulls
 open Finset MonoidProduct.HiddenAtoms MonoidProduct.HiddenAtoms.Partition
 open MonoidProduct.Tropical.ExactHistory
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S) (q : DyadicNode D)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S) (q : DyadicNode D)
 
 /-- **The first two searches of the first scan**: the last capped hull midpoint in the ticks
 `[α - m, α]` and the first one in `(α, α + m]`, both clipped before `q`'s midpoint. -/
@@ -75,7 +80,7 @@ noncomputable def firstPair (x : X) (R α β : ℝ) : Option (ℕ × ℕ) :=
     (firstThird a letter read q x R (firstPQ D R α (firstSearch a letter read q x R α)).2)
 
 /-- **The paid first scan**: the chosen pair with its paid macroletter. -/
-noncomputable def firstScan (x : X) (R α β : ℝ) : Option (ℕ × ℕ × BlockLetter cfg) :=
+noncomputable def firstScan (x : X) (R α β : ℝ) : Option (ℕ × ℕ × V) :=
   (firstPair a letter read q x R α β).map fun st =>
     (st.1, st.2, atomPay a letter read q x st.1 st.2)
 
@@ -119,8 +124,8 @@ variable [Finite S] [DecidableEq S] [Fintype X]
 
 /-- **The cost of the paid first scan**: `scanCost A C R`, on a promise in the class whose last
 hull is `q`. -/
-theorem hasProfile_firstScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasProfile_firstScan {A C : ℝ} (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) {R α β : ℝ} (hR : 0 < R) (hαβ : β - α ≤ R) :
     HasProfile read (fun x => firstScan a letter read q x R α β) (fun _ => scanCost A C R) := by
   classical
@@ -223,8 +228,8 @@ theorem hasProfile_firstScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (h
 
 /-- **The first macroletter scan** (`alg:atom-access`): the first atom with center in `[α, β)`
 and mass at most `2R`, with its endpoints and macroletter, costs `scanConst A C √R`. -/
-theorem hasProfile_firstIn_macro {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasProfile_firstIn_macro {A C : ℝ} (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) {R α β : ℝ} (hR : 0 < R) (hαβ : β - α ≤ R) :
     HasProfile read (fun x => (macroPart a letter read q).firstIn x R α β)
       (fun _ => scanConst A C * Real.sqrt R) := by

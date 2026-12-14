@@ -5,6 +5,9 @@ import MonoidProduct.Tropical.HiddenAtoms.Utri.Defs
 import MonoidProduct.Tropical.ProfileCompose
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Weighted products of intervals and the higher-class families
@@ -13,9 +16,13 @@ The setting of `alg:section` of [MS1]: a word of block
 letters read through a letter map `letter : S → BlockLetter cfg` from the physical records
 `read : X → Fin n → S`, on a finite promise `X`.
 
+The proofs work for a word in any monoid `V` equipped with a projection to
+a finite monoid `W`. The block specialization takes the diagonal tuple.
+For the sharp aperiodic bound the projection is a Rees quotient.
+
 * `wprod letter read x lo hi`: the weighted product of the positions `[lo, hi)`, with identity
   padding past the end of the word (the manuscript's known identity padding, free of queries);
-  `dprod` its diagonal tuple (`diagHom_wprod`).
+  `dprod` its diagonal tuple (`project_wprod`).
 * `ClassFamily cfg a C`: one coefficient `C` such that, for every finite record alphabet, letter
   map, length `n` and finite promise on which the diagonal tuple of the whole word lies in the
   `J`-class of `a`, the full weighted product has a clean factorization with profile `C √n` on
@@ -39,23 +46,35 @@ namespace MonoidProduct.BlockTriangular
 noncomputable instance (cfg : BlockConfig) : DecidableEq (BlockLetter cfg) := fun X Y =>
   decidable_of_iff (X.mat = Y.mat) BlockLetter.ext_iff.symm
 
+/-- Data used by the dyadic hull algorithm. Its diagonal map can be any
+monoid homomorphism with finite codomain, including a Rees quotient. -/
+class HullProjection (V : Type) [Monoid V] (W : outParam Type) [Monoid W] where
+  /-- Projection of a letter. -/
+  project : V →* W
+
+noncomputable instance (cfg : BlockConfig) :
+    HullProjection (BlockLetter cfg) cfg.Diag where
+  project := BlockLetter.diagHom
+
 namespace Hulls
 
 open QuantumQueryComplexity MonoidProduct.Tropical.ExactHistory
 
-variable {cfg : BlockConfig} {S X : Type} {n : ℕ}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n : ℕ}
 
 /-- **The weighted product of the positions `[lo, hi)`**, with identity padding past the end
 of the word. -/
-noncomputable def wprod (letter : S → BlockLetter cfg) (read : X → Fin n → S) (x : X)
-    (lo hi : ℕ) : BlockLetter cfg :=
+noncomputable def wprod (letter : S → V) (read : X → Fin n → S) (x : X)
+    (lo hi : ℕ) : V :=
   rangeProd (fun i => letter (read x i)) lo hi
 
 /-- **The diagonal tuple of the positions `[lo, hi)`**: the ordered product of the diagonal
 tuples of the letters. -/
-noncomputable def dprod (letter : S → BlockLetter cfg) (read : X → Fin n → S) (x : X)
-    (lo hi : ℕ) : cfg.Diag :=
-  rangeProd (fun i => BlockLetter.diagHom (letter (read x i))) lo hi
+noncomputable def dprod (letter : S → V) (read : X → Fin n → S) (x : X)
+    (lo hi : ℕ) : W :=
+  rangeProd (fun i => HullProjection.project (letter (read x i))) lo hi
 
 /-- An interval starting past the end of a word is identity padding. -/
 private lemma fa_rangeProd_of_le {M : Type*} [Monoid M] (y : Fin n → M) {lo hi : ℕ}
@@ -95,11 +114,19 @@ private lemma fa_rangeProd_max {M : Type*} [Monoid M] (y : Fin n → M) (lo hi :
   · rw [max_eq_right h]
   · rw [max_eq_left h, rangeProd_self, rangeProd_eq_one_of_le y h]
 
-variable {letter : S → BlockLetter cfg} {read : X → Fin n → S} {x : X}
+variable {letter : S → V} {read : X → Fin n → S} {x : X}
 
-theorem diagHom_wprod (lo hi : ℕ) :
-    BlockLetter.diagHom (wprod letter read x lo hi) = dprod letter read x lo hi :=
-  diagHom_rangeProd (fun i => letter (read x i)) lo hi
+/-- Projecting a window product agrees with multiplying the projected letters. -/
+theorem project_wprod (lo hi : ℕ) :
+    HullProjection.project (wprod letter read x lo hi) = dprod letter read x lo hi :=
+  by
+    rw [wprod, dprod, rangeProd, rangeProd, map_list_prod, List.map_map]
+    congr 1
+    refine List.map_congr_left fun e _ => ?_
+    simp only [Function.comp_apply]
+    by_cases h : lo + e < n
+    · rw [padAt_of_lt _ h, padAt_of_lt _ h]
+    · rw [padAt_of_le _ (by omega), padAt_of_le _ (by omega), map_one]
 
 theorem wprod_split {lo mid hi : ℕ} (h1 : lo ≤ mid) (h2 : mid ≤ hi) :
     wprod letter read x lo mid * wprod letter read x mid hi = wprod letter read x lo hi :=
@@ -141,24 +168,28 @@ theorem twoIdeal_dprod_subset {lo lo' hi' hi : ℕ} (h1 : lo ≤ lo') (h2 : lo' 
 record alphabet `S`, letter map, finite promise `X` and length `n` such that the diagonal tuple
 of the whole word lies in the `J`-class of `a` at every input of the promise, the full weighted
 product has a clean factorization with profile `C √n` on the physical records. -/
-def ClassFamily (cfg : BlockConfig) (a : cfg.Diag) (C : ℝ) : Prop :=
-  ∀ (S : Type) [Fintype S] [DecidableEq S] (letter : S → BlockLetter cfg) (X : Type) [Fintype X]
+def ProjectedFamily (V : Type) [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    (a : W) (C : ℝ) : Prop :=
+  ∀ (S : Type) [Fintype S] [DecidableEq S] (letter : S → V) (X : Type) [Fintype X]
     (n : ℕ) (read : X → Fin n → S),
     (∀ x, twoIdeal (dprod letter read x 0 n) = twoIdeal a) →
       HasProfile read (fun x => wprod letter read x 0 n) (fun _ => C * Real.sqrt n)
 
 /-- **Weighted products strictly above a class**: the family of every `J`-class strictly above
 the class of `a`, with one coefficient (`C_{>J}` of `alg:hull-gap`). -/
-def AboveFamily (cfg : BlockConfig) (a : cfg.Diag) (C : ℝ) : Prop :=
-  ∀ b : cfg.Diag, twoIdeal a ⊂ twoIdeal b → ClassFamily cfg b C
+def ProjectedAbove (V : Type) [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    (a : W) (C : ℝ) : Prop :=
+  ∀ b : W, twoIdeal a ⊂ twoIdeal b → ProjectedFamily V b C
 
 /-- **A checked higher-class product**: the weighted product of `[lo, hi)` when its diagonal
 tuple lies strictly `J`-above `a`, and the identity otherwise. -/
-noncomputable def checkedProd (a : cfg.Diag) (letter : S → BlockLetter cfg)
-    (read : X → Fin n → S) (x : X) (lo hi : ℕ) : BlockLetter cfg :=
+noncomputable def checkedProd (a : W) (letter : S → V)
+    (read : X → Fin n → S) (x : X) (lo hi : ℕ) : V :=
   if twoIdeal a ⊂ twoIdeal (dprod letter read x lo hi) then wprod letter read x lo hi else 1
 
-theorem checkedProd_eq {a : cfg.Diag} {lo hi : ℕ}
+theorem checkedProd_eq {a : W} {lo hi : ℕ}
     (h : twoIdeal a ⊂ twoIdeal (dprod letter read x lo hi)) :
     checkedProd a letter read x lo hi = wprod letter read x lo hi :=
   ite_eq_left h
@@ -167,8 +198,8 @@ variable [Finite S] [DecidableEq S] [Fintype X]
 
 /-- **A class family on a window** `[lo, hi)` of the word, on any promise where the window's
 diagonal tuple lies in the class; positions past the word are identity padding. -/
-theorem ClassFamily.window {b : cfg.Diag} {C : ℝ} (h : ClassFamily cfg b C) (hC : 0 ≤ C)
-    (letter : S → BlockLetter cfg) (read : X → Fin n → S) (lo hi : ℕ)
+theorem ProjectedFamily.window {b : W} {C : ℝ} (h : ProjectedFamily V b C) (hC : 0 ≤ C)
+    (letter : S → V) (read : X → Fin n → S) (lo hi : ℕ)
     (hb : ∀ x, twoIdeal (dprod letter read x lo hi) = twoIdeal b) :
     HasProfile read (fun x => wprod letter read x lo hi)
       (fun _ => C * Real.sqrt ((hi - lo : ℕ) : ℝ)) := by
@@ -181,7 +212,7 @@ theorem ClassFamily.window {b : cfg.Diag} {C : ℝ} (h : ClassFamily cfg b C) (h
   have h1 := h S letter X (min hi n - min lo n) (fun x j => read x (emb j)) fun x => by
     rw [← hb x]
     exact congrArg twoIdeal
-      (fa_rangeProd_window (fun i => BlockLetter.diagHom (letter (read x i))) lo hi).symm
+      (fa_rangeProd_window (fun i => HullProjection.project (letter (read x i))) lo hi).symm
   have h2 := HasProfile.of_hasDualOn
     (HasDualOn.pullbackCoord hemb (h1.hasDualOn fun _ => le_rfl))
   have key (x : X) : wprod letter read x lo hi =
@@ -192,14 +223,15 @@ theorem ClassFamily.window {b : cfg.Diag} {C : ℝ} (h : ClassFamily cfg b C) (h
   · exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (Nat.cast_le.2 hm)) hC
 
 /-- **Diagonal tuples of windows** from the diagonal square-root family. -/
-theorem hasProfile_dprod {A : ℝ} (hA : DiagonalRootFamily cfg.Diag A)
-    (letter : S → BlockLetter cfg) (read : X → Fin n → S) (lo hi : ℕ) :
+theorem hasProfile_dprod {A : ℝ} (hA : DiagonalRootFamily W A)
+    (letter : S → V) (read : X → Fin n → S) (lo hi : ℕ) :
     HasProfile read (fun x => dprod letter read x lo hi)
       (fun _ => A * Real.sqrt ((hi - lo : ℕ) : ℝ)) := by
-  have hw := hA.window (fun s => BlockLetter.diagHom (letter s)) read
+  have hw := hA.window (fun s => HullProjection.project (letter s)) read
     (le_max_left (min lo n) (min hi n)) (max_le (min_le_right lo n) (min_le_right hi n))
   have key (x : X) : dprod letter read x lo hi = rangeProd
-      (fun i => BlockLetter.diagHom (letter (read x i))) (min lo n) (max (min lo n) (min hi n)) :=
+      (fun i => HullProjection.project (letter (read x i))) (min lo n)
+        (max (min lo n) (min hi n)) :=
     fa_rangeProd_max _ lo hi
   have hm : max (min lo n) (min hi n) - min lo n ≤ hi - lo := by omega
   classical
@@ -210,8 +242,8 @@ theorem hasProfile_dprod {A : ℝ} (hA : DiagonalRootFamily cfg.Diag A)
 /-- **The paid checked product**: the diagonal tuple first, then, on each of its fibers lying
 strictly above `a`, the promised routine of that class.  Profile `2 (A + C) √(hi - lo)` at
 every input. -/
-theorem hasProfile_checkedProd {a : cfg.Diag} {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A)
-    (hC : 0 ≤ C) (hF : AboveFamily cfg a C) (letter : S → BlockLetter cfg)
+theorem hasProfile_checkedProd {a : W} {A C : ℝ} (hA : DiagonalRootFamily W A)
+    (hC : 0 ≤ C) (hF : ProjectedAbove V a C) (letter : S → V)
     (read : X → Fin n → S) (lo hi : ℕ) :
     HasProfile read (fun x => checkedProd a letter read x lo hi)
       (fun _ => 2 * (A + C) * Real.sqrt ((hi - lo : ℕ) : ℝ)) := by
@@ -237,7 +269,7 @@ theorem hasProfile_checkedProd {a : cfg.Diag} {A C : ℝ} (hA : DiagonalRootFami
 
 omit [Finite S] in
 /-- **One position**, read directly (a constant past the word). -/
-theorem hasProfile_wprod_succ (letter : S → BlockLetter cfg) (read : X → Fin n → S) (i : ℕ) :
+theorem hasProfile_wprod_succ (letter : S → V) (read : X → Fin n → S) (i : ℕ) :
     HasProfile read (fun x => wprod letter read x i (i + 1)) (fun _ => 2) := by
   by_cases hi : i < n
   · exact HiddenAtoms.hasProfile_of_read read ⟨i, hi⟩ _ fun x y h => by
@@ -245,6 +277,32 @@ theorem hasProfile_wprod_succ (letter : S → BlockLetter cfg) (read : X → Fin
   · classical
     exact (HasProfile.const read (fun x => wprod letter read x i (i + 1)) fun x y => by
       rw [wprod_of_le (by omega), wprod_of_le (by omega)]).mono fun _ => by norm_num
+
+/-- The class family specialized to block triangular products. -/
+abbrev ClassFamily (cfg : BlockConfig) (a : cfg.Diag) (C : ℝ) :=
+  ProjectedFamily (BlockLetter cfg) a C
+
+/-- Families strictly above the designated class for block triangular products. -/
+abbrev AboveFamily (cfg : BlockConfig) (a : cfg.Diag) (C : ℝ) :=
+  ProjectedAbove (BlockLetter cfg) a C
+
+/-- Restrict a block class family to a window. -/
+theorem ClassFamily.window {bCfg : BlockConfig} {b : bCfg.Diag} {C : ℝ}
+    (h : ClassFamily bCfg b C) (hC : 0 ≤ C)
+    (l : S → BlockLetter bCfg) (r : X → Fin n → S) (lo hi : ℕ)
+    (hb : ∀ x, twoIdeal (dprod l r x lo hi) = twoIdeal b) :
+    HasProfile r (fun x => wprod l r x lo hi) (fun _ => C * Real.sqrt ((hi - lo : ℕ) : ℝ)) :=
+  ProjectedFamily.window h hC l r lo hi hb
+
+section Block
+variable {bCfg : BlockConfig} {letter : S → BlockLetter bCfg} {read : X → Fin n → S} {x : X}
+
+omit [Finite S] [DecidableEq S] [Fintype X] in
+/-- Diagonal projection commutes with the ordered product of a window. -/
+theorem diagHom_wprod (lo hi : ℕ) :
+    BlockLetter.diagHom (wprod letter read x lo hi) = dprod letter read x lo hi :=
+  diagHom_rangeProd (fun i => letter (read x i)) lo hi
+end Block
 
 end Hulls
 

@@ -314,6 +314,107 @@ all-pairs dual, or with the length- and alphabet-uniform contract
 | Theorem 80 (`thm:aperiodic-envelope`) | `𝒬_ap(N,n) ≤ min{n, √n·2^{CN^{1/3}}L(n)^{CN^{1/3}log^{1/3}(N+2)}}`; `𝒬_ap(N,n) ≥ √n·2^{bN^{1/3}}` for `N₀ ≤ N ≤ a log³(n+2)` | `MonoidProduct.aperiodicEnvelope`, `MonoidProduct.envD_aperiodic_envelope`, `MonoidProduct.envD_aperiodicEnvelope_le_display`, `MonoidProduct.envD_aperiodicEnvelope_lower_paper` | `MonoidProduct/Quantum/Envelope.lean`, `MonoidProduct/Quantum/EnvelopeDisplays.lean` | `aperiodicEnvelope N n` is the supremum over aperiodic monoids of order at most `N`, in the native model. |
 | Corollary 81 (`cor:aperiodic-envelope-transition`) | `N ≥ C_ε log³(n+2) ⇒ Ω(n^{1−ε})`; `N ≥ ⌊n/2⌋+1 ⇒ Θ(n)` | `MonoidProduct.dyckNL_aperiodicEnvelope_nearLinear`, `MonoidProduct.aperiodic_envelope_linear` | `MonoidProduct/Quantum/DyckNearLinear.lean`, `MonoidProduct/Quantum/Envelope.lean` | `(7/11008)·n ≤ 𝒬_ap(N,n) ≤ n` in the linear regime. |
 
+## Sharp size and height bounds for aperiodic products
+
+The companion notes `aperiodic-cube-root.tex` and
+`aperiodic-height-bound.tex` strengthen the upper bounds in Section 11.
+The [public Lean statements](../../MonoidProduct/Aperiodic/Sharp.lean)
+use error `1/3`. Names below are relative to `MonoidProduct`, and module
+names are relative to [`Aperiodic/Sharp/`](../../MonoidProduct/Aperiodic/Sharp/).
+
+| Result | Lean declarations | Scope |
+| --- | --- | --- |
+| Cube-root theorem, upper bound (`thm:main`) | `aperiodic_root_sharp`, `aperiodic_qQuery_sharp`, `aperiodic_oneHotQQuery_sharp` | The dual bound allows every finite letter map. For the full product the two oracle models give `min{n, 2^(19215 N^(1/3)) √n}`, including length zero. |
+| Semigroup case | `aperiodic_semigroup_qQuery_sharp`, `aperiodic_semigroup_oneHotQQuery_sharp` | Nonempty words over a nonempty semigroup. Adjoining a unit replaces the order by `N + 1`. |
+| Inverse monoid lower bound (`thm:main`) | `Sharp.cubeRoot_inverse_witness` in `Witness` | For `N ≥ 2^27`, one inverse monoid of order at most `N` has cost at least `√n · 2^(N^(1/3)/40)` for every `n ≥ 2^(N^(1/3))`. Uses the existing Dyck lower bound for all lengths. |
+| Worst-case overhead | `aperiodicEnvelope_le_sharp`, `aperiodic_envelope_sharp`, `Sharp.envelope_transition` in `Transition` | For `N ≥ 2^27` and `n ≥ 2^2048`, the base-two logarithm of the ratio to `√n` lies between `D/160` and `19215 D`, where `D = min{N^(1/3), log₂ n}`. For budgets eventually at least `2^27`, the normalized logarithm tends to zero exactly when `N = o(log³ n)`. |
+| Height theorem (`thm:height`) | `Sharp.jDepth_qQuery`, `Sharp.jDepth_zero_qQuery` in `RegularHeight` | The coefficient is `10^(31(h+1))` in general and `10^(31h)` with zero, where `h = jDepth M`. |
+| Regular height (`cor:regular-height`) | `Sharp.regularHeight_min_qQuery`, `Sharp.regularHeight_qQuery`, `Sharp.regularHeight_oneHotQQuery` in `RegularHeight` | For a nontrivial monoid with zero, take `b = min{regHeight 0, ⌈N^(1/3)⌉}`. The coefficient is at most `(2 + N/b³)^(80015 b)`. The rank formulation also works without a zero. |
+
+### Proof correspondence
+
+- `Sharp.layer` and `Sharp.layer_all` prove the minimal-layer step
+  (`prop:layer`). The shared dyadic interval search takes a homomorphism
+  to a finite monoid, here the Rees projection. `Sharp.height` iterates
+  this step with a rank on nonabsorbing classes.
+- `Sharp.degree_profile_strong` implements the decision-tree argument
+  (`lem:dt`) directly for records of cost `C`, giving cost `4d³ C`.
+  `DegreeMarkov` uses the Chebyshev derivative bound to obtain block
+  sensitivity at most `2d²`. `Sharp.separate` proves `lem:separate` by
+  strong induction on word length with a transcript for each piece.
+- For `lem:projection` and `prop:ideal`, Lean works in the full rational
+  monoid algebra. It uses the stable power `K` of the small-coordinate
+  kernel and the span `U` of the largest ideal `I` containing no large
+  regular class. The matrix-unit calculation `Sharp.matrix_drop` bounds
+  the dimensions of the layers of `K U K`. The resulting `Sharp.tail_nil`
+  uses exponent `⌊card I/(t+1)²⌋ + 2` for `U K`. This suffices for
+  `Sharp.tail_degree` and `Sharp.ideal_estimate` with polynomial exponent
+  16. The local bound differs from the contracted-algebra calculation in
+  the note.
+- `Sharp.scale`, `Sharp.matrix_scales` and `Sharp.solve` sum the costs
+  across the halved dimensions (`lem:scale` and `eq:rec`). The initial
+  dimension is a power of two within a factor of two of the cube root.
+  `Sharp.solve_real` gives the dual coefficient `2^(19200 N^(1/3))`
+  after specialization to `Sharp.ideal_estimate`.
+
+## Dyck lower bounds
+
+The [Dyck lower bound module](../../MonoidProduct/Dyck/Sharp.lean) covers
+the lower bounds in `dyck-sharp-bound.tex` and `dyck-linear-lower.tex`.
+All names here are in `MonoidProduct.DyckSharp`. Recognition uses the
+function `dyck h n`, with one sign per query. The product returns the
+whole `orderedProd` of a word in `DyckNF h`, with one monoid element per
+query. Both use error 1/3. Recognition requires even `n ≥ 2` and `h ≥ 1`.
+The two principal product bounds hold for every `n ≥ 1` and `h ≥ 0`.
+
+Let `η = log₁₈₇ 4`, `L(n) = log₂ n`, `a = 7/176128` and `b = 7/704512`.
+The [main inequalities](../../MonoidProduct/Dyck/Sharp/Bounds.lean) are
+
+| Result | Declaration | Lower bound |
+| --- | --- | --- |
+| Language, exponential height dependence | `language_exp` | `a √n min{2^(h/4), n^η}` |
+| Product, exponential height dependence | `product_exp` | `a √n min{2^(h/2), n^η}` |
+| Language, width-dependent estimate | `language_smooth` | `b n exp(−30000 L(n)³/h²)` |
+| Product, width-dependent estimate | `product_smooth` | `b n exp(−30000 L(2n)³/(h+1)²)` |
+
+The corollaries `language_log_height` and `product_log_height` isolate the
+height terms for `h ≤ L(n)` and `2h ≤ L(n)`, using `eta_gt_quarter`.
+The [finite-length corollaries](../../MonoidProduct/Dyck/Sharp/Corollaries.lean)
+give explicit bounds for each `ε > 0` at logarithmic height
+(`language_near_linear`, `product_near_linear`) and for each `A > 0` at
+height at least `A L(n)^(3/2)` (`language_linear`, `product_linear`).
+For `N ≥ 64 L(n)^(9/2)`, `envelope_linear` gives linear worst-case cost
+over aperiodic monoids of order at most `N` using the Dyck witness.
+The [asymptotic statements](../../MonoidProduct/Dyck/Sharp/Exponent.lean)
+`language_log_exponent` and `product_log_exponent` prove that
+`log Q / log n → 1` if `h / L(n) → ∞`. The language limit ranges over
+even lengths. The exact onset of linear cost remains open.
+
+### How the Lean proofs obtain the constants
+
+- **Exponential bound.** `pattern` gives a normalized positive and negative
+  pair with energy at least `4 √187`. The note uses an unweighted initial
+  vector and a seven-walk count. Lean starts with weights on the nine
+  edges between adjacent heights in `[0,9]`, in order
+  `8, 9, 10, 10, 10, 10, 10, 9, 8`. A word has weight equal to the
+  product along its path. The negative vector sums the weights of
+  neighboring positive paths. The next positive vector sums neighboring
+  negative amplitudes. Their squared norms count three and five simultaneous
+  paths. `Certificate.Machine.gram_eq` proves the recurrence and
+  [`Certificate.ratio`](../../MonoidProduct/Dyck/Sharp/Certify.lean)
+  checks the integer comparison in the kernel. `compose`, `iterate_branch`
+  and `sharp_witness` handle substitution, amplification and padding.
+- **Near-linear bound.** `slice_base` counts single-sign changes between
+  uniform slices. `spread` uses the normalized tent with weights
+  `1,…,W,W,…,1` in place of the note’s cosine weights. Each of the two
+  possible changes of child balance has overlap at least `exp(−2/W²)`.
+  `smooth` propagates the prefix and energy bounds. `smooth_witness`
+  supplies the padded input at the requested length and height.
+- **Query model.** `energy_le_query` allows each query to depend on two
+  signs. `dyck_eq_paired` groups consecutive signs of a word of height
+  `2h+1` into letters of `DyckNF h`. `transfer_language` and
+  `transfer_product` convert the same energy estimate to each query model.
+
 ## Not formalized in this release
 
 All numbered results of Section 6 are formalized. Some notions are defined

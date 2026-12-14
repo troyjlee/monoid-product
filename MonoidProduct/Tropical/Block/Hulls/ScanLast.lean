@@ -2,6 +2,9 @@ import MonoidProduct.Tropical.Block.Hulls.AtomPay
 import MonoidProduct.Tropical.HiddenAtoms.DelimScanLast
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # The paid last macroletter scan
@@ -31,8 +34,10 @@ namespace MonoidProduct.BlockTriangular.Hulls
 open Finset MonoidProduct.HiddenAtoms MonoidProduct.HiddenAtoms.Partition
 open MonoidProduct.Tropical.ExactHistory
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S) (q : DyadicNode D)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S) (q : DyadicNode D)
 
 /-- **The first two searches of the last scan**: the last capped hull midpoint in the ticks
 `[β - m, β)` and the first one in `[β, β + m]`, both clipped before `q`'s midpoint. -/
@@ -73,7 +78,7 @@ noncomputable def lastPair (x : X) (R α β : ℝ) : Option (ℕ × ℕ) :=
     (lastThird a letter read q x R (lastPQ D R β (lastSearch a letter read q x R β)).1)
 
 /-- **The paid last scan**: the chosen pair with its paid macroletter. -/
-noncomputable def lastScan (x : X) (R α β : ℝ) : Option (ℕ × ℕ × BlockLetter cfg) :=
+noncomputable def lastScan (x : X) (R α β : ℝ) : Option (ℕ × ℕ × V) :=
   (lastPair a letter read q x R α β).map fun st =>
     (st.1, st.2, atomPay a letter read q x st.1 st.2)
 
@@ -122,8 +127,8 @@ variable [Finite S] [DecidableEq S] [Fintype X]
 
 /-- **The cost of the paid last scan**: `scanCost A C R`, on a promise in the class whose last
 hull is `q`. -/
-theorem hasProfile_lastScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasProfile_lastScan {A C : ℝ} (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) {R α β : ℝ} (hR : 0 < R) (hαβ : β - α ≤ R) :
     HasProfile read (fun x => lastScan a letter read q x R α β) (fun _ => scanCost A C R) := by
   classical
@@ -242,8 +247,8 @@ theorem hasProfile_lastScan {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC
 
 /-- **The last macroletter scan** (`alg:atom-access`): the last atom with center in `[α, β)` and
 mass at most `2R`, with its endpoints and macroletter, costs `scanConst A C √R`. -/
-theorem hasProfile_lastIn_macro {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasProfile_lastIn_macro {A C : ℝ} (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) {R α β : ℝ} (hR : 0 < R) (hαβ : β - α ≤ R) :
     HasProfile read (fun x => (macroPart a letter read q).lastIn x R α β)
       (fun _ => scanConst A C * Real.sqrt R) := by

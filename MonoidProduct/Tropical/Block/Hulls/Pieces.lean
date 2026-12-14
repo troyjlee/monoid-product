@@ -1,13 +1,16 @@
 import MonoidProduct.Tropical.Block.Hulls.Tree
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Weighted products of hulls and of hull-free windows
 
 Parts 2 and 3 of `alg:hull-gap` of [MS1], from diagonal
-products (`DiagonalRootFamily cfg.Diag A`) and the weighted products of the strictly higher
-classes (`AboveFamily cfg a C`).  Both paid products are explicit functions of the input defined
+products (`DiagonalRootFamily W A`) and the weighted products of the strictly higher
+classes (`ProjectedAbove V a C`).  Both paid products are explicit functions of the input defined
 on every input, built from `checkedProd`, so every higher-class call is preceded by its diagonal
 check; the correctness lemmas hold on the promise `InClass`.
 
@@ -26,12 +29,14 @@ namespace MonoidProduct.BlockTriangular.Hulls
 
 open Finset MonoidProduct.Tropical.ExactHistory
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S)
 
 /-- **The paid weighted product of a hull**: a leaf is read directly; an internal node is the
 product of the checked products of its two children. -/
-noncomputable def hullProd (x : X) (u : DyadicNode D) : BlockLetter cfg :=
+noncomputable def hullProd (x : X) (u : DyadicNode D) : V :=
   if h : 0 < u.height then
     checkedProd a letter read x (u.left h).lo (u.left h).hi *
       checkedProd a letter read x (u.right h).lo (u.right h).hi
@@ -39,7 +44,7 @@ noncomputable def hullProd (x : X) (u : DyadicNode D) : BlockLetter cfg :=
 
 /-- **The paid weighted product of a hull-free window**: the ordered product of the checked
 products of its maximal dyadic cover tiles. -/
-noncomputable def freeProd (D : ℕ) (x : X) (lo hi : ℕ) : BlockLetter cfg :=
+noncomputable def freeProd (D : ℕ) (x : X) (lo hi : ℕ) : V :=
   ((DyadicNode.orderedCover D lo hi).map fun u => checkedProd a letter read x u.lo u.hi).prod
 
 variable {a letter read} {x : X}
@@ -90,8 +95,8 @@ theorem freeProd_eq (hx : InClass a letter read x) {lo hi : ℕ} (hlh : lo ≤ h
 variable [Finite S] [DecidableEq S] [Fintype X] {A C : ℝ}
 
 /-- **The paid hull product**: profile `8 (1 + A + C) √len` at every input. -/
-theorem hasProfile_hullProd (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (u : DyadicNode D) :
+theorem hasProfile_hullProd (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (u : DyadicNode D) :
     HasProfile read (fun x => hullProd a letter read x u)
       (fun _ => 8 * (1 + A + C) * Real.sqrt (len u)) := by
   classical
@@ -134,8 +139,8 @@ theorem hasProfile_hullProd (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
     linarith
 
 /-- **The paid hull-free product**: profile `32 (1 + A + C) √(hi - lo)` at every input. -/
-theorem hasProfile_freeProd (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) {lo hi : ℕ} (hhi : hi ≤ 2 ^ D) :
+theorem hasProfile_freeProd (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) {lo hi : ℕ} (hhi : hi ≤ 2 ^ D) :
     HasProfile read (fun x => freeProd a letter read D x lo hi)
       (fun _ => 32 * (1 + A + C) * Real.sqrt ((hi - lo : ℕ) : ℝ)) := by
   classical

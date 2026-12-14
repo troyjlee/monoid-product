@@ -281,6 +281,100 @@ set_option linter.style.longLine false
 #guard_msgs in
 #print axioms MonoidProduct.ordered_truthful_core_alg_quasipoly
 
+/-! ## Sharp cube-root dependence for aperiodic monoids and semigroups -/
+
+/-- info: 'MonoidProduct.Sharp.height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.height
+
+/-- info: 'MonoidProduct.Sharp.separate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.separate
+
+/-- info: 'MonoidProduct.Sharp.degree_profile_strong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.degree_profile_strong
+
+/-- info: 'MonoidProduct.Sharp.tail_nil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.tail_nil
+
+/-- info: 'MonoidProduct.Sharp.tail_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.tail_degree
+
+/-- info: 'MonoidProduct.Sharp.stable_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.stable_degree
+
+/-- info: 'MonoidProduct.Sharp.ideal_estimate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.ideal_estimate
+
+/-- info: 'MonoidProduct.Sharp.solve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.solve
+
+/-- info: 'MonoidProduct.aperiodic_root_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodic_root_sharp
+
+/-- info: 'MonoidProduct.aperiodic_qQuery_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodic_qQuery_sharp
+
+/-- info: 'MonoidProduct.aperiodic_oneHotQQuery_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodic_oneHotQQuery_sharp
+
+/-- info: 'MonoidProduct.aperiodic_semigroup_qQuery_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodic_semigroup_qQuery_sharp
+
+/-- info: 'MonoidProduct.aperiodic_semigroup_oneHotQQuery_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodic_semigroup_oneHotQQuery_sharp
+
+/-- info: 'MonoidProduct.Sharp.regularHeight_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.regularHeight_root
+
+/-- info: 'MonoidProduct.Sharp.regularHeight_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.regularHeight_qQuery
+
+/-- info: 'MonoidProduct.Sharp.regularHeight_oneHotQQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.regularHeight_oneHotQQuery
+
+/-- info: 'MonoidProduct.Sharp.jDepth_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.jDepth_qQuery
+
+/-- info: 'MonoidProduct.Sharp.jDepth_zero_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.jDepth_zero_qQuery
+
+/-- info: 'MonoidProduct.Sharp.regularHeight_min_qQuery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.regularHeight_min_qQuery
+
+/-- info: 'MonoidProduct.Sharp.cubeRoot_inverse_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.cubeRoot_inverse_witness
+
+/-- info: 'MonoidProduct.aperiodicEnvelope_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodicEnvelope_le_sharp
+
+/-- info: 'MonoidProduct.aperiodic_envelope_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.aperiodic_envelope_sharp
+
+/-- info: 'MonoidProduct.Sharp.envelope_transition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.Sharp.envelope_transition
+
 /-! ## Main results: aperiodic monoids and semigroups (Theorem 77, `thm:ags-cuberoot-size`) -/
 
 /-- info: 'MonoidProduct.aperiodic_qQuery_final_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -5552,6 +5646,124 @@ info: 'MonoidProduct.Graph.vertexFailureProfile_one_strongCertificateSize' depen
 /-- info: 'MonoidProduct.jtrivial_qQuery_le_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms MonoidProduct.jtrivial_qQuery_le_min
+
+/-! ## Dyck lower bounds from weighted one-sign changes -/
+
+/-- info: 'MonoidProduct.DyckSharp.Certificate.Machine.gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.Certificate.Machine.gram_eq
+
+/-- info: 'MonoidProduct.DyckSharp.Certificate.ratio' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.Certificate.ratio
+
+/-- info: 'MonoidProduct.DyckSharp.pattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.pattern
+
+/-- info: 'MonoidProduct.DyckSharp.compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.compose
+
+/-- info: 'MonoidProduct.DyckSharp.iterate_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.iterate_branch
+
+/-- info: 'MonoidProduct.DyckSharp.spread' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.spread
+
+/-- info: 'MonoidProduct.DyckSharp.slice_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.slice_base
+
+/-- info: 'MonoidProduct.DyckSharp.smooth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.smooth
+
+/-- info: 'MonoidProduct.DyckSharp.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.sharp_witness
+
+/-- info: 'MonoidProduct.DyckSharp.smooth_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.smooth_witness
+
+/-- info: 'MonoidProduct.DyckSharp.energy_le_query' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.energy_le_query
+
+/-- info: 'MonoidProduct.DyckSharp.dyck_eq_paired' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.dyck_eq_paired
+
+/-- info: 'MonoidProduct.DyckSharp.transfer_language' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.transfer_language
+
+/-- info: 'MonoidProduct.DyckSharp.transfer_product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.transfer_product
+
+/-- info: 'MonoidProduct.DyckSharp.eta_gt_quarter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.eta_gt_quarter
+
+/-- info: 'MonoidProduct.DyckSharp.language_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.language_exp
+
+/-- info: 'MonoidProduct.DyckSharp.product_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_exp
+
+/-- info: 'MonoidProduct.DyckSharp.language_log_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.language_log_height
+
+/-- info: 'MonoidProduct.DyckSharp.product_log_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_log_height
+
+/-- info: 'MonoidProduct.DyckSharp.language_smooth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.language_smooth
+
+/-- info: 'MonoidProduct.DyckSharp.product_smooth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_smooth
+
+/-- info: 'MonoidProduct.DyckSharp.product_smooth_simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_smooth_simple
+
+/-- info: 'MonoidProduct.DyckSharp.language_near_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.language_near_linear
+
+/-- info: 'MonoidProduct.DyckSharp.product_near_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_near_linear
+
+/-- info: 'MonoidProduct.DyckSharp.language_log_exponent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.language_log_exponent
+
+/-- info: 'MonoidProduct.DyckSharp.product_log_exponent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_log_exponent
+
+/-- info: 'MonoidProduct.DyckSharp.language_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.language_linear
+
+/-- info: 'MonoidProduct.DyckSharp.product_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.product_linear
+
+/-- info: 'MonoidProduct.DyckSharp.envelope_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MonoidProduct.DyckSharp.envelope_linear
 
 /-! ## The AGS bound and the Dyck obstruction (Section 10, `sec:ags`) -/
 
@@ -12858,7 +13070,7 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.diagHom_wprod
 
-/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_split' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.wprod_split
 
@@ -12866,7 +13078,7 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.dprod_split
 
-/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_clip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_clip' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.wprod_clip
 
@@ -12874,11 +13086,11 @@ end TropicalExponentialExamples
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.dprod_clip
 
-/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_succ' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.wprod_succ
 
-/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MonoidProduct.BlockTriangular.Hulls.wprod_of_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MonoidProduct.BlockTriangular.Hulls.wprod_of_le
 

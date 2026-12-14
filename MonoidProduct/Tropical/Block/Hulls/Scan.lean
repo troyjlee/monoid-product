@@ -1,6 +1,9 @@
 import MonoidProduct.Tropical.Block.Hulls.Tree
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Whole-hull tests and first/last hulls in a window
@@ -31,8 +34,10 @@ open Finset MonoidProduct.Tropical.ExactHistory
 
 section Semantics
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S)
 
 open Classical in
 /-- **The descent**: the left child if it is saturated, otherwise the right child if it is
@@ -243,8 +248,10 @@ section Generic
 
 /-! ## Generic descents and scans -/
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ} {a : cfg.Diag}
-  {letter : S → BlockLetter cfg} {read : X → Fin n → S}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ} {a : W}
+  {letter : S → V} {read : X → Fin n → S}
 
 /-- A generic descent (left or right child first) stays below its start. -/
 private theorem sc_desc_below (fst snd : (u : DyadicNode D) → 0 < u.height → DyadicNode D)
@@ -502,11 +509,13 @@ end Generic
 
 section Cost
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ} [Finite S] [DecidableEq S] [Fintype X]
-  {a : cfg.Diag} {letter : S → BlockLetter cfg} {read : X → Fin n → S} {A : ℝ}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ} [Finite S] [DecidableEq S] [Fintype X]
+  {a : W} {letter : S → V} {read : X → Fin n → S} {A : ℝ}
 
 /-- **The node test**: one diagonal-product call. -/
-theorem hasProfile_nodeSat (hA : DiagonalRootFamily cfg.Diag A) (u : DyadicNode D) :
+theorem hasProfile_nodeSat (hA : DiagonalRootFamily W A) (u : DyadicNode D) :
     HasProfile read (fun x => decide (NodeSat a letter read x u))
       (fun _ => 2 * A * Real.sqrt (len u)) := by
   classical
@@ -517,7 +526,7 @@ theorem hasProfile_nodeSat (hA : DiagonalRootFamily cfg.Diag A) (u : DyadicNode 
   · rw [hlen, mul_assoc]
 
 /-- **The paid descent**: at most `20 A √len` at every input. -/
-theorem hasProfile_descend (hA : DiagonalRootFamily cfg.Diag A) (u : DyadicNode D) :
+theorem hasProfile_descend (hA : DiagonalRootFamily W A) (u : DyadicNode D) :
     HasProfile read (fun x => descend a letter read x u)
       (fun _ => 20 * A * Real.sqrt (len u)) := by
   classical
@@ -532,7 +541,7 @@ theorem hasProfile_descend (hA : DiagonalRootFamily cfg.Diag A) (u : DyadicNode 
   have a4 := w.lo_lt_hi
   omega
 
-theorem hasProfile_descendR (hA : DiagonalRootFamily cfg.Diag A) (u : DyadicNode D) :
+theorem hasProfile_descendR (hA : DiagonalRootFamily W A) (u : DyadicNode D) :
     HasProfile read (fun x => descendR a letter read x u)
       (fun _ => 20 * A * Real.sqrt (len u)) := by
   classical
@@ -549,7 +558,7 @@ theorem hasProfile_descendR (hA : DiagonalRootFamily cfg.Diag A) (u : DyadicNode
   omega
 
 /-- **The first hull in a public window** (`alg:hull-gap`, part 1). -/
-theorem hasProfile_firstHull (hA : DiagonalRootFamily cfg.Diag A) {lo hi : ℕ}
+theorem hasProfile_firstHull (hA : DiagonalRootFamily W A) {lo hi : ℕ}
     (hhi : hi ≤ 2 ^ D) :
     HasProfile read (fun x => firstHull (D := D) a letter read x lo hi)
       (fun _ => 80 * A * Real.sqrt ((hi - lo : ℕ) : ℝ)) := by
@@ -580,7 +589,7 @@ theorem hasProfile_firstHull (hA : DiagonalRootFamily cfg.Diag A) {lo hi : ℕ}
   linarith
 
 /-- **The last hull in a public window** (`alg:hull-gap`, part 1). -/
-theorem hasProfile_lastHull (hA : DiagonalRootFamily cfg.Diag A) {lo hi : ℕ}
+theorem hasProfile_lastHull (hA : DiagonalRootFamily W A) {lo hi : ℕ}
     (hhi : hi ≤ 2 ^ D) :
     HasProfile read (fun x => lastHull (D := D) a letter read x lo hi)
       (fun _ => 80 * A * Real.sqrt ((hi - lo : ℕ) : ℝ)) := by

@@ -2,6 +2,9 @@ import MonoidProduct.Tropical.Block.Hulls.Delims
 import MonoidProduct.Tropical.Block.Hulls.Pieces
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Paid macroletters
@@ -31,13 +34,15 @@ namespace MonoidProduct.BlockTriangular.Hulls
 open Finset MonoidProduct.HiddenAtoms MonoidProduct.HiddenAtoms.Partition
 open MonoidProduct.Tropical.ExactHistory
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S) (q : DyadicNode D)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S) (q : DyadicNode D)
 
 /-- **The paid macroletter** of the delimiter pair `[s, t)`: the hull-free gap from the source
 end of `s` to the hull `w` with tick midpoint `t`, then `w`; at the host end, the gap up to `q`,
 the hull `q` and the hull-free final tail. -/
-noncomputable def atomPay (x : X) (s t : ℕ) : BlockLetter cfg :=
+noncomputable def atomPay (x : X) (s t : ℕ) : V :=
   match nodeAt D t with
   | some w => freeProd a letter read D x (pubEnd D s) w.lo * hullProd a letter read x w
   | none => freeProd a letter read D x (pubEnd D s) q.lo * hullProd a letter read x q *
@@ -252,8 +257,8 @@ section Cost
 variable [Finite S] [DecidableEq S] [Fintype X]
 
 /-- **The paid macroletter of a public delimiter pair** has the public profile `payCost`. -/
-theorem hasProfile_atomPay {A C : ℝ} (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (s t : ℕ) :
+theorem hasProfile_atomPay {A C : ℝ} (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (s t : ℕ) :
     HasProfile read (fun x => atomPay a letter read q x s t) (fun _ => payCost q A C s t) := by
   classical
   cases h : nodeAt D t with

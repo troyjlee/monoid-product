@@ -2,6 +2,9 @@ import MonoidProduct.Tropical.Block.Hulls.Sources
 import MonoidProduct.Tropical.HiddenAtoms.DelimScan
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Visible delimiters of the macroletters and their capped searches
@@ -99,8 +102,10 @@ noncomputable def pubEnd (D m : ℕ) : ℕ :=
 
 section Semantics
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S) (q : DyadicNode D)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S) (q : DyadicNode D)
 
 open Classical in
 /-- **The visible delimiters at height `h`**: the host ends and the tick midpoints of the hulls
@@ -227,8 +232,10 @@ def lastOf (D s t : ℕ) (o : Option (DyadicNode D)) : Option ℕ :=
 
 section Search
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable {a : cfg.Diag} {letter : S → BlockLetter cfg} {read : X → Fin n → S} {q : DyadicNode D}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable {a : W} {letter : S → V} {read : X → Fin n → S} {q : DyadicNode D}
   {x : X}
 
 /-- Tick midpoints lie before the right host end. -/

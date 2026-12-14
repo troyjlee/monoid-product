@@ -1,6 +1,9 @@
 import MonoidProduct.Tropical.Block.Hulls.Mid
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Canonical macroletters: delimiters, payloads and their class
@@ -45,8 +48,10 @@ open Finset MonoidProduct.HiddenAtoms MonoidProduct.HiddenAtoms.Partition
 
 section LastHull
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S)
 
 /-- **`q` is the last hull** of the input: a hull with the largest left end. -/
 def IsLastHull (x : X) (q : DyadicNode D) : Prop :=
@@ -99,8 +104,10 @@ end LastHull
 
 section Macro
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S) (q : DyadicNode D)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S) (q : DyadicNode D)
 
 open Classical in
 /-- The hulls lying wholly left of `q`. -/
@@ -144,13 +151,13 @@ noncomputable def srcEnd (x : X) (m : ℕ) : ℕ :=
 
 /-- **The macroletter** of the atom starting at the delimiter `s`: the weighted product of the
 positions from the source end of `s` to the source end of the next delimiter. -/
-noncomputable def source (x : X) (s : ℕ) : BlockLetter cfg :=
+noncomputable def source (x : X) (s : ℕ) : V :=
   wprod letter read x (srcEnd a letter read q x s)
     (srcEnd a letter read q x ((macroBase a letter read q).stop x s))
 
 /-- **The macroletter partition**: the tick host with the delimiters; the payload of an atom is
 its macroletter. -/
-noncomputable def macroPart : Partition X (BlockLetter cfg) where
+noncomputable def macroPart : Partition X V where
   lo := 0
   hi := 2 ^ (D + 1)
   lo_le_hi := Nat.zero_le _
@@ -161,7 +168,7 @@ noncomputable def macroPart : Partition X (BlockLetter cfg) where
   pay := source a letter read q
 
 /-- **The macroletter word**: the macroletters of the atoms, in order. -/
-noncomputable def macroWord (x : X) : List (BlockLetter cfg) :=
+noncomputable def macroWord (x : X) : List V :=
   (Unitriangular.atomList (macroPart a letter read q) x (0, 2 ^ (D + 1))).map
     (source a letter read q x)
 
@@ -335,11 +342,11 @@ private theorem so_srcEnd_le {s : ℕ} (hs : s ∈ mbd a letter read q x) (hshi 
 at its right delimiter, or `q` for the last atom). -/
 theorem class_source (hx : InClass a letter read x) (hq : IsLastHull a letter read x q) {s : ℕ}
     (hs : s ∈ (macroPart a letter read q).starts x) :
-    twoIdeal (BlockLetter.diagHom (source a letter read q x s)) = twoIdeal a := by
+    twoIdeal (HullProjection.project (source a letter read q x s)) = twoIdeal a := by
   have hsB : s ∈ mbd a letter read q x := (mem_starts.1 hs).1
   have hshi : s < 2 ^ (D + 1) := (mem_starts.1 hs).2
   obtain ⟨htB, hst⟩ := stop_mem (A := macroPart a letter read q) (x := x) (p := s) hshi
-  rw [source, ← macroPart_stop, diagHom_wprod]
+  rw [source, ← macroPart_stop, project_wprod]
   rcases mem_mbd.1 htB with ht | ht | ⟨w, hw, hwt⟩
   · omega
   · rw [ht, srcEnd_top]

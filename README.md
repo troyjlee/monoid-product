@@ -59,14 +59,21 @@ product.
   `ordered_qQuery_third_le_quasipoly` and
   `ordered_truthful_core_alg_quasipoly`, with the applications
   `GenStock.gstockProfit_qQuery_third_le` and `utrop_qQuery_third_le_paper`.
-- **Finite aperiodic semigroups.** For a finite aperiodic semigroup of order
-  `N−1`, the bounded-error quantum query complexity is at most
-  `min{n, √n · log^O((N log(N+2))^(1/3))(n+2)}`. Bounded-depth Dyck languages
-  give aperiodic monoids requiring `√n · 2^Ω(N^(1/3))` queries in the
-  relevant parameter range. Lean: `aperiodic_qQuery_intro`,
-  `aperiodic_qQuery_final_exact` and
-  `aperiodic_semigroup_oneHotQQuery_intro`, with the lower bounds
-  `envD_dyck_qQuery_lower` and `envD_aperiodic_envelope`.
+- **Finite aperiodic monoids and semigroups.** A monoid of order `N` has
+  bounded-error product complexity at most `min{n, √n · 2^(19215 N^(1/3))}`.
+  For semigroups use `N + 1` and nonempty words. For every `N ≥ 2^27`, one
+  aperiodic inverse monoid of order at most `N` needs at least
+  `√n · 2^(N^(1/3)/40)` queries for all `n ≥ 2^(N^(1/3))`.
+  See [the sharp cube-root theorem](MonoidProduct/Aperiodic/Sharp.lean),
+  `aperiodic_qQuery_sharp`, `aperiodic_semigroup_qQuery_sharp`,
+  `Sharp.cubeRoot_inverse_witness` and `aperiodic_envelope_sharp`.
+- **Dyck lower bounds.** At height `h`, the full Dyck monoid product needs
+  `Ω(√n · min{2^(h/2), n^η})` queries, where `η = log₁₈₇ 4 > 1/4`.
+  For the language on even lengths the height factor is `2^(h/4)`.
+  Both problems take `n^(1−o(1))` queries at superlogarithmic height and
+  `Θ(n)` at height `Ω((log n)^(3/2))`. See the
+  [Dyck theorems](MonoidProduct/Dyck/Sharp.lean) and
+  [proof correspondence](docs/monoid-product/PAPER_CORRESPONDENCE.md#dyck-lower-bounds).
 
 All names are in the `MonoidProduct` namespace, and every `O(·)` is an
 explicit constant in Lean.

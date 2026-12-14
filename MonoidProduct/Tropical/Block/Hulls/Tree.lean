@@ -2,12 +2,15 @@ import MonoidProduct.Tropical.Block.Hulls.Family
 import MonoidProduct.Tropical.OrderedGapCover
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Intrinsic dyadic hulls of a `J`-class
 
 The first part of the subsection on dyadic hulls of `alg:section` of
-[MS1].  Fix `a : cfg.Diag`; its `J`-class plays the role
+[MS1].  Fix `a : W`; its `J`-class plays the role
 of `J`.
 
 The tree is the fixed public dyadic tree `DyadicNode D` of the array development on the
@@ -34,7 +37,9 @@ namespace MonoidProduct.BlockTriangular.Hulls
 
 open Finset
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
 
 /-! ## Node geometry -/
 
@@ -86,7 +91,7 @@ theorem root_hi : (DyadicNode.root D).hi = 2 ^ D := by
 
 /-! ## Saturation and hulls -/
 
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S)
+variable (a : W) (letter : S → V) (read : X → Fin n → S)
 
 /-- **A saturated node**: its diagonal tuple lies in the ideal `J`-below `a`. -/
 def NodeSat (x : X) (u : DyadicNode D) : Prop :=

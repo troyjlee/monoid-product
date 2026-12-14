@@ -3,6 +3,9 @@ import MonoidProduct.Tropical.Block.Hulls.ScanLast
 import MonoidProduct.Tropical.HiddenAtoms.ScannerLocator
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Canonical atom access
@@ -38,13 +41,15 @@ namespace MonoidProduct.BlockTriangular.Hulls
 open Finset MonoidProduct.HiddenAtoms MonoidProduct.HiddenAtoms.Partition
 open MonoidProduct.Tropical.ExactHistory
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ} [Finite S] [DecidableEq S] [Fintype X]
-  {a : cfg.Diag} {letter : S → BlockLetter cfg} {read : X → Fin n → S} {q : DyadicNode D}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ} [Finite S] [DecidableEq S] [Fintype X]
+  {a : W} {letter : S → V} {read : X → Fin n → S} {q : DyadicNode D}
   {A C : ℝ}
 
 /-- **The size-capped atom-center scanner of the macroletters** (`alg:atom-access`). -/
-theorem hasScanner_macroPart (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasScanner_macroPart (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) :
     (macroPart a letter read q).HasScanner read (scanConst A C) :=
   fun _ _ _ hR hαβ =>
@@ -52,16 +57,16 @@ theorem hasScanner_macroPart (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
 
 /-- **The containing locator of the macroletters** (`alg:atom-access`): the atom of a public tick,
 with its full macroletter, at cost `16 scanConst A C √mass`. -/
-theorem hasLocator_macroPart (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasLocator_macroPart (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) :
     (macroPart a letter read q).HasLocator read (16 * scanConst A C) :=
   (hasScanner_macroPart hA hC hF hx hq).hasLocator (scanConst_nonneg hA.nonneg hC)
 
 /-- **Canonical atom access** (`alg:atom-access`): the macroletter partition satisfies the strong
 hidden-atom interface with coefficient `16 scanConst A C = 160000 (1 + A + C)`. -/
-theorem hasStrongInterface_macroPart (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x)
+theorem hasStrongInterface_macroPart (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x)
     (hq : ∀ x, IsLastHull a letter read x q) :
     (macroPart a letter read q).HasStrongInterface read (16 * scanConst A C) (1 / 16) := by
   refine ⟨hasLocator_macroPart hA hC hF hx hq, ?_⟩
@@ -71,8 +76,8 @@ theorem hasStrongInterface_macroPart (hA : DiagonalRootFamily cfg.Diag A) (hC : 
 
 /-- **Canonical atom access on the fiber of the paid last-hull search**: on any promise in the
 class, the inputs whose last hull is `q` carry the strong interface of their macroletters. -/
-theorem hasStrongInterface_lastHull (hA : DiagonalRootFamily cfg.Diag A) (hC : 0 ≤ C)
-    (hF : AboveFamily cfg a C) (hx : ∀ x, InClass a letter read x) (q : DyadicNode D) :
+theorem hasStrongInterface_lastHull (hA : DiagonalRootFamily W A) (hC : 0 ≤ C)
+    (hF : ProjectedAbove V a C) (hx : ∀ x, InClass a letter read x) (q : DyadicNode D) :
     (macroPart a letter (fun z : {x // lastHull a letter read x 0 (2 ^ D) = some q} => read z.1)
         q).HasStrongInterface (fun z => read z.1) (16 * scanConst A C) (1 / 16) :=
   hasStrongInterface_macroPart hA hC hF (fun z => hx z.1)

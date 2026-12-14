@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- Proved the sharp cube-root size exponent for finite aperiodic products.
+  Both native and one-hot queries satisfy `min{n, √n · 2^(19215 N^(1/3))}`
+  for monoids of order `N`. Adjoining one identity gives the semigroup bound.
+  Added the inverse monoid witness, matching worst-case envelope, and the
+  threshold for square-root cost up to a subpolynomial factor.
+- Added square-root bounds in terms of ordinary and regular Green class
+  heights. The latter is polynomial in the order at fixed regular height.
+- Generalized the dyadic interval proofs in `Tropical/Block/Hulls` to
+  homomorphisms with finite codomain via `BlockTriangular.HullProjection`.
+  The block specialization uses the original diagonal map. The new proof
+  also applies the same lemmas to Rees quotients.
+- Proved the exponential-height and near-linear Dyck lower bounds for
+  recognition and the full product. Linear cost follows at height
+  `Ω((log n)^(3/2))`. The Dyck witness also gives linear worst-case
+  cost for aperiodic monoids at order budget `64 (log₂ n)^(9/2)`.
+  The length-187 certificate is checked by the Lean kernel.
+- Added 50 Lean modules and 52 guarded axiom checks. Dependency pins are unchanged.
+
 ## 0.5.0
 
 - Proved `MonoidProduct.Tropical.LongProduct.tradeoff_upper`. For any finite

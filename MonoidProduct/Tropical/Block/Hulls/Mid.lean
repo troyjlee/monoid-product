@@ -1,6 +1,9 @@
 import MonoidProduct.Tropical.Block.Hulls.Scan
 
 set_option linter.style.header false
+set_option linter.unusedSectionVars false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
 
 /-!
 # Capped hull-midpoint searches
@@ -37,8 +40,10 @@ def dmid {D : ℕ} (u : DyadicNode D) : ℕ := u.lo + u.hi
 
 section Semantics
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ}
-variable (a : cfg.Diag) (letter : S → BlockLetter cfg) (read : X → Fin n → S)
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ}
+variable (a : W) (letter : S → V) (read : X → Fin n → S)
 
 open Classical in
 /-- The hulls of height at most `h` containing the position `p`. -/
@@ -181,12 +186,12 @@ private noncomputable def md_pick (s : Finset (DyadicNode D)) : Option (DyadicNo
   else none
 
 /-- The lowest saturated node of the containing chain, or `none`. -/
-private noncomputable def md_low (a : cfg.Diag) (letter : S → BlockLetter cfg)
+private noncomputable def md_low (a : W) (letter : S → V)
     (read : X → Fin n → S) (x : X) (p h : ℕ) : Option (DyadicNode D) :=
   md_pick ((md_chain D p h).filter (NodeSat a letter read x))
 
 /-- The saturation tests of the two children of a node (none for a leaf). -/
-private noncomputable def md_kids (a : cfg.Diag) (letter : S → BlockLetter cfg)
+private noncomputable def md_kids (a : W) (letter : S → V)
     (read : X → Fin n → S) : Option (DyadicNode D) → X → Bool × Bool
   | some v, x => if hv : 0 < v.height then
       (decide (NodeSat a letter read x (v.left hv)), decide (NodeSat a letter read x (v.right hv)))
@@ -454,11 +459,13 @@ end Semantics
 
 section Cost
 
-variable {cfg : BlockConfig} {S X : Type} {n D : ℕ} [Finite S] [DecidableEq S] [Fintype X]
-  {a : cfg.Diag} {letter : S → BlockLetter cfg} {read : X → Fin n → S} {A : ℝ}
+variable {V : Type} [Monoid V] [DecidableEq V]
+    {W : Type} [Monoid W] [Fintype W] [DecidableEq W] [cfg : HullProjection V W]
+    {S X : Type} {n D : ℕ} [Finite S] [DecidableEq S] [Fintype X]
+  {a : W} {letter : S → V} {read : X → Fin n → S} {A : ℝ}
 
 /-- **The hull containing a position**, among those of height at most `h`. -/
-theorem hasProfile_coverHull (hA : DiagonalRootFamily cfg.Diag A) (p h : ℕ) :
+theorem hasProfile_coverHull (hA : DiagonalRootFamily W A) (p h : ℕ) :
     HasProfile read (fun x => coverHull (D := D) a letter read x p h)
       (fun _ => 40 * A * Real.sqrt ((2 ^ h : ℕ) : ℝ)) := by
   classical
@@ -532,7 +539,7 @@ theorem hasProfile_coverHull (hA : DiagonalRootFamily cfg.Diag A) (p h : ℕ) :
   · linarith
 
 /-- **The first capped hull midpoint in a tick window** (`alg:hull-gap`). -/
-theorem hasProfile_firstMid (hA : DiagonalRootFamily cfg.Diag A) {s t h : ℕ}
+theorem hasProfile_firstMid (hA : DiagonalRootFamily W A) {s t h : ℕ}
     (hlen : t - s ≤ 2 ^ (h + 1)) (ht : t ≤ 2 ^ (D + 1)) :
     HasProfile read (fun x => firstMid (D := D) a letter read x s t h)
       (fun _ => 400 * A * Real.sqrt ((2 ^ h : ℕ) : ℝ)) := by
@@ -555,7 +562,7 @@ theorem hasProfile_firstMid (hA : DiagonalRootFamily cfg.Diag A) {s t h : ℕ}
   linarith
 
 /-- **The last capped hull midpoint in a tick window** (`alg:hull-gap`). -/
-theorem hasProfile_lastMid (hA : DiagonalRootFamily cfg.Diag A) {s t h : ℕ}
+theorem hasProfile_lastMid (hA : DiagonalRootFamily W A) {s t h : ℕ}
     (hlen : t - s ≤ 2 ^ (h + 1)) (ht : t ≤ 2 ^ (D + 1)) :
     HasProfile read (fun x => lastMid (D := D) a letter read x s t h)
       (fun _ => 400 * A * Real.sqrt ((2 ^ h : ℕ) : ℝ)) := by
